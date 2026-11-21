@@ -300,11 +300,13 @@
     // Collapse all expanded sections before closing
     $('.userspn-section-wrapper').each(function() {
       var $section = $(this);
-      var $content = $section.find('.userspn-toggle-content');
+      var $content = $section.find('.userspn-toggle-content').first();
 
       // If section is expanded, collapse it
-      if (!$content.hasClass('userspn-display-none-soft')) {
-        $section.find('.userspn-toggle').click();
+      // Use :visible instead of class check — fadeToggle() overrides
+      // the class via inline style="display:block" without removing it
+      if ($content.is(':visible')) {
+        $section.find('.userspn-toggle').first().click();
       }
     });
 

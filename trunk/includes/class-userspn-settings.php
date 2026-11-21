@@ -36,6 +36,7 @@ class USERSPN_Settings
     ];
     
     $userspn_options['userspn_section_user_popup_start'] = [
+      'id' => 'userspn_section_user_popup_start',
       'section' => 'start',
       'label' => __('Profile popup', 'userspn'),
     ];
@@ -954,6 +955,7 @@ class USERSPN_Settings
     ];
 
     $userspn_options['userspn_section_security_start'] = [
+      'id' => 'userspn_section_security_start',
       'section' => 'start',
       'label' => __('Security Settings', 'userspn'),
     ];
@@ -1341,6 +1343,16 @@ class USERSPN_Settings
       'description' => __('Manage system settings for this plugin.', 'userspn'),
     ];
 
+    $userspn_options['userspn_show_tutorial'] = [
+      'id' => 'userspn_show_tutorial',
+      'class' => 'userspn-input userspn-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Show tutorial on settings page load', 'userspn'),
+      'description' => __('Show the interactive onboarding tutorial when loading the plugin settings page.', 'userspn'),
+      'default' => 'on',
+    ];
+
     $userspn_options['userspn_show_banner'] = [
       'id' => 'userspn_show_banner',
       'class' => 'userspn-input userspn-width-100-percent',
@@ -1490,6 +1502,105 @@ class USERSPN_Settings
     }
   }
 
+  private static function userspn_render_config_blocks()
+  {
+    // Block 1: Social Login
+    $google_on = get_option('userspn_google_login_enabled', '') === 'on';
+    $facebook_on = get_option('userspn_facebook_login_enabled', '') === 'on';
+    $x_on = get_option('userspn_x_login_enabled', '') === 'on';
+    $github_on = get_option('userspn_github_login_enabled', '') === 'on';
+    $apple_on = get_option('userspn_apple_login_enabled', '') === 'on';
+    $providers = array_filter([$google_on, $facebook_on, $x_on, $github_on, $apple_on]);
+    $social_status = count($providers) > 0 ? 'active' : 'inactive';
+
+    // Block 2: Security
+    $twofa_on = get_option('userspn_2fa_enabled', '') === 'on';
+    $twofa_method = get_option('userspn_2fa_method', '');
+    $sessions_on = get_option('userspn_sessions_enabled', '') === 'on';
+    $passkeys_on = get_option('userspn_passkeys_enabled', '') === 'on';
+    $security_status = ($twofa_on || $passkeys_on) ? 'active' : 'inactive';
+
+    // Block 3: Newsletter
+    $newsletter_on = get_option('userspn_newsletter', '') === 'on';
+    $exit_popup = get_option('userspn_newsletter_exit_popup', '') === 'on';
+    $activation = get_option('userspn_newsletter_activation', '') === 'on';
+    $newsletter_status = $newsletter_on ? 'active' : 'inactive';
+
+    $not_set = '<span class="userspn-config-block-value-muted">' . esc_html__('Not set', 'userspn') . '</span>';
+    ?>
+    <div class="userspn-config-blocks userspn-mb-30">
+
+      <div class="userspn-config-block userspn-config-block-<?php echo esc_attr($social_status); ?>">
+        <div class="userspn-config-block-header userspn-toggle">
+          <h3 class="userspn-config-block-title"><i class="material-icons-outlined">login</i> <?php esc_html_e('Social Login', 'userspn'); ?></h3>
+          <i class="material-icons-outlined userspn-config-block-arrow">add</i>
+        </div>
+        <div class="userspn-config-block-body userspn-toggle-content userspn-display-none-soft">
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Google:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $google_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Meta:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $facebook_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('GitHub:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $github_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Apple:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $apple_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="userspn-config-block userspn-config-block-<?php echo esc_attr($security_status); ?>">
+        <div class="userspn-config-block-header userspn-toggle">
+          <h3 class="userspn-config-block-title"><i class="material-icons-outlined">shield</i> <?php esc_html_e('Security', 'userspn'); ?></h3>
+          <i class="material-icons-outlined userspn-config-block-arrow">add</i>
+        </div>
+        <div class="userspn-config-block-body userspn-toggle-content userspn-display-none-soft">
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('2FA:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $twofa_on ? esc_html(ucfirst($twofa_method ?: 'app')) : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Sessions:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $sessions_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Passkeys:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $passkeys_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="userspn-config-block userspn-config-block-<?php echo esc_attr($newsletter_status); ?>">
+        <div class="userspn-config-block-header userspn-toggle">
+          <h3 class="userspn-config-block-title"><i class="material-icons-outlined">newspaper</i> <?php esc_html_e('Newsletter', 'userspn'); ?></h3>
+          <i class="material-icons-outlined userspn-config-block-arrow">add</i>
+        </div>
+        <div class="userspn-config-block-body userspn-toggle-content userspn-display-none-soft">
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Status:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $newsletter_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Exit popup:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $exit_popup ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
+          </div>
+          <div class="userspn-config-block-item">
+            <span class="userspn-config-block-label"><?php esc_html_e('Activation required:', 'userspn'); ?></span>
+            <span class="userspn-config-block-value"><?php echo $activation ? esc_html__('Yes', 'userspn') : esc_html__('No', 'userspn'); ?></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <?php
+  }
+
   public function userspn_options()
   {
     $user_id = get_current_user_id();
@@ -1508,6 +1619,7 @@ class USERSPN_Settings
       <?php endif; ?>
 
       <h1 class="userspn-mb-30"><?php esc_html_e('Users manager - PN Settings', 'userspn'); ?></h1>
+      <?php self::userspn_render_config_blocks(); ?>
       <div class="userspn-options-fields userspn-mb-30 userspn-settings-pb-80">
         <form action="" method="post" id="userspn_form" class="userspn-form">
           <?php foreach ($this->get_options() as $userspn_option): ?>
@@ -3055,7 +3167,8 @@ class USERSPN_Settings
         if (!preg_match('/^(#[0-9a-fA-F]{3,8}|rgb\(|rgba\(|hsl\(|hsla\(|[a-zA-Z]+)/', $value)) {
           $value = $default;
         }
-        $css_var = str_replace('userspn_', '--userspn-', str_replace('_', '-', $option_key));
+        // userspn_bg_color_main → --userspn-bg-color-main
+        $css_var = '--' . str_replace('_', '-', $option_key);
         $vars_css .= $css_var . ':' . esc_attr($value) . ';';
       }
       $vars_css .= '}';

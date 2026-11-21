@@ -1647,6 +1647,7 @@ class USERSPN_Ajax {
         case 'userspn_complete_tutorial':
           $completed = isset($_POST['completed']) && intval($_POST['completed']) === 1;
           USERSPN_Tutorial::mark_completed($completed);
+          update_option('userspn_show_tutorial', '');
           echo wp_json_encode([
             'success' => true,
           ]);

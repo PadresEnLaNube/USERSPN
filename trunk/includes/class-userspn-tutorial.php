@@ -19,7 +19,13 @@ class USERSPN_Tutorial
    */
   public static function should_display()
   {
-    return !get_option('userspn_tutorial_completed', false);
+    // Migrate legacy installs: if the old completion flag exists but the new
+    // setting has never been saved, initialise it so the tutorial stays off.
+    if (get_option('userspn_tutorial_completed', false) && get_option('userspn_show_tutorial', null) === null) {
+      update_option('userspn_show_tutorial', '');
+    }
+
+    return get_option('userspn_show_tutorial', 'on') === 'on';
   }
 
   /**
