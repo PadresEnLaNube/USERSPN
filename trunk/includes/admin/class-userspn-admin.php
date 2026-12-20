@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -47,7 +50,10 @@ class USERSPN_Admin {
 	 *
 	 * @since    1.0.0
 	 */
-	public function userspn_enqueue_styles() {
+	public function userspn_enqueue_styles($hook_suffix = '') {
+		if (!USERSPN_Common::userspn_is_own_admin_screen(is_string($hook_suffix) ? $hook_suffix : '')) {
+			return;
+		}
 		wp_enqueue_style($this->plugin_name . '-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], $this->version, 'all');
 	}
 
@@ -56,7 +62,10 @@ class USERSPN_Admin {
 	 *
 	 * @since    1.0.0
 	 */
-	public function userspn_enqueue_scripts() {
+	public function userspn_enqueue_scripts($hook_suffix = '') {
+		if (!USERSPN_Common::userspn_is_own_admin_screen(is_string($hook_suffix) ? $hook_suffix : '')) {
+			return;
+		}
 		$screen = get_current_screen();
 		if ($screen && $screen->id === 'toplevel_page_userspn_options') {
 			wp_enqueue_media();

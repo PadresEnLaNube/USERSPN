@@ -1,0 +1,173 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "USERSPN - UI Components Reference",
+    "description": "Reference specification for all reusable UI components in the USERSPN plugin. Use this as a guide when developing new features: popups, tooltips, forms, toggles, and tabs all have established patterns that MUST be followed.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Padres en la Nube",
+      "url": "https://padresenlanube.com/"
+    }
+  },
+  "paths": {},
+  "components": {},
+  "x-userspn-components": {
+    "popups": {
+      "class": "USERSPN_Popups",
+      "file": "includes/class-userspn-popups.php",
+      "js_object": "USERSPN_Popups",
+      "js_file": "assets/js/userspn-popups.js",
+      "css_file": "assets/css/userspn-popups.css",
+      "description": "Use USERSPN_Popups for ANY modal/dialog/overlay. Never create custom modals.",
+      "php_usage": {
+        "singleton": "USERSPN_Popups::instance()",
+        "open": {
+          "method": "open($content, $options)",
+          "params": {
+            "content": "string - HTML content for the popup body",
+            "options": {
+              "id": "string - Unique popup ID (auto-generated with uniqid('userspn-popup-') if omitted)",
+              "class": "string - Additional CSS classes for the popup wrapper",
+              "closeButton": "bool - Show close button (default: true)",
+              "overlayClose": "bool - Close on overlay click (default: true)",
+              "escClose": "bool - Close on ESC key (default: true)"
+            }
+          }
+        },
+        "close": {
+          "method": "close($id = null)",
+          "description": "Closes popup by ID, or all popups if null"
+        }
+      },
+      "js_usage": {
+        "open": {
+          "method": "USERSPN_Popups.open(popup, options)",
+          "params": {
+            "popup": "string (ID) or jQuery element",
+            "options": {
+              "beforeShow": "function - Callback before popup shows",
+              "afterClose": "function - Callback after popup closes"
+            }
+          }
+        },
+        "close": {
+          "method": "USERSPN_Popups.close()",
+          "description": "Closes all active popups"
+        }
+      },
+      "html_structure": "<div id=\"userspn-popup-{id}\" class=\"userspn-popup userspn-display-none-soft {custom-class}\">\n    <div class=\"userspn-popup-overlay\"></div>\n    <div class=\"userspn-popup-content\">\n        <button type=\"button\" class=\"userspn-popup-close-wrapper\">\n            <i class=\"material-icons-outlined\">close</i>\n        </button>\n        {content}\n    </div>\n</div>",
+      "css_classes": [
+        ".userspn-popup - Main popup container",
+        ".userspn-popup-active - Popup is visible",
+        ".userspn-popup-overlay - Semi-transparent background overlay",
+        ".userspn-popup-content - Content wrapper inside popup",
+        ".userspn-popup-close-wrapper - Close button container"
+      ],
+      "trigger_from_html": {
+        "description": "You can open a popup from HTML using the data attribute on an anchor:",
+        "example": "<a href=\"#\" data-userspn-popup-id=\"userspn-popup-my-id\">Open popup</a>"
+      }
+    },
+    "tooltips": {
+      "js_object": "USERSPN_Tooltips",
+      "js_file": "assets/js/userspn-tooltips.js",
+      "css_file": "assets/css/userspn-tooltips.css",
+      "description": "Use USERSPN_Tooltips for ANY hover/focus hints. Add class 'userspn-tooltip' to any element.",
+      "css_classes": [
+        ".userspn-tooltip - Trigger class (add to any element)",
+        ".hostpn-tooltip-box - Generated tooltip container",
+        ".hostpn-tooltip-box--visible - Tooltip is showing"
+      ]
+    },
+    "forms": {
+      "class": "USERSPN_Forms",
+      "file": "includes/class-userspn-forms.php",
+      "description": "Use USERSPN_Forms for ALL form field rendering. Never create raw <input>/<select>/<textarea> manually.",
+      "main_methods": {
+        "userspn_input_builder": {
+          "signature": "userspn_input_builder($userspn_input, $userspn_type, $userspn_id = 0, $disabled = 0, $userspn_meta_array = 0, $userspn_array_index = 0)",
+          "description": "Renders a single form field based on configuration array"
+        },
+        "userspn_input_wrapper_builder": {
+          "signature": "userspn_input_wrapper_builder($input_array, $type, $userspn_id = 0, $disabled = 0, $userspn_format = 'half')",
+          "description": "Wraps fields with labels, descriptions and section structure"
+        },
+        "userspn_sanitizer": {
+          "signature": "userspn_sanitizer($value)",
+          "description": "Static sanitization method for form values"
+        }
+      },
+      "conditional_fields": {
+        "description": "Fields can be shown/hidden based on another field's value using parent/parent_option",
+        "data_attributes": "data-userspn-parent=\"parent_field_id\" data-userspn-parent-option=\"value\""
+      }
+    },
+    "toggles": {
+      "description": "Collapsible/expandable sections. Used by USERSPN_Forms for section grouping.",
+      "file": "Built into class-userspn-forms.php, JS in assets/js/userspn-forms.js",
+      "css_classes": [
+        ".userspn-toggle-wrapper - Outer container",
+        ".userspn-toggle - Clickable trigger",
+        ".userspn-toggle-indicator - Icon (toggles between 'add' and 'remove')",
+        ".userspn-toggle-content - Content that shows/hides",
+        ".userspn-display-none-soft - Hidden state class"
+      ]
+    },
+    "selector": {
+      "class": "USERSPN_Selector",
+      "file": "includes/class-userspn-selector.php",
+      "js_file": "assets/js/userspn-selector.js",
+      "css_file": "assets/css/userspn-selector.css",
+      "description": "Custom dropdown/multi-select replacement. Auto-initialized on <select> elements rendered by USERSPN_Forms."
+    },
+    "buttons": {
+      "css_file": "assets/css/userspn.css",
+      "description": "Reusable button system. NEVER use inline styles for buttons — always compose from these classes.",
+      "css_classes": {
+        ".userspn-btn": "Base button (primary, colored background from --userspn-color-main)",
+        ".userspn-btn-mini": "Smaller padding variant (combine with any other btn class)",
+        ".userspn-btn-transparent": "Transparent with colored border, fills on hover",
+        ".userspn-btn-icon": "Icon-only button (no text, just an icon). Transparent background, subtle hover. Use with tooltip.",
+        ".userspn-btn-danger": "Danger/destructive variant (red). Combine with -icon or -transparent."
+      },
+      "examples": {
+        "primary": "<button class=\"userspn-btn\">Save</button>",
+        "icon_edit": "<button class=\"userspn-btn-icon userspn-tooltip\" title=\"Edit\"><i class=\"material-icons-outlined\">edit</i></button>",
+        "icon_delete": "<button class=\"userspn-btn-icon userspn-btn-danger userspn-tooltip\" title=\"Delete\"><i class=\"material-icons-outlined\">delete</i></button>"
+      },
+      "rules": [
+        "Always combine -icon buttons with a tooltip (title or data attribute) for accessibility.",
+        "Use -danger for destructive actions (delete, remove).",
+        "NEVER use inline style attributes on buttons — use CSS classes only.",
+        "NEVER use inline styles anywhere in PHP templates — all visual styling MUST go in CSS files."
+      ]
+    }
+  },
+  "x-userspn-icons": {
+    "library": "Material Icons Outlined",
+    "usage": "<i class=\"material-icons-outlined\">icon_name</i>",
+    "common_icons": {
+      "close": "Close button / dismiss",
+      "add": "Add / expand toggle",
+      "remove": "Remove / collapse toggle",
+      "delete": "Delete action",
+      "edit": "Edit action",
+      "info": "Information hint",
+      "search": "Search action"
+    }
+  },
+  "x-userspn-rules": {
+    "no_inline_styles": "NEVER use inline styles (style attribute) in PHP templates or JS-generated HTML. All visual styling MUST go in a dedicated CSS file. Use CSS classes instead.",
+    "no_inline_js": "NEVER include inline JavaScript (on* attributes) in PHP templates. All JavaScript MUST go in dedicated JS files.",
+    "no_nul_file": "NEVER create a file called 'nul' inside trunk/. It is a reserved device name on Windows and breaks git completely. Also avoid 'con', 'prn', 'aux', 'com1'-'com9', 'lpt1'-'lpt9'. If a 'nul' file is found in trunk/, delete it immediately with: rm -f trunk/nul (from Git Bash). If that fails, use the UNC escape: rm -f '\\\\?\\C:\\full\\path\\to\\trunk\\nul'.",
+    "server_side_rendering": "All UI HTML MUST be rendered server-side in PHP templates. NEVER generate HTML markup (tables, rows, lists, cards, etc.) from JavaScript. JS should only handle event binding, show/hide toggling, and replacing container content with server-rendered HTML returned by AJAX responses. When a page loads, its content MUST be fully rendered by PHP. After AJAX mutations (create, delete, update), the server MUST return pre-rendered HTML fragments that JS inserts via .html()."
+  },
+  "x-userspn-utility-classes": {
+    "display": [".userspn-display-none-soft", ".userspn-display-table", ".userspn-display-inline-table"],
+    "width": [".userspn-width-100-percent", ".userspn-width-90-percent", ".userspn-width-50-percent"],
+    "text": [".userspn-text-align-right", ".userspn-text-align-center", ".userspn-text-decoration-none"],
+    "cursor": [".userspn-cursor-pointer"],
+    "position": [".userspn-position-relative"],
+    "spacing": [".userspn-mb-{size}", ".userspn-mt-{size}", ".userspn-p-{size}"]
+  }
+}

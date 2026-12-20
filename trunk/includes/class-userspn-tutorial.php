@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Tutorial Onboarding Manager.
  *
@@ -98,9 +101,11 @@ class USERSPN_Tutorial
         <p><?php esc_html_e('Let us guide you through the main features of this powerful user management plugin.', 'userspn'); ?></p>
         <ul class="userspn-tutorial-features">
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Custom profile popup with tabs', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Social login with Google, Facebook, GitHub, and Apple', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Two-factor authentication (2FA)', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Extended registration with custom fields', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Social login with Google, Meta, X, GitHub, and Apple', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Two-factor authentication (2FA) and passkeys (WebAuthn)', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Sequential login, audit log, and session management', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Role-based content restriction, registration approval and invitation links', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Paid memberships with Stripe and multichannel notification preferences', 'userspn'); ?></li>
         </ul>
       </div>
       <div class="userspn-tutorial-footer">
@@ -193,16 +198,18 @@ class USERSPN_Tutorial
         </button>
       </div>
       <div class="userspn-tutorial-content">
-        <p><?php esc_html_e('Enhance your site security with two-factor authentication and social login options.', 'userspn'); ?></p>
+        <p><?php esc_html_e('Enhance your site security with two-factor authentication, passkeys, session management, and social login options.', 'userspn'); ?></p>
         <ul class="userspn-tutorial-features">
-          <li><i class="material-icons-outlined">lock</i> <?php esc_html_e('Two-factor authentication (2FA)', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">vpn_key</i> <?php esc_html_e('Backup codes and recovery', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">lock</i> <?php esc_html_e('Two-factor authentication (2FA) with backup codes', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">fingerprint</i> <?php esc_html_e('Passkeys (WebAuthn) for passwordless login', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">history</i> <?php esc_html_e('Immutable audit log tracking login, logout and security events', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">devices</i> <?php esc_html_e('Session management with device tracking and revocation', 'userspn'); ?></li>
         </ul>
         <p class="userspn-tutorial-tip">
           <i class="material-icons-outlined">security</i>
           <span>
             <strong><?php esc_html_e('Social Login:', 'userspn'); ?></strong>
-            <?php esc_html_e('Configure Google, Facebook, GitHub, or Apple login in the Social Login subsection above.', 'userspn'); ?>
+            <?php esc_html_e('Configure Google, Meta, X, GitHub, or Apple login in the Social Login subsection above.', 'userspn'); ?>
           </span>
         </p>
       </div>
@@ -226,13 +233,24 @@ class USERSPN_Tutorial
       </div>
       <div class="userspn-tutorial-content">
         <p><?php esc_html_e('You now know the basics of UsersPN. Start by configuring your profile popup and enabling the features you need.', 'userspn'); ?></p>
+        <p>
+          <a class="userspn-btn userspn-btn-mini userspn-tutorial-finish" href="<?php echo esc_url(wp_login_url()); ?>" target="_blank" rel="noopener">
+            <?php esc_html_e('Test your login', 'userspn'); ?> <i class="material-icons-outlined">login</i>
+          </a>
+          <a class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-tutorial-finish" href="<?php echo esc_url(admin_url('admin.php?page=userspn_options')); ?>">
+            <?php esc_html_e('Configure registration', 'userspn'); ?> <i class="material-icons-outlined">app_registration</i>
+          </a>
+        </p>
         <p class="userspn-tutorial-tip">
           <i class="material-icons-outlined">help_outline</i>
           <span>
             <strong><?php esc_html_e('Need help?', 'userspn'); ?></strong>
             <?php esc_html_e('Check our documentation or use the tooltips throughout the interface for guidance.', 'userspn'); ?>
+            <a href="https://padresenlanube.com/plugins/userspn/" target="_blank" rel="noopener"><?php esc_html_e('Documentation', 'userspn'); ?></a> ·
+            <a href="https://wordpress.org/support/plugin/userspn/" target="_blank" rel="noopener"><?php esc_html_e('Support', 'userspn'); ?></a>
           </span>
         </p>
+        <p><?php esc_html_e('You can replay this tutorial any time with the "Repeat tutorial" button in the settings footer.', 'userspn'); ?></p>
       </div>
       <div class="userspn-tutorial-footer">
         <?php self::render_progress(5, 5); ?>

@@ -2199,7 +2199,7 @@ a.userspn-toggle:focus-visible {
 }
 
 .userspn-input-range:focus {
-  outline: none;
+  outline:2px solid currentColor;outline-offset:2px;
 }
 
 .userspn-input-range::-webkit-slider-runnable-track {
@@ -2852,4 +2852,96 @@ input:checked+.userspn-slider:before {
 .userspn-github-message,
 .userspn-apple-message {
   animation: userspnSlideIn 0.3s ease;
+}
+/* Suite notification preferences + Suite Integrations (1.1.92) */
+.userspn-pn-notif-master{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.userspn-pn-notif-lang{margin-bottom:20px}
+.userspn-pn-notif-lang label{display:inline-block;margin:6px 14px 0 0}
+.userspn-pn-notif-destinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.userspn-pn-notif-destination small{display:block;margin:6px 0}
+.userspn-pn-notif-consent{display:block;margin-top:8px}
+.userspn-pn-notif-plugin{margin-bottom:24px}
+.userspn-pn-notif-plugin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.userspn-pn-notif-table-wrap{overflow-x:auto}
+.userspn-pn-notif-table{width:100%;border-collapse:collapse}
+.userspn-pn-notif-table th,.userspn-pn-notif-table td{padding:8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;vertical-align:top}
+.userspn-pn-notif-table th:not(:first-child),.userspn-pn-notif-table td:not(:first-child){text-align:center}
+.userspn-pn-notif-feedback,.userspn-pn-int-feedback{min-height:1.4em}
+.userspn-pn-feedback-error{color:#b32d2e}
+.userspn-pn-int-status{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;background:#f0f0f1}
+.userspn-pn-int-status-connected{background:#d9f2e3;color:#0a5c2e}
+.userspn-pn-int-status-error{background:#fbe3e3;color:#8a1f1f}
+.userspn-pn-int-status-untested{background:#fff3cd;color:#664d03}
+.userspn-pn-int-test-result{margin-left:8px}
+
+/* PN responsive layer 2026-12-20 (360/768/1024) */
+/* Tablet and below: tabs scroll instead of squeezing/clipping, menus stay
+   inside the viewport, controls reach a 44px touch target. Desktop (>1024px)
+   is untouched. */
+@media (max-width: 1024px) {
+  .userspn-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin; max-width: 100%; }
+  .userspn-tabs > :is(button, .userspn-tab-links) { float: none; flex: 1 0 auto; width: auto;
+    min-height: 44px; white-space: nowrap; box-sizing: border-box; }
+  .userspn-tab-content { padding: 20px 16px 12px; box-sizing: border-box; max-width: 100%; }
+  .userspn-menu-more { min-width: 0; width: max-content; max-width: calc(100vw - 24px);
+    max-height: min(70vh, 70dvh); }
+  .userspn-menu-more :is(a, button) { display: flex; align-items: center; min-height: 44px; }
+  .userspn-btn,.userspn-btn-mini,.userspn-btn-small,.userspn-btn-icon,.userspn-icon-btn,.userspn-social-icon-btn,.userspn-wc-subtab-link,.userspn-profile-popup-btn,.userspn-csv-template-upload-btn { min-height: 44px; box-sizing: border-box; }
+  .userspn-btn-icon, .userspn-icon-btn { min-width: 44px; }
+  :is(div,section,form,article,aside,li,td)[class*="userspn-"] :is(img, video, iframe) { max-width: 100%; }
+  :is(div,section,form,article,aside,li,td)[class*="userspn-"] :is(img, video):not([class*="avatar"]):not([class*="icon"]) { height: auto; }
+  
+  /* Profile popup tabs are divs in a nowrap row; the later overflow:hidden
+     rule clipped them. Scroll them, keep 44px targets. */
+  .userspn-tabs-wrapper { max-width: 100%; }
+  .userspn-wc-subtab-link { display: inline-flex; align-items: center; opacity: 0.75; }
+  .userspn-profile-wrapper { box-sizing: border-box; max-width: 100%; }
+  .userspn-profile-popup-btn { display: inline-flex; align-items: center; justify-content: center; }
+  /* Brand green (#00aa44) on white is ~3:1; darken only the outline variant. */
+  .userspn-btn-transparent { color: #007a33; border-color: #007a33; }
+  .userspn-pn-notif-table-wrap, .userspn-sl-table-wrap { overflow-x: auto;
+    -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .userspn-pn-notif-master { flex-wrap: wrap; }
+  .userspn-pn-notif-lang label { display: inline-flex; align-items: center; min-height: 44px; }
+
+}
+/* Phone / small tablet (768px and 360px widths): 16px inputs stop iOS Safari
+   auto-zoom on focus; bare tables scroll inside themselves instead of
+   pushing the page sideways; long emails/URLs wrap. */
+@media (max-width: 782px) {
+  :is(div,section,form,article,aside,li,td)[class*="userspn-"] :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]),
+  input.userspn-input, select.userspn-input, textarea.userspn-input { font-size: 16px; max-width: 100%; box-sizing: border-box; }
+  :is(div,section,form,article,aside,li,td)[class*="userspn-"] :is(input[type="checkbox"], input[type="radio"]) { width: 20px; height: 20px; flex: none; }
+  .userspn-switch input[type="checkbox"] { width: 0; height: 0; }
+  /* 44px tap area around the 24px switch without stretching the pill. */
+  .userspn-switch { padding: 10px 0; }
+  .userspn-switch .userspn-slider { top: 10px; bottom: 10px; }
+  .userspn-pn-notif-table,.userspn-sl-table { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; }
+  .userspn-pn-notif-table :is(th, td),.userspn-sl-table :is(th, td) { overflow-wrap: break-word; }
+  .userspn-tab-content { padding: 16px 12px 10px; }
+  .userspn-banner-hide-btn { min-width: 44px; min-height: 44px; display: inline-flex;
+    align-items: center; justify-content: center; }
+  
+  .userspn-profile-wrapper { padding: 16px 12px; }
+  .userspn-pn-notif-destinations { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+  .userspn-code-inputs-wrapper { flex-wrap: wrap; }
+
+}
+@media (max-width: 480px) {
+  .userspn-tabs > :is(button, .userspn-tab-links) { padding: 12px 14px; }
+  .userspn-btn { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+  
+  .userspn-profile { right: 6px; }
+
+}
+/* Visible keyboard focus (several controls set outline:0 above). */
+.userspn-tabs > :is(button, .userspn-tab-links):focus-visible,
+.userspn-btn:focus-visible, .userspn-btn-icon:focus-visible, .userspn-icon-btn:focus-visible,
+.userspn-menu-more :is(a, button):focus-visible, .userspn-banner-hide-btn:focus-visible {
+  outline: 2px solid #2271b1; outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .userspn-btn:hover { transform: none; }
 }

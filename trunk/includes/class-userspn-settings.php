@@ -36,7 +36,6 @@ class USERSPN_Settings
     ];
     
     $userspn_options['userspn_section_user_popup_start'] = [
-      'id' => 'userspn_section_user_popup_start',
       'section' => 'start',
       'label' => __('Profile popup', 'userspn'),
     ];
@@ -955,7 +954,6 @@ class USERSPN_Settings
     ];
 
     $userspn_options['userspn_section_security_start'] = [
-      'id' => 'userspn_section_security_start',
       'section' => 'start',
       'label' => __('Security Settings', 'userspn'),
     ];
@@ -1332,7 +1330,42 @@ class USERSPN_Settings
       'description' => __('Allow users to register and login with passkeys (biometric/device-based authentication). Requires HTTPS.', 'userspn'),
     ];
 
+    $userspn_options['userspn_passkey_require_uv'] = [
+      'id' => 'userspn_passkey_require_uv',
+      'class' => 'userspn-input userspn-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'parent' => 'userspn_passkeys_enabled',
+      'parent_option' => 'on',
+      'label' => __('Require user verification for passkeys', 'userspn'),
+      'description' => __('Require biometric or PIN verification (UV flag) for passkey sign-in. Recommended when passkeys are used as the only sign-in factor.', 'userspn'),
+    ];
+
     $userspn_options['userspn_section_security_end'] = [
+      'section' => 'end',
+    ];
+
+    $userspn_options['userspn_section_ai_start'] = [
+      'id' => 'userspn_section_ai_start',
+      'section' => 'start',
+      'label' => __('AI integrations', 'userspn'),
+      'description' => __('Let AI agents and automation tools discover and safely use UsersPN. Abilities and REST routes that touch user or security data always require an authenticated administrator (WordPress Application Passwords); only the ability index, the OpenAPI document and /llms.txt are public, and they contain definitions only, never user data. UsersPN sends no outgoing webhooks: identity and security events are never pushed to third parties.', 'userspn'),
+    ];
+
+    $userspn_options['userspn_ai_integrations_enabled'] = [
+      'id' => 'userspn_ai_integrations_enabled',
+      'class' => 'userspn-input userspn-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Enable AI integrations', 'userspn'),
+      'description' => __('Register the pn/user-lookup and pn/security-events abilities (WordPress Abilities API), the /wp-json/pn/v1/ REST routes and discovery index, and contribute to the shared PN Suite /llms.txt. Turning this off removes all of them. Administrator access is always required for user and security data.', 'userspn'),
+      // 'value' is what the form builder falls back to when the option has
+      // never been saved, so the switch renders on (the functional default).
+      'value' => 'on',
+      'default' => 'on',
+    ];
+
+    $userspn_options['userspn_section_ai_end'] = [
       'section' => 'end',
     ];
 
@@ -1341,16 +1374,6 @@ class USERSPN_Settings
       'section' => 'start',
       'label' => __('System', 'userspn'),
       'description' => __('Manage system settings for this plugin.', 'userspn'),
-    ];
-
-    $userspn_options['userspn_show_tutorial'] = [
-      'id' => 'userspn_show_tutorial',
-      'class' => 'userspn-input userspn-width-100-percent',
-      'input' => 'input',
-      'type' => 'checkbox',
-      'label' => __('Show tutorial on settings page load', 'userspn'),
-      'description' => __('Show the interactive onboarding tutorial when loading the plugin settings page.', 'userspn'),
-      'default' => 'on',
     ];
 
     $userspn_options['userspn_show_banner'] = [
@@ -1469,9 +1492,12 @@ class USERSPN_Settings
    */
   public function userspn_admin_menu()
   {
-    add_menu_page(__('Users manager', 'userspn'), __('Users manager', 'userspn'), 'administrator', 'userspn_options', [$this, 'userspn_options'], esc_url(USERSPN_URL . 'assets/media/userspn-menu-icon.svg'));
+    // PN suite menu block (keep consecutive in every PN plugin):
+    // 80.1 PN Customers Manager, 80.2 MailPN, 80.3 UsersPN,
+    // 80.4 PN Tasks Manager, 80.5 PN Cookies Manager, 80.6 PN Learning Manager.
+    add_menu_page(__('Users Manager', 'userspn'), __('Users Manager', 'userspn'), 'administrator', 'userspn_options', [$this, 'userspn_options'], esc_url(USERSPN_URL . 'assets/media/userspn-menu-icon.svg'), 80.3);
 
-    // Add Dashboard menu as submenu of Users manager
+    // Add Statistics submenu under UsersPN
     add_submenu_page(
       'userspn_options',
       __('Statistics', 'userspn'),
@@ -1496,108 +1522,51 @@ class USERSPN_Settings
       $userspn_admin_access_roles = get_option('userspn_admin_access_roles') ?? [];
 
       if (!array_intersect($user->roles, $userspn_admin_access_roles)) {
-        wp_redirect(esc_url(home_url()));
+        wp_safe_redirect(esc_url(home_url()));
         exit;
       }
     }
   }
 
-  private static function userspn_render_config_blocks()
+  /**
+   * Render the "Suite Pro" section at the bottom of the settings screen.
+   *
+   * Upsell only, on this plugin's own settings screen: no locked or
+   * time/quota-limited features, no Pro code, no tracking, and this
+   * plugin never downloads, installs or updates Pro (WordPress.org
+   * guidelines 5, 8 and 11). When the separate PN Suite Pro add-on is
+   * active it defines PN_SUITE_PRO_VERSION / PN_SUITE_PRO_ACTIVE or the
+   * PN_Suite_Pro class, and this section just reports "Pro active".
+   *
+   * @since 1.1.85
+   */
+  private function userspn_render_suite_pro_section()
   {
-    // Block 1: Social Login
-    $google_on = get_option('userspn_google_login_enabled', '') === 'on';
-    $facebook_on = get_option('userspn_facebook_login_enabled', '') === 'on';
-    $x_on = get_option('userspn_x_login_enabled', '') === 'on';
-    $github_on = get_option('userspn_github_login_enabled', '') === 'on';
-    $apple_on = get_option('userspn_apple_login_enabled', '') === 'on';
-    $providers = array_filter([$google_on, $facebook_on, $x_on, $github_on, $apple_on]);
-    $social_status = count($providers) > 0 ? 'active' : 'inactive';
-
-    // Block 2: Security
-    $twofa_on = get_option('userspn_2fa_enabled', '') === 'on';
-    $twofa_method = get_option('userspn_2fa_method', '');
-    $sessions_on = get_option('userspn_sessions_enabled', '') === 'on';
-    $passkeys_on = get_option('userspn_passkeys_enabled', '') === 'on';
-    $security_status = ($twofa_on || $passkeys_on) ? 'active' : 'inactive';
-
-    // Block 3: Newsletter
-    $newsletter_on = get_option('userspn_newsletter', '') === 'on';
-    $exit_popup = get_option('userspn_newsletter_exit_popup', '') === 'on';
-    $activation = get_option('userspn_newsletter_activation', '') === 'on';
-    $newsletter_status = $newsletter_on ? 'active' : 'inactive';
-
-    $not_set = '<span class="userspn-config-block-value-muted">' . esc_html__('Not set', 'userspn') . '</span>';
+    if (!current_user_can('manage_options')) {
+      return;
+    }
+    $userspn_suite_pro_active = (defined('PN_SUITE_PRO_VERSION') && PN_SUITE_PRO_VERSION)
+      || (defined('PN_SUITE_PRO_ACTIVE') && PN_SUITE_PRO_ACTIVE)
+      || class_exists('PN_Suite_Pro', false);
     ?>
-    <div class="userspn-config-blocks userspn-mb-30">
-
-      <div class="userspn-config-block userspn-config-block-<?php echo esc_attr($social_status); ?>">
-        <div class="userspn-config-block-header userspn-toggle">
-          <h3 class="userspn-config-block-title"><i class="material-icons-outlined">login</i> <?php esc_html_e('Social Login', 'userspn'); ?></h3>
-          <i class="material-icons-outlined userspn-config-block-arrow">add</i>
-        </div>
-        <div class="userspn-config-block-body userspn-toggle-content userspn-display-none-soft">
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Google:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $google_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Meta:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $facebook_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('GitHub:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $github_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Apple:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $apple_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="userspn-config-block userspn-config-block-<?php echo esc_attr($security_status); ?>">
-        <div class="userspn-config-block-header userspn-toggle">
-          <h3 class="userspn-config-block-title"><i class="material-icons-outlined">shield</i> <?php esc_html_e('Security', 'userspn'); ?></h3>
-          <i class="material-icons-outlined userspn-config-block-arrow">add</i>
-        </div>
-        <div class="userspn-config-block-body userspn-toggle-content userspn-display-none-soft">
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('2FA:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $twofa_on ? esc_html(ucfirst($twofa_method ?: 'app')) : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Sessions:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $sessions_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Passkeys:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $passkeys_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="userspn-config-block userspn-config-block-<?php echo esc_attr($newsletter_status); ?>">
-        <div class="userspn-config-block-header userspn-toggle">
-          <h3 class="userspn-config-block-title"><i class="material-icons-outlined">newspaper</i> <?php esc_html_e('Newsletter', 'userspn'); ?></h3>
-          <i class="material-icons-outlined userspn-config-block-arrow">add</i>
-        </div>
-        <div class="userspn-config-block-body userspn-toggle-content userspn-display-none-soft">
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Status:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $newsletter_on ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Exit popup:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $exit_popup ? esc_html__('Enabled', 'userspn') : esc_html__('Disabled', 'userspn'); ?></span>
-          </div>
-          <div class="userspn-config-block-item">
-            <span class="userspn-config-block-label"><?php esc_html_e('Activation required:', 'userspn'); ?></span>
-            <span class="userspn-config-block-value"><?php echo $activation ? esc_html__('Yes', 'userspn') : esc_html__('No', 'userspn'); ?></span>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <section class="userspn-suite-pro" style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:20px 24px;margin:0 0 30px;">
+      <h2 style="margin:0 0 8px;"><?php esc_html_e('Suite Pro', 'userspn'); ?></h2>
+      <?php if ($userspn_suite_pro_active): ?>
+        <p><strong><?php esc_html_e('Pro active', 'userspn'); ?></strong></p>
+        <p><?php esc_html_e('PN Suite Pro is active on this site, so there is nothing to upgrade here.', 'userspn'); ?></p>
+      <?php else: ?>
+        <p><?php esc_html_e('PN Suite Pro is a separate add-on for the whole PN suite, sold and installed outside WordPress.org. For UsersPN it adds:', 'userspn'); ?></p>
+        <ul style="list-style:disc;padding-left:20px;">
+          <li><?php esc_html_e('Generic OpenID Connect single sign-on (authorization code + PKCE) for Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 and similar', 'userspn'); ?></li>
+          <li><?php esc_html_e('Conditional CRM automations, agency reports and white-label branding across the suite', 'userspn'); ?></li>
+          <li><?php esc_html_e('One licence for the whole suite (1, 5 or unlimited sites), with signed updates from padresenlanube.com', 'userspn'); ?></li>
+          <li><?php esc_html_e('Priority support', 'userspn'); ?></li>
+        </ul>
+        <p><a class="button button-secondary" href="<?php echo esc_url('https://padresenlanube.com/'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See PN Suite Pro at padresenlanube.com', 'userspn'); ?></a></p>
+        <p><em><?php esc_html_e('Pricing placeholder: plans and pricing will be published at padresenlanube.com.', 'userspn'); ?></em></p>
+      <?php endif; ?>
+      <p><?php esc_html_e('UsersPN free stays complete: every current feature keeps working without Pro, with nothing locked, time-limited or quota-limited.', 'userspn'); ?></p>
+    </section>
     <?php
   }
 
@@ -1611,15 +1580,14 @@ class USERSPN_Settings
         <img src="<?php echo esc_url(USERSPN_URL . 'assets/media/banner-1544x500.png'); ?>"
           alt="<?php esc_html_e('Plugin main Banner', 'userspn'); ?>"
           title="<?php esc_html_e('Plugin main Banner', 'userspn'); ?>"
-          class="userspn-width-100-percent userspn-border-radius-20 userspn-mb-30">
-        <button type="button" id="userspn-banner-hide-btn" class="userspn-banner-hide-btn userspn-tooltip" title="<?php esc_attr_e('Hide image', 'userspn'); ?>">
+          class="userspn-banner-img userspn-width-100-percent userspn-border-radius-20 userspn-mb-30">
+        <button type="button" id="userspn-banner-hide-btn" class="userspn-banner-hide-btn userspn-tooltip" title="<?php esc_attr_e('Hide image', 'userspn'); ?>" aria-label="<?php esc_attr_e('Hide image', 'userspn'); ?>">
           <i class="material-icons-outlined">close</i>
         </button>
       </div>
       <?php endif; ?>
 
-      <h1 class="userspn-mb-30"><?php esc_html_e('Users manager - PN Settings', 'userspn'); ?></h1>
-      <?php self::userspn_render_config_blocks(); ?>
+      <h1 class="userspn-mb-30"><?php esc_html_e('Users Manager Settings', 'userspn'); ?></h1>
       <div class="userspn-options-fields userspn-mb-30 userspn-settings-pb-80">
         <form action="" method="post" id="userspn_form" class="userspn-form">
           <?php foreach ($this->get_options() as $userspn_option): ?>
@@ -1628,11 +1596,20 @@ class USERSPN_Settings
           <input type="submit" name="userspn_submit" id="userspn_submit" class="userspn-settings-hidden-submit" data-userspn-type="option" value="<?php esc_attr_e('Save options', 'userspn'); ?>">
         </form>
       </div>
+      <?php USERSPN_Notifications::render_integrations_section(); ?>
+      <?php $this->userspn_render_suite_pro_section(); ?>
     </div>
 
     <?php
     // --- Recommended plugins ---
     $pn_family = [
+      'userspn' => [
+        'name' => 'UsersPN – Login, Registration & 2FA',
+        'file' => 'userspn/userspn.php',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q53 0 100-15.5t86-44.5q-39-29-86-44.5T480-280q-53 0-100 15.5T294-220q39 29 86 44.5T480-160Zm0-360q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm0-60Zm0 360Z" fill="#00aa44"/></svg>',
+        'settings_page' => 'userspn_options',
+        'desc' => __('Login, registration, social login, 2FA and passkeys.', 'userspn'),
+      ],
       'pn-customers-manager' => [
         'name' => 'PN Customers Manager',
         'file' => 'pn-customers-manager/pn-customers-manager.php',
@@ -1661,6 +1638,13 @@ class USERSPN_Settings
         'settings_page' => 'pn_cookies_manager_options',
         'desc' => __('Cookie consent and GDPR compliance.', 'userspn'),
       ],
+      'pn-learning-manager' => [
+        'name' => 'PN Learning Manager',
+        'file' => 'pn-learning-manager/pn-learning-manager.php',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l4 2.18V17h2V9.72L12 12l8.18-4.55L21 9V17h2V9L12 3z" fill="#7b1fa2"/></svg>',
+        'settings_page' => 'pn-learning-manager-options',
+        'desc' => __('Online courses, lessons, quizzes and certificates.', 'userspn'),
+      ],
     ];
     $pn_recommended = ['mailpn'];
     if (!function_exists('get_plugins')) {
@@ -1679,22 +1663,29 @@ class USERSPN_Settings
     <div id="userspn-settings-footer" class="userspn-settings-footer">
       <div class="userspn-settings-footer-inner">
         <div class="userspn-settings-footer-left">
-          <span class="userspn-settings-footer-plugin-name">Users Manager - PN</span>
+          <span class="userspn-settings-footer-plugin-name">UsersPN</span>
           <span class="userspn-settings-footer-version">v<?php echo esc_html(USERSPN_VERSION); ?></span>
         </div>
         <div class="userspn-settings-footer-right">
-          <button type="button" id="userspn-settings-recommended" class="userspn-settings-footer-icon-btn pn-cm-rp-btn userspn-tooltip" title="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>">
+          <button type="button" id="userspn-settings-repeat-tutorial" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Repeat tutorial', 'userspn'); ?>">
+            <span class="material-icons-outlined">school</span>
+            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Repeat tutorial', 'userspn'); ?></span>
+          </button>
+          <button type="button" id="userspn-settings-recommended" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn pn-cm-rp-btn userspn-tooltip" title="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>">
             <span class="material-icons-outlined">add</span>
+            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Recommended plugins', 'userspn'); ?></span>
             <?php if ($pn_rp_badge > 0) : ?>
               <span class="pn-cm-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
             <?php endif; ?>
           </button>
           <input type="file" id="userspn-settings-import-file" class="userspn-settings-hidden-input" accept=".json">
-          <button type="button" id="userspn-settings-import" class="userspn-settings-footer-icon-btn userspn-tooltip" title="<?php esc_attr_e('Import settings', 'userspn'); ?>">
+          <button type="button" id="userspn-settings-import" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Import settings', 'userspn'); ?>">
             <span class="material-icons-outlined">file_upload</span>
+            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Import', 'userspn'); ?></span>
           </button>
-          <button type="button" id="userspn-settings-export" class="userspn-settings-footer-icon-btn userspn-tooltip" title="<?php esc_attr_e('Export settings', 'userspn'); ?>">
+          <button type="button" id="userspn-settings-export" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Export settings', 'userspn'); ?>">
             <span class="material-icons-outlined">file_download</span>
+            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Export', 'userspn'); ?></span>
           </button>
           <button type="button" id="userspn-settings-save" class="userspn-btn userspn-btn-mini">
             <?php esc_html_e('Save options', 'userspn'); ?>
@@ -1802,9 +1793,7 @@ class USERSPN_Settings
                 <?php endif ?>
 
                 <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                  <?php if (current_user_can('administrator') || class_exists('MAILPN')): ?>
-                    <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications"><?php esc_html_e('Notifications', 'userspn'); ?></div>
-                  <?php endif ?>
+                  <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications"><?php esc_html_e('Notifications', 'userspn'); ?></div>
                 <?php endif ?>
 
                 <?php if ($functions_attachment && $functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -1827,18 +1816,9 @@ class USERSPN_Settings
               <?php endif ?>
 
               <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                <?php if (class_exists('MAILPN')): ?>
                   <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
                     <?php echo do_shortcode('[userspn-notifications]'); ?>
                   </div>
-                <?php elseif (current_user_can('administrator')): ?>
-                  <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
-                    <div class="userspn-mt-30 userspn-p-10">
-                      <p class="userspn-alert"><?php esc_html_e('Notifications are inactive. Please install and activate Mailing Manager - PN to allow integrated notifications in your platform.', 'userspn'); ?></p>
-                      <a href="/wp-admin/plugin-install.php?s=mailpn&tab=search&type=term" class="userspn-btn userspn-btn-mini"><?php esc_html_e('Mailing Manager - PN', 'userspn'); ?></a>
-                    </div>
-                  </div>
-                <?php endif ?>
               <?php endif ?>
 
               <?php if ($functions_attachment && $functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -1918,7 +1898,7 @@ class USERSPN_Settings
       'week'  => __('Last week', 'userspn'),
       'month' => __('Last month', 'userspn'),
       'year'  => __('Last year', 'userspn'),
-      'all'   => __('Desde siempre', 'userspn'),
+      'all'   => __('All time', 'userspn'),
     ];
 
     $period_chart_titles = [
@@ -1962,7 +1942,7 @@ class USERSPN_Settings
     ?>
     <div class="userspn-dashboard userspn-max-width-1000 userspn-margin-auto userspn-mt-50 userspn-mb-50">
       <div class="userspn-dashboard-header">
-        <h1><?php esc_html_e('Analytics Dashboard', 'userspn'); ?></h1>
+        <h1><?php esc_html_e('Statistics', 'userspn'); ?></h1>
         <div class="userspn-period-selector">
           <label for="userspn-period-select"><i class="material-icons-outlined userspn-vertical-align-middle">date_range</i> <?php esc_html_e('Period:', 'userspn'); ?></label>
           <select id="userspn-period-select">
@@ -2550,6 +2530,7 @@ class USERSPN_Settings
                   <div class="userspn-sl-empty">
                     <span class="dashicons dashicons-shield-alt"></span>
                     <p><?php esc_html_e('No security logs found. All clear!', 'userspn'); ?></p>
+                    <p><a href="<?php echo esc_url(admin_url('admin.php?page=userspn_options')); ?>"><?php esc_html_e('Review security settings', 'userspn'); ?></a></p>
                   </div>
                 </td>
               </tr>
@@ -2722,7 +2703,7 @@ class USERSPN_Settings
         $html .= '<td class="userspn-analytics-actions">';
         $html .= '<a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Edit profile', 'userspn') . '">';
         $html .= '<i class="material-icons-outlined">edit</i></a>';
-        $html .= '<a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-tooltip" title="' . esc_attr__('Enviar email', 'userspn') . '">';
+        $html .= '<a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-tooltip" title="' . esc_attr__('Send email', 'userspn') . '">';
         $html .= '<i class="material-icons-outlined">mail</i></a>';
         if ($auto_login_on && !user_can($user->ID, 'administrator')) {
           $login_url = $user_functions->userspn_link_magic($user->ID, home_url());
@@ -2734,7 +2715,7 @@ class USERSPN_Settings
       }
       $html .= '</tbody></table>';
     } else {
-      $html .= '<p class="userspn-analytics-empty"><i class="material-icons-outlined userspn-analytics-icon">info</i>' . esc_html__('There are no new users during this period', 'userspn') . '</p>';
+      $html .= '<p class="userspn-analytics-empty"><i class="material-icons-outlined userspn-analytics-icon">info</i>' . esc_html__('There are no new users during this period', 'userspn') . ' <a href="' . esc_url(admin_url('admin.php?page=userspn_options')) . '">' . esc_html__('Set up registration', 'userspn') . '</a></p>';
     }
     return [
       'count' => count($users),
@@ -2807,7 +2788,7 @@ class USERSPN_Settings
       }
       $html .= '</tbody></table>';
     } else {
-      $html .= '<p class="userspn-analytics-empty"><i class="material-icons-outlined userspn-analytics-icon">info</i>' . esc_html__('There were no newsletter sign-ups during this period.', 'userspn') . '</p>';
+      $html .= '<p class="userspn-analytics-empty"><i class="material-icons-outlined userspn-analytics-icon">info</i>' . esc_html__('There were no newsletter sign-ups during this period.', 'userspn') . ' <a href="' . esc_url(admin_url('admin.php?page=userspn_options')) . '">' . esc_html__('Configure the newsletter form', 'userspn') . '</a></p>';
     }
     return [
       'count' => count($users),
@@ -2887,7 +2868,7 @@ class USERSPN_Settings
       }
       $html .= '</tbody></table>';
     } else {
-      $html .= '<p class="userspn-analytics-empty"><i class="material-icons-outlined userspn-analytics-icon">info</i>' . esc_html__('There are no access records for this period', 'userspn') . '</p>';
+      $html .= '<p class="userspn-analytics-empty"><i class="material-icons-outlined userspn-analytics-icon">info</i>' . esc_html__('There are no access records for this period', 'userspn') . ' <a href="' . esc_url(wp_login_url()) . '" target="_blank" rel="noopener">' . esc_html__('Test your login', 'userspn') . '</a></p>';
     }
     return [
       'count' => $login_count ?: count($users),
@@ -3167,8 +3148,7 @@ class USERSPN_Settings
         if (!preg_match('/^(#[0-9a-fA-F]{3,8}|rgb\(|rgba\(|hsl\(|hsla\(|[a-zA-Z]+)/', $value)) {
           $value = $default;
         }
-        // userspn_bg_color_main → --userspn-bg-color-main
-        $css_var = '--' . str_replace('_', '-', $option_key);
+        $css_var = str_replace('userspn_', '--userspn-', str_replace('_', '-', $option_key));
         $vars_css .= $css_var . ':' . esc_attr($value) . ';';
       }
       $vars_css .= '}';
@@ -3293,7 +3273,7 @@ class USERSPN_Settings
   public function userspn_activated_plugin($plugin)
   {
     if ($plugin == 'userspn/userspn.php') {
-      wp_redirect(esc_url(admin_url('admin.php?page=userspn_options')));
+      wp_safe_redirect(esc_url(admin_url('admin.php?page=userspn_options')));
       exit();
     }
   }

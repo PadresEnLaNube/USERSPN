@@ -112,9 +112,15 @@
                 },
                 success: function(response) {
                     if (response.success) {
-                        $('#userspn-2fa-qr-code').html(
-                            '<img src="' + response.qr_code_url + '" alt="QR Code" class="userspn-2fa-qr-image">'
-                        );
+                        var qrSvg = (window.UserspnQRCode && response.otpauth_url)
+                            ? window.UserspnQRCode.toSvg(response.otpauth_url)
+                            : null;
+                        if (qrSvg) {
+                            $('#userspn-2fa-qr-code').html(qrSvg);
+                        } else {
+                            // Fallback: manual secret entry (shown below)
+                            $('#userspn-2fa-qr-code').empty();
+                        }
                         $('#userspn-2fa-secret-code').text(response.secret);
                         $('#userspn-2fa-secret-display').removeClass('userspn-display-none');
                     } else {

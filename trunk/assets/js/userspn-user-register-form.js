@@ -204,6 +204,14 @@
             }
 
             $('#userspn-login input#user_login').focus();
+          }else if (response == 'userspn_profile_create_pending') {
+            userspn_clean_url_params();
+            userspn_form.trigger('reset');
+            var pendingMsg = userspn_i18n.user_pending_approval || 'Your account has been created and is awaiting administrator approval. You will receive an email once it has been approved.';
+            userspn_get_main_message(pendingMsg);
+            if (!$('.userspn-profile-wrapper .user-pending-approval').length) {
+              $('.userspn-profile-wrapper').prepend('<div class="userspn-alert userspn-alert-warning user-pending-approval">' + pendingMsg + '</div>');
+            }
           }else if (response == 'userspn_profile_create_simple_success') {
             // Clean URL immediately
             userspn_clean_url_params();

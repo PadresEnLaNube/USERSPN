@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 /**
  * Fired during plugin deactivation
@@ -33,6 +36,8 @@ class USERSPN_Deactivator {
 		if (get_option('userspn_options_remove') == 'on') {
 			remove_role('userspn_newsletter_subscriber');
 		}
+
+		wp_clear_scheduled_hook('userspn_memberships_cron');
 
 		// Flush rewrite rules on deactivation so other plugins (e.g. WooCommerce) rules stay correct.
 		flush_rewrite_rules();

@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Class USERSPN_Popups
  * Handles popup functionality for the USERSPN plugin

@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Load the plugin Ajax functions.
  *
@@ -18,6 +21,16 @@ class USERSPN_Ajax {
    */
   public function userspn_ajax_server() {
     if (array_key_exists('userspn_ajax_type', $_POST)) {
+      // Private dispatcher: authenticated users only (defense in depth;
+      // sensitive cases additionally check capabilities below).
+      if (!is_user_logged_in()) {
+        echo wp_json_encode([
+          'error_key' => 'userspn_permission_error',
+          'error_content' => esc_html(__('You must be logged in.', 'userspn')),
+        ]);
+        exit;
+      }
+
       // Always require nonce verification
       if (!array_key_exists('userspn_ajax_nonce', $_POST)) {
         echo wp_json_encode([
@@ -37,23 +50,27 @@ class USERSPN_Ajax {
         exit;
       }
 
-      $userspn_ajax_type = USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_ajax_type']));
+      $userspn_ajax_type = sanitize_key(wp_unslash($_POST['userspn_ajax_type']));
 
-      $userspn_ajax_keys = !empty($_POST['userspn_ajax_keys']) ? array_map(function($key) {
+      $userspn_ajax_keys = !empty($_POST['userspn_ajax_keys']) && is_array($_POST['userspn_ajax_keys']) ? array_map(function($key) {
+        $key = is_array($key) ? $key : [];
         return array(
-          'id' => sanitize_key($key['id']),
-          'node' => sanitize_key($key['node']),
-          'type' => sanitize_key($key['type']),
-          'field_config' => !empty($key['field_config']) ? $key['field_config'] : []
+          'id' => isset($key['id']) && is_scalar($key['id']) ? sanitize_key($key['id']) : '',
+          'node' => isset($key['node']) && is_scalar($key['node']) ? sanitize_key($key['node']) : '',
+          'type' => isset($key['type']) && is_scalar($key['type']) ? sanitize_key($key['type']) : '',
+          // Validation hints only; every scalar is sanitized and the
+          // authoritative field definition stays server-side.
+          'field_config' => !empty($key['field_config']) && is_array($key['field_config'])
+            ? map_deep($key['field_config'], 'sanitize_text_field') : []
         );
       }, wp_unslash($_POST['userspn_ajax_keys'])) : [];
 
-      $userspn_basecpt_id = !empty($_POST['userspn_basecpt_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_basecpt_id'])) : 0;
+      $userspn_basecpt_id = !empty($_POST['userspn_basecpt_id']) ? absint(wp_unslash($_POST['userspn_basecpt_id'])) : 0;
       // Extra commonly used IDs
-      $user_id = !empty($_POST['user_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['user_id'])) : 0;
-      $current_user_id = !empty($_POST['current_user_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['current_user_id'])) : 0;
-      $post_id = !empty($_POST['post_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['post_id'])) : 0;
-      $file_id = !empty($_POST['file_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['file_id'])) : 0;
+      $user_id = !empty($_POST['user_id']) ? absint(wp_unslash($_POST['user_id'])) : 0;
+      $current_user_id = !empty($_POST['current_user_id']) ? absint(wp_unslash($_POST['current_user_id'])) : 0;
+      $post_id = !empty($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+      $file_id = !empty($_POST['file_id']) ? absint(wp_unslash($_POST['file_id'])) : 0;
       
       $userspn_key_value = [];
 
@@ -120,7 +137,7 @@ class USERSPN_Ajax {
             exit;
           }
 
-          $user_ids = !empty($_POST['user_ids']) ? array_map('intval', (array) $_POST['user_ids']) : [];
+          $user_ids = !empty($_POST['user_ids']) && is_array($_POST['user_ids']) ? array_map('absint', wp_unslash($_POST['user_ids'])) : [];
           $role = !empty($_POST['role']) ? sanitize_text_field(wp_unslash($_POST['role'])) : '';
           $action_type = !empty($_POST['action_type']) ? sanitize_text_field(wp_unslash($_POST['action_type'])) : '';
 
@@ -181,7 +198,16 @@ class USERSPN_Ajax {
           if (!empty($userspn_key_value)) {
             foreach ($userspn_key_value as $key => $value) {
               if (!in_array($key, ['action', 'userspn_ajax_type']) && strpos($key, 'userspn_') === 0) {
-                update_option($key, $value);
+                if (USERSPN_Security::is_secret_option($key)) {
+                  // P0: encrypt secrets at rest; an unchanged mask keeps
+                  // the existing value instead of overwriting it.
+                  $prepared = USERSPN_Security::prepare_secret_for_storage($key, is_string($value) ? $value : '');
+                  if ($prepared !== null) {
+                    update_option($key, $prepared);
+                  }
+                } else {
+                  update_option($key, $value);
+                }
               }
             }
 
@@ -386,7 +412,7 @@ class USERSPN_Ajax {
             echo wp_json_encode(['error_key' => 'userspn_permission_error']);
             exit;
           }
-          $userspn_meta = !empty($_POST['userspn_meta']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_meta'])) : [];
+          $userspn_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : [];
 
           $userspn_array = [
             'id' => '',
@@ -406,23 +432,23 @@ class USERSPN_Ajax {
             echo wp_json_encode(['error_key' => 'userspn_permission_error']);
             exit;
           }
-          $userspn_input_name = !empty($_POST['userspn_input_name']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_name'])) : '';
-          $userspn_input_current_id = !empty($_POST['userspn_input_current_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_current_id'])) : 0;
-          $userspn_input_type = !empty($_POST['userspn_input_type']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_type'])) : '';
-          $userspn_form_type = !empty($_POST['userspn_form_type']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_type'])) : '';
-          $userspn_input_id = !empty($_POST['userspn_input_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_id'])) : 0;
-          $userspn_input_class = !empty($_POST['userspn_input_class']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_class'])) : '';
-          $userspn_input_subtype = !empty($_POST['userspn_input_subtype']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_subtype'])) : '';
-          $userspn_input_subtype = !empty($_POST['userspn_input_subtype']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_subtype'])) : '';
-          $userspn_input_required = !empty($_POST['userspn_input_required']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_required'])) : '';
-          $userspn_input_min = !empty($_POST['userspn_input_min']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_min'])) : 0;
-          $userspn_input_max = !empty($_POST['userspn_input_max']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_max'])) : 0;
-          $userspn_input_label_min = !empty($_POST['userspn_input_label_min']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_label_min'])) : '';
-          $userspn_input_label_max = !empty($_POST['userspn_input_label_max']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_label_max'])) : '';
-          $userspn_select_options = !empty($_POST['userspn_select_options']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_select_options'])) : '';
-          $userspn_select_subtype = !empty($_POST['userspn_select_subtype']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_select_subtype'])) : '';
-          $userspn_textarea_subtype = !empty($_POST['userspn_textarea_subtype']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_textarea_subtype'])) : '';
-          $userspn_meta = !empty($_POST['userspn_meta']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_meta'])) : '';
+          $userspn_input_name = !empty($_POST['userspn_input_name']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_name'])) : '';
+          $userspn_input_current_id = !empty($_POST['userspn_input_current_id']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_current_id'])) : 0;
+          $userspn_input_type = !empty($_POST['userspn_input_type']) ? sanitize_key(wp_unslash($_POST['userspn_input_type'])) : '';
+          $userspn_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : '';
+          $userspn_input_id = !empty($_POST['userspn_input_id']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_id'])) : 0;
+          $userspn_input_class = !empty($_POST['userspn_input_class']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_class'])) : '';
+          $userspn_input_subtype = !empty($_POST['userspn_input_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_input_subtype'])) : '';
+          $userspn_input_subtype = !empty($_POST['userspn_input_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_input_subtype'])) : '';
+          $userspn_input_required = !empty($_POST['userspn_input_required']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_required'])) : '';
+          $userspn_input_min = !empty($_POST['userspn_input_min']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_min'])) : 0;
+          $userspn_input_max = !empty($_POST['userspn_input_max']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_max'])) : 0;
+          $userspn_input_label_min = !empty($_POST['userspn_input_label_min']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_label_min'])) : '';
+          $userspn_input_label_max = !empty($_POST['userspn_input_label_max']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_label_max'])) : '';
+          $userspn_select_options = !empty($_POST['userspn_select_options']) ? sanitize_text_field(wp_unslash($_POST['userspn_select_options'])) : '';
+          $userspn_select_subtype = !empty($_POST['userspn_select_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_select_subtype'])) : '';
+          $userspn_textarea_subtype = !empty($_POST['userspn_textarea_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_textarea_subtype'])) : '';
+          $userspn_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : '';
 
           $userspn_input_required = ($userspn_input_required == 'true') ? true : false;
           $userspn_input_multiple = ($userspn_form_type == 'table') ? true : false;
@@ -543,9 +569,9 @@ class USERSPN_Ajax {
             echo wp_json_encode(['error_key' => 'userspn_permission_error']);
             exit;
           }
-          $userspn_meta = !empty($_POST['userspn_meta']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_meta'])) : '';
-          $userspn_input_id = !empty($_POST['userspn_input_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_input_id'])) : 0;
-          $userspn_form_type = !empty($_POST['userspn_form_type']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_type'])) : '';
+          $userspn_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : '';
+          $userspn_input_id = !empty($_POST['userspn_input_id']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_id'])) : 0;
+          $userspn_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : '';
 
           if (!empty($userspn_input_id) && !empty($userspn_form_type)) {
             if ($userspn_form_type == 'option') {
@@ -570,11 +596,14 @@ class USERSPN_Ajax {
           }
           break;
         case 'userspn_notifications':
+          // Legacy endpoint kept for backwards compatibility, but only
+          // for the two fields it ever owned. Suite preferences go
+          // through userspn_notification_preferences_save below.
           $user_id = get_current_user_id();
           if (!empty($user_id)) {
             foreach ($userspn_key_value as $key => $value) {
-              if (!in_array($key, ['userspn_ajax_type', 'user_id', 'action', 'userspn-notifications-btn']) && strpos($key, 'userspn_') === 0) {
-                update_user_meta($user_id, $key, $value);
+              if (in_array($key, ['userspn_notifications', 'userspn_lang'], true)) {
+                update_user_meta($user_id, $key, $key === 'userspn_notifications' ? ($value === 'on' ? 'on' : 'off') : sanitize_key($value));
               }
             }
             echo 'userspn_notifications_success';
@@ -584,8 +613,36 @@ class USERSPN_Ajax {
             exit;
           }
           break;
+        case 'userspn_notification_preferences_save':
+          // Dispatcher already verified login + userspn-nonce; the
+          // method re-checks capability (own account or edit_user)
+          // and the per-user form nonce.
+          $target_user_id = !empty($_POST['pn_user_id']) ? absint(wp_unslash($_POST['pn_user_id'])) : get_current_user_id();
+          echo wp_json_encode(USERSPN_Notifications::save_preferences_from_request($target_user_id));
+          exit;
+          break;
+        case 'userspn_suite_integrations_save':
+          echo wp_json_encode(USERSPN_Notifications::save_integrations_from_request());
+          exit;
+          break;
+        case 'userspn_suite_integrations_test':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['status' => 'error', 'message' => esc_html__('You do not have permission to do this.', 'userspn')]);
+            exit;
+          }
+          $test_nonce = !empty($_POST['pn_integrations_nonce']) ? sanitize_text_field(wp_unslash($_POST['pn_integrations_nonce'])) : '';
+          if (!wp_verify_nonce($test_nonce, 'userspn_suite_integrations')) {
+            echo wp_json_encode(['status' => 'error', 'message' => esc_html__('Security check failed. Reload the page and try again.', 'userspn')]);
+            exit;
+          }
+          $test_channel = !empty($_POST['pn_channel']) ? sanitize_key(wp_unslash($_POST['pn_channel'])) : '';
+          echo wp_json_encode(USERSPN_Notifications::test_connection($test_channel));
+          exit;
+          break;
         case 'userspn_file_uploaded_share':
-          if (!empty($file_id) && !empty($post_id)) {
+          $share_post = !empty($post_id) ? get_post($post_id) : null;
+          $can_share = $share_post && ((int) $share_post->post_author === get_current_user_id() || current_user_can('edit_post', $post_id));
+          if (!empty($file_id) && !empty($post_id) && $can_share) {
             $userspn_meta_value = $file_id;
             if (empty(get_post_meta($post_id, 'userspn_file_uploaded_shared', true))) {
               update_post_meta($post_id, 'userspn_file_uploaded_shared', [$userspn_meta_value]);
@@ -606,7 +663,8 @@ class USERSPN_Ajax {
           }
           break;
         case 'userspn_user_remove':
-          $password = !empty($_POST['password']) ? sanitize_text_field(wp_unslash($_POST['password'])) : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $password = isset($_POST['password']) && is_scalar($_POST['password']) ? wp_unslash($_POST['password']) : '';
           $delete_user_id = absint($user_id);
 
           if (!empty($delete_user_id) && !empty($password)) {
@@ -705,7 +763,7 @@ class USERSPN_Ajax {
             $file_handler = 'userspn_uploaded_file';
             $userspn_related_user_id = get_current_user_id();
             if (current_user_can('edit_users') && !empty($_POST['userspn_related_user_id'])) {
-              $userspn_related_user_id = absint(USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_related_user_id'])));
+              $userspn_related_user_id = absint(wp_unslash($_POST['userspn_related_user_id']));
             }
             $userspn_file_id = media_handle_upload($file_handler, 0);
 
@@ -733,7 +791,7 @@ class USERSPN_Ajax {
         case 'userspn_remove_avatar':
           $userspn_user_id = get_current_user_id();
           if (current_user_can('edit_users') && !empty($_POST['userspn_user_id'])) {
-            $userspn_user_id = absint(USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_user_id'])));
+            $userspn_user_id = absint(wp_unslash($_POST['userspn_user_id']));
           }
           if (!empty($userspn_user_id)) {
             $current_avatar_id = get_user_meta($userspn_user_id, 'userspn_user_image', true);
@@ -754,7 +812,7 @@ class USERSPN_Ajax {
         case 'userspn_get_avatar_html':
           $userspn_user_id = get_current_user_id();
           if (current_user_can('edit_users') && !empty($_POST['userspn_user_id'])) {
-            $userspn_user_id = absint(USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_user_id'])));
+            $userspn_user_id = absint(wp_unslash($_POST['userspn_user_id']));
           }
           if (!empty($userspn_user_id)) {
             $plugin_user = new USERSPN_Functions_User();
@@ -772,7 +830,7 @@ class USERSPN_Ajax {
             exit;
           }
           if ($_FILES) {
-            $userspn_csv_template_upload = !empty($_POST['userspn_csv_template_upload']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_csv_template_upload'])) : 0;
+            $userspn_csv_template_upload = !empty($_POST['userspn_csv_template_upload']) ? absint(wp_unslash($_POST['userspn_csv_template_upload'])) : 0;
             require_once(ABSPATH . 'wp-admin/includes/image.php');
             require_once(ABSPATH . 'wp-admin/includes/file.php');
             require_once(ABSPATH . 'wp-admin/includes/media.php');
@@ -799,7 +857,7 @@ class USERSPN_Ajax {
           if (!current_user_can('manage_options')) {
             wp_send_json_error('Insufficient permissions');
           }
-          $limit = !empty($_POST['limit']) ? intval($_POST['limit']) : 100;
+          $limit = !empty($_POST['limit']) ? absint(wp_unslash($_POST['limit'])) : 100;
           $results = USERSPN_Security::analyze_existing_users_for_bots($limit);
           wp_send_json_success($results);
           break;
@@ -814,7 +872,7 @@ class USERSPN_Ajax {
           if (!current_user_can('manage_options')) {
             wp_send_json_error('Insufficient permissions');
           }
-          $user_id = !empty($_POST['user_id']) ? intval($_POST['user_id']) : 0;
+          $user_id = !empty($_POST['user_id']) ? absint(wp_unslash($_POST['user_id'])) : 0;
           if ($user_id) {
             USERSPN_Security::mark_user_as_bot($user_id);
             wp_send_json_success(__('User marked as bot', 'userspn'));
@@ -826,7 +884,7 @@ class USERSPN_Ajax {
           if (!current_user_can('manage_options')) {
             wp_send_json_error(__('Insufficient permissions', 'userspn'));
           }
-          $user_id = !empty($_POST['user_id']) ? intval($_POST['user_id']) : 0;
+          $user_id = !empty($_POST['user_id']) ? absint(wp_unslash($_POST['user_id'])) : 0;
           if ($user_id) {
             USERSPN_Security::mark_user_as_human($user_id);
             wp_send_json_success(__('User marked as human', 'userspn'));
@@ -846,7 +904,7 @@ class USERSPN_Ajax {
             echo wp_json_encode(['error_key' => 'userspn_permission_error']);
             exit;
           }
-          $log_id = !empty($_POST['log_id']) ? intval($_POST['log_id']) : 0;
+          $log_id = !empty($_POST['log_id']) ? absint(wp_unslash($_POST['log_id'])) : 0;
           if ($log_id > 0) {
             global $wpdb;
             $table_name = $wpdb->prefix . 'userspn_security_logs';
@@ -862,7 +920,7 @@ class USERSPN_Ajax {
             echo wp_json_encode(['error_key' => 'userspn_permission_error']);
             exit;
           }
-          $days = !empty($_POST['days']) ? intval($_POST['days']) : 30;
+          $days = !empty($_POST['days']) ? absint(wp_unslash($_POST['days'])) : 30;
           global $wpdb;
           $table_name = $wpdb->prefix . 'userspn_security_logs';
           $wpdb->query($wpdb->prepare(
@@ -895,41 +953,41 @@ class USERSPN_Ajax {
 
           $period_labels = [
             'day'   => __('24h', 'userspn'),
-            'week'  => __('7 días', 'userspn'),
-            'month' => __('30 días', 'userspn'),
-            'year'  => __('1 año', 'userspn'),
+            'week'  => __('7 days', 'userspn'),
+            'month' => __('30 days', 'userspn'),
+            'year'  => __('1 year', 'userspn'),
             'all'   => __('total', 'userspn'),
           ];
 
           $period_chart_titles = [
-            'day'   => __('Evolución últimas 24 horas', 'userspn'),
-            'week'  => __('Evolución últimos 7 días', 'userspn'),
-            'month' => __('Evolución últimos 30 días', 'userspn'),
-            'year'  => __('Evolución último año', 'userspn'),
-            'all'   => __('Evolución histórica', 'userspn'),
+            'day'   => __('Evolution last 24 hours', 'userspn'),
+            'week'  => __('Evolution last 7 days', 'userspn'),
+            'month' => __('Evolution last 30 days', 'userspn'),
+            'year'  => __('Evolution last year', 'userspn'),
+            'all'   => __('Historical evolution', 'userspn'),
           ];
 
           $period_popup_titles = [
             'users' => [
-              'day'   => __('Usuarios nuevos en las últimas 24h', 'userspn'),
-              'week'  => __('Usuarios nuevos en la última semana', 'userspn'),
-              'month' => __('Usuarios nuevos en el último mes', 'userspn'),
-              'year'  => __('Usuarios nuevos en el último año', 'userspn'),
-              'all'   => __('Todos los usuarios', 'userspn'),
+              'day'   => __('New users in the last 24h', 'userspn'),
+              'week'  => __('New users in the last week', 'userspn'),
+              'month' => __('New users in the last month', 'userspn'),
+              'year'  => __('New users in the last year', 'userspn'),
+              'all'   => __('All users', 'userspn'),
             ],
             'newsletter' => [
-              'day'   => __('Altas en newsletter en las últimas 24h', 'userspn'),
-              'week'  => __('Altas en newsletter en la última semana', 'userspn'),
-              'month' => __('Altas en newsletter en el último mes', 'userspn'),
-              'year'  => __('Altas en newsletter en el último año', 'userspn'),
-              'all'   => __('Todas las altas en newsletter', 'userspn'),
+              'day'   => __('Newsletter registrations in the last 24 hours', 'userspn'),
+              'week'  => __('Newsletter registrations in the last week', 'userspn'),
+              'month' => __('Newsletter registrations in the last month', 'userspn'),
+              'year'  => __('Newsletter registrations in the last year', 'userspn'),
+              'all'   => __('All Newsletter registrations', 'userspn'),
             ],
             'logins' => [
-              'day'   => __('Accesos en las últimas 24h', 'userspn'),
-              'week'  => __('Accesos en la última semana', 'userspn'),
-              'month' => __('Accesos en el último mes', 'userspn'),
-              'year'  => __('Accesos en el último año', 'userspn'),
-              'all'   => __('Todos los accesos', 'userspn'),
+              'day'   => __('Logins in the last 24h', 'userspn'),
+              'week'  => __('Logins in the last week', 'userspn'),
+              'month' => __('Logins in the last month', 'userspn'),
+              'year'  => __('Logins in the last year', 'userspn'),
+              'all'   => __('All logins', 'userspn'),
             ],
           ];
 
@@ -973,7 +1031,10 @@ class USERSPN_Ajax {
                 'html' => $basecpt_html, 
               ]);
             } catch (Exception $e) {
-              error_log('USERSPN Error in userspn_basecpt_view: ' . $e->getMessage());
+              if (defined('WP_DEBUG') && WP_DEBUG) {
+                // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- debug-only logging, gated by WP_DEBUG.
+                error_log('USERSPN Error in userspn_basecpt_view: ' . $e->getMessage());
+              }
               echo wp_json_encode([
                 'error_key' => 'userspn_basecpt_view_error', 
                 'error_content' => esc_html(__('An error occurred while showing the BaseCPT.', 'userspn')), 
@@ -1111,9 +1172,9 @@ class USERSPN_Ajax {
           break;
         case 'userspn_calendar_view':
           $calendar_view = !empty($_POST['calendar_view']) ? sanitize_text_field(wp_unslash($_POST['calendar_view'])) : 'month';
-          $calendar_year = !empty($_POST['calendar_year']) ? intval($_POST['calendar_year']) : gmdate('Y');
-          $calendar_month = !empty($_POST['calendar_month']) ? intval($_POST['calendar_month']) : gmdate('m');
-          $calendar_day = !empty($_POST['calendar_day']) ? intval($_POST['calendar_day']) : gmdate('d');
+          $calendar_year = !empty($_POST['calendar_year']) ? absint(wp_unslash($_POST['calendar_year'])) : gmdate('Y');
+          $calendar_month = !empty($_POST['calendar_month']) ? absint(wp_unslash($_POST['calendar_month'])) : gmdate('m');
+          $calendar_day = !empty($_POST['calendar_day']) ? absint(wp_unslash($_POST['calendar_day'])) : gmdate('d');
           
           $plugin_calendar = new USERSPN_Calendar();
           $calendar_html = $plugin_calendar->userspn_calendar_render_view_content($calendar_view, $calendar_year, $calendar_month, $calendar_day);
@@ -1204,6 +1265,8 @@ class USERSPN_Ajax {
             if (!isset($config['input']) || in_array($config['input'], ['html_multi'])) continue;
             if (isset($config['type']) && in_array($config['type'], ['nonce', 'submit'])) continue;
             if (isset($config['section'])) continue;
+            // P0: secrets are never exported
+            if (USERSPN_Security::is_secret_option($key)) continue;
 
             $value = get_option($key, '');
             if ($value !== '') {
@@ -1221,6 +1284,7 @@ class USERSPN_Ajax {
             exit;
           }
 
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- settings JSON is unslashed and decoded; keys are allowlisted and values sanitized below.
           $raw = isset($_POST['settings']) ? wp_unslash($_POST['settings']) : '';
           $import = json_decode($raw, true);
 
@@ -1236,7 +1300,15 @@ class USERSPN_Ajax {
 
           foreach ($import as $key => $value) {
             if (in_array($key, $allowed)) {
-              update_option($key, sanitize_text_field($value));
+              if (USERSPN_Security::is_secret_option($key)) {
+                $prepared = USERSPN_Security::prepare_secret_for_storage($key, is_string($value) ? trim($value) : '');
+                if ($prepared === null) {
+                  continue;
+                }
+                update_option($key, $prepared);
+              } else {
+                update_option($key, sanitize_text_field($value));
+              }
               $count++;
             }
           }
@@ -1251,8 +1323,8 @@ class USERSPN_Ajax {
             exit;
           }
 
-          $slug = isset($_POST['slug']) ? sanitize_text_field($_POST['slug']) : '';
-          $allowed_slugs = ['pn-customers-manager', 'mailpn', 'pn-tasks-manager', 'pn-cookies-manager'];
+          $slug = isset($_POST['slug']) ? sanitize_key(wp_unslash($_POST['slug'])) : '';
+          $allowed_slugs = ['pn-customers-manager', 'mailpn', 'pn-tasks-manager', 'pn-cookies-manager', 'pn-learning-manager'];
 
           if (!in_array($slug, $allowed_slugs, true)) {
             echo wp_json_encode(['error_key' => 'invalid_slug']);
@@ -1296,12 +1368,13 @@ class USERSPN_Ajax {
             exit;
           }
 
-          $slug = isset($_POST['slug']) ? sanitize_text_field($_POST['slug']) : '';
+          $slug = isset($_POST['slug']) ? sanitize_key(wp_unslash($_POST['slug'])) : '';
           $plugin_files = [
             'pn-customers-manager' => 'pn-customers-manager/pn-customers-manager.php',
             'mailpn'               => 'mailpn/mailpn.php',
             'pn-tasks-manager'     => 'pn-tasks-manager/pn-tasks-manager.php',
             'pn-cookies-manager'   => 'pn-cookies-manager/pn-cookies-manager.php',
+            'pn-learning-manager'  => 'pn-learning-manager/pn-learning-manager.php',
           ];
 
           if (!isset($plugin_files[$slug])) {
@@ -1330,7 +1403,9 @@ class USERSPN_Ajax {
 
           $user_id = get_current_user_id();
           $secret = USERSPN_2FA::generate_secret();
-          $qr_code_url = USERSPN_2FA::get_qr_code_url($user_id, $secret);
+          // P0: QR is generated locally in the browser from the
+          // otpauth:// URL; the secret is never sent to Google Charts.
+          $otpauth_url = USERSPN_2FA::get_otpauth_url($user_id, $secret);
 
           // Temporarily store secret (not enabled yet)
           update_user_meta($user_id, 'userspn_2fa_temp_secret', $secret);
@@ -1338,7 +1413,7 @@ class USERSPN_Ajax {
           echo wp_json_encode([
             'success' => true,
             'secret' => $secret,
-            'qr_code_url' => $qr_code_url,
+            'otpauth_url' => $otpauth_url,
           ]);
           exit;
           break;
@@ -1350,7 +1425,7 @@ class USERSPN_Ajax {
           }
 
           $user_id = get_current_user_id();
-          $code = isset($_POST['code']) ? sanitize_text_field($_POST['code']) : '';
+          $code = isset($_POST['code']) ? sanitize_text_field(wp_unslash($_POST['code'])) : '';
 
           // Get temporary secret
           $secret = get_user_meta($user_id, 'userspn_2fa_temp_secret', true);
@@ -1419,7 +1494,8 @@ class USERSPN_Ajax {
           }
 
           $user_id = get_current_user_id();
-          $password = isset($_POST['password']) ? $_POST['password'] : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $password = isset($_POST['password']) && is_scalar($_POST['password']) ? wp_unslash($_POST['password']) : '';
 
           // Verify password before disabling
           $user = wp_get_current_user();
@@ -1534,7 +1610,7 @@ class USERSPN_Ajax {
             wp_send_json_error(__('You must be logged in.', 'userspn'));
           }
 
-          $target_user_id = !empty($_POST['target_user_id']) ? intval($_POST['target_user_id']) : get_current_user_id();
+          $target_user_id = !empty($_POST['target_user_id']) ? absint(wp_unslash($_POST['target_user_id'])) : get_current_user_id();
           $token_hash = !empty($_POST['token_hash']) ? sanitize_text_field(wp_unslash($_POST['token_hash'])) : '';
 
           // Only admins can revoke other users' sessions
@@ -1555,8 +1631,8 @@ class USERSPN_Ajax {
             wp_send_json_error(__('You must be logged in.', 'userspn'));
           }
 
-          $target_user_id = !empty($_POST['target_user_id']) ? intval($_POST['target_user_id']) : get_current_user_id();
-          $except_current = !empty($_POST['except_current']) && $_POST['except_current'] === 'true';
+          $target_user_id = !empty($_POST['target_user_id']) ? absint(wp_unslash($_POST['target_user_id'])) : get_current_user_id();
+          $except_current = !empty($_POST['except_current']) && sanitize_text_field(wp_unslash($_POST['except_current'])) === 'true';
 
           // Only admins can revoke other users' sessions
           if ($target_user_id !== get_current_user_id() && !current_user_can('manage_options')) {
@@ -1572,7 +1648,7 @@ class USERSPN_Ajax {
             wp_send_json_error(__('You must be logged in.', 'userspn'));
           }
 
-          $target_user_id = !empty($_POST['target_user_id']) ? intval($_POST['target_user_id']) : get_current_user_id();
+          $target_user_id = !empty($_POST['target_user_id']) ? absint(wp_unslash($_POST['target_user_id'])) : get_current_user_id();
 
           // Only admins can see other users' sessions
           if ($target_user_id !== get_current_user_id() && !current_user_can('manage_options')) {
@@ -1606,9 +1682,10 @@ class USERSPN_Ajax {
           if (get_option('userspn_passkeys_enabled') !== 'on') {
             wp_send_json_error(__('Passkeys are not enabled.', 'userspn'));
           }
-          $credential = isset($_POST['credential']) ? $_POST['credential'] : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- WebAuthn credential is JSON; it is unslashed, decoded and validated field by field in USERSPN_Passkeys.
+          $credential = isset($_POST['credential']) ? wp_unslash($_POST['credential']) : '';
           if (is_string($credential)) {
-            $credential = json_decode(stripslashes($credential), true);
+            $credential = json_decode($credential, true);
           }
           $device_name = !empty($_POST['device_name']) ? sanitize_text_field(wp_unslash($_POST['device_name'])) : '';
           $passkeys = new USERSPN_Passkeys();
@@ -1623,7 +1700,7 @@ class USERSPN_Ajax {
           if (!is_user_logged_in()) {
             wp_send_json_error(__('You must be logged in.', 'userspn'));
           }
-          $passkey_id = !empty($_POST['passkey_id']) ? intval($_POST['passkey_id']) : 0;
+          $passkey_id = !empty($_POST['passkey_id']) ? absint(wp_unslash($_POST['passkey_id'])) : 0;
           if (empty($passkey_id)) {
             wp_send_json_error(__('Invalid passkey ID.', 'userspn'));
           }
@@ -1644,10 +1721,21 @@ class USERSPN_Ajax {
           wp_send_json_success($list);
           break;
 
+        case 'userspn_reset_tutorial':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+          USERSPN_Tutorial::reset();
+          echo wp_json_encode([
+            'success' => true,
+          ]);
+          exit;
+          break;
+
         case 'userspn_complete_tutorial':
-          $completed = isset($_POST['completed']) && intval($_POST['completed']) === 1;
+          $completed = isset($_POST['completed']) && absint(wp_unslash($_POST['completed'])) === 1;
           USERSPN_Tutorial::mark_completed($completed);
-          update_option('userspn_show_tutorial', '');
           echo wp_json_encode([
             'success' => true,
           ]);

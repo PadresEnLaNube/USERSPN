@@ -143,13 +143,21 @@ class USERSPN_2FA {
      * @return bool
      */
     public static function verify_totp($secret, $code, $discrepancy = 1) {
+        return self::verify_totp_step($secret, $code, $discrepancy) !== false;
+    }
+
+    /**
+     * Verify TOTP code and return the matched time-step (for anti-replay),
+     * or false when the code does not match any accepted step.
+     */
+    public static function verify_totp_step($secret, $code, $discrepancy = 1) {
         $current_time_step = floor(time() / 30);
 
         // Check current time and time steps before/after to account for clock drift
         for ($i = -$discrepancy; $i <= $discrepancy; $i++) {
             $generated_code = self::generate_totp($secret, $current_time_step + $i);
-            if (hash_equals($generated_code, $code)) {
-                return true;
+            if (hash_equals($generated_code, (string) $code)) {
+                return $current_time_step + $i;
             }
         }
 
@@ -185,13 +193,15 @@ class USERSPN_2FA {
     }
 
     /**
-     * Get QR code data URL for TOTP setup
+     * Get the otpauth:// URL for TOTP setup. The QR code is generated
+     * locally in the browser from this URL (userspn-qrcode.js); the
+     * secret is never sent to a third-party QR service.
      *
      * @param int $user_id User ID
      * @param string $secret Base32 encoded secret
-     * @return string QR code data URL
+     * @return string otpauth:// URL, or '' for an unknown user
      */
-    public static function get_qr_code_url($user_id, $secret) {
+    public static function get_otpauth_url($user_id, $secret) {
         $user = get_userdata($user_id);
         if (!$user) {
             return '';
@@ -199,12 +209,17 @@ class USERSPN_2FA {
 
         $site_name = get_bloginfo('name');
         $label = rawurlencode($site_name) . ':' . rawurlencode($user->user_email);
-        $otpauth_url = 'otpauth://totp/' . $label . '?secret=' . $secret . '&issuer=' . rawurlencode($site_name);
+        return 'otpauth://totp/' . $label . '?secret=' . $secret
+            . '&issuer=' . rawurlencode($site_name) . '&algorithm=SHA1&digits=6&period=30';
+    }
 
-        // Use Google Charts API to generate QR code
-        $qr_code_url = 'https://chart.googleapis.com/chart?chs=200x200&chld=M|0&cht=qr&chl=' . urlencode($otpauth_url);
-
-        return $qr_code_url;
+    /**
+     * Deprecated: previously returned a Google Charts URL containing the
+     * TOTP secret. Kept for backwards compatibility; returns ''.
+     * Use get_otpauth_url() and generate the QR locally instead.
+     */
+    public static function get_qr_code_url($user_id, $secret) {
+        return '';
     }
 
     /**
@@ -216,9 +231,13 @@ class USERSPN_2FA {
     public static function generate_backup_codes($count = 10) {
         $codes = [];
 
+        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         for ($i = 0; $i < $count; $i++) {
-            // Generate 8-character alphanumeric code
-            $code = strtoupper(substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 8));
+            // Generate 8-character alphanumeric code with a CSPRNG
+            $code = '';
+            for ($j = 0; $j < 8; $j++) {
+                $code .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+            }
             // Format as XXXX-XXXX
             $codes[] = substr($code, 0, 4) . '-' . substr($code, 4, 4);
         }
@@ -355,6 +374,7 @@ class USERSPN_2FA {
         delete_user_meta($user_id, 'userspn_2fa_email_code');
         delete_user_meta($user_id, 'userspn_2fa_email_code_expiry');
         delete_user_meta($user_id, 'userspn_2fa_grace_period_start');
+        delete_user_meta($user_id, 'userspn_2fa_last_step');
 
         if (class_exists('USERSPN_Security')) {
             USERSPN_Security::log_audit_event('2fa_disabled', '2FA disabled', [
@@ -391,7 +411,7 @@ class USERSPN_2FA {
         }
 
         // Generate 6-digit code
-        $code = sprintf('%06d', wp_rand(0, 999999));
+        $code = sprintf('%06d', random_int(0, 999999));
         $expiry = $current_time + 600; // 10 minutes
 
         // Save to user meta
@@ -468,24 +488,48 @@ class USERSPN_2FA {
      * @return bool
      */
     public static function verify_2fa_code($user_id, $code) {
+        // P0: rate limit failed attempts per user+IP (5 -> 15 min block),
+        // covering TOTP, email codes and backup codes alike.
+        $rate_context = '2fa_verify';
+        $rate_id = (string) $user_id;
+        if (class_exists('USERSPN_Security')) {
+            $blocked = USERSPN_Security::rate_limit_hit($rate_context, $rate_id, 5, 900);
+            // rate_limit_hit counts this attempt; only block when already
+            // at the limit before verifying. The counter is cleared on
+            // success below, so legitimate users are not locked out by
+            // successful logins.
+            if ($blocked) {
+                return false;
+            }
+        }
+
         $method = get_user_meta($user_id, 'userspn_2fa_method', true);
+        $verified = false;
 
         // Try backup code first
         if (self::verify_backup_code($user_id, $code)) {
-            return true;
+            $verified = true;
+        } elseif ($method === 'email') {
+            $verified = self::verify_email_2fa_code($user_id, $code);
+        } else {
+            // TOTP with anti-replay: a time-step may be used only once.
+            $secret = get_user_meta($user_id, 'userspn_2fa_secret', true);
+            if (!empty($secret)) {
+                $step = self::verify_totp_step($secret, $code);
+                if ($step !== false) {
+                    $last_step = (int) get_user_meta($user_id, 'userspn_2fa_last_step', true);
+                    if ($step > $last_step) {
+                        update_user_meta($user_id, 'userspn_2fa_last_step', $step);
+                        $verified = true;
+                    }
+                }
+            }
         }
 
-        // Verify based on method
-        if ($method === 'email') {
-            return self::verify_email_2fa_code($user_id, $code);
-        } else {
-            // TOTP
-            $secret = get_user_meta($user_id, 'userspn_2fa_secret', true);
-            if (empty($secret)) {
-                return false;
-            }
-            return self::verify_totp($secret, $code);
+        if ($verified && class_exists('USERSPN_Security')) {
+            USERSPN_Security::rate_limit_clear($rate_context, $rate_id);
         }
+        return $verified;
     }
 
     /**

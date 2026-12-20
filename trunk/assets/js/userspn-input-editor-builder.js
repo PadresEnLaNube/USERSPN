@@ -16,6 +16,8 @@
     var userspn_btn = $(this);
     var userspn_ul = userspn_btn.closest('.userspn-toggle-content').find('.userspn-input-editor-builder-ul');
     userspn_btn.addClass('userspn-link-disabled');
+    userspn_btn.find('.userspn-btn-label').hide();
+    userspn_btn.find('.userspn-waiting').fadeIn('fast');
 
     var ajax_url = userspn_ajax.ajax_url;
     var data = {
@@ -72,6 +74,8 @@
       }
 
       userspn_btn.removeClass('userspn-link-disabled');
+      userspn_btn.find('.userspn-waiting').hide();
+      userspn_btn.find('.userspn-btn-label').fadeIn('fast');
     });
   });
 

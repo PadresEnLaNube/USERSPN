@@ -1,13 +1,13 @@
-=== Users manager - PN ===
+=== UsersPN – Login, Registration & 2FA ===
 Contributors: felixmartinez, hamlet237
 Donate link: https://padresenlanube.com/
-Tags: user management, users, register, login, contacts
+Tags: user registration, social login, two factor, passkeys, membership
 Requires at least: 5.9.0
-Tested up to: 7.1
-Stable tag: 1.1.81
+Tested up to: 7.2
+Stable tag: 1.1.93
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Custom registration forms, social login, 2FA, passkeys, session management, audit logging, GDPR compliance, REST API, and profile management.
+Login and registration for WordPress: social login, two-factor authentication, passkeys, custom forms and full session control.
 
 == Description ==
 
@@ -19,7 +19,7 @@ This WordPress plugin simplifies user management by providing customizable regis
 
 * **Custom Login System**: Beautiful, responsive login forms with multiple authentication options including traditional username/password, social login (Google, Facebook, GitHub, Apple), and passwordless email code verification. Includes "Remember Me" functionality, password recovery links, and seamless integration with your site design via shortcodes.
 
-* **Custom Login Page Style**: Optional modern restyling of the default WordPress login and password reset pages. When enabled, applies a clean card-based layout with Inter font, styled inputs, responsive design, password strength meter styling, and language switcher integration — replacing the default WordPress appearance without requiring a custom login page.
+* **Custom Login Page Style**: Optional modern restyling of the default WordPress login and password reset pages. When enabled, applies a clean card-based layout with a system font stack, styled inputs, responsive design, password strength meter styling, and language switcher integration — replacing the default WordPress appearance without requiring a custom login page.
 
 * **Advanced Profile Management**: Comprehensive user profile system with tabbed interface including Profile editing, Image/avatar management, Notifications preferences, Private file management, and Advanced options (password change, account deletion). Users can edit their profiles directly from the frontend with real-time validation.
 
@@ -98,7 +98,7 @@ All form fields support: custom CSS classes, required field validation, placehol
 
 * **Newsletter Management**: Newsletter subscription system with email activation links. Users receive welcome emails upon newsletter activation. Supports multi-language notification preferences when Polylang is active.
 
-* **Notification Preferences**: Users can opt-in/opt-out of system notifications with a simple checkbox. Language selection for notifications when multiple languages are available.
+* **Notification Preferences**: Users choose per PN suite plugin, event and channel (email, Telegram, WhatsApp, SMS) in their profile Notifications tab, with a master opt-out switch, destination fields and explicit per-channel consent. Transactional events default to email on; marketing defaults to off. Administrators connect the shared Telegram/WhatsApp/Twilio credentials once in UsersPN settings > Suite Integrations (encrypted, masked, never exported). Language selection for notifications when multiple languages are available.
 
 **CSV Import/Export:**
 
@@ -107,6 +107,14 @@ All form fields support: custom CSS classes, required field validation, placehol
 * **Template Generation**: Automatic CSV template generation based on your current form field configuration. Includes example rows showing proper data formats for each field type.
 
 * **Data Validation**: CSV import includes validation for email addresses, role assignments, date formats, and custom field types before user creation.
+
+**Membership & Access Control:**
+
+* **Role-Based Content Restriction**: Restrict any post, page or public custom post type to selected roles (or any logged-in user) from the "UsersPN content access" meta box. Visitors without access see a configurable members-only message with login/registration links instead of the content, in the page, excerpts, feeds, comments and the REST API; the restricted content is never sent in the HTML. Administrators always have access.
+* **Restricted Sections**: Wrap part of a page with the `[userspn_restrict roles="editor,subscriber"]...[/userspn_restrict]` shortcode (or `logged_in="yes"`), or use the dynamic "Restricted content" Gutenberg block with role checkboxes.
+* **Registration Approval** (off by default): New registrations stay pending and cannot sign in until an administrator approves them under UsersPN > Access & approvals. Covers the UsersPN form, WordPress registration and social sign-up; email-code login, passkeys and the auto-login tool are also blocked for pending accounts. The administrator is emailed about each pending registration and the user is emailed on approval or rejection. Accounts created by an administrator skip approval.
+* **Invitation Links**: Generate invitation links with an assigned role, expiry date and maximum number of uses. Tokens are stored hashed and the link is shown only once. Registering through a valid invitation grants the role and skips registration approval. Invitations can be listed and revoked at any time.
+* **Paid Memberships (Stripe)**: Sell memberships with Stripe Checkout, no SDK and no card data on your site. Off until you save a Stripe secret key under UsersPN > Memberships (stored encrypted, masked in settings); without a key the portal shortcode renders nothing and checkout is disabled. Define plans with price, billing interval (one-time, daily, weekly, monthly or yearly, with interval count), the role granted, access duration in days and an optional drip delay before access starts. Access is granted only by the signed Stripe webhook (checkout.session.completed, invoice.paid, customer.subscription.updated/deleted) with HMAC verification, timestamp tolerance and per-event deduplication, so retries are idempotent; renewals extend access, cancellation and failed payments end it when the paid period runs out, and an hourly cron removes the role on expiry and activates drip-delayed memberships. The granted role is exactly what the content restriction above checks, and restricted messages can link to your plans page. Members see their plan, status and expiry in the [userspn_membership] portal and manage payment method, invoices and cancellation in the Stripe-hosted billing portal. One membership per user; plan changes happen in the billing portal. Prices are created inline per checkout (no Stripe catalogue sync), taxes/VAT are not calculated, there are no trials, and refunds do not revoke access automatically (revoke from the members list).
 
 **Shortcodes:**
 
@@ -124,10 +132,13 @@ The plugin provides numerous shortcodes for easy integration:
 * `[userspn-csv-template-upload]` - CSV upload interface
 * `[userspn-call-to-action]` - Customizable call-to-action blocks
 * `[userspn-newsletter]` - Newsletter subscription form
+* `[userspn_restrict roles="editor,subscriber"]...[/userspn_restrict]` - Show the inner content only to the listed roles (or `logged_in="yes"` for any logged-in user); everyone else sees the members-only message
+* `[userspn_membership]` - Member portal: current plan, status and expiry, available plans with Stripe checkout buttons, and a link to the Stripe billing portal. Attributes: `show="both|status|plans"`, `plan="plan_id"`. Renders nothing until a Stripe secret key is configured
 
 **Gutenberg Blocks:**
 
 * **User Profile Block**: Native Gutenberg block for inserting user profiles directly into pages and posts. Supports inline display mode and integrates seamlessly with the block editor.
+* **Restricted Content Block**: Dynamic block that only renders its inner blocks for logged-in users or selected roles; other visitors see the members-only message and the restricted markup is never sent to them.
 
 **Privacy & Compliance:**
 
@@ -168,6 +179,10 @@ The plugin provides numerous shortcodes for easy integration:
 This plugin transforms WordPress user management from a backend-only task into a comprehensive, user-friendly frontend experience that enhances engagement and simplifies administration.
 
 
+= PN Suite Pro (optional add-on) =
+
+PN Suite Pro is a separate, optional add-on for the PN suite, available from https://padresenlanube.com/ (pricing placeholder). For UsersPN it adds generic OpenID Connect single sign-on (authorization code + PKCE, RS256 ID-token verification; Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 and similar; disabled by default), plus the rest of the suite modules and priority support. This free plugin is complete on its own: no feature is locked, time-limited or quota-limited, and Pro is installed by you, never by this plugin.
+
 == Credits ==
 This plugin stands on the shoulders of giants
 
@@ -192,9 +207,9 @@ https://github.com/Alex-D/Trumbowyg/blob/develop/src/trumbowyg.js
 
 == Frequently Asked Questions ==
 
-= How do I install the Users manager - PN plugin? =
+= How do I install the UsersPN plugin? =
 
-To install the Users manager - PN plugin, you can either upload the plugin files to the /wp-content/plugins/userspn directory, or install the plugin through the WordPress plugins screen directly. After uploading, activate the plugin through the 'Plugins' screen in WordPress.
+To install the UsersPN plugin, you can either upload the plugin files to the /wp-content/plugins/userspn directory, or install the plugin through the WordPress plugins screen directly. After uploading, activate the plugin through the 'Plugins' screen in WordPress.
 
 = How do I add a registration form to my site? =
 
@@ -210,7 +225,7 @@ Yes, you can customize the appearance of forms and profile pages by modifying th
 
 = Can I use this plugin with any WordPress theme? =
 
-Yes, the Users manager - PN plugin is designed to be compatible with any WordPress theme. However, some themes may require additional customization to ensure the plugin's styles integrate seamlessly.
+Yes, the UsersPN plugin is designed to be compatible with any WordPress theme. However, some themes may require additional customization to ensure the plugin's styles integrate seamlessly.
 
 = Is the plugin compatible with WooCommerce? =
 
@@ -218,7 +233,7 @@ Yes, the plugin is designed to work seamlessly with WooCommerce, avoiding confli
 
 = Is the plugin translation-ready? =
 
-Yes, the Users manager - PN plugin is fully translation-ready. It includes full Polylang integration for multi-language sites. You can also use translation plugins such as Loco Translate to translate the plugin into your desired language.
+Yes, the UsersPN plugin is fully translation-ready. It includes full Polylang integration for multi-language sites. You can also use translation plugins such as Loco Translate to translate the plugin into your desired language.
 
 = How do I update the plugin? =
 
@@ -228,18 +243,30 @@ You can update the plugin through the WordPress plugins screen just like any oth
 
 To backup your user data, you can export your users from the WordPress Tools > Export menu. The plugin also provides CSV export functionality to download user data including custom profile fields.
 
-= How do I get support for the Users manager - PN plugin? =
+= How do I get support for the UsersPN plugin? =
 
 For support, you can visit the plugin's support forum on the WordPress.org website or contact the plugin author directly through our contact information info@padresenlanube.com.
 
 = Is the plugin compatible with the latest version of WordPress? =
 
-The Users manager - PN plugin is tested with the latest version of WordPress. However, it is always a good practice to check for any compatibility issues before updating WordPress or the plugin.
+The UsersPN plugin is tested with the latest version of WordPress. However, it is always a good practice to check for any compatibility issues before updating WordPress or the plugin.
 
 = How do I uninstall the plugin? =
 
-To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the Users manager - PN plugin, and click 'Deactivate'. After deactivating, you can click 'Delete' to remove the plugin and its files from your site. Note that this will not delete your user data, but you should back up your data before uninstalling any plugin.
+To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the UsersPN plugin, and click 'Deactivate'. After deactivating, you can click 'Delete' to remove the plugin and its files from your site. Note that this will not delete your user data, but you should back up your data before uninstalling any plugin.
 
+
+= Does UsersPN support social login? =
+
+Yes. Users can register and sign in with Google, Facebook, GitHub and Apple, with automatic account creation and profile synchronisation.
+
+= Does UsersPN support two-factor authentication and passkeys? =
+
+Yes. UsersPN includes TOTP two-factor authentication (authenticator apps and email codes, with backup codes) and passwordless passkey sign-in (WebAuthn).
+
+= Can I use UsersPN for a membership site? =
+
+Yes. Custom registration forms, role-based access, profile completion tracking, session control and a security audit log make UsersPN a solid base for membership and community sites.
 
 == Developers ==
 
@@ -250,6 +277,29 @@ The plugin follows WordPress coding standards and uses an object-oriented archit
 * Main plugin file: `userspn.php` - Constants, activation/deactivation hooks, initialization
 * Core class: `includes/class-userspn.php` - Loads dependencies and registers hooks
 * Modular classes: Each feature is encapsulated in its own class file (Forms, Security, Validation, CSV, etc.)
+
+=== Key Developer Files ===
+
+* `includes/class-userspn-ai.php` — AI/automation layer: WordPress Abilities API (pn/user-lookup, pn/security-events), pn/v1 REST discovery, OpenAPI document, shared llms.txt
+* `includes/class-userspn-features.php` — Role-based content restriction, registration approval, invitation links
+* `includes/class-userspn-memberships.php` — Paid memberships with Stripe Checkout, webhook handling, hourly cron expiry
+* `includes/class-userspn-notifications.php` — Suite notification preferences (email, Telegram, WhatsApp, SMS), integrations section, profile screen section
+* `includes/class-userspn-security.php` — Encrypted secrets (sodium), rate limiting, social account linking, reCAPTCHA, Akismet, honeypot, bot analysis, audit log
+
+=== Public Helper Methods ===
+
+* `USERSPN_Security::encrypt_secret( $plain )` / `decrypt_secret( $stored )` — Sodium-based secret encryption with enc:v1: prefix and automatic plain-text migration
+* `USERSPN_Security::get_secret_option( $key )` — Read and transparently migrate a secret option
+* `USERSPN_Security::mask_secret( $plain )` — Masked representation for settings screens (asterisks + last 4 characters)
+* `USERSPN_Security::social_login_link_check( $user, $provider, $provider_id )` — Safe social identity linking with confirmation email
+* `USERSPN_Security::rate_limit_hit( $context, $identifier, $limit, $window )` / `rate_limit_clear()` — Generic transient-based rate limiter
+* `USERSPN_Common::userspn_frontend_assets_needed()` — Whether the current front-end request needs the UsersPN assets
+* `USERSPN_Common::userspn_is_own_admin_screen( $hook_suffix )` — Whether the wp-admin screen needs UsersPN assets
+* `USERSPN_2FA_Login::start_pending_login( $user_id )` / `get_pending_login()` / `clear_pending_login()` — Session-free pending 2FA login management
+* `USERSPN_2FA::get_otpauth_url( $user_id, $secret )` — TOTP otpauth:// URL for local QR generation
+* `USERSPN_Mailing::userspn_newsletter_activation_token( $user_id )` — Session-independent HMAC token for email activation links
+* `userspn_notification_allowed( $user_id, $plugin, $event, $channel )` — Check whether a notification may be sent
+* `userspn_notification_destination( $user_id, $channel )` — Get the user's destination for a notification channel
 
 === Available Hooks ===
 
@@ -276,16 +326,141 @@ For developer support, bug reports, or feature requests:
 * Website: https://padresenlanube.com/
 
 
+== AI & Automation ==
+
+UsersPN can be discovered and operated by AI agents and automation tools, under strict administrator control. Everything in this section can be turned off with the **AI integrations** setting (UsersPN settings, on by default).
+
+**WordPress Abilities (WordPress 6.9+)**
+
+Registered in the `pn-suite` category when the Abilities API is available. Both abilities are read-only and administrator-only (the `manage_options` and `list_users` capabilities):
+
+* `pn/user-lookup` — look up one user by `user_id`, `email` or `login` (exactly one) and get minimal account data: id, login, email, display name, roles, registration date, last login, registration method, whether two-factor authentication is enabled (and its method) and the number of registered passkeys. Password hashes, activation keys, 2FA secrets and backup codes, passkey credential IDs and public keys, session tokens and IP addresses are never returned.
+* `pn/security-events` — the most recent security/audit events (logins, failed logins, registrations, 2FA and passkey changes, role and settings changes, session revocations), newest first, with optional `event`, `user_id` and `since` filters and a `limit` (default 20, max 100). Email addresses, IP addresses, user agents and raw event payloads are deliberately omitted.
+
+Lookups and security-event reads through this layer are themselves recorded in the audit log (`ai_user_lookup`, `ai_security_events_read`).
+
+**REST API (pn/v1)**
+
+The same operations over REST, sharing the same callbacks and permission checks:
+
+* `GET /wp-json/pn/v1/user-lookup?user_id=|email=|login=` — administrator only.
+* `GET /wp-json/pn/v1/security-events?limit=&event=&user_id=&since=` — administrator only.
+* `GET /wp-json/pn/v1/abilities` — public discovery index of every registered PN Suite ability (definitions and JSON schemas only, no site or user data).
+* `GET /wp-json/pn/v1/openapi.json` — public OpenAPI 3.0 document generated from the registered PN Suite abilities.
+
+Authenticate with a WordPress Application Password (Users → Profile → Application Passwords) belonging to an administrator account; there is no custom authentication. The existing admin REST API under `/wp-json/userspn/v1/` is unchanged.
+
+**llms.txt**
+
+When no other PN plugin has already claimed it, UsersPN serves the shared PN Suite `/llms.txt`: a plain-text summary of the site with key links (home, login, register), the abilities index and OpenAPI URLs, and a short section per installed PN plugin. It contains capability descriptions only, never user data. A physical `llms.txt` file in your web root takes precedence, and turning off **AI integrations** removes UsersPN's contribution.
+
+**No outgoing webhooks — on purpose**
+
+UsersPN deliberately sends no webhooks. Its events are identity and security events: pushing "this account just signed in / enabled 2FA / registered a passkey" to a third-party URL would leak account existence, sign-in timing and security posture outside your site, and a misconfigured or compromised receiver would become a live feed of your users' activity. Automation should pull instead, through the administrator-authenticated abilities and REST routes above, where access is capability-checked and audited. Other PN plugins whose events are not identity data (for example bookings or enrolments) may offer signed webhooks; UsersPN will not.
+
+AI crawlers are not blocked by default. To opt out, disallow them in your `robots.txt` and/or turn off **AI integrations**.
+
 == Screenshots ==
 
-1. Frontend user registration form with custom fields.
-2. User profile page with tabbed interface for profile editing, notifications, and files.
-3. Login form with password recovery link.
-4. Admin settings page for configuring registration fields and security options.
-5. User management dashboard with bot analysis tools.
+1. A beautiful login form with social sign-in buttons your users already know.
+2. Registration with custom fields, so you collect exactly the data you need.
+3. Two-factor authentication and passkey setup that keeps accounts safe.
+4. Active sessions and a security log, so you always see who signed in and where.
+5. A front-end user profile your members can manage without wp-admin.
 
 
 == Changelog ==
+
+= 1.1.93 =
+* Mobile/tablet usability (360/768/1024px, desktop unchanged): profile-popup tab bar scrolls horizontally instead of clipping tabs (it was overflow:hidden), WooCommerce subtabs and social/profile triggers reach 44px touch targets (nav-menu avatar stays 30px inside a 44px target), form fields use 16px on phones so iOS Safari does not auto-zoom, notification/analytics tables scroll inside their containers, the profile popup keeps a tablet margin and uses full dynamic viewport height with safe-area padding on phones, the fixed 800px popup player no longer overflows, profile-completion links are 44px with readable muted text, the outline button variant meets contrast on small screens, and keyboard focus is visible on tabs/buttons. No new strings, no JS or markup changes.
+
+= 1.1.92 =
+* New: suite notification preferences in the profile Notifications tab. Users choose per PN plugin (Customers Manager, MailPN, Tasks Manager, Cookies Manager, Learning Manager, Users Manager and Suite Pro), per event and per channel (email, Telegram, WhatsApp, SMS), with a master opt-out switch, per-plugin "Email only"/"All off" shortcuts, destination fields (Telegram chat ID, WhatsApp/SMS phone in international format) and explicit per-channel consent. Transactional events default to email on; marketing and reminder events default to off. The same central form also appears in WordPress profile settings (profile.php / user-edit.php), so users and admins can edit preferences from the popup or from settings indistinctly — both read and write the same user meta and stay in sync, and the legacy master switch and notification language live in that one form instead of being duplicated. The tab no longer requires MailPN to be active.
+* New: Suite Integrations section in UsersPN settings (administrators only) to connect the shared Telegram bot, WhatsApp Cloud API and Twilio SMS credentials for the whole suite, with per-channel status, a read-only "Test connection" check that never sends a message (and does nothing when no credentials are saved), and a per-plugin channel matrix. API keys are stored with the suite enc:v1: encryption, shown masked, and never included in settings exports.
+* Developers: other PN plugins register events through the pn_notification_catalog filter and check userspn_notification_allowed($user_id, $plugin, $event, $channel) / userspn_notification_destination($user_id, $channel) before sending. Preferences live in the pn_notification_preferences user meta ([plugin][event][channel] = bool); destinations and consent timestamps in pn_notification_destinations. Unknown plugins/events/channels, disabled channels and missing destination/consent all return false.
+* Privacy: notification preferences, destinations and consent are included in the personal-data export and removed by the eraser and on uninstall. The legacy notifications AJAX endpoint now only accepts the two fields it originally owned.
+
+= 1.1.91 =
+* Fix: the AI layer is now registered when the plugin loads instead of from the init constructor, so the wp_abilities_api_init hook is never missed.
+
+= 1.1.90 =
+* Fix: WordPress Abilities API registration now happens only on the dedicated wp_abilities_api_categories_init / wp_abilities_api_init hooks. The previous 'init' fallback ran before wp_abilities_api_init and triggered "registered too early" notices that could dirty REST JSON responses and, in some setups, prevent the abilities from registering at all. The shared pn-suite category is registered only on wp_abilities_api_categories_init (deduplicated across PN plugins), and registration flags are only set after successful registration. The pn/v1 REST discovery, OpenAPI and llms.txt endpoints are unchanged and keep working without the Abilities API.
+
+= 1.1.89 =
+* Performance: UsersPN assets (common bundle, admin styles/scripts and the selector) now load in wp-admin only on UsersPN screens (menu pages, user list/profile screens carrying UsersPN fields, the post editor with the content-access meta box, and the widgets screen) instead of every wp-admin screen. Sites that need them elsewhere can force loading with the userspn_force_admin_assets filter. The pn/user-lookup and pn/security-events abilities are deliberately not cached: they expose personal/security data and write an audit-log entry on every read.
+* Accessibility/UX: visible keyboard focus on UsersPN admin screens, aria-labels on icon-only controls (remove element, popup close), and call-to-action links on the empty Invitations and Members states.
+
+= 1.1.88 =
+* Translations: complete Italian (it_IT), Portuguese (pt_PT), Catalan (ca), Galician (gl_ES), Asturian (ast) and Basque (eu) translations added, in friendly informal address throughout. Machine-assisted from the Spanish translation; human review recommended, especially for Asturian and Basque.
+
+= 1.1.87 =
+* Performance: front-end CSS/JS (popups, selector, tooltips, Trumbowyg, DataTables, main styles/scripts, public, email-code/social/passkey and 2FA assets) is no longer enqueued on every page. It loads only when the profile/login popup is enabled in the settings (the modal keeps working site-wide), the newsletter exit popup or the menu profile icon is enabled, a popup/notice shared link is opened, on the WooCommerce My Account page or the configured account page, on role-restricted content, or where a UsersPN login/registration/profile shortcode or block is present; shortcodes/blocks in widgets, menus or template parts enqueue the assets late as a safety net, and the hidden popup markup is not printed on pages that do not need it. Sites triggering the popup from hard-coded theme markup can force loading with the new userspn_enqueue_frontend_assets filter. Admin enqueues are unchanged
+
+= 1.1.86 =
+* Admin menu title harmonised with the PN suite (no PN prefix in the sidebar).
+* Spanish (es_ES) translation revised to informal "tú" address throughout.
+
+
+= 1.1.85 =
+- New: "Suite Pro" section at the bottom of the Settings screen (administrators only) describing the optional PN Suite Pro add-on and linking to padresenlanube.com (pricing placeholder); it shows "Pro active" instead when PN Suite Pro is detected. No locked features, no tracking, and this plugin never installs or updates Pro
+
+= 1.1.84 =
+- Paid memberships with Stripe Checkout (new UsersPN > Memberships screen, administrators only): the feature is fully off until a Stripe secret key is saved — without a key the [userspn_membership] portal renders nothing, checkout and the billing portal refuse to run and the webhook rejects every request. Secret key and webhook signing secret are stored with the suite enc:v1: encryption, masked in settings and excluded from exports; no card data ever reaches the site and no Stripe SDK is used (Checkout Sessions and billing portal sessions are created over the Stripe API with wp_remote_post)
+- Plans: name, price, currency, billing interval (one-time/daily/weekly/monthly/yearly with interval count), role granted (roles with administrator capabilities cannot be sold), access duration in days (0 = subscription period, or lifetime for one-time plans) and drip delay in days before the role is granted. Editing a plan affects new checkouts only
+- Signed, idempotent webhook at /wp-json/userspn/v1/stripe-webhook (checkout.session.completed, invoice.paid, customer.subscription.updated, customer.subscription.deleted): HMAC-SHA256 signature verification with 300-second tolerance, event-ID deduplication table, access granted only by the webhook and never by the browser return. Renewals extend expiry, cancel-at-period-end keeps access until the period ends, past-due keeps access until the paid period runs out, and subscription deletion revokes the role (only if UsersPN granted it — a pre-existing role is never stripped)
+- Member portal shortcode [userspn_membership] (show and plan attributes): plan, status, start/expiry dates, plan list with checkout buttons and Stripe billing portal link for payment method, invoices and cancellation (enable the customer portal once in the Stripe dashboard). One active subscription per user; a second subscription checkout is blocked and plan changes happen in the billing portal
+- Integration with role-based content restriction: the granted role unlocks restricted posts, [userspn_restrict] sections and the Restricted content block, and restricted messages link to the member portal URL when configured. Hourly cron expires memberships and activates drip-delayed ones (also checked lazily for the current user), members can be revoked manually from the admin list, membership data is included in GDPR export/erase, and audit log entries carry plan IDs and statuses only, no personal data
+- Known limits: prices are created inline per checkout (no Stripe Product/Price catalogue sync), no tax/VAT calculation, no trials, refunds do not revoke access automatically, plan changes in the billing portal keep the role granted at purchase until the next checkout, and the members list shows the 100 most recently registered members
+
+= 1.1.82 =
+- Plugin Check: the social account-linking confirmation form is now escaped for its HTML context with wp_kses() and the plugin allowlist (USERSPN_KSES) instead of being passed to wp_die() unescaped; the form URL, hidden fields and labels were already escaped individually, and the confirmation button keeps working as before
+- Packaging: development-only tooling (devtools/, including devtools/loader.php) is excluded from the distribution package via .distignore and is not present in the shipped copy
+
+= 1.1.81 =
+- PN suite menu block: the plugin menu now sits at position 80.3 so all PN plugins stay consecutive in wp-admin (80.1 Customers Manager, 80.2 MailPN, 80.3 UsersPN, 80.4 Tasks Manager, 80.5 Cookies Manager, 80.6 Learning Manager)
+- No external font or CDN requests: the Material Symbols Outlined icon font is bundled locally (assets/fonts/, Apache License 2.0) instead of loaded from Google Fonts, the custom login page uses the system font stack instead of importing Inter from Google Fonts, and Chart.js 4.4.7 (MIT) is bundled locally (assets/js/vendor/chart-4.min.js) instead of loaded from the jsDelivr CDN
+
+= 1.1.80 =
+
+- Plugin Check hardening: the pending two-factor login no longer starts a PHP session on every request (which broke page caching and Site Health); it now uses a short-lived transient keyed by an HMAC of a random HttpOnly cookie token (10-minute expiry, token rotation, attempt counting server-side, single-use). The sequential login form now correctly redirects to the 2FA verification screen, and cancelling a pending 2FA login requires a nonce
+- Removed the remaining session_start() calls (an unused form-values stash in the public AJAX handler and the sequential-login 2FA branch, which also revokes the auth cookie until the second factor is verified)
+- Input handling: AJAX and callback parameters are sanitized by type (sanitize_key/sanitize_email/absint with wp_unslash), OAuth callbacks only read their documented parameters, passwords and WebAuthn/settings JSON are unslashed without altering them, and user-agent/referrer/IP server values are sanitized
+- wp_safe_redirect everywhere, debug logging only under WP_DEBUG, direct-access guards on all include files, and translators comments for placeholder strings
+
+= 1.1.79 =
+
+- Role-based content restriction: "UsersPN content access" meta box on posts, pages and public custom post types to limit content to selected roles or any logged-in user; visitors without access get a configurable members-only message with login/registration links instead of the content, also in excerpts, feeds, comments, oEmbed and REST API responses (raw and rendered), and restricted content is never included in the HTML sent to them; administrators always have access and singular restricted posts send no-cache headers
+- New [userspn_restrict roles="..."] shortcode and dynamic "Restricted content" Gutenberg block (userspn/restrict) with role checkboxes and optional custom message
+- Registration approval (new setting under UsersPN > Access & approvals, off by default): new registrations stay pending and cannot sign in (password, social, email code, passkeys, auto-login tool, REST/app passwords) until approved; administrator and user are emailed, pending/rejected accounts are managed from the new Access & approvals screen (create_users), and administrator-created accounts skip approval
+- Invitation links: administrators create links with an assigned role, expiry and maximum uses; tokens are stored as HMAC hashes, compared with hash_equals, shown only once, rate limited on failed redemption and consumed atomically; registering through a valid invitation grants the role and skips approval; invitations can be listed and revoked
+- Registration form now tells new users when their account is awaiting approval; approval status and invitation ID are included in the GDPR personal data export
+- Known limits: restricted post titles remain visible in listings and search results, media library files attached to restricted posts are not protected, users who can edit a restricted post still receive its raw content through the REST API (needed by the block editor), third-party APIs or plugins that read post_content directly bypass the restriction, and full-page caches must honour the no-cache headers or exclude restricted posts. Registration approval applies to every new account, including newsletter sign-ups and WooCommerce checkout registrations, unless the userspn_registration_requires_approval filter exempts them
+
+= 1.1.78 =
+
+- AI & automation layer: administrator-only WordPress Abilities pn/user-lookup and pn/security-events (pn-suite category, WordPress 6.9+, guarded on older versions) returning minimal account data and PII-free audit events — never password hashes, 2FA secrets/backup codes, passkey credentials, session tokens or IP addresses
+- REST routes under /wp-json/pn/v1/ reusing the ability callbacks (user-lookup, security-events), plus the shared PN Suite discovery index (/wp-json/pn/v1/abilities) and generated OpenAPI document (/wp-json/pn/v1/openapi.json), registered once across PN plugins via the pn_ai_abilities filter; authenticate with WordPress Application Passwords
+- Shared /llms.txt endpoint, claimed only if no other PN plugin has registered it (pn_ai_llms_txt_registered), with per-plugin sections via the pn_ai_llms_txt_sections filter; capability descriptions only, no user data
+- New "AI integrations" setting (on by default) to disable the whole layer; no outgoing webhooks by design, since identity/security events must not be pushed to third parties
+- AI-layer user lookups and security-event reads are recorded in the audit log
+
+= 1.1.77 =
+
+- Renamed to UsersPN – Login, Registration & 2FA, with updated wordpress.org tags, short description and screenshots; tested up to WordPress 7.2
+- Onboarding: "Repeat tutorial" button in the settings footer, labelled footer buttons (Recommended plugins, Import, Export), and the last tutorial step now links to testing your login, configuring registration, documentation and support
+- Recommended plugins modal now lists all six PN plugins, including PN Learning Manager, with correct Active/Install/Activate states
+- Statistics page title now matches its menu label; empty statistics and security-log states include a next-step link
+- English is now the source language throughout the admin (statistics labels, security emails and messages); smaller settings banner
+
+= 1.1.76 =
+
+- Security: social login requires a provider-verified email (Google, GitHub, Apple); first-time account linking requires confirmation via a link emailed to the account, and a different linked identity is rejected
+- Security: Facebook sign-in is limited to identities already linked by Facebook ID, since Facebook does not expose a reliable email-verification flag
+- Security: TOTP QR code is generated locally in the browser; the secret is no longer sent to Google Charts. If you enabled TOTP with the old QR, you can rotate the secret from your profile
+- Security: anti-enumeration in sequential login (identical response, no name or avatar, rate limited) and in registration; email login codes are stored hashed and generated with a CSPRNG
+- Security: OAuth client secrets and the Apple private key are encrypted at rest (sodium), masked in settings and excluded from settings exports
+- Security: per-session passkey challenges, optional user-verification enforcement, TOTP anti-replay and 2FA attempt rate limiting
+- Security: CSV import role allowlist (administrator only for super admins); removed backup/debug files from the package
 
 = 1.1.70 =
 

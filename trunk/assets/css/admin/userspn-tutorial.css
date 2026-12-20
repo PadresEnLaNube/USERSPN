@@ -62,6 +62,7 @@
 /* Tutorial Step */
 .userspn-tutorial-step {
   display: none;
+  overflow-y: auto;
 }
 
 /* Tutorial Header */

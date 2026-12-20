@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Gutenberg blocks registration.
  *
@@ -151,7 +154,7 @@ class USERSPN_Blocks {
       foreach ($pages as $page) {
         $pages_list[] = [
           'value' => (string) $page->ID,
-          'label' => !empty($page->post_title) ? $page->post_title : sprintf(__('Page #%d (No title)', 'userspn'), $page->ID),
+          'label' => !empty($page->post_title) ? $page->post_title : sprintf(/* translators: %d: page ID. */ __('Page #%d (No title)', 'userspn'), $page->ID),
         ];
       }
     }

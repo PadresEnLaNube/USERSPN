@@ -16,9 +16,32 @@
     });
   }
 
+  /* Inject save-spinner keyframes */
+  var spinStyle = document.createElement('style');
+  spinStyle.textContent = '@keyframes userspn-save-spin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(spinStyle);
+
+  /* Save — dispatch submit on the form */
   saveBtn.addEventListener('click', function () {
     var form = document.getElementById('userspn_form');
-    if (form) form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    if (!form) return;
+
+    /* Show loader next to button */
+    saveBtn.disabled = true;
+    var prev = saveBtn.parentNode.querySelector('.userspn-save-loader');
+    if (prev) prev.remove();
+    var loader = document.createElement('span');
+    loader.className = 'userspn-save-loader';
+    loader.style.cssText = 'display:inline-block;width:18px;height:18px;margin-left:8px;vertical-align:middle;border:2px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:userspn-save-spin .6s linear infinite;';
+    saveBtn.parentNode.insertBefore(loader, saveBtn.nextSibling);
+
+    /* Hide loader when AJAX completes */
+    jQuery(document).one('ajaxComplete', function () {
+      saveBtn.disabled = false;
+      if (loader.parentNode) loader.remove();
+    });
+
+    jQuery(form).trigger('submit');
   });
 
   // Hide banner image
@@ -111,6 +134,26 @@
     };
     reader.readAsText(file);
   });
+
+  // ── Repeat tutorial ──────────────────────────────────────────
+
+  var repeatTutorialBtn = document.getElementById('userspn-settings-repeat-tutorial');
+  if (repeatTutorialBtn) {
+    repeatTutorialBtn.addEventListener('click', function () {
+      repeatTutorialBtn.disabled = true;
+      var fd = new FormData();
+      fd.append('action', 'userspn_ajax');
+      fd.append('userspn_ajax_type', 'userspn_reset_tutorial');
+      fd.append('userspn_ajax_nonce', userspnSettingsFooter.nonce);
+      fetch(userspnSettingsFooter.ajaxUrl, { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res.error_key) { repeatTutorialBtn.disabled = false; return; }
+          location.reload();
+        })
+        .catch(function () { repeatTutorialBtn.disabled = false; });
+    });
+  }
 
   // ── Recommended plugins ──────────────────────────────────────
 

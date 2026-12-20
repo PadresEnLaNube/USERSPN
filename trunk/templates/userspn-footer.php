@@ -50,9 +50,7 @@
                 <?php endif ?>
 
                 <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                  <?php if (current_user_can('administrator') || class_exists('MAILPN')): ?>
-                    <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications"><?php esc_html_e('Notifications', 'userspn'); ?></div>
-                  <?php endif ?>
+                  <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications"><?php esc_html_e('Notifications', 'userspn'); ?></div>
                 <?php endif ?>
 
                 <?php if ($functions_attachment && $functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -83,18 +81,9 @@
               <?php endif ?>
 
               <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                <?php if (class_exists('MAILPN')): ?>
                   <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
                     <?php echo do_shortcode('[userspn-notifications]'); ?>
                   </div>
-                <?php elseif (current_user_can('administrator')): ?>
-                  <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
-                    <div class="userspn-mt-30 userspn-p-10">
-                      <p class="userspn-alert"><?php esc_html_e('Notifications are inactive. Please install and activate Mailing Manager - PN to allow integrated notifications in your platform.', 'userspn'); ?></p>
-                      <a href="/wp-admin/plugin-install.php?s=mailpn&tab=search&type=term" class="userspn-btn userspn-btn-mini"><?php esc_html_e('Mailing Manager - PN', 'userspn'); ?></a>
-                    </div>
-                  </div>
-                <?php endif ?>
               <?php endif ?>
 
               <?php if ($functions_attachment && $functions_attachment->userspn_user_files_allowed($user_id)): ?>

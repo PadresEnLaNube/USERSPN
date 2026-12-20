@@ -42,11 +42,15 @@ class USERSPN_GitHub_OAuth
    */
   public function handle_github_callback_ajax()
   {
-    // Create a fake request object from GET parameters
-    $fake_request = new stdClass();
-    $fake_request->params = $_GET;
-
-    $result = $this->handle_github_callback_internal($_GET);
+    // No WordPress nonce is possible here: the provider redirects the
+    // browser to this endpoint. CSRF protection is the single-use OAuth
+    // `state` token verified (and deleted) in the internal handler.
+    $params = [
+      'code' => isset($_GET['code']) ? sanitize_text_field(wp_unslash($_GET['code'])) : '',
+      'state' => isset($_GET['state']) ? sanitize_text_field(wp_unslash($_GET['state'])) : '',
+      'error' => isset($_GET['error']) ? sanitize_text_field(wp_unslash($_GET['error'])) : '',
+    ];
+    $result = $this->handle_github_callback_internal($params);
 
     if (is_array($result) && isset($result['redirect'])) {
       wp_safe_redirect($result['redirect']);
@@ -86,7 +90,7 @@ class USERSPN_GitHub_OAuth
     }
 
     $client_id = get_option('userspn_github_client_id');
-    $client_secret = get_option('userspn_github_client_secret');
+    $client_secret = USERSPN_Security::get_secret_option('userspn_github_client_secret');
 
     if (empty($client_id) || empty($client_secret)) {
       return $this->redirect_with_error('not_configured', __('GitHub login is not properly configured.', 'userspn'));
@@ -155,40 +159,33 @@ class USERSPN_GitHub_OAuth
 
     $user_info = json_decode(wp_remote_retrieve_body($user_info_response), true);
 
-    // GitHub puede no proporcionar email en la respuesta principal
-    // Necesitamos obtenerlo de un endpoint separado
-    $email = isset($user_info['email']) ? $user_info['email'] : '';
+    // P0: the public profile email is not proof of ownership. Always
+    // resolve the email from /user/emails and require it verified.
+    $email = '';
+    $emails_response = wp_remote_get('https://api.github.com/user/emails', [
+      'headers' => [
+        'Authorization' => 'Bearer ' . $token_data['access_token'],
+        'Accept' => 'application/json',
+        'User-Agent' => 'USERSPN WordPress Plugin',
+      ],
+      'timeout' => 30,
+    ]);
 
-    if (empty($email)) {
-      // Obtener emails del usuario
-      $emails_response = wp_remote_get('https://api.github.com/user/emails', [
-        'headers' => [
-          'Authorization' => 'Bearer ' . $token_data['access_token'],
-          'Accept' => 'application/json',
-          'User-Agent' => 'USERSPN WordPress Plugin',
-        ],
-        'timeout' => 30,
-      ]);
+    if (!is_wp_error($emails_response)) {
+      $emails = json_decode(wp_remote_retrieve_body($emails_response), true);
 
-      if (!is_wp_error($emails_response)) {
-        $emails = json_decode(wp_remote_retrieve_body($emails_response), true);
-
-        // Buscar el email primario y verificado
-        if (is_array($emails)) {
+      if (is_array($emails)) {
+        foreach ($emails as $email_data) {
+          if (!empty($email_data['primary']) && !empty($email_data['verified']) && !empty($email_data['email'])) {
+            $email = $email_data['email'];
+            break;
+          }
+        }
+        if (empty($email)) {
           foreach ($emails as $email_data) {
-            if (isset($email_data['primary']) && $email_data['primary'] && isset($email_data['verified']) && $email_data['verified']) {
+            if (!empty($email_data['verified']) && !empty($email_data['email'])) {
               $email = $email_data['email'];
               break;
-            }
-          }
-
-          // Si no hay primario verificado, usar el primero verificado
-          if (empty($email)) {
-            foreach ($emails as $email_data) {
-              if (isset($email_data['verified']) && $email_data['verified']) {
-                $email = $email_data['email'];
-                break;
-              }
             }
           }
         }
@@ -225,15 +222,27 @@ class USERSPN_GitHub_OAuth
     $github_login = isset($user_info['login']) ? sanitize_text_field($user_info['login']) : '';
     $github_avatar = isset($user_info['avatar_url']) ? esc_url_raw($user_info['avatar_url']) : '';
 
-    // Verificar si el usuario ya existe por email
-    $user = get_user_by('email', $github_email);
+    // Already-linked identity wins, even if the provider email changed
+    $user = null;
+    if (!empty($github_id)) {
+      $linked_users = get_users(['meta_key' => 'userspn_github_id', 'meta_value' => $github_id, 'number' => 1]);
+      if (!empty($linked_users)) {
+        $user = $linked_users[0];
+      }
+    }
+    if (!$user) {
+      $user = get_user_by('email', $github_email);
+      if ($user) {
+        // P0: never link a first-time identity silently
+        $link_check = USERSPN_Security::social_login_link_check($user, 'github', $github_id);
+        if (is_wp_error($link_check)) {
+          return $link_check;
+        }
+      }
+    }
 
     if ($user) {
-      // Usuario existe - hacer login
-      // Guardar/actualizar GitHub ID si no existe
-      if (empty(get_user_meta($user->ID, 'userspn_github_id', true))) {
-        update_user_meta($user->ID, 'userspn_github_id', $github_id);
-      }
+      // Usuario existe y vinculado - hacer login
 
       // Actualizar última conexión con GitHub
       update_user_meta($user->ID, 'userspn_github_last_login', current_time('timestamp'));

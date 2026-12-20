@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Fired from activate() function.
  *
@@ -61,7 +64,13 @@ class USERSPN_Forms {
           $current_value = get_post_meta($userspn_id, $field_id, true);
           break;
         case 'option':
-          $current_value = get_option($field_id);
+          // P0: secret options are shown masked, never in plain text
+          // (and never as their encrypted storage value).
+          if (class_exists('USERSPN_Security') && USERSPN_Security::is_secret_option($field_id)) {
+            $current_value = USERSPN_Security::mask_secret(USERSPN_Security::get_secret_option($field_id));
+          } else {
+            $current_value = get_option($field_id);
+          }
           break;
       }
     }
@@ -168,7 +177,7 @@ class USERSPN_Forms {
                   </div>
                 </div>
                 <div class="userspn-display-inline-table userspn-width-70-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-text-align-right">
-                  <a href="#" class="userspn-btn userspn-input-editor-builder-btn-save userspn-pl-50 userspn-pr-50" data-userspn-post-id="<?php echo esc_attr($post_id); ?>"><?php esc_html_e('Save field', 'userspn'); ?></a>
+                  <a href="#" class="userspn-btn userspn-btn-transparent userspn-btn-mini userspn-input-editor-builder-btn-save userspn-pl-50 userspn-pr-50" data-userspn-post-id="<?php echo esc_attr($post_id); ?>"><span class="userspn-btn-label"><?php esc_html_e('Save field', 'userspn'); ?></span><span class="userspn-waiting userspn-display-inline userspn-display-none"><span class="userspn-loader-circle-waiting"><span></span><span></span><span></span><span></span></span></span></a>
                 </div>
               <?php endif ?>
             </div>
@@ -547,7 +556,7 @@ class USERSPN_Forms {
                   </div>
 
                   <div class="userspn-text-align-right">
-                    <a href="#" class="userspn-html-multi-remove-btn"><i class="material-icons-outlined userspn-cursor-pointer userspn-tooltip" title="<?php esc_html_e('Remove element', 'userspn'); ?>">remove</i></a>
+                    <a href="#" class="userspn-html-multi-remove-btn" aria-label="<?php esc_attr_e('Remove element', 'userspn'); ?>"><i class="material-icons-outlined userspn-cursor-pointer userspn-tooltip" aria-hidden="true" title="<?php esc_html_e('Remove element', 'userspn'); ?>">remove</i></a>
                   </div>
                 </div>
               <?php endforeach ?>
@@ -725,7 +734,7 @@ class USERSPN_Forms {
           <?php if (!empty($users_with_role)): ?>
             <div class="userspn-mb-20 userspn-p-15 userspn-users-with-role-box">
               <?php // translators: %s: user role label (e.g. "Newsletter Subscriber"). ?>
-              <h4 class="userspn-mb-10"><?php echo esc_html(sprintf(__('Users with %s Role', 'userspn'), $role_label)); ?> <span class="userspn-role-badge"><?php echo count($users_with_role); ?></span></h4>
+              <h4 class="userspn-mb-10"><?php echo esc_html(sprintf(/* translators: %s: user role label. */ __('Users with %s Role', 'userspn'), $role_label)); ?> <span class="userspn-role-badge"><?php echo count($users_with_role); ?></span></h4>
               <div class="userspn-users-with-role-list">
                 <?php foreach ($users_with_role as $user): ?>
                   <div class="userspn-user-role-item"><i class="material-icons-outlined">person</i> <strong><?php echo esc_html($user->display_name); ?></strong> <span class="userspn-color-gray">(<?php echo esc_html($user->user_email); ?>)</span></div>
@@ -734,7 +743,7 @@ class USERSPN_Forms {
             </div>
           <?php else: ?>
             <?php // translators: %s: user role label (e.g. "Newsletter Subscriber"). ?>
-            <div class="userspn-mb-20 userspn-p-15 userspn-alert-warning"><p><i class="material-icons-outlined userspn-vertical-align-middle">info</i> <?php echo esc_html(sprintf(__('No users currently have the %s role.', 'userspn'), $role_label)); ?></p></div>
+            <div class="userspn-mb-20 userspn-p-15 userspn-alert-warning"><p><i class="material-icons-outlined userspn-vertical-align-middle">info</i> <?php echo esc_html(sprintf(/* translators: %s: user role label. */ __('No users currently have the %s role.', 'userspn'), $role_label)); ?></p></div>
           <?php endif; ?>
           <div class="userspn-mb-20">
             <label for="userspn_user_select_<?php echo esc_attr($userspn_input['id']); ?>" class="userspn-mb-10 userspn-display-block"><?php esc_html_e('Select Users', 'userspn'); ?></label>
@@ -747,9 +756,9 @@ class USERSPN_Forms {
           <div class="userspn-role-actions userspn-mb-20">
             <input type="hidden" class="userspn-role-nonce" value="<?php echo esc_attr(wp_create_nonce('userspn-role-assignment')); ?>">
             <?php // translators: %s: user role label (e.g. "Newsletter Subscriber"). ?>
-            <div class="userspn-display-inline-block userspn-mr-10"><button type="button" class="userspn-btn userspn-btn-mini userspn-assign-role-btn" data-input-id="<?php echo esc_attr($userspn_input['id']); ?>"><i class="material-icons-outlined userspn-vertical-align-middle">person_add</i> <?php echo esc_html(sprintf(__('Assign %s Role', 'userspn'), $role_label)); ?></button></div>
+            <div class="userspn-display-inline-block userspn-mr-10"><button type="button" class="userspn-btn userspn-btn-mini userspn-assign-role-btn" data-input-id="<?php echo esc_attr($userspn_input['id']); ?>"><i class="material-icons-outlined userspn-vertical-align-middle">person_add</i> <?php echo esc_html(sprintf(/* translators: %s: user role label. */ __('Assign %s Role', 'userspn'), $role_label)); ?></button></div>
             <?php // translators: %s: user role label (e.g. "Newsletter Subscriber"). ?>
-            <div class="userspn-display-inline-block"><button type="button" class="userspn-btn userspn-btn-mini userspn-remove-role-btn" data-input-id="<?php echo esc_attr($userspn_input['id']); ?>"><i class="material-icons-outlined userspn-vertical-align-middle">person_remove</i> <?php echo esc_html(sprintf(__('Remove %s Role', 'userspn'), $role_label)); ?></button></div>
+            <div class="userspn-display-inline-block"><button type="button" class="userspn-btn userspn-btn-mini userspn-remove-role-btn" data-input-id="<?php echo esc_attr($userspn_input['id']); ?>"><i class="material-icons-outlined userspn-vertical-align-middle">person_remove</i> <?php echo esc_html(sprintf(/* translators: %s: user role label. */ __('Remove %s Role', 'userspn'), $role_label)); ?></button></div>
           </div>
           <div class="userspn-role-message userspn-mt-20 userspn-display-none-soft"></div>
         </div>

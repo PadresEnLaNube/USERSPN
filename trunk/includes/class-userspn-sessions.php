@@ -39,7 +39,7 @@ class USERSPN_Sessions {
         }
 
         // Add device name parsed from UA
-        $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+        $ua = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
         $session['device_name'] = self::parse_device_name($ua);
         $session['login_time'] = time();
 

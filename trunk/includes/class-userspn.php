@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * The core plugin class.
  *
@@ -54,7 +57,7 @@ class USERSPN
 		if (defined('USERSPN_VERSION')) {
 			$this->version = USERSPN_VERSION;
 		} else {
-			$this->version = '1.1.81';
+			$this->version = '1.1.93';
 		}
 
 		$this->plugin_name = 'userspn';
@@ -317,6 +320,24 @@ class USERSPN
 		 */
 		require_once USERSPN_DIR . 'includes/class-userspn-passkeys.php';
 
+		/**
+		 * The class responsible for the AI/automation layer (Abilities API,
+		 * pn/v1 REST discovery, shared llms.txt).
+		 */
+		require_once USERSPN_DIR . 'includes/class-userspn-ai.php';
+
+		/**
+		 * Membership features: role-based content restriction, registration
+		 * approval and invitation links.
+		 */
+		require_once USERSPN_DIR . 'includes/class-userspn-features.php';
+
+		/**
+		 * Paid memberships with Stripe Checkout (off until a secret key
+		 * is saved under UsersPN > Memberships).
+		 */
+		require_once USERSPN_DIR . 'includes/class-userspn-memberships.php';
+
 		$this->loader = new USERSPN_Loader();
 	}
 
@@ -398,12 +419,33 @@ class USERSPN
 		$plugin_rest_api = new USERSPN_REST_API();
 		$this->loader->userspn_add_action('rest_api_init', $plugin_rest_api, 'register_routes');
 
+		// AI/automation layer (admin-only abilities + pn/v1 routes; registers
+		// its own hooks because they are conditional on the AI setting and on
+		// what other PN plugins have already claimed)
+		$plugin_ai = new USERSPN_AI();
+		$plugin_ai->register_hooks();
+
+		// Membership features (content restriction, registration approval,
+		// invitations); registers its own hooks, approval is off by default
+		$plugin_features = new USERSPN_Features();
+		$plugin_features->register_hooks();
+
+		// Paid memberships (Stripe); registers its own hooks, fully
+		// disabled until a Stripe secret key is configured
+		$plugin_memberships = new USERSPN_Memberships();
+		$plugin_memberships->register_hooks();
+
 		// Audit logging: logout and login failure
 		$this->loader->userspn_add_action('wp_logout', $this, 'userspn_log_logout');
 		$this->loader->userspn_add_action('wp_login_failed', $this, 'userspn_log_login_failed');
 
 		// Add redirect hook for plugin activation
 		$this->loader->userspn_add_action('admin_init', $this, 'userspn_redirect_to_options');
+
+		// P0: social account link confirmation + sodium availability notice
+		$plugin_security = new USERSPN_Security();
+		$this->loader->userspn_add_action('template_redirect', $plugin_security, 'handle_social_link_confirmation');
+		$this->loader->userspn_add_action('admin_notices', $plugin_security, 'maybe_sodium_admin_notice');
 	}
 
 	/**
@@ -498,6 +540,9 @@ class USERSPN
 		$plugin_notifications = new USERSPN_Notifications();
 		$this->loader->userspn_add_shortcode('userspn-notifications', $plugin_notifications, 'userspn_notifications');
 		$this->loader->userspn_add_action('wp_loaded', $plugin_notifications, 'userspn_notifications_init');
+		// Same central preferences form in WP profile settings (profile.php / user-edit.php).
+		$this->loader->userspn_add_action('show_user_profile', $plugin_notifications, 'render_profile_screen_section');
+		$this->loader->userspn_add_action('edit_user_profile', $plugin_notifications, 'render_profile_screen_section');
 	}
 
 
@@ -753,7 +798,8 @@ class USERSPN
 			delete_option('userspn_redirect_to_options');
 
 			// Only redirect if we're not already on the options page
-			if (!isset($_GET['page']) || $_GET['page'] !== 'userspn_options') {
+			$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+			if ($page !== 'userspn_options') {
 				wp_safe_redirect(admin_url('admin.php?page=userspn_options'));
 				exit;
 			}

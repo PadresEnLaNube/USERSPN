@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Define the users management functionality.
  *
@@ -321,7 +324,7 @@ class USERSPN_Functions_User
     }
 
     $login_username = !empty($_GET['userspn_login_username']) ? sanitize_text_field(wp_unslash($_GET['userspn_login_username'])) : '';
-    $user_id = !empty($_GET['userspn_user_id']) ? intval($_GET['userspn_user_id']) : 0;
+    $user_id = !empty($_GET['userspn_user_id']) ? absint(wp_unslash($_GET['userspn_user_id'])) : 0;
     $secret_token = get_user_meta($user_id, 'userspn_secret_token', true);
     $userspn_secret_token = !empty($_GET['userspn_secret_token']) ? sanitize_text_field(wp_unslash($_GET['userspn_secret_token'])) : '';
 
@@ -505,6 +508,9 @@ class USERSPN_Functions_User
 
   public function userspn_user_register($user_id)
   {
+    // Hook callback (user_register), not an endpoint: the registration
+    // request was already nonce-verified by its originating form; this
+    // only records the sanitized registration page for the new user.
     update_user_meta($user_id, 'userspn_secret_token', bin2hex(openssl_random_pseudo_bytes(16)));
     update_user_meta($user_id, 'userspn_notifications', 'on');
 
@@ -796,11 +802,9 @@ class USERSPN_Functions_User
                   <?php endif ?>
 
                   <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                    <?php if (current_user_can('administrator') || class_exists('MAILPN')): ?>
-                      <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications">
+                    <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications">
                         <?php esc_html_e('Notifications', 'userspn'); ?>
                       </div>
-                    <?php endif ?>
                   <?php endif ?>
 
                   <?php if ($functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -832,21 +836,9 @@ class USERSPN_Functions_User
                 <?php endif ?>
 
                 <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                  <?php if (class_exists('MAILPN')): ?>
                     <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
                       <?php echo do_shortcode('[userspn-notifications]'); ?>
                     </div>
-                  <?php elseif (current_user_can('administrator')): ?>
-                    <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
-                      <div class="userspn-mt-30 userspn-p-10">
-                        <p class="userspn-alert">
-                          <?php esc_html_e('Notifications are inactive. Please install and activate Mailing Manager - PN to allow integrated notifications in your platform.', 'userspn'); ?>
-                        </p>
-                        <a href="/wp-admin/plugin-install.php?s=mailpn&tab=search&type=term"
-                          class="userspn-btn userspn-btn-mini"><?php esc_html_e('Mailing Manager - PN', 'userspn'); ?></a>
-                      </div>
-                    </div>
-                  <?php endif ?>
                 <?php endif ?>
 
                 <?php if ($functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -922,11 +914,9 @@ class USERSPN_Functions_User
                       <?php endif ?>
 
                       <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                        <?php if (current_user_can('administrator') || class_exists('MAILPN')): ?>
                           <div class="userspn-tab-links" data-userspn-id="userspn-tab-notifications">
                             <?php esc_html_e('Notifications', 'userspn'); ?>
                           </div>
-                        <?php endif ?>
                       <?php endif ?>
 
                       <?php if ($functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -958,21 +948,9 @@ class USERSPN_Functions_User
                     <?php endif ?>
 
                     <?php if (get_option('userspn_user_notifications') == 'on'): ?>
-                      <?php if (class_exists('MAILPN')): ?>
                         <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
                           <?php echo do_shortcode('[userspn-notifications]'); ?>
                         </div>
-                      <?php elseif (current_user_can('administrator')): ?>
-                        <div id="userspn-tab-notifications" class="userspn-tab-content userspn-display-none">
-                          <div class="userspn-mt-30 userspn-p-10">
-                            <p class="userspn-alert">
-                              <?php esc_html_e('Notifications are inactive. Please install and activate Mailing Manager - PN to allow integrated notifications in your platform.', 'userspn'); ?>
-                            </p>
-                            <a href="/wp-admin/plugin-install.php?s=mailpn&tab=search&type=term"
-                              class="userspn-btn userspn-btn-mini"><?php esc_html_e('Mailing Manager - PN', 'userspn'); ?></a>
-                          </div>
-                        </div>
-                      <?php endif ?>
                     <?php endif ?>
 
                     <?php if ($functions_attachment->userspn_user_files_allowed($user_id)): ?>
@@ -1646,28 +1624,28 @@ class USERSPN_Functions_User
     // Google
     if (get_option('userspn_google_login_enabled') == 'on' &&
         !empty(get_option('userspn_google_client_id')) &&
-        !empty(get_option('userspn_google_client_secret'))) {
+        !empty(USERSPN_Security::get_secret_option('userspn_google_client_secret'))) {
       $social_providers[] = 'google';
     }
 
     // Meta (Facebook)
     if (get_option('userspn_facebook_login_enabled') == 'on' &&
         !empty(get_option('userspn_facebook_app_id')) &&
-        !empty(get_option('userspn_facebook_app_secret'))) {
+        !empty(USERSPN_Security::get_secret_option('userspn_facebook_app_secret'))) {
       $social_providers[] = 'facebook';
     }
 
     // X
     if (get_option('userspn_x_login_enabled') == 'on' &&
         !empty(get_option('userspn_x_client_id')) &&
-        !empty(get_option('userspn_x_client_secret'))) {
+        !empty(USERSPN_Security::get_secret_option('userspn_x_client_secret'))) {
       $social_providers[] = 'x';
     }
 
     // GitHub
     if (get_option('userspn_github_login_enabled') == 'on' &&
         !empty(get_option('userspn_github_client_id')) &&
-        !empty(get_option('userspn_github_client_secret'))) {
+        !empty(USERSPN_Security::get_secret_option('userspn_github_client_secret'))) {
       $social_providers[] = 'github';
     }
 
@@ -1676,7 +1654,7 @@ class USERSPN_Functions_User
         !empty(get_option('userspn_apple_service_id')) &&
         !empty(get_option('userspn_apple_team_id')) &&
         !empty(get_option('userspn_apple_key_id')) &&
-        !empty(get_option('userspn_apple_private_key'))) {
+        !empty(USERSPN_Security::get_secret_option('userspn_apple_private_key'))) {
       $social_providers[] = 'apple';
     }
 
@@ -2232,6 +2210,10 @@ class USERSPN_Functions_User
 
   public function userspn_profile_save_fields($user_id)
   {
+    // Hook callback (user_register/profile_update), not an endpoint:
+    // nonce verification belongs to the originating form (UsersPN AJAX
+    // dispatcher or wp-admin user screens); the capability check below
+    // gates the actual writes.
     // CRITICAL: Skip entirely if this is a userspn AJAX request
     // The AJAX handler already processes and saves all fields correctly
     // This prevents the hook from overwriting the correctly saved data
@@ -2246,7 +2228,8 @@ class USERSPN_Functions_User
     }
 
     // Skip validation if this is a password reset request (check both POST and GET parameters)
-    if (isset($_GET['action']) && ($_GET['action'] === 'resetpassword' || $_GET['action'] === 'lostpassword')) {
+    $userspn_get_action = isset($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
+    if ($userspn_get_action === 'resetpassword' || $userspn_get_action === 'lostpassword') {
       return true;
     }
 

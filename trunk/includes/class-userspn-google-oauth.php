@@ -42,11 +42,15 @@ class USERSPN_Google_OAuth
    */
   public function handle_google_callback_ajax()
   {
-    // Create a fake request object from GET parameters
-    $fake_request = new stdClass();
-    $fake_request->params = $_GET;
-
-    $result = $this->handle_google_callback_internal($_GET);
+    // No WordPress nonce is possible here: the provider redirects the
+    // browser to this endpoint. CSRF protection is the single-use OAuth
+    // `state` token verified (and deleted) in the internal handler.
+    $params = [
+      'code' => isset($_GET['code']) ? sanitize_text_field(wp_unslash($_GET['code'])) : '',
+      'state' => isset($_GET['state']) ? sanitize_text_field(wp_unslash($_GET['state'])) : '',
+      'error' => isset($_GET['error']) ? sanitize_text_field(wp_unslash($_GET['error'])) : '',
+    ];
+    $result = $this->handle_google_callback_internal($params);
 
     if (is_array($result) && isset($result['redirect'])) {
       wp_safe_redirect($result['redirect']);
@@ -86,7 +90,7 @@ class USERSPN_Google_OAuth
     }
 
     $client_id = get_option('userspn_google_client_id');
-    $client_secret = get_option('userspn_google_client_secret');
+    $client_secret = USERSPN_Security::get_secret_option('userspn_google_client_secret');
 
     if (empty($client_id) || empty($client_secret)) {
       return $this->redirect_with_error('not_configured', __('Google login is not properly configured.', 'userspn'));
@@ -181,15 +185,33 @@ class USERSPN_Google_OAuth
     $google_given_name = isset($user_info['given_name']) ? sanitize_text_field($user_info['given_name']) : '';
     $google_family_name = isset($user_info['family_name']) ? sanitize_text_field($user_info['family_name']) : '';
 
-    // Verificar si el usuario ya existe por email
-    $user = get_user_by('email', $google_email);
+    // P0: require a provider-verified email before trusting it
+    $email_verified = !empty($user_info['verified_email']) || !empty($user_info['email_verified']);
+    if (!$email_verified) {
+      return new WP_Error('email_unverified', __('Your email is not verified with the provider.', 'userspn'));
+    }
+
+    // Already-linked identity wins, even if the provider email changed
+    $user = null;
+    if (!empty($google_id)) {
+      $linked_users = get_users(['meta_key' => 'userspn_google_id', 'meta_value' => $google_id, 'number' => 1]);
+      if (!empty($linked_users)) {
+        $user = $linked_users[0];
+      }
+    }
+    if (!$user) {
+      $user = get_user_by('email', $google_email);
+      if ($user) {
+        // P0: never link a first-time identity silently
+        $link_check = USERSPN_Security::social_login_link_check($user, 'google', $google_id);
+        if (is_wp_error($link_check)) {
+          return $link_check;
+        }
+      }
+    }
 
     if ($user) {
-      // Usuario existe - hacer login
-      // Guardar/actualizar Google ID si no existe
-      if (empty(get_user_meta($user->ID, 'userspn_google_id', true))) {
-        update_user_meta($user->ID, 'userspn_google_id', $google_id);
-      }
+      // Usuario existe y vinculado - hacer login
 
       // Actualizar última conexión con Google
       update_user_meta($user->ID, 'userspn_google_last_login', current_time('timestamp'));

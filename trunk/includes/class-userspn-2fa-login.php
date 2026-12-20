@@ -18,17 +18,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 class USERSPN_2FA_Login {
 
     /**
-     * Session key for storing user credentials during 2FA verification
+     * Cookie holding the random token for the pending 2FA login. The
+     * pending state itself (user ID, username, attempt count) lives in a
+     * short-lived transient keyed by an HMAC of the token, so no PHP
+     * session is ever started: starting one on every request breaks page
+     * caching and is flagged by Site Health / Plugin Check.
      */
-    const SESSION_KEY = 'userspn_2fa_pending_user_id';
+    const PENDING_COOKIE = 'userspn_2fa_pending';
+
+    /** Seconds a pending 2FA login stays valid (matches the email code). */
+    const PENDING_TTL = 600;
 
     /**
      * Initialize the class and set up hooks
      */
     public function __construct() {
-        // Start session if not already started (for storing pending user ID)
-        add_action('init', [$this, 'maybe_start_session']);
-
         // Intercept login process
         add_filter('authenticate', [$this, 'intercept_login'], 30, 3);
 
@@ -47,11 +51,104 @@ class USERSPN_2FA_Login {
     }
 
     /**
-     * Start session if needed
+     * Kept for backwards compatibility: pending 2FA state no longer uses
+     * a PHP session (see PENDING_COOKIE), so there is nothing to start.
      */
     public function maybe_start_session() {
-        if (!session_id() && !headers_sent()) {
-            session_start();
+    }
+
+    private static function pending_transient_key($token) {
+        return 'userspn_2fa_pending_' . hash_hmac('sha256', $token, wp_salt());
+    }
+
+    private static function set_pending_cookie($token, $expires) {
+        if (headers_sent()) {
+            return;
+        }
+        $path = defined('COOKIEPATH') && COOKIEPATH ? COOKIEPATH : '/';
+        if (PHP_VERSION_ID >= 70300) {
+            setcookie(self::PENDING_COOKIE, $token, [
+                'expires' => $expires,
+                'path' => $path,
+                'secure' => is_ssl(),
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        } else {
+            setcookie(self::PENDING_COOKIE, $token, $expires, $path, '', is_ssl(), true);
+        }
+    }
+
+    private static function pending_token_from_cookie() {
+        $token = isset($_COOKIE[self::PENDING_COOKIE])
+            ? sanitize_text_field(wp_unslash($_COOKIE[self::PENDING_COOKIE])) : '';
+        return preg_match('/^[a-f0-9]{64}$/', $token) ? $token : '';
+    }
+
+    /**
+     * Start a pending 2FA login for a user whose password already
+     * verified. Any previous pending login in this browser is revoked
+     * (token rotation), and the cookie only carries the random token:
+     * the user ID never leaves the server.
+     */
+    public static function start_pending_login($user_id, $username = '') {
+        self::clear_pending_login();
+        $token = bin2hex(random_bytes(32));
+        $expires = time() + self::PENDING_TTL;
+        set_transient(self::pending_transient_key($token), [
+            'user_id' => (int) $user_id,
+            'username' => (string) $username,
+            'attempts' => 0,
+            'expires' => $expires,
+        ], self::PENDING_TTL);
+        self::set_pending_cookie($token, $expires);
+        $_COOKIE[self::PENDING_COOKIE] = $token;
+        return $token;
+    }
+
+    /**
+     * The pending 2FA login for this browser, or null when there is
+     * none (no cookie, unknown/expired token).
+     *
+     * @return array{user_id:int,username:string,attempts:int,expires:int}|null
+     */
+    public static function get_pending_login() {
+        $token = self::pending_token_from_cookie();
+        if ($token === '') {
+            return null;
+        }
+        $pending = get_transient(self::pending_transient_key($token));
+        if (!is_array($pending) || empty($pending['user_id'])) {
+            return null;
+        }
+        return $pending;
+    }
+
+    /** Record a failed verification attempt without extending the TTL. */
+    public static function record_pending_attempt($attempts) {
+        $token = self::pending_token_from_cookie();
+        $pending = self::get_pending_login();
+        if ($token === '' || $pending === null) {
+            return;
+        }
+        $remaining = (int) $pending['expires'] - time();
+        if ($remaining <= 0) {
+            self::clear_pending_login();
+            return;
+        }
+        $pending['attempts'] = (int) $attempts;
+        set_transient(self::pending_transient_key($token), $pending, $remaining);
+    }
+
+    /** End the pending 2FA login (success, cancellation or lockout). */
+    public static function clear_pending_login() {
+        $token = self::pending_token_from_cookie();
+        if ($token !== '') {
+            delete_transient(self::pending_transient_key($token));
+        }
+        if (isset($_COOKIE[self::PENDING_COOKIE])) {
+            self::set_pending_cookie('', time() - HOUR_IN_SECONDS);
+            unset($_COOKIE[self::PENDING_COOKIE]);
         }
     }
 
@@ -98,13 +195,9 @@ class USERSPN_2FA_Login {
             return $user;
         }
 
-        // User has 2FA enabled - store user ID in session and redirect to verification
-        if (function_exists('session_regenerate_id')) {
-            session_regenerate_id(true);
-        }
-        $_SESSION[self::SESSION_KEY] = $user->ID;
-        $_SESSION['userspn_2fa_username'] = $username;
-        $_SESSION['userspn_2fa_attempts'] = 0;
+        // User has 2FA enabled - park the login as pending (transient +
+        // HttpOnly cookie, no PHP session) until the code is verified.
+        self::start_pending_login($user->ID, $username);
 
         // Send email code if method is email
         $method = get_user_meta($user->ID, 'userspn_2fa_method', true);
@@ -119,9 +212,6 @@ class USERSPN_2FA_Login {
             __('Two-factor authentication required.', 'userspn')
         );
 
-        // Set flag to show 2FA form
-        $_SESSION['userspn_show_2fa_form'] = true;
-
         return $error;
     }
 
@@ -129,15 +219,12 @@ class USERSPN_2FA_Login {
      * Show 2FA verification form on login page
      */
     public function maybe_show_2fa_form() {
-        if (!isset($_SESSION['userspn_show_2fa_form']) || !$_SESSION['userspn_show_2fa_form']) {
+        $pending = self::get_pending_login();
+        if ($pending === null) {
             return;
         }
 
-        if (!isset($_SESSION[self::SESSION_KEY])) {
-            return;
-        }
-
-        $user_id = $_SESSION[self::SESSION_KEY];
+        $user_id = (int) $pending['user_id'];
         $user = get_userdata($user_id);
 
         if (!$user) {
@@ -217,7 +304,7 @@ class USERSPN_2FA_Login {
                     <?php echo esc_html__('Use backup code', 'userspn'); ?>
                 </a>
                 <br>
-                <a href="<?php echo esc_url( add_query_arg( 'userspn_2fa_cancel', '1', wp_login_url() ) ); ?>" class="userspn-2fa-link">
+                <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'userspn_2fa_cancel', '1', wp_login_url() ), 'userspn_2fa_cancel' ) ); ?>" class="userspn-2fa-link">
                     <i class="dashicons dashicons-arrow-left-alt" style="vertical-align: middle;"></i>
                     <?php echo esc_html__('Back to login', 'userspn'); ?>
                 </a>
@@ -267,7 +354,8 @@ class USERSPN_2FA_Login {
      * Enqueue scripts for login page
      */
     public function enqueue_login_scripts() {
-        if (!isset($_SESSION['userspn_show_2fa_form']) || !$_SESSION['userspn_show_2fa_form']) {
+        $pending = self::get_pending_login();
+        if ($pending === null) {
             return;
         }
 
@@ -350,7 +438,7 @@ class USERSPN_2FA_Login {
                         e.preventDefault();
                         var btn = this;
                         var originalText = btn.innerHTML;
-                        btn.innerHTML = '<i class="dashicons dashicons-update spin" style="vertical-align: middle;"></i> Enviando...';
+                        btn.innerHTML = '<i class="dashicons dashicons-update spin" style="vertical-align: middle;"></i> <?php echo esc_js(__('Sending...', 'userspn')); ?>';
                         btn.style.pointerEvents = 'none';
 
                         fetch('<?php echo esc_url( admin_url('admin-ajax.php') ); ?>', {
@@ -360,7 +448,7 @@ class USERSPN_2FA_Login {
                             },
                             body: new URLSearchParams({
                                 action: 'userspn_2fa_resend_login_code',
-                                user_id: '<?php echo esc_attr( isset($_SESSION[self::SESSION_KEY]) ? $_SESSION[self::SESSION_KEY] : 0 ); ?>',
+                                user_id: '<?php echo esc_attr( (int) $pending['user_id'] ); ?>',
                                 nonce: '<?php echo esc_attr( wp_create_nonce('userspn_2fa_resend') ); ?>'
                             })
                         })
@@ -417,43 +505,43 @@ class USERSPN_2FA_Login {
      */
     public function handle_2fa_verification() {
         // Check if this is a 2FA verification request
-        if (!isset($_POST['action']) || $_POST['action'] !== 'userspn_2fa_verify') {
+        $action = isset($_POST['action']) ? sanitize_key(wp_unslash($_POST['action'])) : '';
+        if ($action !== 'userspn_2fa_verify') {
             return;
         }
 
         // Verify nonce
-        if (!isset($_POST['userspn_2fa_nonce']) || !wp_verify_nonce($_POST['userspn_2fa_nonce'], 'userspn_2fa_verify')) {
+        $nonce = isset($_POST['userspn_2fa_nonce']) ? sanitize_text_field(wp_unslash($_POST['userspn_2fa_nonce'])) : '';
+        if (!wp_verify_nonce($nonce, 'userspn_2fa_verify')) {
             wp_die( esc_html__('Security check failed.', 'userspn') );
         }
 
-        // Check if user is in session
-        if (!isset($_SESSION[self::SESSION_KEY])) {
-            wp_redirect(wp_login_url());
+        // The pending login must belong to this browser (cookie token).
+        $pending = self::get_pending_login();
+        if ($pending === null) {
+            wp_safe_redirect(wp_login_url());
             exit;
         }
 
-        $user_id = $_SESSION[self::SESSION_KEY];
+        $user_id = (int) $pending['user_id'];
         $user = get_userdata($user_id);
 
         if (!$user) {
-            wp_redirect(wp_login_url());
+            wp_safe_redirect(wp_login_url());
             exit;
         }
 
         // Rate limiting: max 5 attempts
-        $attempts = isset($_SESSION['userspn_2fa_attempts']) ? (int)$_SESSION['userspn_2fa_attempts'] : 0;
+        $attempts = isset($pending['attempts']) ? (int) $pending['attempts'] : 0;
         if ($attempts >= 5) {
-            // Clear session and force re-login
-            unset($_SESSION[self::SESSION_KEY]);
-            unset($_SESSION['userspn_2fa_username']);
-            unset($_SESSION['userspn_show_2fa_form']);
-            unset($_SESSION['userspn_2fa_attempts']);
+            // Clear the pending login and force re-login
+            self::clear_pending_login();
             $this->login_error(__('Too many failed attempts. Please log in again.', 'userspn'));
             return;
         }
 
         // Get verification code
-        $code = isset($_POST['userspn_2fa_code']) ? sanitize_text_field($_POST['userspn_2fa_code']) : '';
+        $code = isset($_POST['userspn_2fa_code']) ? sanitize_text_field(wp_unslash($_POST['userspn_2fa_code'])) : '';
 
         if (empty($code)) {
             $this->login_error(__('Please enter a verification code.', 'userspn'));
@@ -464,7 +552,7 @@ class USERSPN_2FA_Login {
         $verified = USERSPN_2FA::verify_2fa_code($user_id, $code);
 
         if (!$verified) {
-            $_SESSION['userspn_2fa_attempts'] = $attempts + 1;
+            self::record_pending_attempt($attempts + 1);
             $this->login_error(__('Invalid verification code. Please try again.', 'userspn'));
             return;
         }
@@ -479,16 +567,8 @@ class USERSPN_2FA_Login {
      * @param WP_User $user
      */
     private function complete_login($user) {
-        // Clear session data
-        unset($_SESSION[self::SESSION_KEY]);
-        unset($_SESSION['userspn_2fa_username']);
-        unset($_SESSION['userspn_show_2fa_form']);
-        unset($_SESSION['userspn_2fa_attempts']);
-
-        // Regenerate session ID after successful authentication
-        if (function_exists('session_regenerate_id')) {
-            session_regenerate_id(true);
-        }
+        // The pending token is single-use: revoke it before logging in.
+        self::clear_pending_login();
 
         // Set auth cookie
         wp_set_auth_cookie($user->ID, true);
@@ -497,7 +577,8 @@ class USERSPN_2FA_Login {
         do_action('wp_login', $user->user_login, $user);
 
         // Determine redirect URL
-        $redirect_to = isset($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : admin_url();
+        $redirect_to = isset($_REQUEST['redirect_to']) && is_scalar($_REQUEST['redirect_to'])
+            ? esc_url_raw(wp_unslash($_REQUEST['redirect_to'])) : admin_url();
         $redirect_to = apply_filters('login_redirect', $redirect_to, '', $user);
 
         // Redirect
@@ -514,7 +595,7 @@ class USERSPN_2FA_Login {
         $login_url = wp_login_url();
         $login_url = add_query_arg('userspn_2fa_error', urlencode($message), $login_url);
 
-        wp_redirect($login_url);
+        wp_safe_redirect($login_url);
         exit;
     }
 
@@ -523,16 +604,17 @@ class USERSPN_2FA_Login {
      */
     public function ajax_resend_login_code() {
         // Verify nonce
-        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'userspn_2fa_resend')) {
+        $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+        if (!wp_verify_nonce($nonce, 'userspn_2fa_resend')) {
             wp_send_json_error(__('Security check failed.', 'userspn'));
         }
 
-        // Check if user is in session
-        if (!isset($_SESSION[self::SESSION_KEY])) {
-            wp_send_json_error(__('Session expired. Please login again.', 'userspn'));
+        $pending = self::get_pending_login();
+        if ($pending === null) {
+            wp_send_json_error(__('Session expired. Please log in again.', 'userspn'));
         }
 
-        $user_id = $_SESSION[self::SESSION_KEY];
+        $user_id = (int) $pending['user_id'];
         $user = get_userdata($user_id);
 
         if (!$user) {
@@ -559,17 +641,19 @@ class USERSPN_2FA_Login {
      * Handle 2FA cancellation
      */
     public function handle_2fa_cancellation() {
-        if (isset($_GET['userspn_2fa_cancel']) && $_GET['userspn_2fa_cancel'] == '1') {
-            // Clear session data
-            unset($_SESSION[self::SESSION_KEY]);
-            unset($_SESSION['userspn_2fa_username']);
-            unset($_SESSION['userspn_2fa_password']);
-            unset($_SESSION['userspn_show_2fa_form']);
-
-            // Redirect to login page
-            wp_redirect(wp_login_url());
-            exit;
+        $cancel = isset($_GET['userspn_2fa_cancel']) ? sanitize_text_field(wp_unslash($_GET['userspn_2fa_cancel'])) : '';
+        if ($cancel !== '1') {
+            return;
         }
+        // State-changing link: require the nonce from the 2FA form so a
+        // third-party page cannot cancel someone's pending login (CSRF).
+        $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
+        if (!wp_verify_nonce($nonce, 'userspn_2fa_cancel')) {
+            return;
+        }
+        self::clear_pending_login();
+        wp_safe_redirect(wp_login_url());
+        exit;
     }
 }
 

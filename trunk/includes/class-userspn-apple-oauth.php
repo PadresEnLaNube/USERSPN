@@ -42,8 +42,19 @@ class USERSPN_Apple_OAuth
    */
   public function handle_apple_callback_ajax()
   {
-    // Apple sends POST data for callback
-    $params = array_merge($_GET, $_POST);
+    // No WordPress nonce is possible here: the provider redirects the
+    // browser to this endpoint. CSRF protection is the single-use OAuth
+    // `state` token verified (and deleted) in the internal handler.
+    // Apple sends POST data for callback (form_post response mode).
+    // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- id_token/user are opaque JWT/JSON values, unslashed here and validated in the internal handler.
+    $params = [
+      'code' => isset($_POST['code']) ? sanitize_text_field(wp_unslash($_POST['code'])) : (isset($_GET['code']) ? sanitize_text_field(wp_unslash($_GET['code'])) : ''),
+      'state' => isset($_POST['state']) ? sanitize_text_field(wp_unslash($_POST['state'])) : (isset($_GET['state']) ? sanitize_text_field(wp_unslash($_GET['state'])) : ''),
+      'error' => isset($_POST['error']) ? sanitize_text_field(wp_unslash($_POST['error'])) : (isset($_GET['error']) ? sanitize_text_field(wp_unslash($_GET['error'])) : ''),
+      'id_token' => isset($_POST['id_token']) ? wp_unslash($_POST['id_token']) : '',
+      'user' => isset($_POST['user']) ? wp_unslash($_POST['user']) : '',
+    ];
+    // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
     $result = $this->handle_apple_callback_internal($params);
 
@@ -89,7 +100,7 @@ class USERSPN_Apple_OAuth
     $service_id = get_option('userspn_apple_service_id');
     $team_id = get_option('userspn_apple_team_id');
     $key_id = get_option('userspn_apple_key_id');
-    $private_key = get_option('userspn_apple_private_key');
+    $private_key = USERSPN_Security::get_secret_option('userspn_apple_private_key');
 
     if (empty($service_id) || empty($team_id) || empty($key_id) || empty($private_key)) {
       return $this->redirect_with_error('not_configured', __('Apple login is not properly configured.', 'userspn'));
@@ -116,11 +127,6 @@ class USERSPN_Apple_OAuth
     // Verificar código
     if (empty($code)) {
       return $this->redirect_with_error('no_code', __('No authorization code received.', 'userspn'));
-    }
-
-    // Verificar state
-    if ($state !== 'userspn_apple_login') {
-      return $this->redirect_with_error('invalid_state', __('Invalid state parameter.', 'userspn'));
     }
 
     // Decodificar información del usuario si está disponible (solo en el primer login)
@@ -167,16 +173,30 @@ class USERSPN_Apple_OAuth
       return $this->redirect_with_error('no_token', __('Error obtaining access token.', 'userspn'));
     }
 
-    // Decodificar el ID token para obtener información del usuario
+    // Decodificar el ID token para obtener información del usuario.
+    // The token comes straight from Apple's token endpoint over TLS
+    // (never from the client), and its claims are validated below.
     $user_info = $this->decode_apple_id_token($token_data['id_token']);
+
+    if (!is_wp_error($user_info)) {
+      $claims_valid = isset($user_info['iss'], $user_info['aud'], $user_info['exp'])
+        && $user_info['iss'] === 'https://appleid.apple.com'
+        && $user_info['aud'] === $service_id
+        && (int) $user_info['exp'] > time();
+      if (!$claims_valid) {
+        return $this->redirect_with_error('invalid_token_claims', __('Invalid ID token.', 'userspn'));
+      }
+    }
 
     if (is_wp_error($user_info)) {
       return $this->redirect_with_error('token_decode_error', $user_info->get_error_message());
     }
 
-    // Combinar con datos adicionales del usuario si están disponibles
-    if (!empty($apple_user_info)) {
-      $user_info = array_merge($user_info, $apple_user_info);
+    // Only the display name may come from the client-supplied 'user'
+    // parameter; identity claims (sub, email, email_verified) must
+    // come exclusively from the ID token.
+    if (!empty($apple_user_info) && isset($apple_user_info['name'])) {
+      $user_info['name'] = $apple_user_info['name'];
     }
 
     if (empty($user_info['email'])) {
@@ -284,15 +304,34 @@ class USERSPN_Apple_OAuth
     $apple_first_name = isset($user_info['name']['firstName']) ? sanitize_text_field($user_info['name']['firstName']) : '';
     $apple_last_name = isset($user_info['name']['lastName']) ? sanitize_text_field($user_info['name']['lastName']) : '';
 
-    // Verificar si el usuario ya existe por email
-    $user = get_user_by('email', $apple_email);
+    // P0: require a provider-verified email before trusting it
+    $email_verified = isset($user_info['email_verified'])
+      && ($user_info['email_verified'] === true || $user_info['email_verified'] === 'true');
+    if (!$email_verified) {
+      return new WP_Error('email_unverified', __('Your email is not verified with the provider.', 'userspn'));
+    }
+
+    // Already-linked identity wins, even if the provider email changed
+    $user = null;
+    if (!empty($apple_id)) {
+      $linked_users = get_users(['meta_key' => 'userspn_apple_id', 'meta_value' => $apple_id, 'number' => 1]);
+      if (!empty($linked_users)) {
+        $user = $linked_users[0];
+      }
+    }
+    if (!$user) {
+      $user = get_user_by('email', $apple_email);
+      if ($user) {
+        // P0: never link a first-time identity silently
+        $link_check = USERSPN_Security::social_login_link_check($user, 'apple', $apple_id);
+        if (is_wp_error($link_check)) {
+          return $link_check;
+        }
+      }
+    }
 
     if ($user) {
-      // Usuario existe - hacer login
-      // Guardar/actualizar Apple ID si no existe
-      if (empty(get_user_meta($user->ID, 'userspn_apple_id', true))) {
-        update_user_meta($user->ID, 'userspn_apple_id', $apple_id);
-      }
+      // Usuario existe y vinculado - hacer login
 
       // Actualizar última conexión con Apple
       update_user_meta($user->ID, 'userspn_apple_last_login', current_time('timestamp'));

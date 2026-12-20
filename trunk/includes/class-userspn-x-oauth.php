@@ -41,7 +41,15 @@ class USERSPN_X_OAuth
    */
   public function handle_x_callback_ajax()
   {
-    $result = $this->handle_x_callback_internal($_GET);
+    // No WordPress nonce is possible here: the provider redirects the
+    // browser to this endpoint. CSRF protection is the single-use OAuth
+    // `state` token verified (and deleted) in the internal handler.
+    $params = [
+      'code' => isset($_GET['code']) ? sanitize_text_field(wp_unslash($_GET['code'])) : '',
+      'state' => isset($_GET['state']) ? sanitize_text_field(wp_unslash($_GET['state'])) : '',
+      'error' => isset($_GET['error']) ? sanitize_text_field(wp_unslash($_GET['error'])) : '',
+    ];
+    $result = $this->handle_x_callback_internal($params);
 
     if (is_array($result) && isset($result['redirect'])) {
       wp_safe_redirect($result['redirect']);
@@ -80,7 +88,7 @@ class USERSPN_X_OAuth
     }
 
     $client_id = get_option('userspn_x_client_id');
-    $client_secret = get_option('userspn_x_client_secret');
+    $client_secret = USERSPN_Security::get_secret_option('userspn_x_client_secret');
 
     if (empty($client_id) || empty($client_secret)) {
       return $this->redirect_with_error('not_configured', __('X login is not properly configured.', 'userspn'));
@@ -178,7 +186,8 @@ class USERSPN_X_OAuth
     $x_name = isset($user_info['name']) ? sanitize_text_field($user_info['name']) : '';
     $x_picture = isset($user_info['profile_image_url']) ? esc_url_raw($user_info['profile_image_url']) : '';
 
-    // Try to find existing user by X ID
+    // P0: X provides no verified email here; linking is by X ID only,
+    // never by email. Try to find existing user by X ID
     $existing_users = get_users([
       'meta_key' => 'userspn_x_id',
       'meta_value' => $x_id,

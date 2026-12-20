@@ -379,27 +379,49 @@ body.folded .userspn-settings-footer{left:36px}
 @media screen and (max-width:600px){.pn-cm-rp-card{flex-wrap:wrap;gap:10px}.pn-cm-rp-action{width:100%;text-align:right}}
 /* Banner hide button */
 .userspn-banner-wrapper{position:relative}
+.userspn-banner-img{display:block;max-height:180px;object-fit:cover;object-position:center}
+.userspn-settings-footer-labelled-btn{width:auto;padding:0 10px;gap:6px;font-size:12px;font-weight:600}
+@media screen and (max-width:782px){.userspn-settings-footer-btn-label{display:none}.userspn-settings-footer-labelled-btn{width:34px;padding:0}}
 .userspn-banner-hide-btn{position:absolute;top:12px;right:12px;background:none;border:none;color:#333;cursor:pointer;padding:0;line-height:1;opacity:.7;transition:opacity .2s}
 .userspn-banner-hide-btn:hover{opacity:1}
 .userspn-banner-hide-btn i{font-size:22px}
 .userspn-banner-loader-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.7);border-radius:20px;display:flex;align-items:center;justify-content:center}
 
-/* Config summary blocks */
-.userspn-config-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:24px}
-.userspn-config-block{background:#fff;padding:10px;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .3s ease;position:relative;overflow:visible}
-.userspn-config-block:hover{box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.userspn-config-block-active::before,.userspn-config-block-inactive::before{content:'';position:absolute;top:-5px;right:5px;width:15px;height:15px;border-radius:50%;z-index:1}
-.userspn-config-block-active::before{background-color:#00a32a;box-shadow:0 0 0 2px rgba(0,163,42,.2)}
-.userspn-config-block-inactive::before{background-color:#d63638;box-shadow:0 0 0 2px rgba(214,54,56,.2)}
-.userspn-config-block-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;padding:6px 4px}
-.userspn-config-block-header:hover .userspn-config-block-title{color:#2271b1}
-.userspn-config-block-title{font-size:14px;font-weight:600;color:#1d2327;margin:0;display:flex;align-items:center;gap:6px}
-.userspn-config-block-title i{font-size:20px;color:#787c82}
-.userspn-config-block-arrow{font-size:20px;color:#a7aaad;transition:transform .2s}
-.userspn-config-block-body{padding:10px 4px 4px}
-.userspn-config-block-item{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f0f0f1}
-.userspn-config-block-item:last-child{border-bottom:none}
-.userspn-config-block-label{font-size:13px;color:#50575e;font-weight:500}
-.userspn-config-block-value{font-size:13px;color:#1d2327;text-align:right;font-weight:400}
-.userspn-config-block-value-muted{color:#a7aaad;font-style:italic}
-@media(max-width:600px){.userspn-config-blocks{grid-template-columns:1fr}}
+/* Visible keyboard focus on plugin admin screens. */
+.wrap :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* PN responsive layer 2026-12-20 (360/768/1024) */
+/* Admin screens of this plugin only (this sheet is not loaded elsewhere):
+   44px touch targets, 16px fields on phones, sticky footer that fits 360px.
+   WordPress core already stacks .form-table/.widefat at 782px; not fought. */
+@media screen and (max-width: 1024px) {
+  .wrap .userspn-btn, .wrap .userspn-btn-small, .wrap .button.userspn-btn { min-height: 44px; box-sizing: border-box; }
+  .userspn-settings-footer-icon-btn, .userspn-settings-footer-labelled-btn,
+  .userspn-settings-footer-labeled-btn { width: 44px; height: 44px; min-width: 44px; }
+  .userspn-settings-footer-labelled-btn, .userspn-settings-footer-labeled-btn { width: auto; padding: 0 12px; }
+  .userspn-banner-hide-btn { min-width: 44px; min-height: 44px; display: inline-flex;
+    align-items: center; justify-content: center; }
+  
+  .userspn-analytics-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .userspn-dashboard-header { flex-wrap: wrap; gap: 8px; }
+  .pn-cm-rp-card { flex-wrap: wrap; }
+
+}
+@media screen and (max-width: 782px) {
+  .wrap :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]) { font-size: 16px; }
+  .userspn-settings-footer { height: auto; min-height: 56px;
+    padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .userspn-settings-footer-inner { padding: 6px 12px; gap: 8px; flex-wrap: wrap; }
+  .userspn-settings-footer-left, .userspn-settings-footer-right { gap: 6px; flex-wrap: wrap; }
+  body.toplevel_page_userspn_options .userspn-input-wrapper.userspn_submit { left: 12px; right: 12px; text-align: center; }
+  
+  .userspn-dashboard-widget { padding: 20px 16px; }
+  .userspn-dashboard-widget-value { font-size: 2em; overflow-wrap: break-word; }
+
+}
+.wrap :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #2271b1; outline-offset: 2px;
+}

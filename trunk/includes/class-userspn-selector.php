@@ -30,7 +30,17 @@ class USERSPN_Selector {
         add_action('admin_enqueue_scripts', array($this, 'enqueue_scripts'));
     }
 
-    public function enqueue_scripts() {
+    public function enqueue_scripts($hook_suffix = '') {
+        // Front end: follow the conditional enqueue decision.
+        // Admin: only on UsersPN screens.
+        if (is_admin()) {
+            if (!class_exists('USERSPN_Common') || !USERSPN_Common::userspn_is_own_admin_screen(is_string($hook_suffix) ? $hook_suffix : '')) {
+                return;
+            }
+        } elseif (class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+            return;
+        }
+
         wp_enqueue_style(
             'userspn-selector',
             plugin_dir_url(__FILE__) . 'assets/css/userspn-selector.css',

@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 /**
  * The public-facing functionality of the plugin.
@@ -48,6 +51,9 @@ class USERSPN_Public {
 	 * @since    1.0.0
 	 */
 	public function userspn_enqueue_styles() {
+		if (class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+			return;
+		}
 		wp_enqueue_style($this->plugin_name . '-public', USERSPN_URL . 'assets/css/public/userspn-public.css', [], $this->version, 'all');
 	}
 
@@ -57,6 +63,9 @@ class USERSPN_Public {
 	 * @since    1.0.0
 	 */
 	public function userspn_enqueue_scripts() {
+		if (class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+			return;
+		}
 		wp_enqueue_script($this->plugin_name . '-public', USERSPN_URL . 'assets/js/public/userspn-public.js', ['jquery'], $this->version, false);
 		
 		// Enqueue profile menu script if feature is enabled
@@ -94,6 +103,9 @@ class USERSPN_Public {
 	 * @since    1.1.31
 	 */
 	public function userspn_enqueue_email_code_login_scripts() {
+		if (class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+			return;
+		}
 		wp_enqueue_script(
 			$this->plugin_name . '-email-code-login',
 			USERSPN_URL . 'assets/js/userspn-email-code-login.js',
@@ -109,6 +121,9 @@ class USERSPN_Public {
 	 * @since    1.1.33
 	 */
 	public function userspn_enqueue_social_login_scripts() {
+		if (class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+			return;
+		}
 		wp_enqueue_script(
 			$this->plugin_name . '-social-login',
 			USERSPN_URL . 'assets/js/userspn-social-login.js',
@@ -146,6 +161,9 @@ class USERSPN_Public {
 	 * @since    1.1.61
 	 */
 	public function userspn_enqueue_passkeys_scripts() {
+		if (class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+			return;
+		}
 		wp_enqueue_script(
 			$this->plugin_name . '-passkeys',
 			USERSPN_URL . 'assets/js/userspn-passkeys.js',

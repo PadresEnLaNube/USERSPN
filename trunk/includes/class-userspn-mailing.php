@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Load the plugin mailing functions.
  *
@@ -158,18 +161,29 @@ class USERSPN_Mailing {
   public function userspn_newsletter_activation_btn($user_id){
     ob_start();
 
+    $token = self::userspn_newsletter_activation_token($user_id);
     $url = add_query_arg([
         'userspn_action' => 'userspn_newsletter_activation',
         'user' => $user_id,
+        'userspn_activation_token' => $token,
       ],
       home_url()
     );
     ?>
-      <a href="<?php echo esc_url(wp_nonce_url(html_entity_decode($url), 'userspn_newsletter_activation', 'userspn_newsletter_activation_nonce')); ?>"><?php esc_html_e('Activate your account', 'userspn'); ?></a>
+      <a href="<?php echo esc_url($url); ?>"><?php esc_html_e('Activate your account', 'userspn'); ?></a>
     <?php
-    $userspn_return_string = ob_get_contents(); 
-    ob_end_clean(); 
+    $userspn_return_string = ob_get_contents();
+    ob_end_clean();
     return $userspn_return_string;
+  }
+
+  /**
+   * Generate a session-independent HMAC token for newsletter activation.
+   * Unlike WordPress nonces this does not expire and is not tied to a user session,
+   * making it safe for email links.
+   */
+  public static function userspn_newsletter_activation_token($user_id) {
+    return hash_hmac('sha256', 'userspn_newsletter_activation_' . intval($user_id), wp_salt('auth'));
   }
 
     public function userspn_send_newsletter_activation_email($user_id, $userspn_email) {

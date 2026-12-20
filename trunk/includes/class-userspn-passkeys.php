@@ -32,6 +32,44 @@ class USERSPN_Passkeys {
         return get_bloginfo('name');
     }
 
+    /**
+     * Whether policy requires user verification (biometric/PIN) for
+     * passkey authentication, e.g. when passkeys are the only factor.
+     */
+    private function require_user_verification() {
+        return get_option('userspn_passkey_require_uv') === 'on';
+    }
+
+    /**
+     * P0: authentication challenges are bound to a random per-session
+     * cookie instead of a shared global/email transient, so concurrent
+     * browsers cannot overwrite each other's challenge.
+     */
+    private function set_session_cookie($token) {
+        $expires = $token === '' ? time() - 3600 : time() + 300;
+        $path = defined('COOKIEPATH') && COOKIEPATH ? COOKIEPATH : '/';
+        if (PHP_VERSION_ID >= 70300) {
+            setcookie('userspn_pk_session', $token, [
+                'expires' => $expires,
+                'path' => $path,
+                'secure' => is_ssl(),
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        } else {
+            setcookie('userspn_pk_session', $token, $expires, $path, '', is_ssl(), true);
+        }
+        $_COOKIE['userspn_pk_session'] = $token;
+    }
+
+    private function session_challenge_key() {
+        $token = isset($_COOKIE['userspn_pk_session']) ? sanitize_text_field(wp_unslash($_COOKIE['userspn_pk_session'])) : '';
+        if ($token === '') {
+            return '';
+        }
+        return 'userspn_passkey_auth_' . hash('sha256', $token);
+    }
+
     // ===================== REGISTRATION =====================
 
     /**
@@ -78,7 +116,7 @@ class USERSPN_Passkeys {
             'authenticatorSelection' => [
                 'authenticatorAttachment' => 'platform',
                 'residentKey' => 'preferred',
-                'userVerification' => 'preferred',
+                'userVerification' => $this->require_user_verification() ? 'required' : 'preferred',
             ],
             'excludeCredentials' => $exclude,
         ];
@@ -201,7 +239,10 @@ class USERSPN_Passkeys {
      */
     public function create_authentication_options($email = '') {
         $challenge = random_bytes(32);
-        $challenge_key = !empty($email) ? 'userspn_passkey_auth_' . md5($email) : 'userspn_passkey_auth_global';
+        // P0: bind the challenge to this browser session only.
+        $session_token = bin2hex(random_bytes(32));
+        $this->set_session_cookie($session_token);
+        $challenge_key = 'userspn_passkey_auth_' . hash('sha256', $session_token);
         set_transient($challenge_key, base64_encode($challenge), 300);
 
         $allow_credentials = [];
@@ -223,7 +264,7 @@ class USERSPN_Passkeys {
             'challenge' => $this->base64url_encode($challenge),
             'timeout' => 60000,
             'rpId' => $this->get_rp_id(),
-            'userVerification' => 'preferred',
+            'userVerification' => $this->require_user_verification() ? 'required' : 'preferred',
         ];
 
         if (!empty($allow_credentials)) {
@@ -256,22 +297,17 @@ class USERSPN_Passkeys {
 
         $user_id = intval($row->user_id);
 
-        // Retrieve challenge
-        $user = get_userdata($user_id);
-        $email = $user ? $user->user_email : '';
-        $challenge_key = !empty($email) ? 'userspn_passkey_auth_' . md5($email) : 'userspn_passkey_auth_global';
-        $stored_challenge = get_transient($challenge_key);
-
-        // Also try global key
-        if (!$stored_challenge) {
-            $stored_challenge = get_transient('userspn_passkey_auth_global');
-            $challenge_key = 'userspn_passkey_auth_global';
-        }
+        // P0: retrieve the challenge bound to this browser session.
+        // No shared/global fallback: a missing cookie means the flow
+        // must restart from create_authentication_options().
+        $challenge_key = $this->session_challenge_key();
+        $stored_challenge = $challenge_key !== '' ? get_transient($challenge_key) : false;
 
         if (!$stored_challenge) {
             return new WP_Error('expired', __('Authentication challenge expired.', 'userspn'));
         }
         delete_transient($challenge_key);
+        $this->set_session_cookie('');
         $challenge = base64_decode($stored_challenge);
 
         // Decode clientDataJSON
@@ -311,6 +347,11 @@ class USERSPN_Passkeys {
         // Check user present
         if (!($auth_data['flags'] & 0x01)) {
             return new WP_Error('user_not_present', __('User not present.', 'userspn'));
+        }
+
+        // P0: enforce user verification when policy requires it
+        if ($this->require_user_verification() && !($auth_data['flags'] & 0x04)) {
+            return new WP_Error('user_not_verified', __('User verification required.', 'userspn'));
         }
 
         // Verify signature

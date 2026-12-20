@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * GDPR Privacy handler for USERSPN plugin.
  *
@@ -71,6 +74,10 @@ class USERSPN_Privacy {
             'userspn_lang' => __('Language', 'userspn'),
             'userspn_newsletter_active' => __('Newsletter Active', 'userspn'),
             'userspn_notifications' => __('Notifications', 'userspn'),
+            'pn_notification_preferences' => __('Suite notification preferences', 'userspn'),
+            'pn_notification_destinations' => __('Suite notification destinations and consent', 'userspn'),
+            'userspn_approval_status' => __('Registration Approval Status', 'userspn'),
+            'userspn_invitation_id' => __('Invitation ID', 'userspn'),
         ];
 
         $data = [];
@@ -251,6 +258,14 @@ class USERSPN_Privacy {
         if (!empty($avatar_id)) {
             wp_delete_attachment(intval($avatar_id), true);
             $items_removed++;
+        }
+
+        // Delete suite notification preferences/destinations
+        foreach (['pn_notification_preferences', 'pn_notification_destinations'] as $pn_meta_key) {
+            if (metadata_exists('user', $user->ID, $pn_meta_key)) {
+                delete_user_meta($user->ID, $pn_meta_key);
+                $items_removed++;
+            }
         }
 
         // Delete all userspn_* user meta

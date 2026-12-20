@@ -18,9 +18,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 class USERSPN_2FA_Profile {
 
     /**
+     * The instance created when this file is loaded, so the
+     * conditional-enqueue safety net can enqueue its assets late
+     * without registering its hooks a second time.
+     *
+     * @var USERSPN_2FA_Profile|null
+     */
+    private static $instance = null;
+
+    public static function userspn_instance() {
+        return self::$instance;
+    }
+
+    /**
      * Initialize the class and set up hooks
      */
     public function __construct() {
+        self::$instance = $this;
         // Add 2FA section to advanced tab
         add_action('userspn_tab_advanced_content', [$this, 'render_2fa_section'], 10, 1);
 
@@ -32,14 +46,29 @@ class USERSPN_2FA_Profile {
      * Enqueue scripts and styles for 2FA interface
      */
     public function enqueue_scripts() {
+        // Front end: the 2FA section lives in the profile popup, so
+        // follow the conditional enqueue decision.
+        if (!is_admin() && class_exists('USERSPN_Common') && !USERSPN_Common::userspn_frontend_assets_needed()) {
+            return;
+        }
+
         if (!USERSPN_2FA::is_2fa_enabled()) {
             return;
         }
 
+        // Local QR generator: the TOTP secret never leaves the browser
+        wp_enqueue_script(
+            'userspn-qrcode',
+            USERSPN_URL . 'assets/js/userspn-qrcode.js',
+            [],
+            USERSPN_VERSION,
+            true
+        );
+
         wp_enqueue_script(
             'userspn-2fa',
             USERSPN_URL . 'assets/js/userspn-2fa.js',
-            ['jquery'],
+            ['jquery', 'userspn-qrcode'],
             USERSPN_VERSION,
             true
         );

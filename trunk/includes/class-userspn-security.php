@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Security handler for USERSPN plugin.
  *
@@ -21,7 +24,7 @@ class USERSPN_Security {
      * @return array|WP_Error Array with success status and score, or WP_Error if invalid
      */
     public static function verify_recaptcha($token, $action = 'register') {
-        $secret_key = get_option('userspn_recaptcha_secret_key');
+        $secret_key = self::get_secret_option('userspn_recaptcha_secret_key');
         $threshold = floatval(get_option('userspn_recaptcha_threshold', 0.5));
         
         if (empty($secret_key) || empty($token)) {
@@ -32,7 +35,7 @@ class USERSPN_Security {
             'body' => [
                 'secret' => $secret_key,
                 'response' => $token,
-                'remoteip' => $_SERVER['REMOTE_ADDR']
+                'remoteip' => self::get_user_ip()
             ]
         ]);
 
@@ -93,8 +96,8 @@ class USERSPN_Security {
         $akismet_data = [
             'blog' => get_option('home'),
             'user_ip' => self::get_user_ip(),
-            'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
-            'referrer' => $_SERVER['HTTP_REFERER'] ?? '',
+            'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '',
+            'referrer' => isset($_SERVER['HTTP_REFERER']) ? esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])) : '',
             'permalink' => get_permalink(),
             'comment_type' => isset($data['comment_type']) ? $data['comment_type'] : 'registration',
             'comment_author' => $comment_author,
@@ -212,7 +215,7 @@ class USERSPN_Security {
 
         // Check reCAPTCHA (only if both keys are configured)
         $recaptcha_site_key = get_option('userspn_recaptcha_site_key', '');
-        $recaptcha_secret_key = get_option('userspn_recaptcha_secret_key', '');
+        $recaptcha_secret_key = self::get_secret_option('userspn_recaptcha_secret_key');
         if (get_option('userspn_recaptcha_enabled') === 'on' && !empty($recaptcha_site_key) && !empty($recaptcha_secret_key)) {
             $recaptcha_token = $post_data['g-recaptcha-response'] ?? '';
             if (empty($recaptcha_token)) {
@@ -256,7 +259,7 @@ class USERSPN_Security {
     public static function get_user_ip() {
         // Only trust REMOTE_ADDR to prevent IP spoofing via headers.
         // If behind a trusted reverse proxy, configure the web server to set REMOTE_ADDR correctly.
-        $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '0.0.0.0';
         return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '0.0.0.0';
     }
 
@@ -294,7 +297,7 @@ class USERSPN_Security {
                 'user_id'     => intval($user_id),
                 'created_at'  => current_time('mysql'),
                 'ip_address'  => self::get_user_ip(),
-                'user_agent'  => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 500),
+                'user_agent'  => isset($_SERVER['HTTP_USER_AGENT']) ? substr(sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])), 0, 500) : '',
                 'event'       => $event,
                 'message'     => $message,
                 'data'        => wp_json_encode($data),
@@ -742,7 +745,7 @@ class USERSPN_Security {
         $site_url = get_site_url();
         
         // translators: %s: site name.
-        $subject = sprintf(__('[%s] Posible registro fraudulento detectado', 'userspn'), $site_name);
+        $subject = sprintf(__('[%s] Possible fraudulent registration detected', 'userspn'), $site_name);
         
         // Create delete user URL with nonce
         $delete_nonce = wp_create_nonce('userspn_delete_suspicious_user_' . $user_id);
@@ -754,30 +757,30 @@ class USERSPN_Security {
 
         $message = sprintf(
             // translators: %s: site name.
-            __("Se ha detectado un posible registro fraudulento en %s:\n\n", 'userspn') .
+            __("A possible fraudulent registration was detected on %s:\n\n", 'userspn') .
             // translators: %s: username.
-            __("Usuario: %s\n", 'userspn') .
+            __("User: %s\n", 'userspn') .
             // translators: %s: email address.
             __("Email: %s\n", 'userspn') .
             // translators: %1$.2f: reCAPTCHA score, %2$.2f: threshold value.
-            __("Score reCAPTCHA: %1$.2f (Umbral: %2$.2f)\n", 'userspn') .
+            __("reCAPTCHA score: %1$.2f (Threshold: %2$.2f)\n", 'userspn') .
             // translators: %s: IP address.
             __("IP: %s\n", 'userspn') .
             // translators: %s: user agent string.
             __("User Agent: %s\n", 'userspn') .
             // translators: %s: date and time.
-            __("Fecha: %s\n\n", 'userspn') .
-            __("El usuario ha sido registrado pero marcado como sospechoso.\n\n", 'userspn') .
-            __("Para borrar este usuario directamente, haz clic en el siguiente enlace:\n", 'userspn') .
+            __("Date: %s\n\n", 'userspn') .
+            __("The user has been registered but flagged as suspicious.\n\n", 'userspn') .
+            __("To delete this user directly, click the following link:\n", 'userspn') .
             "%s\n\n" .
-            __("Si no haces nada, el usuario podrá acceder normalmente a la web.", 'userspn'),
+            __("If you do nothing, the user will be able to access the site normally.", 'userspn'),
             $site_name,
             $user->user_login,
             $user->user_email,
             $recaptcha_data['score'],
             $recaptcha_data['threshold'],
-            $user_data['ip'] ?? 'Desconocida',
-            $user_data['user_agent'] ?? 'Desconocido',
+            $user_data['ip'] ?? __('Unknown', 'userspn'),
+            $user_data['user_agent'] ?? __('Unknown', 'userspn'),
             current_time('mysql'),
             $delete_url
         );
@@ -796,30 +799,31 @@ class USERSPN_Security {
      * @return void
      */
     public static function handle_suspicious_user_deletion() {
-        if (!isset($_GET['action']) || $_GET['action'] !== 'userspn_delete_suspicious_user') {
+        $action = isset($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
+        if ($action !== 'userspn_delete_suspicious_user') {
             return;
         }
 
         if (!isset($_GET['user_id']) || !isset($_GET['nonce'])) {
-            wp_die(esc_html__('Parámetros inválidos.', 'userspn'));
+            wp_die(esc_html__('Invalid parameters.', 'userspn'));
         }
 
-        $user_id = intval($_GET['user_id']);
-        $nonce = sanitize_text_field($_GET['nonce']);
+        $user_id = absint(wp_unslash($_GET['user_id']));
+        $nonce = sanitize_text_field(wp_unslash($_GET['nonce']));
 
         if (!wp_verify_nonce($nonce, 'userspn_delete_suspicious_user_' . $user_id)) {
-            wp_die(esc_html__('Verificación de seguridad fallida.', 'userspn'));
+            wp_die(esc_html__('Security check failed.', 'userspn'));
         }
 
         $user = get_user_by('ID', $user_id);
         if (!$user) {
-            wp_die(esc_html__('Usuario no encontrado.', 'userspn'));
+            wp_die(esc_html__('User not found.', 'userspn'));
         }
 
         // Check if user is marked as suspicious
         $is_suspicious = get_user_meta($user_id, 'userspn_recaptcha_suspicious', true);
         if (!$is_suspicious) {
-            wp_die(esc_html__('Este usuario no está marcado como sospechoso.', 'userspn'));
+            wp_die(esc_html__('This user is not flagged as suspicious.', 'userspn'));
         }
 
         // Delete the user
@@ -833,12 +837,333 @@ class USERSPN_Security {
 
             wp_die(
                 // translators: %s: username of the deleted user.
-                sprintf(esc_html__('Usuario %s eliminado correctamente.', 'userspn'), esc_html($user->user_login)),
-                esc_html__('Usuario eliminado', 'userspn'),
+                sprintf(esc_html__('User %s deleted successfully.', 'userspn'), esc_html($user->user_login)),
+                esc_html__('User deleted', 'userspn'),
                 ['response' => 200]
             );
         } else {
-            wp_die(esc_html__('Error al eliminar el usuario.', 'userspn'));
+            wp_die(esc_html__('Error deleting the user.', 'userspn'));
         }
+    }
+
+    // ===================== P0: encrypted secrets =====================
+
+    /**
+     * Option keys that hold secrets and must be encrypted at rest,
+     * masked in settings and excluded from exports.
+     */
+    public static function secret_option_keys() {
+        return [
+            'userspn_google_client_secret',
+            'userspn_facebook_app_secret',
+            'userspn_x_client_secret',
+            'userspn_github_client_secret',
+            'userspn_apple_private_key',
+            'userspn_recaptcha_secret_key',
+            'userspn_stripe_secret_key',
+            'userspn_stripe_webhook_secret',
+            // Suite Integrations notification channel credentials
+            'userspn_suite_telegram_bot_token',
+            'userspn_suite_whatsapp_access_token',
+            'userspn_suite_sms_twilio_account_sid',
+            'userspn_suite_sms_twilio_auth_token',
+        ];
+    }
+
+    public static function is_secret_option($key) {
+        return in_array($key, self::secret_option_keys(), true);
+    }
+
+    public static function sodium_available() {
+        return function_exists('sodium_crypto_secretbox')
+            && function_exists('sodium_crypto_secretbox_open')
+            && defined('SODIUM_CRYPTO_SECRETBOX_NONCEBYTES')
+            && defined('SODIUM_CRYPTO_SECRETBOX_KEYBYTES');
+    }
+
+    private static function secret_encryption_key() {
+        $material = '';
+        if (defined('SECURE_AUTH_KEY') && defined('SECURE_AUTH_SALT')) {
+            $material = SECURE_AUTH_KEY . SECURE_AUTH_SALT;
+        } elseif (function_exists('wp_salt')) {
+            $material = wp_salt('secure_auth');
+        }
+        return hash('sha256', $material, true);
+    }
+
+    /**
+     * Encrypt a secret for storage. Already-encrypted and empty values
+     * pass through. Without sodium the plain value is returned and an
+     * admin notice warns about it (see maybe_sodium_admin_notice()).
+     */
+    public static function encrypt_secret($plain) {
+        if (!is_string($plain) || $plain === '' || strpos($plain, 'enc:v1:') === 0) {
+            return $plain;
+        }
+        if (!self::sodium_available()) {
+            return $plain;
+        }
+        $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        $cipher = sodium_crypto_secretbox($plain, $nonce, self::secret_encryption_key());
+        return 'enc:v1:' . base64_encode($nonce . $cipher);
+    }
+
+    public static function decrypt_secret($stored) {
+        if (!is_string($stored) || strpos($stored, 'enc:v1:') !== 0) {
+            return is_string($stored) ? $stored : '';
+        }
+        if (!self::sodium_available()) {
+            return '';
+        }
+        $raw = base64_decode(substr($stored, 7), true);
+        if ($raw === false || strlen($raw) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES) {
+            return '';
+        }
+        $nonce = substr($raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        $cipher = substr($raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        $plain = sodium_crypto_secretbox_open($cipher, $nonce, self::secret_encryption_key());
+        return $plain === false ? '' : $plain;
+    }
+
+    /**
+     * Read a secret option, transparently migrating legacy plain-text
+     * values to encrypted storage on first read.
+     */
+    public static function get_secret_option($key) {
+        $stored = get_option($key, '');
+        if (!is_string($stored) || $stored === '') {
+            return '';
+        }
+        if (strpos($stored, 'enc:v1:') === 0) {
+            return self::decrypt_secret($stored);
+        }
+        if (self::sodium_available()) {
+            update_option($key, self::encrypt_secret($stored));
+        }
+        return $stored;
+    }
+
+    /**
+     * Masked representation for settings screens. Uses asterisks (not
+     * bullets) so the value survives the password-field sanitizer;
+     * the last 4 characters are shown only when they are in the
+     * sanitizer's allowed charset.
+     */
+    public static function mask_secret($plain) {
+        if (!is_string($plain) || $plain === '') {
+            return '';
+        }
+        $suffix = '';
+        if (strlen($plain) > 4) {
+            $last4 = substr($plain, -4);
+            if (preg_match('/^[A-Za-z0-9!@#$%^&*()_+\-=\[\]{}|;:,.<>?]{4}$/', $last4)) {
+                $suffix = $last4;
+            }
+        }
+        return '********' . $suffix;
+    }
+
+    /**
+     * Prepare a submitted secret value for storage.
+     * Returns null when the submitted value is the unchanged mask
+     * (caller must keep the existing stored value).
+     */
+    public static function prepare_secret_for_storage($key, $value) {
+        if (!is_string($value)) {
+            return null;
+        }
+        $current_plain = self::get_secret_option($key);
+        if ($current_plain !== '' && hash_equals(self::mask_secret($current_plain), $value)) {
+            return null;
+        }
+        return self::encrypt_secret($value);
+    }
+
+    /**
+     * Warn admins when sodium is missing and secrets would be stored
+     * in plain text, instead of doing so silently.
+     */
+    public function maybe_sodium_admin_notice() {
+        if (self::sodium_available() || !current_user_can('manage_options')) {
+            return;
+        }
+        echo '<div class="notice notice-warning"><p>' .
+            esc_html__('UsersPN: the PHP sodium extension is not available, so OAuth client secrets cannot be encrypted at rest. Please enable sodium on your server.', 'userspn') .
+            '</p></div>';
+    }
+
+    // ===================== P0: generic rate limiting =====================
+
+    private static function rate_limit_key($context, $identifier) {
+        return 'userspn_rl_' . hash('sha256', $context . '|' . self::get_user_ip() . '|' . strtolower((string) $identifier));
+    }
+
+    /**
+     * Register one attempt for IP+identifier. Returns true when the
+     * limit has been reached (caller must block), false otherwise.
+     */
+    public static function rate_limit_hit($context, $identifier, $limit, $window_seconds) {
+        $key = self::rate_limit_key($context, $identifier);
+        $attempts = (int) get_transient($key);
+        if ($attempts >= $limit) {
+            return true;
+        }
+        set_transient($key, $attempts + 1, $window_seconds);
+        return false;
+    }
+
+    public static function rate_limit_clear($context, $identifier) {
+        delete_transient(self::rate_limit_key($context, $identifier));
+    }
+
+    // ===================== P0: safe social account linking =====================
+
+    /**
+     * Decide whether a social identity may log in as an existing user
+     * found by email. Already-linked identities pass; a different
+     * linked identity is rejected; a first-time link never logs in
+     * directly and instead requires confirmation via a link emailed
+     * to the account address (30 minutes, single use, stored hashed).
+     *
+     * @return true|WP_Error
+     */
+    public static function social_login_link_check($user, $provider, $provider_id) {
+        $providers = ['google', 'facebook', 'github', 'apple', 'x'];
+        if (!in_array($provider, $providers, true) || empty($provider_id)) {
+            return new WP_Error('identity_missing', __('Could not verify your identity with the provider.', 'userspn'));
+        }
+        $linked_id = get_user_meta($user->ID, 'userspn_' . $provider . '_id', true);
+        if (!empty($linked_id)) {
+            if (hash_equals((string) $linked_id, (string) $provider_id)) {
+                return true;
+            }
+            return new WP_Error('identity_mismatch', __('This account is linked to a different identity.', 'userspn'));
+        }
+        return self::require_social_link_confirmation($user, $provider, $provider_id);
+    }
+
+    private static function require_social_link_confirmation($user, $provider, $provider_id) {
+        $meta_key = 'userspn_' . $provider . '_link_pending';
+        $pending = get_user_meta($user->ID, $meta_key, true);
+        // Do not resend more than once a minute (anti-spam).
+        if (is_array($pending) && !empty($pending['sent_at']) && (time() - (int) $pending['sent_at']) < 60) {
+            return new WP_Error('link_confirmation_sent', __('We sent a confirmation link to your email address. Please use it to link this account.', 'userspn'));
+        }
+        $token = bin2hex(random_bytes(32));
+        update_user_meta($user->ID, $meta_key, [
+            'provider_id' => (string) $provider_id,
+            'token_hash' => hash('sha256', $token),
+            'expires' => time() + 1800,
+            'sent_at' => time(),
+        ]);
+        $confirm_url = add_query_arg([
+            'userspn_link_confirm' => $token,
+            'userspn_link_provider' => $provider,
+            'userspn_link_user' => $user->ID,
+        ], home_url('/'));
+        $site_name = get_bloginfo('name');
+        $subject = sprintf(
+            // translators: %s is the site name.
+            __('[%s] Confirm linking your account', 'userspn'),
+            $site_name
+        );
+        $message = sprintf(
+            // translators: 1: provider name, 2: confirmation URL, 3: site name.
+            __("Hello,\n\nSomeone tried to sign in with %1\$s using your email address. If this was you, confirm linking that identity to your account:\n\n%2\$s\n\nThe link expires in 30 minutes. If this was not you, ignore this email; no changes were made.\n\n%3\$s", 'userspn'),
+            ucfirst($provider),
+            $confirm_url,
+            $site_name
+        );
+        wp_mail($user->user_email, $subject, $message);
+        return new WP_Error('link_confirmation_required', __('We sent a confirmation link to your email address. Please use it to link this account.', 'userspn'));
+    }
+
+    /**
+     * Handle the emailed link-confirmation. GET only shows a confirm
+     * button (so mail scanners cannot burn the token); POST consumes
+     * the token, links the identity and logs the user in. No WordPress
+     * nonce can apply (the link arrives by email); the single-use,
+     * expiring, hash-compared token is the CSRF credential.
+     */
+    public function handle_social_link_confirmation() {
+        if (empty($_GET['userspn_link_confirm']) && empty($_POST['userspn_link_confirm'])) {
+            return;
+        }
+        $token = isset($_REQUEST['userspn_link_confirm']) ? sanitize_text_field(wp_unslash($_REQUEST['userspn_link_confirm'])) : '';
+        $provider = isset($_REQUEST['userspn_link_provider']) ? sanitize_key(wp_unslash($_REQUEST['userspn_link_provider'])) : '';
+        $user_id = isset($_REQUEST['userspn_link_user']) ? absint(wp_unslash($_REQUEST['userspn_link_user'])) : 0;
+        $providers = ['google', 'facebook', 'github', 'apple', 'x'];
+        if (!in_array($provider, $providers, true) || !$user_id || $token === '') {
+            return;
+        }
+        if (!isset($_SERVER['REQUEST_METHOD']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $form = '<form method="post" action="' . esc_url(home_url('/')) . '">' .
+                '<input type="hidden" name="userspn_link_confirm" value="' . esc_attr($token) . '">' .
+                '<input type="hidden" name="userspn_link_provider" value="' . esc_attr($provider) . '">' .
+                '<input type="hidden" name="userspn_link_user" value="' . esc_attr($user_id) . '">' .
+                '<p>' . esc_html__('Confirm linking this sign-in method to your account?', 'userspn') . '</p>' .
+                '<p><button type="submit">' . esc_html__('Confirm and sign in', 'userspn') . '</button></p>' .
+                '</form>';
+            // $form is intentional HTML (its URL, attributes and text are
+            // escaped above), so escape it for the HTML context with the
+            // plugin allowlist; esc_html() would print the markup as text
+            // and break the confirmation button.
+            wp_die(wp_kses($form, USERSPN_KSES), esc_html__('Confirm account linking', 'userspn'), ['response' => 200]);
+        }
+        $user = get_userdata($user_id);
+        $meta_key = 'userspn_' . $provider . '_link_pending';
+        $pending = $user ? get_user_meta($user_id, $meta_key, true) : null;
+        $valid = $user && is_array($pending)
+            && !empty($pending['token_hash']) && !empty($pending['provider_id'])
+            && !empty($pending['expires']) && (int) $pending['expires'] >= time()
+            && hash_equals((string) $pending['token_hash'], hash('sha256', $token));
+        if (!$valid) {
+            wp_safe_redirect(add_query_arg('userspn_link_error', '1', home_url('/')));
+            exit;
+        }
+        $linked_id = get_user_meta($user_id, 'userspn_' . $provider . '_id', true);
+        if (!empty($linked_id) && !hash_equals((string) $linked_id, (string) $pending['provider_id'])) {
+            delete_user_meta($user_id, $meta_key);
+            wp_safe_redirect(add_query_arg('userspn_link_error', '1', home_url('/')));
+            exit;
+        }
+        update_user_meta($user_id, 'userspn_' . $provider . '_id', $pending['provider_id']);
+        delete_user_meta($user_id, $meta_key);
+        wp_set_current_user($user_id);
+        wp_set_auth_cookie($user_id, true);
+        do_action('wp_login', $user->user_login, $user);
+        wp_safe_redirect(add_query_arg('userspn_link_success', '1', home_url('/')));
+        exit;
+    }
+
+    /**
+     * Anti-enumeration helper for registration: when the email already
+     * has an account, notify the account owner (at most once an hour)
+     * while the public response stays identical to a new registration.
+     */
+    public static function send_existing_account_notice($email) {
+        $user = get_user_by('email', $email);
+        if (!$user) {
+            return;
+        }
+        $key = 'userspn_existing_notice_' . hash('sha256', strtolower($email));
+        if (get_transient($key)) {
+            return;
+        }
+        set_transient($key, 1, HOUR_IN_SECONDS);
+        $site_name = get_bloginfo('name');
+        $subject = sprintf(
+            // translators: %s is the site name.
+            __('[%s] You already have an account', 'userspn'),
+            $site_name
+        );
+        $message = sprintf(
+            // translators: 1: site name, 2: login URL, 3: password reset URL.
+            __("Hello,\n\nSomeone tried to register on %1\$s with your email address, but you already have an account. You can sign in here:\n\n%2\$s\n\nIf you forgot your password, reset it here:\n\n%3\$s\n\nIf this was not you, ignore this email.\n\n%1\$s", 'userspn'),
+            $site_name,
+            wp_login_url(),
+            wp_lostpassword_url()
+        );
+        wp_mail($user->user_email, $subject, $message);
     }
 }

@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Load the plugin no private Ajax functions.
  *
@@ -36,29 +39,28 @@ class USERSPN_Ajax_Nopriv {
         exit;
       }
 
-      $userspn_ajax_nopriv_type = USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_ajax_nopriv_type']));
+      $userspn_ajax_nopriv_type = sanitize_key(wp_unslash($_POST['userspn_ajax_nopriv_type']));
       
-      $userspn_ajax_keys = !empty($_POST['userspn_ajax_keys']) ? array_map(function($key) {
-        $sanitized_key = wp_unslash($key);
+      $userspn_ajax_keys = !empty($_POST['userspn_ajax_keys']) && is_array($_POST['userspn_ajax_keys']) ? array_map(function($key) {
+        $key = is_array($key) ? $key : [];
         return array(
-          'id' => sanitize_key($sanitized_key['id']),
-          'node' => sanitize_key($sanitized_key['node']),
-          'type' => sanitize_key($sanitized_key['type']),
-          // keep original truthiness (can be true/false or 'true'/'false')
-          'multiple' => isset($sanitized_key['multiple']) ? $sanitized_key['multiple'] : ''
+          'id' => isset($key['id']) && is_scalar($key['id']) ? sanitize_key($key['id']) : '',
+          'node' => isset($key['node']) && is_scalar($key['node']) ? sanitize_key($key['node']) : '',
+          'type' => isset($key['type']) && is_scalar($key['type']) ? sanitize_key($key['type']) : '',
+          'multiple' => isset($key['multiple']) && is_scalar($key['multiple']) ? sanitize_text_field($key['multiple']) : ''
         );
       }, wp_unslash($_POST['userspn_ajax_keys'])) : [];
       // Backwards compatibility: accept 'ajax_keys' if 'userspn_ajax_keys' not present
       if (empty($userspn_ajax_keys) && !empty($_POST['ajax_keys'])) {
-        $userspn_ajax_keys = array_map(function($key) {
-          $sanitized_key = wp_unslash($key);
+        $userspn_ajax_keys = is_array($_POST['ajax_keys']) ? array_map(function($key) {
+          $key = is_array($key) ? $key : [];
           return array(
-            'id' => sanitize_key($sanitized_key['id']),
-            'node' => sanitize_key($sanitized_key['node']),
-            'type' => sanitize_key($sanitized_key['type']),
-            'multiple' => isset($sanitized_key['multiple']) ? $sanitized_key['multiple'] : ''
+            'id' => isset($key['id']) && is_scalar($key['id']) ? sanitize_key($key['id']) : '',
+            'node' => isset($key['node']) && is_scalar($key['node']) ? sanitize_key($key['node']) : '',
+            'type' => isset($key['type']) && is_scalar($key['type']) ? sanitize_key($key['type']) : '',
+            'multiple' => isset($key['multiple']) && is_scalar($key['multiple']) ? sanitize_text_field($key['multiple']) : ''
           );
-        }, wp_unslash($_POST['ajax_keys']));
+        }, wp_unslash($_POST['ajax_keys'])) : [];
       }
 
       $userspn_key_value = [];
@@ -166,7 +168,7 @@ class USERSPN_Ajax_Nopriv {
 
       switch ($userspn_ajax_nopriv_type) {
         case 'userspn_lostpassword':
-          if (!wp_verify_nonce($_POST['userspn_ajax_nopriv_nonce'], 'userspn-nonce')) {
+          if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['userspn_ajax_nopriv_nonce'])), 'userspn-nonce')) {
             wp_send_json_error([
               'error_key' => 'invalid_nonce',
               'error_content' => __('Security check failed. Please try again.', 'userspn')
@@ -177,27 +179,19 @@ class USERSPN_Ajax_Nopriv {
           ]);
           break;
         case 'userspn_form_save':
-          $userspn_form_type = !empty($_POST['userspn_form_type']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_type'])) : '';
+          $userspn_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : '';
 
           if (!empty($userspn_key_value) && !empty($userspn_form_type)) {
-            $userspn_form_id = !empty($_POST['userspn_form_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_id'])) : 0;
-            $userspn_form_subtype = !empty($_POST['userspn_form_subtype']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_subtype'])) : '';
-            $user_id = !empty($_POST['userspn_form_user_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_user_id'])) : 0;
-            $post_id = !empty($_POST['userspn_form_post_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_post_id'])) : 0;
-            $post_type = !empty($_POST['userspn_form_post_type']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_form_post_type'])) : '';
+            $userspn_form_id = !empty($_POST['userspn_form_id']) ? sanitize_text_field(wp_unslash($_POST['userspn_form_id'])) : 0;
+            $userspn_form_subtype = !empty($_POST['userspn_form_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_form_subtype'])) : '';
+            $user_id = !empty($_POST['userspn_form_user_id']) ? absint(wp_unslash($_POST['userspn_form_user_id'])) : 0;
+            $post_id = !empty($_POST['userspn_form_post_id']) ? absint(wp_unslash($_POST['userspn_form_post_id'])) : 0;
+            $post_type = !empty($_POST['userspn_form_post_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_post_type'])) : '';
 
             if (($userspn_form_type == 'user' && empty($user_id) && !in_array($userspn_form_subtype, ['user_alt_new'])) || ($userspn_form_type == 'post' && (empty($post_id) && !(!empty($userspn_form_subtype) && in_array($userspn_form_subtype, ['post_new', 'post_edit'])))) || ($userspn_form_type == 'option' && !is_user_logged_in())) {
-              session_start();
-
-              $_SESSION['userspn_form'] = [];
-              $_SESSION['userspn_form'][$userspn_form_id] = [];
-              $_SESSION['userspn_form'][$userspn_form_id]['form_type'] = $userspn_form_type;
-              $_SESSION['userspn_form'][$userspn_form_id]['values'] = $userspn_key_value;
-
-              if (!empty($post_id)) {
-                $_SESSION['userspn_form'][$userspn_form_id]['post_id'] = $post_id;
-              }
-
+              // The submitted values used to be stashed in a PHP session
+              // here, but nothing ever read them back; starting a session
+              // only broke page caching. Just report the error.
               echo wp_json_encode(['error_key' => 'userspn_form_save_error_unlogged', ]);exit;
             }else{
               switch ($userspn_form_type) {
@@ -205,9 +199,10 @@ class USERSPN_Ajax_Nopriv {
                   if (!in_array($userspn_form_subtype, ['user_alt_new'])) {
                     if (empty($user_id)) {
                       if (USERSPN_Functions_User::userspn_user_is_admin(get_current_user_id())) {
-                        $user_login = !empty($_POST['user_login']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['user_login'])) : 0;
-                        $user_password = !empty($_POST['user_password']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['user_password'])) : 0;
-                        $user_email = !empty($_POST['user_email']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['user_email'])) : 0;
+                        $user_login = !empty($_POST['user_login']) ? sanitize_text_field(wp_unslash($_POST['user_login'])) : 0;
+                        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+                        $user_password = isset($_POST['user_password']) && is_scalar($_POST['user_password']) ? wp_unslash($_POST['user_password']) : 0;
+                        $user_email = !empty($_POST['user_email']) ? sanitize_email(wp_unslash($_POST['user_email'])) : 0;
 
                         $user_id = USERSPN_Functions_User::userspn_user_insert($user_login, $user_password, $user_email);
                       }
@@ -395,8 +390,9 @@ class USERSPN_Ajax_Nopriv {
           }
           break;
         case 'userspn_profile_create':
-          $userspn_email = !empty($_POST['userspn_email']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_email'])) : '';
-          $userspn_password = !empty($_POST['userspn_password']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_password'])) : '';
+          $userspn_email = !empty($_POST['userspn_email']) ? sanitize_email(wp_unslash($_POST['userspn_email'])) : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $userspn_password = isset($_POST['userspn_password']) && is_scalar($_POST['userspn_password']) ? wp_unslash($_POST['userspn_password']) : '';
           $extended = get_option('userspn_extended_registration', 'on');
           $plugin_user = new USERSPN_Functions_User();
 
@@ -407,7 +403,10 @@ class USERSPN_Ajax_Nopriv {
             }
 
             if (email_exists($userspn_email)) {
-              echo 'userspn_profile_create_existing';exit;
+              // P0 anti-enumeration: same response as a new registration;
+              // the account owner is notified by email instead.
+              USERSPN_Security::send_existing_account_notice($userspn_email);
+              echo 'userspn_profile_create_simple_success';exit;
             }
 
             $user_data = [
@@ -416,10 +415,13 @@ class USERSPN_Ajax_Nopriv {
               'last_name' => '',
               'description' => '',
               'ip' => USERSPN_Security::get_user_ip(),
-              'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? ''
+              'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : ''
             ];
 
-            $security_result = USERSPN_Security::validate_registration_security($_POST, $user_data);
+            $security_result = USERSPN_Security::validate_registration_security([
+                'userspn_honeypot_field' => isset($_POST['userspn_honeypot_field']) ? sanitize_text_field(wp_unslash($_POST['userspn_honeypot_field'])) : '',
+                'g-recaptcha-response' => isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '',
+              ], $user_data);
             if (is_wp_error($security_result)) {
               USERSPN_Security::log_security_event('registration_blocked', $security_result->get_error_message(), [
                 'email' => $userspn_email,
@@ -454,10 +456,10 @@ class USERSPN_Ajax_Nopriv {
             }
 
             update_user_meta($user_id, 'userspn_registration_ip', USERSPN_Security::get_user_ip());
-            update_user_meta($user_id, 'userspn_registration_user_agent', $_SERVER['HTTP_USER_AGENT'] ?? '');
+            update_user_meta($user_id, 'userspn_registration_user_agent', isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '');
 
             if (get_option('userspn_recaptcha_enabled') === 'on') {
-              $recaptcha_token = $_POST['g-recaptcha-response'] ?? '';
+              $recaptcha_token = isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '';
               if (!empty($recaptcha_token)) {
                 $recaptcha_result = USERSPN_Security::verify_recaptcha($recaptcha_token, 'register');
                 if (!is_wp_error($recaptcha_result)) {
@@ -491,13 +493,19 @@ class USERSPN_Ajax_Nopriv {
             ]);
 
             do_action('userspn_profile_create', $user_id, $userspn_key_value);
+            if (get_user_meta($user_id, 'userspn_approval_status', true) === 'pending') {
+              echo 'userspn_profile_create_pending';exit;
+            }
             echo 'userspn_profile_create_simple_success';exit;
           }
 
           // Extended registration: email + password + optional fields
           if (!empty($userspn_email) && !empty($userspn_password)) {
             if (email_exists($userspn_email)) {
-              echo 'userspn_profile_create_existing';exit;
+              // P0 anti-enumeration: same response as a new registration;
+              // the account owner is notified by email instead.
+              USERSPN_Security::send_existing_account_notice($userspn_email);
+              echo 'userspn_profile_create_success';exit;
             } else {
               $user_data = [
                 'email' => $userspn_email,
@@ -505,10 +513,13 @@ class USERSPN_Ajax_Nopriv {
                 'last_name' => $userspn_key_value['last_name'] ?? '',
                 'description' => $userspn_key_value['description'] ?? '',
                 'ip' => USERSPN_Security::get_user_ip(),
-                'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? ''
+                'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : ''
               ];
 
-              $security_result = USERSPN_Security::validate_registration_security($_POST, $user_data);
+              $security_result = USERSPN_Security::validate_registration_security([
+                'userspn_honeypot_field' => isset($_POST['userspn_honeypot_field']) ? sanitize_text_field(wp_unslash($_POST['userspn_honeypot_field'])) : '',
+                'g-recaptcha-response' => isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '',
+              ], $user_data);
               if (is_wp_error($security_result)) {
                 USERSPN_Security::log_security_event('registration_blocked', $security_result->get_error_message(), [
                   'email' => $userspn_email,
@@ -543,10 +554,10 @@ class USERSPN_Ajax_Nopriv {
               }
 
               update_user_meta($user_id, 'userspn_registration_ip', USERSPN_Security::get_user_ip());
-              update_user_meta($user_id, 'userspn_registration_user_agent', $_SERVER['HTTP_USER_AGENT'] ?? '');
+              update_user_meta($user_id, 'userspn_registration_user_agent', isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '');
 
               if (get_option('userspn_recaptcha_enabled') === 'on') {
-                $recaptcha_token = $_POST['g-recaptcha-response'] ?? '';
+                $recaptcha_token = isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '';
                 if (!empty($recaptcha_token)) {
                   $recaptcha_result = USERSPN_Security::verify_recaptcha($recaptcha_token, 'register');
                   if (!is_wp_error($recaptcha_result)) {
@@ -584,6 +595,9 @@ class USERSPN_Ajax_Nopriv {
               ]);
 
               do_action('userspn_profile_create', $user_id, $userspn_key_value);
+              if (get_user_meta($user_id, 'userspn_approval_status', true) === 'pending') {
+                echo 'userspn_profile_create_pending';exit;
+              }
               echo 'userspn_profile_create_success';exit;
             }
           } else {
@@ -592,7 +606,7 @@ class USERSPN_Ajax_Nopriv {
           break;
         case 'userspn_newsletter':
           $plugin_user = new USERSPN_Functions_User();
-          $userspn_email = !empty($_POST['userspn_email']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_POST['userspn_email'])) : '';
+          $userspn_email = !empty($_POST['userspn_email']) ? sanitize_email(wp_unslash($_POST['userspn_email'])) : '';
           $newsletter_recaptcha_result = null;
           $ip_address = USERSPN_Security::get_user_ip();
 
@@ -632,7 +646,7 @@ class USERSPN_Ajax_Nopriv {
 
             // Honeypot validation
             if (get_option('userspn_honeypot_enabled') === 'on') {
-              $honeypot_validation = USERSPN_Security::verify_honeypot($_POST);
+              $honeypot_validation = USERSPN_Security::verify_honeypot(['userspn_honeypot_field' => isset($_POST['userspn_honeypot_field']) ? sanitize_text_field(wp_unslash($_POST['userspn_honeypot_field'])) : '']);
               if (is_wp_error($honeypot_validation)) {
                 USERSPN_Security::log_security_event('newsletter_honeypot_blocked', $honeypot_validation->get_error_message(), [
                   'email' => $userspn_email,
@@ -712,7 +726,7 @@ class USERSPN_Ajax_Nopriv {
 
               // Store registration IP and user agent for bot analysis
               update_user_meta($user_id, 'userspn_registration_ip', $ip_address);
-              update_user_meta($user_id, 'userspn_registration_user_agent', $_SERVER['HTTP_USER_AGENT'] ?? '');
+              update_user_meta($user_id, 'userspn_registration_user_agent', isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '');
               update_user_meta($user_id, 'userspn_newsletter_registration_timestamp', current_time('timestamp'));
 
               if (!is_null($newsletter_recaptcha_result)) {
@@ -802,29 +816,25 @@ class USERSPN_Ajax_Nopriv {
 
           $user_id = $user->ID;
 
-          // Rate limiting: verificar último envío
+          // Rate limiting: verificar último envío. The response stays
+          // generic so it cannot reveal that the account exists.
           $last_sent = get_user_meta($user_id, 'userspn_login_code_last_sent', true);
           $current_time = current_time('timestamp');
 
           if ($last_sent && ($current_time - $last_sent) < 60) {
-            $wait_time = 60 - ($current_time - $last_sent);
             echo wp_json_encode([
-              'error_key' => 'userspn_code_rate_limit',
-              'error_content' => sprintf(
-                // translators: %d is the number of seconds the user must wait before requesting a new code.
-                esc_html(__('Please wait %d seconds before requesting a new code.', 'userspn')),
-                $wait_time
-              ),
+              'success' => true,
+              'message' => esc_html(__('If the email exists, a verification code has been sent.', 'userspn')),
             ]);
             exit;
           }
 
           // Generar código de 6 dígitos
-          $code = sprintf('%06d', wp_rand(0, 999999));
+          $code = sprintf('%06d', random_int(0, 999999));
           $expiry = $current_time + 900; // 15 minutos
 
-          // Guardar en user meta
-          update_user_meta($user_id, 'userspn_login_code', $code);
+          // P0: store only a hash of the code, never the plain code
+          update_user_meta($user_id, 'userspn_login_code', wp_hash_password($code));
           update_user_meta($user_id, 'userspn_login_code_expiry', $expiry);
           update_user_meta($user_id, 'userspn_login_code_attempts', 0);
           update_user_meta($user_id, 'userspn_login_code_last_sent', $current_time);
@@ -835,7 +845,7 @@ class USERSPN_Ajax_Nopriv {
 
           echo wp_json_encode([
             'success' => true,
-            'message' => esc_html(__('A verification code has been sent to your email.', 'userspn')),
+            'message' => esc_html(__('If the email exists, a verification code has been sent.', 'userspn')),
           ]);
           exit;
 
@@ -902,11 +912,12 @@ class USERSPN_Ajax_Nopriv {
             exit;
           }
 
-          // Verificar que el código exista
+          // Verificar que el código exista (generic error: do not
+          // reveal whether the account or a pending code exists)
           if (empty($stored_code)) {
             echo wp_json_encode([
-              'error_key' => 'userspn_code_not_found',
-              'error_content' => esc_html(__('No verification code found. Please request a new one.', 'userspn')),
+              'error_key' => 'userspn_code_invalid',
+              'error_content' => esc_html(__('Invalid verification code.', 'userspn')),
             ]);
             exit;
           }
@@ -926,8 +937,9 @@ class USERSPN_Ajax_Nopriv {
             exit;
           }
 
-          // Verificar que el código coincida
-          if ($userspn_code !== $stored_code) {
+          // Verificar que el código coincida (stored hashed; legacy
+          // plain-text codes from before this update no longer verify)
+          if (!wp_check_password($userspn_code, $stored_code)) {
             // Incrementar intentos fallidos
             update_user_meta($user_id, 'userspn_login_code_attempts', $attempts + 1);
 
@@ -999,7 +1011,7 @@ class USERSPN_Ajax_Nopriv {
           }
 
           $client_id = get_option('userspn_google_client_id');
-          $client_secret = get_option('userspn_google_client_secret');
+          $client_secret = USERSPN_Security::get_secret_option('userspn_google_client_secret');
 
           if (empty($client_id) || empty($client_secret)) {
             echo wp_json_encode([
@@ -1043,7 +1055,7 @@ class USERSPN_Ajax_Nopriv {
           }
 
           $app_id = get_option('userspn_facebook_app_id');
-          $app_secret = get_option('userspn_facebook_app_secret');
+          $app_secret = USERSPN_Security::get_secret_option('userspn_facebook_app_secret');
 
           if (empty($app_id) || empty($app_secret)) {
             echo wp_json_encode([
@@ -1084,7 +1096,7 @@ class USERSPN_Ajax_Nopriv {
           }
 
           $client_id = get_option('userspn_github_client_id');
-          $client_secret = get_option('userspn_github_client_secret');
+          $client_secret = USERSPN_Security::get_secret_option('userspn_github_client_secret');
 
           if (empty($client_id) || empty($client_secret)) {
             echo wp_json_encode([
@@ -1126,7 +1138,7 @@ class USERSPN_Ajax_Nopriv {
           $service_id = get_option('userspn_apple_service_id');
           $team_id = get_option('userspn_apple_team_id');
           $key_id = get_option('userspn_apple_key_id');
-          $private_key = get_option('userspn_apple_private_key');
+          $private_key = USERSPN_Security::get_secret_option('userspn_apple_private_key');
 
           if (empty($service_id) || empty($team_id) || empty($key_id) || empty($private_key)) {
             echo wp_json_encode([
@@ -1167,7 +1179,7 @@ class USERSPN_Ajax_Nopriv {
           }
 
           $client_id = get_option('userspn_x_client_id');
-          $client_secret = get_option('userspn_x_client_secret');
+          $client_secret = USERSPN_Security::get_secret_option('userspn_x_client_secret');
 
           if (empty($client_id) || empty($client_secret)) {
             echo wp_json_encode([
@@ -1216,7 +1228,7 @@ class USERSPN_Ajax_Nopriv {
           }
 
           $client_id = get_option('userspn_google_client_id');
-          $client_secret = get_option('userspn_google_client_secret');
+          $client_secret = USERSPN_Security::get_secret_option('userspn_google_client_secret');
 
           if (empty($client_id) || empty($client_secret)) {
             echo wp_json_encode([
@@ -1300,15 +1312,40 @@ class USERSPN_Ajax_Nopriv {
           $google_name = isset($user_info['name']) ? sanitize_text_field($user_info['name']) : '';
           $google_picture = isset($user_info['picture']) ? esc_url_raw($user_info['picture']) : '';
 
-          // Verificar si el usuario ya existe por email
-          $user = get_user_by('email', $google_email);
+          // P0: require a provider-verified email before trusting it
+          if (empty($user_info['verified_email']) && empty($user_info['email_verified'])) {
+            echo wp_json_encode([
+              'error_key' => 'userspn_google_email_unverified',
+              'error_content' => esc_html(__('Your email is not verified with the provider.', 'userspn')),
+            ]);
+            exit;
+          }
+
+          // Already-linked identity wins, even if the provider email changed
+          $user = null;
+          if (!empty($google_id)) {
+            $linked_users = get_users(['meta_key' => 'userspn_google_id', 'meta_value' => $google_id, 'number' => 1]);
+            if (!empty($linked_users)) {
+              $user = $linked_users[0];
+            }
+          }
+          if (!$user) {
+            $user = get_user_by('email', $google_email);
+            if ($user) {
+              // P0: never link a first-time identity silently
+              $link_check = USERSPN_Security::social_login_link_check($user, 'google', $google_id);
+              if (is_wp_error($link_check)) {
+                echo wp_json_encode([
+                  'error_key' => 'userspn_google_link_confirmation',
+                  'error_content' => esc_html($link_check->get_error_message()),
+                ]);
+                exit;
+              }
+            }
+          }
 
           if ($user) {
-            // Usuario existe - hacer login
-            // Guardar/actualizar Google ID si no existe
-            if (empty(get_user_meta($user->ID, 'userspn_google_id', true))) {
-              update_user_meta($user->ID, 'userspn_google_id', $google_id);
-            }
+            // Usuario existe y vinculado - hacer login
 
             // Actualizar última conexión con Google
             update_user_meta($user->ID, 'userspn_google_last_login', current_time('timestamp'));
@@ -1394,7 +1431,8 @@ class USERSPN_Ajax_Nopriv {
         case 'userspn_2fa_send_email_code':
           // This endpoint sends 2FA email code during login process
           $userspn_email = isset($_POST['userspn_email']) ? sanitize_email(wp_unslash($_POST['userspn_email'])) : '';
-          $userspn_password = isset($_POST['userspn_password']) ? $_POST['userspn_password'] : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $userspn_password = isset($_POST['userspn_password']) && is_scalar($_POST['userspn_password']) ? wp_unslash($_POST['userspn_password']) : '';
 
           if (empty($userspn_email) || !is_email($userspn_email)) {
             echo wp_json_encode([
@@ -1430,7 +1468,8 @@ class USERSPN_Ajax_Nopriv {
         case 'userspn_2fa_verify_login':
           // This endpoint verifies 2FA code and completes login
           $userspn_email = isset($_POST['userspn_email']) ? sanitize_email(wp_unslash($_POST['userspn_email'])) : '';
-          $userspn_password = isset($_POST['userspn_password']) ? $_POST['userspn_password'] : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $userspn_password = isset($_POST['userspn_password']) && is_scalar($_POST['userspn_password']) ? wp_unslash($_POST['userspn_password']) : '';
           $userspn_2fa_code = isset($_POST['userspn_2fa_code']) ? sanitize_text_field(wp_unslash($_POST['userspn_2fa_code'])) : '';
 
           if (empty($userspn_email) || !is_email($userspn_email)) {
@@ -1519,9 +1558,10 @@ class USERSPN_Ajax_Nopriv {
             echo wp_json_encode(['error' => __('Passkeys are not enabled.', 'userspn')]);
             exit;
           }
-          $credential = isset($_POST['credential']) ? $_POST['credential'] : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- WebAuthn credential is JSON; it is unslashed, decoded and validated field by field in USERSPN_Passkeys.
+          $credential = isset($_POST['credential']) ? wp_unslash($_POST['credential']) : '';
           if (is_string($credential)) {
-            $credential = json_decode(stripslashes($credential), true);
+            $credential = json_decode($credential, true);
           }
           $passkeys = new USERSPN_Passkeys();
           $result = $passkeys->verify_authentication($credential);
@@ -1554,7 +1594,8 @@ class USERSPN_Ajax_Nopriv {
         case 'userspn_2fa_check_required':
           // Check if user needs 2FA verification
           $userspn_email = isset($_POST['userspn_email']) ? sanitize_email(wp_unslash($_POST['userspn_email'])) : '';
-          $userspn_password = isset($_POST['userspn_password']) ? $_POST['userspn_password'] : '';
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $userspn_password = isset($_POST['userspn_password']) && is_scalar($_POST['userspn_password']) ? wp_unslash($_POST['userspn_password']) : '';
 
           if (empty($userspn_email) || !is_email($userspn_email)) {
             echo wp_json_encode([
@@ -1595,36 +1636,29 @@ class USERSPN_Ajax_Nopriv {
             exit;
           }
 
-          $user = null;
-          if (is_email($identifier)) {
-            $user = get_user_by('email', $identifier);
-          }
-          if (!$user) {
-            $user = get_user_by('login', $identifier);
-          }
-
-          if (!$user) {
+          // P0 anti-enumeration: identical response whether or not the
+          // account exists, with no display name or avatar. The
+          // password step already unifies its error messages.
+          if (USERSPN_Security::rate_limit_hit('sequential_login_check', $identifier, 20, 600)) {
             echo wp_json_encode([
               'success'       => false,
-              'error_key'     => 'user_not_found',
-              'error_content' => esc_html(__('No account found with this email or username.', 'userspn')),
+              'error_key'     => 'rate_limit',
+              'error_content' => esc_html(__('Too many attempts. Please try again later.', 'userspn')),
             ]);
             exit;
           }
 
-          $avatar_url = get_avatar_url($user->ID, ['size' => 48]);
-
           echo wp_json_encode([
-            'success'      => true,
-            'display_name' => $user->display_name,
-            'avatar_url'   => $avatar_url,
+            'success' => true,
+            'next'    => 'password',
           ]);
           exit;
 
         case 'userspn_sequential_login_submit':
           $identifier  = isset($_POST['userspn_identifier']) ? sanitize_text_field(wp_unslash($_POST['userspn_identifier'])) : '';
-          $password    = isset($_POST['userspn_password']) ? $_POST['userspn_password'] : '';
-          $remember    = !empty($_POST['userspn_remember']) && ($_POST['userspn_remember'] === '1' || $_POST['userspn_remember'] === 'true');
+          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are only unslashed; sanitizing would alter the credential.
+          $password = isset($_POST['userspn_password']) && is_scalar($_POST['userspn_password']) ? wp_unslash($_POST['userspn_password']) : '';
+          $remember    = !empty($_POST['userspn_remember']) && in_array(sanitize_text_field(wp_unslash($_POST['userspn_remember'])), ['1', 'true'], true);
           $redirect_to = !empty($_POST['redirect_to']) ? esc_url_raw(wp_unslash($_POST['redirect_to'])) : '';
 
           if (empty($identifier)) {
@@ -1658,8 +1692,25 @@ class USERSPN_Ajax_Nopriv {
             $error_code = $user->get_error_code();
             $error_message = $user->get_error_message();
 
+            // Password verified but 2FA pending: the authenticate filter
+            // parked a pending login (transient + cookie) and blocked the
+            // sign-on. Send the user to the verification form instead of
+            // reporting a generic login error.
+            if ($error_code === 'userspn_2fa_required'
+                && class_exists('USERSPN_2FA_Login')
+                && USERSPN_2FA_Login::get_pending_login() !== null) {
+              echo wp_json_encode([
+                'success'      => true,
+                'requires_2fa' => true,
+                'message'      => esc_html(__('Two-factor authentication required.', 'userspn')),
+                'redirect_url' => wp_login_url(),
+              ]);
+              exit;
+            }
+
             if (in_array($error_code, ['incorrect_password', 'invalid_username', 'invalid_email'], true)) {
               $error_message = __('Incorrect password. Please try again.', 'userspn');
+              $error_code = 'invalid_credentials';
             }
 
             echo wp_json_encode([
@@ -1670,14 +1721,20 @@ class USERSPN_Ajax_Nopriv {
             exit;
           }
 
-          // Support 2FA if active for this user
+          // Support 2FA if active for this user (fallback for when the
+          // authenticate intercept did not already park the login):
+          // pending state goes to a transient + HttpOnly cookie, never
+          // to a PHP session.
           if (class_exists('USERSPN_2FA') && USERSPN_2FA::is_2fa_enabled() && USERSPN_2FA::user_has_2fa_enabled($user->ID)) {
-            if (!session_id() && !headers_sent()) {
-              session_start();
+            // wp_signon already set an auth cookie; revoke it until the
+            // second factor is verified.
+            wp_clear_auth_cookie();
+            wp_set_current_user(0);
+            if (class_exists('USERSPN_2FA_Login')) {
+              USERSPN_2FA_Login::start_pending_login($user->ID, $user->user_login);
             }
-            if (session_id()) {
-              $_SESSION['userspn_2fa_pending_user_id'] = $user->ID;
-              $_SESSION['userspn_2fa_username'] = $user->user_login;
+            if (get_user_meta($user->ID, 'userspn_2fa_method', true) === 'email') {
+              USERSPN_2FA::send_email_2fa_code($user->ID);
             }
 
             echo wp_json_encode([

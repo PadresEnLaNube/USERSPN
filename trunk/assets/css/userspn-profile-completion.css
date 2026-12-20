@@ -113,3 +113,14 @@
     color: var(--userspn-color-main);
     background-color: #e8f4f0;
 }
+
+/* PN responsive layer 2026-12-20 (360/768/1024) */
+@media (max-width: 782px) {
+  .userspn-profile-completion { padding: 12px; margin-bottom: 20px; box-sizing: border-box; }
+  .userspn-profile-completion-stats { font-size: 13px; color: #50575e; }
+  .userspn-profile-completion-field-item a { display: inline-flex; align-items: center;
+    min-height: 44px; overflow-wrap: break-word; }
+  .userspn-profile-completion-languages a { display: inline-flex; align-items: center;
+    min-height: 44px; padding: 2px 10px; color: #50575e; }
+  .userspn-profile-completion-languages small { font-size: 12px; color: #50575e; }
+}

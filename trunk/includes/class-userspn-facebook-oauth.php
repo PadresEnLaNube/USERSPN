@@ -42,11 +42,15 @@ class USERSPN_Facebook_OAuth
    */
   public function handle_facebook_callback_ajax()
   {
-    // Create a fake request object from GET parameters
-    $fake_request = new stdClass();
-    $fake_request->params = $_GET;
-
-    $result = $this->handle_facebook_callback_internal($_GET);
+    // No WordPress nonce is possible here: the provider redirects the
+    // browser to this endpoint. CSRF protection is the single-use OAuth
+    // `state` token verified (and deleted) in the internal handler.
+    $params = [
+      'code' => isset($_GET['code']) ? sanitize_text_field(wp_unslash($_GET['code'])) : '',
+      'state' => isset($_GET['state']) ? sanitize_text_field(wp_unslash($_GET['state'])) : '',
+      'error' => isset($_GET['error']) ? sanitize_text_field(wp_unslash($_GET['error'])) : '',
+    ];
+    $result = $this->handle_facebook_callback_internal($params);
 
     if (is_array($result) && isset($result['redirect'])) {
       wp_safe_redirect($result['redirect']);
@@ -86,7 +90,7 @@ class USERSPN_Facebook_OAuth
     }
 
     $app_id = get_option('userspn_facebook_app_id');
-    $app_secret = get_option('userspn_facebook_app_secret');
+    $app_secret = USERSPN_Security::get_secret_option('userspn_facebook_app_secret');
 
     if (empty($app_id) || empty($app_secret)) {
       return $this->redirect_with_error('not_configured', __('Facebook login is not properly configured.', 'userspn'));
@@ -150,8 +154,8 @@ class USERSPN_Facebook_OAuth
 
     $user_info = json_decode(wp_remote_retrieve_body($user_info_response), true);
 
-    if (empty($user_info['email'])) {
-      return $this->redirect_with_error('no_email', __('No email address received from Facebook.', 'userspn'));
+    if (empty($user_info['id'])) {
+      return $this->redirect_with_error('no_user', __('No user information received from Facebook.', 'userspn'));
     }
 
     // Procesar usuario
@@ -172,22 +176,29 @@ class USERSPN_Facebook_OAuth
    */
   private function process_facebook_user($user_info)
   {
-    $facebook_email = sanitize_email($user_info['email']);
+    $facebook_email = isset($user_info['email']) ? sanitize_email($user_info['email']) : '';
     $facebook_id = isset($user_info['id']) ? sanitize_text_field($user_info['id']) : '';
     $facebook_name = isset($user_info['name']) ? sanitize_text_field($user_info['name']) : '';
     $facebook_first_name = isset($user_info['first_name']) ? sanitize_text_field($user_info['first_name']) : '';
     $facebook_last_name = isset($user_info['last_name']) ? sanitize_text_field($user_info['last_name']) : '';
     $facebook_picture = isset($user_info['picture']['data']['url']) ? esc_url_raw($user_info['picture']['data']['url']) : '';
 
-    // Verificar si el usuario ya existe por email
-    $user = get_user_by('email', $facebook_email);
+    // P0: Facebook does not expose a reliable email-verification flag,
+    // so its email must never be trusted to link or create accounts.
+    // Only identities already linked by Facebook ID may sign in.
+    $user = null;
+    if (!empty($facebook_id)) {
+      $linked_users = get_users(['meta_key' => 'userspn_facebook_id', 'meta_value' => $facebook_id, 'number' => 1]);
+      if (!empty($linked_users)) {
+        $user = $linked_users[0];
+      }
+    }
+    if (!$user) {
+      return new WP_Error('email_unverified', __('Your email is not verified with the provider. Please sign in with your password or another method.', 'userspn'));
+    }
 
     if ($user) {
-      // Usuario existe - hacer login
-      // Guardar/actualizar Facebook ID si no existe
-      if (empty(get_user_meta($user->ID, 'userspn_facebook_id', true))) {
-        update_user_meta($user->ID, 'userspn_facebook_id', $facebook_id);
-      }
+      // Usuario vinculado - hacer login
 
       // Actualizar última conexión con Facebook
       update_user_meta($user->ID, 'userspn_facebook_last_login', current_time('timestamp'));
@@ -199,69 +210,6 @@ class USERSPN_Facebook_OAuth
 
       // Resetear flag de advertencia de inactividad
       update_user_meta($user->ID, 'userspn_inactive_warning_sent', 'off');
-
-      return true;
-    } else {
-      // Usuario no existe - crear nuevo usuario
-      $username = sanitize_user(str_replace('@', '_', $facebook_email));
-
-      // Asegurar que el username sea único
-      $base_username = $username;
-      $counter = 1;
-      while (username_exists($username)) {
-        $username = $base_username . '_' . $counter;
-        $counter++;
-      }
-
-      // Generar password aleatorio
-      $password = wp_generate_password(16, true, true);
-
-      // Crear usuario
-      $user_id = wp_create_user($username, $password, $facebook_email);
-
-      if (is_wp_error($user_id)) {
-        return new WP_Error('user_creation_error', __('Error creating user account.', 'userspn'));
-      }
-
-      // Actualizar datos del usuario
-      $update_data = [
-        'ID' => $user_id,
-      ];
-
-      if (!empty($facebook_first_name)) {
-        $update_data['first_name'] = $facebook_first_name;
-      }
-
-      if (!empty($facebook_last_name)) {
-        $update_data['last_name'] = $facebook_last_name;
-      }
-
-      if (!empty($facebook_name)) {
-        $update_data['display_name'] = $facebook_name;
-      }
-
-      if (!empty($update_data['first_name']) || !empty($update_data['last_name']) || !empty($update_data['display_name'])) {
-        wp_update_user($update_data);
-      }
-
-      // Guardar Facebook ID y metadatos
-      update_user_meta($user_id, 'userspn_facebook_id', $facebook_id);
-      update_user_meta($user_id, 'userspn_facebook_last_login', current_time('timestamp'));
-      update_user_meta($user_id, 'userspn_registration_method', 'facebook');
-
-      // Guardar foto de perfil de Facebook si está disponible
-      if (!empty($facebook_picture)) {
-        update_user_meta($user_id, 'userspn_facebook_picture', $facebook_picture);
-      }
-
-      // Ejecutar hook de registro (esto ejecutará userspn_user_register)
-      do_action('user_register', $user_id);
-
-      // Login automático
-      $new_user = get_user_by('id', $user_id);
-      wp_set_current_user($user_id);
-      wp_set_auth_cookie($user_id, true);
-      do_action('wp_login', $new_user->user_login, $new_user);
 
       return true;
     }

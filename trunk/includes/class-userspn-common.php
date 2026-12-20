@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * The-global functionality of the plugin.
  *
@@ -31,6 +34,69 @@ class USERSPN_Common {
 	private $version;
 
 	/**
+	 * Cached front-end asset decision (null = not decided yet).
+	 *
+	 * @var bool|null
+	 */
+	private static $frontend_assets_needed = null;
+
+	/**
+	 * Explicit site decision from the userspn_enqueue_frontend_assets
+	 * filter (null = no override, the automatic detection applies).
+	 *
+	 * @var bool|null
+	 */
+	private static $frontend_assets_override = null;
+
+	/**
+	 * Set when a UsersPN shortcode/block is rendered somewhere the
+	 * up-front detection cannot see (widget, menu, template part...),
+	 * so the assets are enqueued late instead of not at all.
+	 *
+	 * @var bool
+	 */
+	private static $frontend_assets_forced = false;
+
+	/**
+	 * Whether this wp-admin screen needs the UsersPN assets.
+	 *
+	 * Since 1.1.89 the common/admin/selector assets load only here:
+	 * UsersPN menu pages, the user screens carrying UsersPN profile
+	 * fields / the auto-login column (users.php, user-new.php,
+	 * user-edit.php, profile.php), the post editor (content-access
+	 * meta box and restrict block on public post types) and the
+	 * widgets screen (UsersPN blocks). Other wp-admin screens
+	 * (dashboard, plugins, settings...) no longer pay for the
+	 * bundle; admin notices use core notice markup. Force the
+	 * assets on another screen with the userspn_force_admin_assets
+	 * filter (receives the decision and the hook suffix).
+	 *
+	 * @param string $hook_suffix admin_enqueue_scripts hook suffix.
+	 * @return bool
+	 */
+	public static function userspn_is_own_admin_screen($hook_suffix = '') {
+		$pages = ['userspn_options', 'userspn_dashboard', 'userspn_security_logs', 'userspn_access', 'userspn_memberships'];
+		$hooks = ['users.php', 'user-new.php', 'user-edit.php', 'profile.php', 'post.php', 'post-new.php', 'widgets.php'];
+		$needed = false;
+		if (is_string($hook_suffix) && '' !== $hook_suffix) {
+			if (in_array($hook_suffix, $hooks, true)) {
+				$needed = true;
+			} else {
+				foreach ($pages as $page) {
+					if (false !== strpos($hook_suffix, $page)) {
+						$needed = true;
+						break;
+					}
+				}
+			}
+		}
+		if (!$needed && isset($_GET['page']) && is_string($_GET['page']) && in_array(sanitize_key(wp_unslash($_GET['page'])), $pages, true)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
+			$needed = true;
+		}
+		return (bool) apply_filters('userspn_force_admin_assets', $needed, $hook_suffix);
+	}
+
+	/**
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
@@ -40,6 +106,343 @@ class USERSPN_Common {
 	public function __construct($plugin_name, $version) {
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
+
+		// Safety net for conditional front-end enqueuing: if a UsersPN
+		// shortcode or block is rendered outside the queried content
+		// (widget, menu, block template part, page builder...), enqueue
+		// the assets late (in the footer) instead of leaving the markup
+		// unstyled and inert. Admin and REST rendering are untouched.
+		if (!is_admin() && !(defined('REST_REQUEST') && REST_REQUEST)) {
+			add_filter('do_shortcode_tag', [$this, 'userspn_late_enqueue_for_shortcode'], 10, 2);
+			add_filter('render_block', [$this, 'userspn_late_enqueue_for_block'], 10, 2);
+		}
+	}
+
+	/**
+	 * Shortcodes whose front-end output needs the UsersPN assets.
+	 *
+	 * @return string[]
+	 */
+	public static function userspn_frontend_shortcodes() {
+		return [
+			'userspn-get-avatar',
+			'userspn-profile-edit',
+			'userspn-profile-image',
+			'userspn-user-change-password-btn',
+			'userspn-user-remove-form',
+			'userspn-notifications',
+			'userspn-host',
+			'userspn-test',
+			'userspn-call-to-action',
+			'userspn-profile',
+			'userspn-user-register-fields',
+			'userspn-user-register-form',
+			'userspn-login',
+			'userspn-sequential-login',
+			'userspn_sequential_login',
+			'userspn-csv-template',
+			'userspn-csv-template-upload',
+			'userspn-user-files',
+			'userspn-newsletter',
+			'userspn_restrict',
+			'userspn_membership',
+		];
+	}
+
+	/**
+	 * Blocks whose front-end output needs the UsersPN assets.
+	 *
+	 * @return string[]
+	 */
+	public static function userspn_frontend_blocks() {
+		return [
+			'userspn/profile',
+			'userspn/sequential-login',
+			'userspn/restrict',
+		];
+	}
+
+	/**
+	 * Whether the current front-end request needs the UsersPN assets.
+	 *
+	 * The assets (popups, selector, tooltips, Trumbowyg, DataTables and
+	 * the main CSS/JS) used to be enqueued on every page. They are now
+	 * only loaded when something on the page can actually use them:
+	 *
+	 * - the profile/login popup (bubble or menu icon) is enabled in the
+	 *   settings, i.e. "Disable Profile popup" (userspn_disabled) is
+	 *   not checked: the modal can be opened from any page, so the
+	 *   assets keep loading site-wide exactly as before;
+	 * - the newsletter exit popup is enabled;
+	 * - a shared link asks to open a popup / show a notice
+	 *   (userspn_action, userspn_popup, userspn_tab, userspn_login or
+	 *   userspn_notice query parameters);
+	 * - the WooCommerce My Account page, or the account page selected
+	 *   in the settings (userspn_profile_redirect_page_id);
+	 * - a singular post restricted with the role restriction meta;
+	 * - a UsersPN shortcode/block (login, registration, profile...)
+	 *   in the queried content or in the posts listed by the main
+	 *   query (e.g. a blog home). Shortcodes/blocks rendered elsewhere
+	 *   (widgets, menus, template parts) are covered by the late
+	 *   enqueue safety net in the constructor.
+	 *
+	 * Sites that trigger the popup from hard-coded theme markup can
+	 * force the assets on (or off) with the
+	 * 'userspn_enqueue_frontend_assets' filter: return true/false to
+	 * override the detection, or null (the default) to keep it.
+	 *
+	 * Admin requests always return true here; the admin enqueue is
+	 * gated separately by userspn_is_own_admin_screen().
+	 *
+	 * @return bool
+	 */
+	public static function userspn_frontend_assets_needed() {
+		if (is_admin() || self::$frontend_assets_forced) {
+			return true;
+		}
+
+		if (self::$frontend_assets_needed !== null) {
+			return self::$frontend_assets_needed;
+		}
+
+		$needed = self::userspn_detect_frontend_assets_needed();
+
+		/**
+		 * Override whether UsersPN front-end assets are enqueued.
+		 *
+		 * @param bool|null $override Null keeps the automatic detection.
+		 */
+		$override = apply_filters('userspn_enqueue_frontend_assets', null);
+		if ($override !== null) {
+			self::$frontend_assets_override = (bool) $override;
+			$needed = self::$frontend_assets_override;
+		}
+
+		self::$frontend_assets_needed = $needed;
+		return $needed;
+	}
+
+	/**
+	 * Automatic detection behind userspn_frontend_assets_needed().
+	 *
+	 * @return bool
+	 */
+	private static function userspn_detect_frontend_assets_needed() {
+		// Profile/login popup: enabled unless explicitly disabled in
+		// the settings ("Disable Profile popup"). While it is enabled
+		// the bubble/menu icon and the modal markup are present on
+		// every page, so the assets must keep loading everywhere.
+		if (get_option('userspn_disabled') !== 'on') {
+			return true;
+		}
+
+		// Profile icon injected into the navigation menu.
+		if (get_option('userspn_bubble_position_type', 'default') === 'menu') {
+			return true;
+		}
+
+		// Newsletter exit-intent popup can appear on any page.
+		if (get_option('userspn_newsletter_exit_popup') === 'on') {
+			return true;
+		}
+
+		// Shared links that open a popup or show a notice on arrival.
+		// Display-only parameters; no state is changed by them.
+		foreach (['userspn_action', 'userspn_popup', 'userspn_tab', 'userspn_login', 'userspn_notice'] as $userspn_param) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only popup parameters.
+			if (!empty($_GET[$userspn_param])) {
+				return true;
+			}
+		}
+
+		// WooCommerce My Account page.
+		if (function_exists('is_account_page') && is_account_page()) {
+			return true;
+		}
+
+		$queried_id = function_exists('get_queried_object_id') ? (int) get_queried_object_id() : 0;
+
+		// Account page selected in the settings (the page the profile
+		// icon redirects to instead of opening the popup).
+		$account_page_id = (int) get_option('userspn_profile_redirect_page_id', 0);
+		if ($queried_id > 0 && $account_page_id > 0 && $queried_id === $account_page_id) {
+			return true;
+		}
+
+		// Role-restricted singular content shows the restricted
+		// message with login/register actions.
+		if ($queried_id > 0 && function_exists('is_singular') && is_singular()) {
+			$restrict_roles = get_post_meta($queried_id, '_userspn_restrict_roles', true);
+			if (!empty($restrict_roles)) {
+				return true;
+			}
+		}
+
+		foreach (self::userspn_frontend_content_candidates() as $content) {
+			if (self::userspn_content_needs_assets($content)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Post contents worth scanning for UsersPN shortcodes/blocks: the
+	 * queried post and the posts listed by the main query (archives,
+	 * blog home), deduplicated by post ID.
+	 *
+	 * @return string[]
+	 */
+	private static function userspn_frontend_content_candidates() {
+		$contents = [];
+		$seen = [];
+
+		$candidates = [];
+		if (function_exists('get_queried_object')) {
+			$candidates[] = get_queried_object();
+		}
+		if (!empty($GLOBALS['post'])) {
+			$candidates[] = $GLOBALS['post'];
+		}
+		if (!empty($GLOBALS['wp_query']) && !empty($GLOBALS['wp_query']->posts) && is_array($GLOBALS['wp_query']->posts)) {
+			$candidates = array_merge($candidates, $GLOBALS['wp_query']->posts);
+		}
+
+		foreach ($candidates as $candidate) {
+			if (!($candidate instanceof WP_Post)) {
+				continue;
+			}
+			if (isset($seen[$candidate->ID])) {
+				continue;
+			}
+			$seen[$candidate->ID] = true;
+			$contents[] = (string) $candidate->post_content . "\n" . (string) $candidate->post_excerpt;
+		}
+
+		return $contents;
+	}
+
+	/**
+	 * Whether a chunk of content contains a UsersPN shortcode, block
+	 * or a hard-coded profile popup trigger.
+	 *
+	 * @param string $content Post content to scan.
+	 * @return bool
+	 */
+	private static function userspn_content_needs_assets($content) {
+		if (!is_string($content) || strpos($content, 'userspn') === false) {
+			return false;
+		}
+
+		if (strpos($content, 'userspn-profile-popup-btn') !== false) {
+			return true;
+		}
+
+		foreach (self::userspn_frontend_shortcodes() as $shortcode) {
+			if (has_shortcode($content, $shortcode)) {
+				return true;
+			}
+		}
+
+		if (function_exists('has_block')) {
+			foreach (self::userspn_frontend_blocks() as $block) {
+				if (has_block($block, $content)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Late-enqueue safety net for shortcodes rendered outside the
+	 * queried content (widgets, menus, template parts...).
+	 *
+	 * @param string $output Shortcode output.
+	 * @param string $tag    Shortcode tag.
+	 * @return string Unchanged shortcode output.
+	 */
+	public function userspn_late_enqueue_for_shortcode($output, $tag) {
+		if (in_array($tag, self::userspn_frontend_shortcodes(), true)) {
+			$this->userspn_enqueue_frontend_assets_late();
+		}
+		return $output;
+	}
+
+	/**
+	 * Late-enqueue safety net for blocks rendered outside the queried
+	 * content, and for hard-coded profile popup triggers.
+	 *
+	 * @param string $block_content Rendered block HTML.
+	 * @param array  $block         Parsed block.
+	 * @return string Unchanged block HTML.
+	 */
+	public function userspn_late_enqueue_for_block($block_content, $block) {
+		$block_name = isset($block['blockName']) ? $block['blockName'] : '';
+		if (in_array($block_name, self::userspn_frontend_blocks(), true)
+			|| (is_string($block_content) && strpos($block_content, 'userspn-profile-popup-btn') !== false)) {
+			$this->userspn_enqueue_frontend_assets_late();
+		}
+		return $block_content;
+	}
+
+	/**
+	 * Enqueue every front-end asset late (footer) because a UsersPN
+	 * shortcode/block turned up somewhere the up-front detection
+	 * could not see. No-op when the assets were already enqueued in
+	 * the head, or when the site explicitly forced them off with the
+	 * userspn_enqueue_frontend_assets filter.
+	 */
+	public function userspn_enqueue_frontend_assets_late() {
+		if (is_admin() || self::$frontend_assets_forced || self::$frontend_assets_override !== null) {
+			return;
+		}
+		if (defined('REST_REQUEST') && REST_REQUEST) {
+			return;
+		}
+		if (wp_script_is($this->plugin_name, 'enqueued')) {
+			return;
+		}
+
+		self::$frontend_assets_forced = true;
+
+		$this->userspn_enqueue_styles();
+		$this->userspn_enqueue_scripts();
+
+		// The selector localize data normally rides on the
+		// wp_enqueue_scripts hook registered when the selector is
+		// instantiated; that hook has already run, so attach it now.
+		if (class_exists('USERSPN_Selector')) {
+			USERSPN_Selector::instance()->enqueue_scripts();
+		}
+
+		if (class_exists('USERSPN_Public')) {
+			$plugin_public = new USERSPN_Public($this->plugin_name, $this->version);
+			$plugin_public->userspn_enqueue_styles();
+			$plugin_public->userspn_enqueue_scripts();
+			if (get_option('userspn_email_code_login_enabled') == 'on') {
+				$plugin_public->userspn_enqueue_email_code_login_scripts();
+			}
+			if (get_option('userspn_google_login_enabled') == 'on'
+				|| get_option('userspn_facebook_login_enabled') == 'on'
+				|| get_option('userspn_x_login_enabled') == 'on'
+				|| get_option('userspn_github_login_enabled') == 'on'
+				|| get_option('userspn_apple_login_enabled') == 'on') {
+				$plugin_public->userspn_enqueue_social_login_scripts();
+			}
+			if (get_option('userspn_passkeys_enabled') === 'on') {
+				$plugin_public->userspn_enqueue_passkeys_scripts();
+			}
+		}
+
+		if (class_exists('USERSPN_2FA_Profile') && method_exists('USERSPN_2FA_Profile', 'userspn_instance')) {
+			$plugin_2fa_profile = USERSPN_2FA_Profile::userspn_instance();
+			if ($plugin_2fa_profile) {
+				$plugin_2fa_profile->enqueue_scripts();
+			}
+		}
 	}
 
 	/**
@@ -47,7 +450,15 @@ class USERSPN_Common {
 	 *
 	 * @since    1.0.0
 	 */
-	public function userspn_enqueue_styles() {
+	public function userspn_enqueue_styles($hook_suffix = '') {
+		// Front end: only load where the assets can be used (see
+		// userspn_frontend_assets_needed()). In wp-admin $hook_suffix
+		// is the admin_enqueue_scripts suffix and assets load only
+		// on UsersPN screens (userspn_is_own_admin_screen()).
+		if ((is_admin() && !self::userspn_is_own_admin_screen(is_string($hook_suffix) ? $hook_suffix : '')) || (!is_admin() && !self::userspn_frontend_assets_needed())) {
+			return;
+		}
+
 		if (!wp_style_is('wph-material-icons-outlined', 'enqueued')) {
 			wp_enqueue_style('wph-material-icons-outlined', USERSPN_URL . 'assets/css/material-icons-outlined.min.css', [], $this->version, 'all');
 		}
@@ -125,7 +536,15 @@ class USERSPN_Common {
 	 *
 	 * @since    1.0.0
 	 */
-	public function userspn_enqueue_scripts() {
+	public function userspn_enqueue_scripts($hook_suffix = '') {
+		// Front end: only load where the assets can be used (see
+		// userspn_frontend_assets_needed()). In wp-admin $hook_suffix
+		// is the admin_enqueue_scripts suffix and assets load only
+		// on UsersPN screens (userspn_is_own_admin_screen()).
+		if ((is_admin() && !self::userspn_is_own_admin_screen(is_string($hook_suffix) ? $hook_suffix : '')) || (!is_admin() && !self::userspn_frontend_assets_needed())) {
+			return;
+		}
+
 		if(!wp_script_is('jquery-ui-sortable', 'enqueued')) {
 				wp_enqueue_script('jquery-ui-sortable');
 		}
@@ -248,7 +667,9 @@ class USERSPN_Common {
 		}
 
 		// Allow bypass via explicit GET parameter
-		$bypass_nonce = (!empty($_GET['userspn_nonce_skip']) && $_GET['userspn_nonce_skip'] == '1') || (!empty($_GET['userspn_skip_nonce']) && $_GET['userspn_skip_nonce'] == '1');
+		// Display-only popup parameters; the skip flags only pre-open a popup
+		// from a shared link and never change state.
+		$bypass_nonce = (!empty($_GET['userspn_nonce_skip']) && sanitize_text_field(wp_unslash($_GET['userspn_nonce_skip'])) === '1') || (!empty($_GET['userspn_skip_nonce']) && sanitize_text_field(wp_unslash($_GET['userspn_skip_nonce'])) === '1');
 
 		$userspn_action = '';
 		$userspn_btn_id = '';
@@ -256,10 +677,10 @@ class USERSPN_Common {
 		$userspn_tab = '';
 
 		if ($nonce_verified || $bypass_nonce) {
-			$userspn_action = !empty($_GET['userspn_action']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_GET['userspn_action'])) : '';
-			$userspn_btn_id = !empty($_GET['userspn_btn_id']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_GET['userspn_btn_id'])) : '';
-			$userspn_popup = !empty($_GET['userspn_popup']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_GET['userspn_popup'])) : '';
-			$userspn_tab = !empty($_GET['userspn_tab']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_GET['userspn_tab'])) : '';
+			$userspn_action = !empty($_GET['userspn_action']) ? sanitize_key(wp_unslash($_GET['userspn_action'])) : '';
+			$userspn_btn_id = !empty($_GET['userspn_btn_id']) ? sanitize_text_field(wp_unslash($_GET['userspn_btn_id'])) : '';
+			$userspn_popup = !empty($_GET['userspn_popup']) ? sanitize_key(wp_unslash($_GET['userspn_popup'])) : '';
+			$userspn_tab = !empty($_GET['userspn_tab']) ? sanitize_key(wp_unslash($_GET['userspn_tab'])) : '';
 		}
 
 		wp_localize_script($this->plugin_name, 'userspn_action', [
@@ -335,6 +756,7 @@ class USERSPN_Common {
 			'user_existing' => esc_html(__('Existing user. Please login.', 'userspn')),
 			'user_created' => esc_html(__('User created. Please login.', 'userspn')),
 			'user_created_check_email' => esc_html(__('Your account has been created. Please check your email to set your password.', 'userspn')),
+			'user_pending_approval' => esc_html(__('Your account has been created and is awaiting administrator approval. You will receive an email once it has been approved.', 'userspn')),
 			'file_uploaded' => esc_html(__('The file has been uploaded successfully.', 'userspn')),
 			'file_removed' => esc_html(__('The file has been removed.', 'userspn')),
 			'confirm_remove_avatar' => esc_html(__('Are you sure you want to remove your avatar?', 'userspn')),
@@ -363,8 +785,8 @@ class USERSPN_Common {
 			'honeypot_enabled' => (get_option('userspn_honeypot_enabled') === 'on'),
 		]);
 
-		$userspn_login = !empty($_GET['userspn_login']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_GET['userspn_login'])) : '';
-		$userspn_notice = !empty($_GET['userspn_notice']) ? USERSPN_Forms::userspn_sanitizer(wp_unslash($_GET['userspn_notice'])) : '';
+		$userspn_login = !empty($_GET['userspn_login']) ? sanitize_text_field(wp_unslash($_GET['userspn_login'])) : '';
+		$userspn_notice = !empty($_GET['userspn_notice']) ? sanitize_key(wp_unslash($_GET['userspn_notice'])) : '';
 
 		wp_localize_script($this->plugin_name, 'userspn_get', [
 			'userspn_login' => $userspn_login,

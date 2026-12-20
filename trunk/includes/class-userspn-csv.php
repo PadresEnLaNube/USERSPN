@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 /**
  * Load the plugin mailing functions.
  *
@@ -38,8 +41,23 @@ class USERSPN_CSV {
       foreach ($array as $index_row => $row) {
         if ($index_row != 0) {
           if (!empty($row[0])) {
-            $userspn_email = $row[0];
-            $userspn_role = !empty($row[1]) ? $row[1] : 'subscriber';
+            $userspn_email = sanitize_email($row[0]);
+            if (!is_email($userspn_email)) {
+              continue;
+            }
+            // P0: role allowlist; 'administrator' may only be imported
+            // by a super admin (on multisite, site admins cannot).
+            $userspn_role = !empty($row[1]) ? sanitize_key($row[1]) : 'subscriber';
+            if (function_exists('get_editable_roles')) {
+              $editable_roles = get_editable_roles();
+            } else {
+              global $wp_roles;
+              $editable_roles = isset($wp_roles) && is_object($wp_roles) ? $wp_roles->roles : [];
+            }
+            if (!isset($editable_roles[$userspn_role])
+                || ($userspn_role === 'administrator' && !is_super_admin())) {
+              $userspn_role = 'subscriber';
+            }
             $userspn_login = USERSPN_Functions_User::generate_unique_login($userspn_email);
             $userspn_password = bin2hex(openssl_random_pseudo_bytes(12));
 

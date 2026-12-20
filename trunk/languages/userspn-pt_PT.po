@@ -1,0 +1,5125 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Users manager - PN\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-04-23 12:29+0000\n"
+"PO-Revision-Date: 2026-12-19 19:01+0100\n"
+"Last-Translator: Padres en la Nube (machine-assisted, informal address)\n"
+"Language-Team: Português\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: userspn\n"
+"X-Generator: PN i18n (machine-assisted from es_ES)\n"
+
+#. 1: Number of completed fields, 2: Total number of fields
+#: includes/class-userspn-functions-user.php:1237
+#, php-format
+#| msgid "%d of %d fields completed"
+msgid "%1$d of %2$d fields completed"
+msgstr "Campos %1$d de %2$d preenchidos"
+
+#: includes/class-userspn-validation.php:47
+#, php-format
+msgid "%s is required."
+msgstr "%s é obrigatório."
+
+#: includes/class-userspn-ajax.php:158
+#, php-format
+msgid "%s role assigned to %d user(s) successfully."
+msgstr "A função %s foi atribuída ao(s) usuário(s) %d com sucesso."
+
+#: includes/class-userspn-ajax.php:160
+#, php-format
+msgid "%s role removed from %d user(s) successfully."
+msgstr "A função %s foi removida do(s) usuário(s) %d com sucesso."
+
+#: includes/class-userspn-functions-user.php:2472
+msgid "01 - Download a CSV template with the platform specifications."
+msgstr "01 - Baixe um modelo CSV com especificações da plataforma."
+
+#: includes/class-userspn-functions-user.php:2477
+msgid "02 - Upload the CSV with the new contacts information."
+msgstr "02 - Faça upload do CSV com as informações dos novos contatos."
+
+#: includes/class-userspn-ajax.php:855
+msgid "1 año"
+msgstr "1 ano"
+
+#: includes/class-userspn-settings.php:1796
+msgid "1 year"
+msgstr "1 ano"
+
+#: includes/class-userspn-settings.php:1793
+#: includes/class-userspn-ajax.php:852
+msgid "24h"
+msgstr "24 horas"
+
+#: includes/class-userspn-privacy.php:172
+msgid "2FA Enabled"
+msgstr "Autenticação de dois fatores habilitada"
+
+#: includes/class-userspn-privacy.php:174
+msgid "2FA Enabled At"
+msgstr "2FA ativado"
+
+#: includes/class-userspn-settings.php:976
+#: includes/class-userspn-privacy.php:173
+msgid "2FA Method"
+msgstr "Método 2FA"
+
+#: includes/class-userspn-settings.php:2172
+msgid "2FA Off"
+msgstr "2FA desativado"
+
+#: includes/class-userspn-settings.php:2171
+msgid "2FA On"
+msgstr "2FA ativado"
+
+#: includes/class-userspn-settings.php:1027
+msgid "2FA Setup Grace Period (days)"
+msgstr ""
+"Período de carência para configurar a autenticação de dois fatores (dias)"
+
+#: includes/class-userspn-settings.php:1795
+msgid "30 days"
+msgstr "30 dias"
+
+#: includes/class-userspn-ajax.php:854
+msgid "30 días"
+msgstr "30 dias"
+
+#: includes/class-userspn-settings.php:1794
+msgid "7 days"
+msgstr "7 dias"
+
+#: includes/class-userspn-ajax.php:853
+msgid "7 días"
+msgstr "7 dias"
+
+#: includes/class-userspn-security.php:753
+#, php-format
+msgid "[%s] Posible registro fraudulento detectado"
+msgstr "[%s] Possível registro fraudulento detectado"
+
+#: includes/class-userspn-2fa.php:400
+#, php-format
+msgid "[%s] Two-Factor Authentication Code"
+msgstr "[%s] Código de autenticação de dois fatores"
+
+#: includes/class-userspn-mailing.php:524
+#: includes/class-userspn-mailing.php:553
+msgid "A backup code was used to log into your account."
+msgstr "Um código de backup foi usado para fazer login em sua conta."
+
+#: includes/class-userspn-2fa-login.php:363
+msgid "A new code has been sent to your email."
+msgstr "Um novo código foi enviado para seu e-mail."
+
+#: includes/class-userspn-2fa-login.php:530
+msgid "A new verification code has been sent to your email."
+msgstr "Um novo código de verificação foi enviado para seu e-mail."
+
+#: includes/class-userspn-2fa-login.php:162
+msgid "A verification code has been sent to your email address."
+msgstr "Um código de verificação foi enviado para seu endereço de e-mail."
+
+#: includes/class-userspn-ajax-nopriv.php:838
+msgid "A verification code has been sent to your email."
+msgstr "Um código de verificação foi enviado para seu e-mail."
+
+#: includes/class-userspn-ajax.php:886
+msgid "Accesos en el último año"
+msgstr "Acessos no último ano"
+
+#: includes/class-userspn-ajax.php:885
+msgid "Accesos en el último mes"
+msgstr "Acessos no último mês"
+
+#: includes/class-userspn-ajax.php:884
+msgid "Accesos en la última semana"
+msgstr "Acessos na última semana"
+
+#: includes/class-userspn-ajax.php:883
+msgid "Accesos en las últimas 24h"
+msgstr "Acessos nas últimas 24 horas"
+
+#: includes/class-userspn-ajax-nopriv.php:1382
+msgid "Account created successfully!"
+msgstr "Conta criada com sucesso!"
+
+#: includes/class-userspn-functions-user.php:1548
+msgid "Account deletion!"
+msgstr "Exclusão de conta!"
+
+#: includes/class-userspn-settings.php:365
+msgid "Account details"
+msgstr "Detalhes da conta"
+
+#: includes/class-userspn-settings.php:2555
+#: includes/class-userspn-settings.php:2655
+#: includes/class-userspn-settings.php:2731
+#| msgid "Acciones"
+msgid "Actions"
+msgstr "Ações"
+
+#: includes/class-userspn-settings.php:1617
+#: includes/class-userspn-settings.php:1661
+msgid "Activate"
+msgstr "Ativar"
+
+#: includes/class-userspn-mailing.php:144
+msgid "Activate now"
+msgstr "Ative agora"
+
+#: includes/class-userspn-mailing.php:166
+msgid "Activate your account"
+msgstr "Ative sua conta"
+
+#: includes/class-userspn-mailing.php:201
+#: includes/class-userspn-mailing.php:204
+msgid "Activate your subscription"
+msgstr "Ative sua assinatura"
+
+#: includes/class-userspn-settings.php:1657
+msgid "Activating..."
+msgstr "Ativando..."
+
+#: includes/class-userspn-settings.php:1615
+#: includes/class-userspn-settings.php:1660
+#: includes/class-userspn-2fa-profile.php:225
+msgid "Active"
+msgstr "Ativo"
+
+#: templates/userspn-footer.php:109
+msgid "Active Sessions"
+msgstr "Sessões ativas"
+
+#: includes/class-userspn-2fa-profile.php:130
+msgid ""
+"Add an extra layer of security to your account by requiring a verification "
+"code in addition to your password."
+msgstr ""
+"Adicione uma camada extra de segurança à sua conta, exigindo um código de "
+"verificação além da sua senha."
+
+#: includes/class-userspn-forms.php:477
+msgid "Add audio"
+msgstr "Adicionar áudio"
+
+#: includes/class-userspn-forms.php:477
+msgid "Add audios"
+msgstr "Adicionar áudios"
+
+#: includes/class-userspn-functions-user.php:2530
+#: includes/class-userspn-functions-user.php:2541
+msgid "Add contacts"
+msgstr "Adicionar contatos"
+
+#: includes/class-userspn-tutorial.php:128
+msgid "Add custom fields to user profiles"
+msgstr "Adicione campos personalizados aos perfis de usuário"
+
+#: includes/class-userspn-forms.php:572
+msgid "Add element"
+msgstr "Adicionar item"
+
+#: includes/class-userspn-settings.php:848
+msgid "Add extra profile fields on admin dashboard"
+msgstr "Adicione campos de perfil adicionais no painel de administração"
+
+#: includes/class-userspn-forms.php:498
+msgid "Add file"
+msgstr "Adicionar arquivo"
+
+#: includes/class-userspn-forms.php:498
+msgid "Add files"
+msgstr "Adicionar arquivos"
+
+#: includes/class-userspn-settings.php:1230
+msgid "Add hidden honeypot field to catch bots."
+msgstr "Adicione um campo honeypot oculto para capturar bots."
+
+#: includes/class-userspn-forms.php:435
+msgid "Add image"
+msgstr "Adicionar imagem"
+
+#: includes/class-userspn-forms.php:435
+msgid "Add images"
+msgstr "Adicionar imagens"
+
+#: includes/class-userspn-functions-user.php:666
+msgid "Add new field"
+msgstr "Adicionar novo campo"
+
+#: templates/userspn-footer.php:174
+#: includes/public/class-userspn-public.php:164
+msgid "Add Passkey"
+msgstr "Adicionar chave de acesso"
+
+#: includes/class-userspn-settings.php:696
+msgid ""
+"Add this CSS class to any button or clickable element on your page to "
+"trigger Apple login when clicked."
+msgstr ""
+"Adicione esta classe CSS a qualquer botão ou elemento clicável em sua página"
+" para acionar o login da Apple ao clicar."
+
+#: includes/class-userspn-settings.php:622
+msgid ""
+"Add this CSS class to any button or clickable element on your page to "
+"trigger GitHub login when clicked."
+msgstr ""
+"Adicione esta classe CSS a qualquer botão ou elemento clicável em sua página"
+" para acionar o login do GitHub ao clicar."
+
+#: includes/class-userspn-settings.php:463
+msgid ""
+"Add this CSS class to any button or clickable element on your page to "
+"trigger Google login when clicked."
+msgstr ""
+"Adicione esta classe CSS a qualquer botão ou elemento clicável em sua página"
+" para acionar o login do Google ao clicar."
+
+#: includes/class-userspn-settings.php:516
+msgid ""
+"Add this CSS class to any button or clickable element on your page to "
+"trigger Meta login when clicked."
+msgstr ""
+"Adicione esta classe CSS a qualquer botão ou elemento clicável em sua página"
+" para acionar o Meta login quando clicado."
+
+#: includes/class-userspn-settings.php:569
+msgid ""
+"Add this CSS class to any button or clickable element on your page to "
+"trigger X login when clicked."
+msgstr ""
+"Adicione esta classe CSS a qualquer botão ou elemento clicável em sua página"
+" para acionar o login do X ao clicar."
+
+#: includes/class-userspn-forms.php:456
+msgid "Add video"
+msgstr "Adicionar vídeo"
+
+#: includes/class-userspn-forms.php:456
+msgid "Add videos"
+msgstr "Adicionar vídeos"
+
+#: templates/userspn-footer.php:189
+msgid "Added:"
+msgstr "Adicionado:"
+
+#: includes/class-userspn-settings.php:347
+msgid "Addresses"
+msgstr "Direções"
+
+#: includes/class-userspn-settings.php:1700
+#: includes/class-userspn-functions-user.php:812
+#: includes/class-userspn-functions-user.php:938
+#: templates/userspn-footer.php:71
+msgid "Advanced"
+msgstr "Avançado"
+
+#: includes/class-userspn-settings.php:374
+msgid "Advanced options in profile"
+msgstr "Opções avançadas de perfil"
+
+#: includes/class-userspn-security.php:80
+msgid "Akismet API key not found."
+msgstr "Chave de API do Akismet não encontrada."
+
+#: includes/class-userspn-security.php:74
+msgid "Akismet plugin is not active."
+msgstr "O plugin Akismet não está ativo."
+
+#: includes/class-userspn-settings.php:2289
+msgid "All events"
+msgstr "Todos os eventos"
+
+#: includes/class-userspn-settings.php:1837
+msgid "All logins"
+msgstr "Todos os logins"
+
+#: includes/class-userspn-settings.php:1830
+msgid "All Newsletter registrations"
+msgstr "Todas as inscrições em boletins informativos"
+
+#: includes/class-userspn-functions-user.php:461
+msgid "All registration pages"
+msgstr "Todas as páginas de registro"
+
+#: includes/class-userspn-ajax.php:1511
+msgid "All sessions revoked."
+msgstr "Todas as sessões foram revogadas."
+
+#: includes/class-userspn-settings.php:2303
+msgid "All statuses"
+msgstr "Todos os estados"
+
+#: includes/class-userspn-settings.php:1823
+msgid "All users"
+msgstr "Todos os usuários"
+
+#: includes/class-userspn-settings.php:1317
+msgid "Allow users and admins to view and revoke active login sessions."
+msgstr ""
+"Permitir que usuários e administradores visualizem e revoguem sessões de "
+"login ativas."
+
+#: includes/class-userspn-settings.php:1040
+msgid ""
+"Allow users to login using a verification code sent to their email address."
+msgstr ""
+"Permita que os usuários façam login usando um código de verificação enviado "
+"para seus endereços de e-mail."
+
+#: includes/class-userspn-settings.php:642
+msgid "Allow users to register and login using their Apple ID."
+msgstr ""
+"Permita que os usuários se registrem e façam login usando seu ID Apple."
+
+#: includes/class-userspn-settings.php:589
+msgid "Allow users to register and login using their GitHub account."
+msgstr ""
+"Permita que os usuários se registrem e façam login usando sua conta GitHub."
+
+#: includes/class-userspn-settings.php:430
+msgid "Allow users to register and login using their Google account."
+msgstr ""
+"Permitir que os usuários se registrem e façam login usando sua conta do "
+"Google."
+
+#: includes/class-userspn-settings.php:483
+#| msgid ""
+#| "Allow users to register and login using their Facebook account."
+msgid "Allow users to register and login using their Meta account."
+msgstr ""
+"Permita que os usuários se registrem e façam login usando sua conta Meta."
+
+#: includes/class-userspn-settings.php:419
+msgid "Allow users to register and login using their social accounts."
+msgstr ""
+"Permita que os usuários se registrem e façam login usando suas contas de "
+"mídia social."
+
+#: includes/class-userspn-settings.php:536
+msgid "Allow users to register and login using their X account."
+msgstr ""
+"Permita que os usuários se registrem e façam login usando sua conta X."
+
+#: includes/class-userspn-settings.php:1327
+msgid ""
+"Allow users to register and login with passkeys (biometric/device-based "
+"authentication). Requires HTTPS."
+msgstr ""
+"Permite que os usuários se registrem e façam login com senhas (autenticação "
+"biométrica/baseada em dispositivo). Requer HTTPS."
+
+#: includes/class-userspn-ajax.php:879
+msgid "Altas en newsletter en el último año"
+msgstr "Inscrições na newsletter no último ano"
+
+#: includes/class-userspn-ajax.php:878
+msgid "Altas en newsletter en el último mes"
+msgstr "Inscrições na newsletter no último mês"
+
+#: includes/class-userspn-ajax.php:877
+msgid "Altas en newsletter en la última semana"
+msgstr "Inscrições na newsletter na última semana"
+
+#: includes/class-userspn-ajax.php:876
+msgid "Altas en newsletter en las últimas 24h"
+msgstr "Inscrições na newsletter nas últimas 24 horas"
+
+#: includes/class-userspn-settings.php:1397
+msgid "Alternative Main Background Color"
+msgstr "Cor de fundo primária alternativa"
+
+#: includes/class-userspn-settings.php:1398
+msgid ""
+"Alternative main background color used throughout the plugin interface."
+msgstr ""
+"Cor de fundo principal alternativa usada em toda a interface do plugin."
+
+#: includes/class-userspn-settings.php:1406
+msgid "Alternative Main Border Color"
+msgstr "Cor alternativa da borda principal"
+
+#: includes/class-userspn-settings.php:1407
+msgid "Alternative main border color used throughout the plugin interface."
+msgstr ""
+"Cor de borda primária alternativa usada em toda a interface do plugin."
+
+#: includes/class-userspn-settings.php:1388
+msgid "Alternative Main Color"
+msgstr "Cor principal alternativa"
+
+#: includes/class-userspn-settings.php:1389
+msgid "Alternative main color used throughout the plugin interface."
+msgstr "Cor principal alternativa usada em toda a interface do plugin."
+
+#: includes/class-userspn-common.php:310
+msgid "An error has occurred. Please try again in a few minutes."
+msgstr "Ocorreu um erro. Tente novamente em alguns minutos."
+
+#: includes/class-userspn-ajax.php:1000
+msgid "An error occurred while checking the BaseCPT."
+msgstr "Ocorreu um erro ao verificar o BaseCPT."
+
+#: includes/class-userspn-ajax.php:1021
+msgid "An error occurred while duplicating the BaseCPT."
+msgstr "Ocorreu um erro ao duplicar o BaseCPT."
+
+#: includes/class-userspn-ajax.php:1041
+msgid "An error occurred while removing the BaseCPT."
+msgstr "Ocorreu um erro ao excluir o BaseCPT."
+
+#: includes/class-userspn-ajax.php:934 includes/class-userspn-ajax.php:964
+msgid "An error occurred while showing the BaseCPT."
+msgstr "Ocorreu um erro ao exibir o BaseCPT."
+
+#: includes/class-userspn-common.php:186
+#: includes/class-userspn-2fa-profile.php:49
+#: includes/class-userspn-2fa-login.php:371
+msgid "An error occurred. Please try again."
+msgstr "Ocorreu um erro. Por favor, tente novamente."
+
+#: templates/userspn-bot-analysis-popup.php:28
+msgid "Analysis Criteria:"
+msgstr "Critérios de análise:"
+
+#: includes/class-userspn-settings.php:1850
+msgid "Analytics Dashboard"
+msgstr "Painel analítico"
+
+#: includes/class-userspn-settings.php:1297
+msgid "Analyze Existing Users for Bots"
+msgstr "Verifique os usuários existentes em busca de bots"
+
+#: includes/class-userspn-settings.php:673
+msgid "Apple Key ID"
+msgstr "ID da chave Apple"
+
+#: includes/class-userspn-settings.php:694
+msgid "Apple Login CSS Class"
+msgstr "Classe CSS de login da Apple"
+
+#: includes/class-userspn-apple-oauth.php:83
+#: includes/class-userspn-ajax-nopriv.php:1118
+msgid "Apple login is not available."
+msgstr "O login com a Apple não está disponível."
+
+#: includes/class-userspn-apple-oauth.php:92
+#: includes/class-userspn-ajax-nopriv.php:1131
+msgid "Apple login is not properly configured."
+msgstr "O login da Apple não está configurado corretamente."
+
+#: includes/class-userspn-apple-oauth.php:104
+msgid "Apple login was cancelled."
+msgstr "O login da Apple foi cancelado."
+
+#: includes/class-userspn-settings.php:683
+msgid "Apple Private Key"
+msgstr "Chave privada da Apple"
+
+#: includes/class-userspn-settings.php:651
+msgid "Apple Service ID"
+msgstr "ID de serviço Apple"
+
+#: includes/class-userspn-settings.php:662
+msgid "Apple Team ID"
+msgstr "ID da equipe Apple"
+
+#: includes/class-userspn-settings.php:781
+msgid ""
+"Apply a modern custom style to the login and password reset pages to replace"
+" the default WordPress appearance."
+msgstr ""
+"Aplica um estilo moderno e personalizado às suas páginas de login e "
+"redefinição de senha para substituir a aparência padrão do WordPress."
+
+#: includes/class-userspn-functions-user.php:2531
+msgid "Are you sure to process this contacts and add them to the system?"
+msgstr ""
+"Tem certeza de que deseja processar esses contatos e adicioná-los ao "
+"sistema?"
+
+#: includes/class-userspn-settings.php:2498
+msgid "Are you sure you want to delete logs older than 30 days?"
+msgstr "Tem certeza de que deseja excluir registros com mais de 30 dias?"
+
+#: includes/class-userspn-2fa-profile.php:47
+msgid "Are you sure you want to disable two-factor authentication?"
+msgstr "Tem certeza de que deseja desativar a autenticação de dois fatores?"
+
+#: includes/class-userspn-settings.php:1650
+msgid ""
+"Are you sure you want to hide the banner image? You can re-enable it in "
+"System settings."
+msgstr ""
+"Tem certeza de que deseja ocultar a imagem do banner? Você pode ativá-lo "
+"novamente nas configurações do sistema."
+
+#: includes/class-userspn-2fa-profile.php:48
+msgid ""
+"Are you sure you want to regenerate backup codes? This will invalidate all "
+"existing backup codes."
+msgstr ""
+"Tem certeza de que deseja regenerar os códigos de backup? Isso invalidará "
+"todos os códigos de backup existentes."
+
+#: includes/class-userspn-common.php:338
+msgid "Are you sure you want to remove your avatar?"
+msgstr "Tem certeza de que deseja excluir seu avatar?"
+
+#: includes/class-userspn-functions-user.php:276
+msgid ""
+"As you login with a new account, you will lose access to yours, so it´s "
+"better if you open this link in a private window or other browser."
+msgstr ""
+"Ao fazer login com uma nova conta, você perderá o acesso à sua, por isso é "
+"melhor abrir este link em uma janela privada ou em outro navegador."
+
+#: includes/class-userspn-forms.php:747
+#, php-format
+msgid "Assign %s Role"
+msgstr "Atribuir função %s"
+
+#: includes/class-userspn-forms.php:334
+msgid "Atleast 8 Character"
+msgstr "Pelo menos 8 caracteres"
+
+#: includes/class-userspn-settings.php:1306
+msgid "Audit log retention (days)"
+msgstr "Retenção de log de auditoria (dias)"
+
+#: includes/class-userspn-passkeys.php:269
+msgid "Authentication challenge expired."
+msgstr "O desafio de autenticação expirou."
+
+#: includes/class-userspn-2fa-profile.php:103
+#: includes/class-userspn-2fa-profile.php:231
+#: includes/class-userspn-mailing.php:313
+msgid "Authenticator App"
+msgstr "Aplicativo de autenticação"
+
+#: includes/class-userspn-settings.php:979
+#: includes/class-userspn-2fa-profile.php:158
+msgid "Authenticator App (Google Authenticator, Authy, etc.)"
+msgstr "Aplicativo de autenticação (Google Authenticator, Authy, etc.)"
+
+#: includes/class-userspn-settings.php:629
+msgid "Authorization Callback URLs (add BOTH):"
+msgstr "URLs de retorno de chamada de autorização (adicione AMBOS):"
+
+#: includes/class-userspn-settings.php:470
+msgid "Authorized Redirect URIs (add BOTH):"
+msgstr "URIs de redirecionamento autorizados (adicionar AMBOS):"
+
+#: includes/class-userspn-functions-user.php:349
+msgid "Auto-login"
+msgstr "Login automático"
+
+#: includes/class-userspn-functions-user.php:273
+msgid "Auto-login tool"
+msgstr "Ferramenta de login automático"
+
+#: includes/class-userspn-settings.php:1058
+msgid ""
+"Automatically delete users who have not logged in for a specified number of "
+"days. Administrators are always excluded from deletion."
+msgstr ""
+"Os usuários que não fizerem login por um determinado número de dias serão "
+"removidos automaticamente. Os administradores sempre serão excluídos da "
+"exclusão."
+
+#: includes/class-userspn-tutorial.php:235
+#: includes/class-userspn-tutorial.php:275
+msgid "Back"
+msgstr "de volta"
+
+#: includes/class-userspn-functions-user.php:1787
+#: includes/class-userspn-functions-user.php:1819
+#: includes/class-userspn-2fa-login.php:215
+msgid "Back to login"
+msgstr "Faça login novamente"
+
+#: includes/class-userspn-2fa-login.php:222
+msgid "Backup Code"
+msgstr "Código alternativo"
+
+#: includes/class-userspn-mailing.php:551
+msgid "Backup Code Used"
+msgstr "Código de backup usado"
+
+#: includes/class-userspn-mailing.php:522
+#: includes/class-userspn-mailing.php:547
+msgid "Backup Code Used for Two-Factor Authentication"
+msgstr "Código de backup usado para autenticação de dois fatores"
+
+#: includes/class-userspn-tutorial.php:193
+msgid "Backup codes and recovery"
+msgstr "Códigos de backup e recuperação"
+
+#: includes/class-userspn-2fa-profile.php:249
+msgid ""
+"Backup codes can be used if you lose access to your authenticator app or "
+"email."
+msgstr ""
+"Você pode usar códigos de backup se perder acesso ao seu aplicativo "
+"autenticador ou e-mail."
+
+#: includes/class-userspn-2fa-profile.php:237
+msgid "Backup codes remaining:"
+msgstr "Códigos de backup restantes:"
+
+#: includes/class-userspn-ajax.php:942
+msgid "BaseCPT ID is required."
+msgstr "ID BaseCPT obrigatório."
+
+#: includes/class-userspn-2fa.php:406
+msgid "Best regards,"
+msgstr "Atenciosamente,"
+
+#: includes/class-userspn-settings.php:1210
+msgid "Block Suspicious Scores"
+msgstr "Bloquear pontuações suspeitas"
+
+#: includes/class-userspn-settings.php:2155
+msgid "Blocked"
+msgstr "entupido"
+
+#: includes/class-userspn-settings.php:2278
+msgid "Blocked / Errors"
+msgstr "Bloqueado/Erros"
+
+#: includes/class-userspn-settings.php:1296
+#: templates/userspn-bot-analysis-popup.php:21
+#: templates/userspn-bot-analysis-popup.php:24
+msgid "Bot Analysis Tool"
+msgstr "Ferramenta de análise de bot"
+
+#: includes/class-userspn-privacy.php:178
+msgid "Bot Status"
+msgstr "Status do bot"
+
+#: templates/userspn-bot-analysis-popup.php:31
+msgid "Bot-like usernames (user123, test456, etc.)"
+msgstr "Nomes de usuário semelhantes a bots (user123, test456, etc.)"
+
+#: includes/class-userspn-settings.php:576
+msgid "Callback URLs (add BOTH):"
+msgstr "URLs de retorno de chamada (adicione AMBOS):"
+
+#: includes/class-userspn-common.php:351 includes/class-userspn-ajax.php:282
+#: includes/class-userspn-forms.php:160
+#: includes/class-userspn-2fa-profile.php:286
+#: includes/class-userspn-functions-user.php:2536
+#: includes/class-userspn-2fa-login.php:248
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: includes/class-userspn-rest-api.php:192
+msgid "Cannot delete administrator."
+msgstr "Não é possível excluir o administrador."
+
+#: includes/class-userspn-passkeys.php:122
+#: includes/class-userspn-passkeys.php:285
+msgid "Challenge mismatch."
+msgstr "Incompatibilidade de desafio."
+
+#: includes/class-userspn-functions-user.php:1986
+msgid "Change"
+msgstr "Mudança"
+
+#: includes/class-userspn-functions-user.php:1985
+msgid "Change account"
+msgstr "Alterar conta"
+
+#: includes/class-userspn-functions-user.php:1603
+#: includes/class-userspn-functions-user.php:1622
+msgid "Change password"
+msgstr "Alterar senha"
+
+#: includes/class-userspn-settings.php:384
+msgid "Change password access"
+msgstr "Alterar senha de acesso"
+
+#: includes/class-userspn-functions-user.php:1615
+msgid ""
+"Change your profile access password. The process will send you an email to "
+"your account to secure the process."
+msgstr ""
+"Altere a senha de acesso do seu perfil. O processo enviará um e-mail para "
+"sua conta para proteger o processo."
+
+#: includes/class-userspn-tutorial.php:227
+msgid ""
+"Check our documentation or use the tooltips throughout the interface for "
+"guidance."
+msgstr ""
+"Confira nossa documentação ou use as dicas disponíveis em toda a interface "
+"para obter ajuda."
+
+#: includes/class-userspn-settings.php:903
+msgid ""
+"Check this option if you already have a newsletter form loaded in the page. "
+"For example, if you are using the shortcode [userspn-newsletter] in the page"
+" footer, you should check this option."
+msgstr ""
+"Marque esta opção se você já possui um formulário de newsletter carregado na"
+" página. Por exemplo, se você usar o shortcode [userspn-newsletter] no "
+"rodapé, marque esta opção."
+
+#: includes/class-userspn-settings.php:98
+msgid ""
+"Check to open the position editor. Drag the bubble to the desired location "
+"and confirm."
+msgstr ""
+"Marque para abrir o editor de posição. Arraste a bolha para o local desejado"
+" e confirme."
+
+#: includes/class-userspn-privacy.php:66
+msgid "Child Birthdate"
+msgstr "Data de nascimento da criança"
+
+#: includes/class-userspn-settings.php:1112
+msgid ""
+"Choose how to send the inactivity warning. Install and activate MailPN to "
+"use email templates."
+msgstr ""
+"Escolha como enviar o aviso de inatividade. Instale e ative MailPN para usar"
+" modelos de email."
+
+#: includes/class-userspn-settings.php:1111
+msgid ""
+"Choose how to send the inactivity warning: a built-in default template, a "
+"custom message or a MailPN email template."
+msgstr ""
+"Escolha como enviar o aviso de inatividade: um modelo padrão integrado, uma "
+"mensagem personalizada ou um modelo de email MailPN."
+
+#: includes/class-userspn-settings.php:70
+msgid "Choose the navigation menu where you want to add the profile icon."
+msgstr ""
+"Selecione o menu de navegação onde deseja adicionar o ícone do perfil."
+
+#: includes/class-userspn-settings.php:977
+msgid "Choose the two-factor authentication method."
+msgstr "Escolha o método de autenticação de dois fatores."
+
+#: includes/class-userspn-settings.php:55
+msgid "Choose where to display the profile bubble."
+msgstr "Escolha onde exibir o balão do perfil."
+
+#: includes/class-userspn-2fa-profile.php:152
+msgid "Choose your 2FA method:"
+msgstr "Escolha seu método de autenticação de dois fatores:"
+
+#: includes/class-userspn-forms.php:135
+msgid "Classes separated by spaces"
+msgstr "Aulas separadas por espaço"
+
+#: includes/class-userspn-forms.php:637
+msgid "Clear"
+msgstr "Limpar"
+
+#: includes/class-userspn-functions-user.php:1900
+msgid "Click here if you are not redirected"
+msgstr "Clique aqui se você não for redirecionado."
+
+#: templates/userspn-footer.php:114
+msgid "Close all other sessions"
+msgstr "Fechar todas as outras sessões"
+
+#: includes/class-userspn-2fa-profile.php:55
+msgid "Codes copied to clipboard."
+msgstr "Códigos copiados para a área de transferência."
+
+#: includes/class-userspn-common.php:307
+msgid "Completed"
+msgstr "Concluído"
+
+#: includes/class-userspn-tutorial.php:199
+msgid ""
+"Configure Google, Facebook, GitHub, or Apple login in the Social Login "
+"subsection above."
+msgstr ""
+"Configure o login com Google, Facebook, GitHub ou Apple na subseção \"Login "
+"social\" acima."
+
+#: includes/class-userspn-tutorial.php:118
+msgid "Configure Profile Popup"
+msgstr "Janela pop-up para configurar o perfil"
+
+#: includes/class-userspn-2fa-profile.php:283
+msgid "Confirm Disable"
+msgstr "Confirmar Desativar"
+
+#: includes/class-userspn-common.php:350
+msgid "Confirm position"
+msgstr "Confirmar posição"
+
+#: includes/class-userspn-common.php:345
+msgid ""
+"Congratulations! You have been successfully subscribed to our newsletter."
+msgstr "Parabéns! Você se inscreveu com sucesso em nossa newsletter."
+
+#: includes/class-userspn-notifications.php:99
+msgid "Congratulations! Your email has been activated successfully."
+msgstr "Parabéns! Seu e-mail foi ativado com sucesso."
+
+#: includes/class-userspn-settings.php:286
+msgid "Contact notifications"
+msgstr "Notificações de contato"
+
+#: includes/class-userspn-functions-user.php:2354
+msgid "Contacts upload template"
+msgstr "Modelo de upload de contato"
+
+#: includes/class-userspn-settings.php:217
+msgid "Content type"
+msgstr "Tipo de conteúdo"
+
+#: includes/class-userspn-functions-user.php:1848
+msgid "Continue"
+msgstr "Continuar"
+
+#: includes/class-userspn-functions-user.php:1727
+msgid "Continue with Apple"
+msgstr "Continuar com a Apple"
+
+#: includes/class-userspn-functions-user.php:1719
+msgid "Continue with GitHub"
+msgstr "Continuar com GitHub"
+
+#: includes/class-userspn-functions-user.php:1692
+msgid "Continue with Google"
+msgstr "Continuar com o Google"
+
+#: includes/class-userspn-functions-user.php:1703
+msgid "Continue with Meta"
+msgstr "Continuar com meta"
+
+#: includes/class-userspn-functions-user.php:1711
+msgid "Continue with X"
+msgstr "Continue com X"
+
+#: includes/class-userspn-settings.php:1547
+msgid "Cookie consent and GDPR compliance."
+msgstr "Consentimento de cookies e conformidade com GDPR."
+
+#: includes/class-userspn-settings.php:631
+msgid ""
+"Copy both Callback URLs above and add them to your GitHub OAuth App "
+"configuration. This ensures compatibility with different server "
+"configurations."
+msgstr ""
+"Copie os dois URLs de retorno de chamada acima e adicione-os à configuração "
+"do aplicativo GitHub OAuth. Isso garante compatibilidade com diferentes "
+"configurações de servidor."
+
+#: includes/class-userspn-settings.php:578
+msgid ""
+"Copy both Callback URLs above and add them to your X App configuration in "
+"the Developer Portal. This ensures compatibility with different server "
+"configurations."
+msgstr ""
+"Copie os dois URLs de retorno de chamada acima e adicione-os às "
+"configurações do seu aplicativo X no Portal do Desenvolvedor. Isso garante "
+"compatibilidade com diferentes configurações de servidor."
+
+#: includes/class-userspn-settings.php:472
+msgid ""
+"Copy both Redirect URIs above and add them to your Google Cloud Console in "
+"the \"Authorized redirect URIs\" section. This ensures compatibility with "
+"different server configurations."
+msgstr ""
+"Copie os dois URIs de redirecionamento acima e adicione-os ao console do "
+"Google Cloud na seção \"URIs de redirecionamento autorizados\". Isso garante"
+" compatibilidade com diferentes configurações de servidor."
+
+#: includes/class-userspn-settings.php:525
+#| msgid ""
+#| "Copy both Redirect URIs above and add them to your Facebook App in the "
+#| "\"Valid OAuth Redirect URIs\" field. This ensures compatibility with "
+#| "different server configurations."
+msgid ""
+"Copy both Redirect URIs above and add them to your Meta App in the \"Valid "
+"OAuth Redirect URIs\" field. This ensures compatibility with different "
+"server configurations."
+msgstr ""
+"Copie os dois URIs de redirecionamento acima e adicione-os ao seu Meta App "
+"no campo \"URIs de redirecionamento OAuth válidos\". Isso garante "
+"compatibilidade com diferentes configurações de servidor."
+
+#: includes/class-userspn-settings.php:705
+msgid ""
+"Copy both Return URLs above and add them to your Apple Service ID "
+"configuration. This ensures compatibility with different server "
+"configurations."
+msgstr ""
+"Copie os dois URLs de retorno acima e adicione-os às configurações do ID de "
+"serviço Apple. Isso garante compatibilidade com diferentes configurações de "
+"servidor."
+
+#: includes/class-userspn-2fa-profile.php:54
+#: includes/class-userspn-2fa-profile.php:259
+msgid "Copy codes"
+msgstr "Copiar códigos"
+
+#: includes/class-userspn-passkeys.php:165
+msgid "Could not convert public key."
+msgstr "Não foi possível converter a chave pública."
+
+#: includes/class-userspn-2fa-profile.php:56
+msgid "Could not copy to clipboard."
+msgstr "Não foi possível copiar para a área de transferência."
+
+#: includes/class-userspn-passkeys.php:321
+msgid "Could not load public key."
+msgstr "A chave pública não pôde ser carregada."
+
+#: includes/class-userspn-settings.php:883
+msgid ""
+"Create a message that will be shown just above of the Newsletter "
+"registration form."
+msgstr ""
+"Crie uma mensagem que será exibida logo acima do formulário de inscrição na "
+"Newsletter."
+
+#: includes/class-userspn-functions-user.php:2197
+msgid "Create user"
+msgstr "Criar usuário"
+
+#: includes/class-userspn-settings.php:1526
+msgid "CRM with AI-powered WhatsApp and Instagram chat."
+msgstr "CRM com WhatsApp e chat do Instagram alimentado por IA."
+
+#: templates/userspn-footer.php:132
+msgid "current"
+msgstr "atual"
+
+#: includes/class-userspn-settings.php:296
+#: includes/class-userspn-functions-attachment.php:93
+msgid "Current file max size allowed:"
+msgstr "Tamanho máximo permitido do arquivo atual:"
+
+#: includes/class-userspn-functions-user.php:661
+msgid "Current form"
+msgstr "Formulário atual"
+
+#: includes/class-userspn-privacy.php:127
+msgid "Current Login"
+msgstr "Login atual"
+
+#: includes/class-userspn-settings.php:780
+msgid "Custom login page style"
+msgstr "Estilo de página de login personalizado"
+
+#: includes/class-userspn-settings.php:1097
+msgid "Custom message"
+msgstr "Mensagem personalizada"
+
+#: includes/class-userspn-settings.php:59
+msgid "Custom position"
+msgstr "Posição personalizada"
+
+#: includes/class-userspn-settings.php:258
+msgid "Custom Profile Picture - PFP"
+msgstr "Imagem de perfil personalizada - PFP"
+
+#: includes/class-userspn-tutorial.php:162
+msgid "Custom profile pictures (PFP)"
+msgstr "Fotos de perfil personalizadas (PFP)"
+
+#: includes/class-userspn-tutorial.php:94
+msgid "Custom profile popup with tabs"
+msgstr "Pop-up de perfil personalizado com guias"
+
+#: includes/class-userspn-tutorial.php:124
+msgid "Customize where and how your profile bubble appears on your site."
+msgstr "Personalize onde e como o balão do seu perfil aparece no seu site."
+
+#: includes/class-userspn-settings.php:720
+msgid "Dashboard"
+msgstr "Painel"
+
+#: includes/class-userspn-settings.php:728
+msgid "Dashboard main login page"
+msgstr "Página principal de login do painel"
+
+#: includes/class-userspn-settings.php:770
+#: includes/class-userspn-settings.php:771
+msgid "Dashboard main login page CSS"
+msgstr "CSS da página de login principal do painel de controle"
+
+#: includes/class-userspn-settings.php:749
+msgid "Dashboard main login page header logo link text"
+msgstr "Texto do link do logotipo da página principal de login do painel"
+
+#: includes/class-userspn-settings.php:737
+msgid "Dashboard main login page logo"
+msgstr "Logotipo da página inicial de login do painel"
+
+#: includes/class-userspn-settings.php:760
+#: includes/class-userspn-settings.php:761
+msgid "Dashboard main login page logo link"
+msgstr "Link do logotipo da página principal de login do painel"
+
+#: includes/class-userspn-settings.php:748
+msgid "Dashboard main login page logo link text"
+msgstr "Texto do link do logotipo da página principal de login do painel"
+
+#: includes/class-userspn-settings.php:790
+msgid "Dashboard main logo"
+msgstr "Logotipo do painel de controle principal"
+
+#: includes/class-userspn-settings.php:800
+msgid "Dashboard main logo link"
+msgstr "Link para o logotipo do painel de administração principal"
+
+#: includes/class-userspn-settings.php:2325
+#: includes/class-userspn-forms.php:114
+msgid "Date"
+msgstr "Data"
+
+#: includes/class-userspn-mailing.php:525
+#: includes/class-userspn-mailing.php:555
+msgid "Date and time:"
+msgstr "Data e hora:"
+
+#: includes/class-userspn-settings.php:1089
+msgid "Days before deletion to send warning"
+msgstr "Dias antes da remoção para enviar um aviso"
+
+#: includes/class-userspn-settings.php:1067
+msgid "Days of inactivity before deletion"
+msgstr "Dias de inatividade antes da remoção"
+
+#: includes/class-userspn-settings.php:943
+msgid "Days to delete unactivated account"
+msgstr "Dias para excluir uma conta não ativada"
+
+#: includes/class-userspn-settings.php:57
+msgid "Default (right side)"
+msgstr "Padrão (lado direito)"
+
+#: includes/class-userspn-settings.php:3229
+msgid "Default Menu"
+msgstr "Menu padrão"
+
+#: includes/class-userspn-settings.php:1096
+msgid "Default template"
+msgstr "Modelo padrão"
+
+#: templates/userspn-footer.php:192
+msgid "Delete"
+msgstr "Excluir"
+
+#: includes/class-userspn-settings.php:1057
+msgid "Delete inactive users"
+msgstr "Excluir usuários inativos"
+
+#: includes/class-userspn-settings.php:2316
+msgid "Delete logs older than 30 days"
+msgstr "Excluir registros com mais de 30 dias"
+
+#: includes/public/class-userspn-public.php:166
+msgid "Delete this passkey?"
+msgstr "Excluir esta senha?"
+
+#: includes/class-userspn-settings.php:933
+msgid "Delete unactivated accounts"
+msgstr "Excluir contas não ativadas"
+
+#: includes/class-userspn-settings.php:2167
+msgid "Deleted"
+msgstr "Excluído"
+
+#: includes/class-userspn-settings.php:1806
+msgid "Desde siempre"
+msgstr "Desde sempre"
+
+#: includes/class-userspn-settings.php:1353
+msgid "Design"
+msgstr "Projeto"
+
+#: includes/class-userspn-settings.php:2331
+msgid "Details"
+msgstr "Detalhes"
+
+#: includes/class-userspn-settings.php:829
+msgid "Disable admin bar"
+msgstr "Desativar barra de administração"
+
+#: includes/class-userspn-settings.php:809
+msgid "Disable dashboard access"
+msgstr "Desabilitar o acesso ao painel de controle"
+
+#: includes/class-userspn-settings.php:45
+msgid "Disable Profile popup"
+msgstr "Desativar pop-up de perfil"
+
+#: includes/class-userspn-2fa-profile.php:269
+msgid "Disable Two-Factor Authentication"
+msgstr "Desative a autenticação de dois fatores"
+
+#: includes/class-userspn-settings.php:1743
+#: includes/class-userspn-functions-user.php:865
+#: includes/class-userspn-functions-user.php:992
+#: templates/userspn-footer.php:211
+msgid "Disconnect account"
+msgstr "Desconectar conta"
+
+#: includes/class-userspn-settings.php:1751
+#: includes/class-userspn-functions-user.php:877
+#: includes/class-userspn-functions-user.php:1004
+#: templates/userspn-footer.php:221
+#| msgid ""
+#| "Disconnect your user from the system. You will have to log in again."
+msgid "Disconnect your user from the system. You will need to log in again."
+msgstr ""
+"Desconecte seu usuário do sistema. Você terá que fazer login novamente."
+
+#: includes/class-userspn-functions-user.php:2433
+msgid "Download CSV template"
+msgstr "Baixar modelo CSV"
+
+#: includes/class-userspn-functions-attachment.php:144
+msgid "Download file"
+msgstr "Baixar arquivo"
+
+#: includes/class-userspn-settings.php:338
+msgid "Downloads"
+msgstr "Transferências"
+
+#: includes/class-userspn-common.php:352
+msgid "Drag the bubble to the desired position"
+msgstr "Arraste a bolha para a posição desejada"
+
+#: includes/class-userspn-common.php:321 includes/class-userspn-forms.php:473
+msgid "Edit audio"
+msgstr "Editar áudio"
+
+#: includes/class-userspn-common.php:322 includes/class-userspn-forms.php:473
+msgid "Edit audios"
+msgstr "editar áudios"
+
+#: includes/class-userspn-common.php:325 includes/class-userspn-forms.php:494
+msgid "Edit file"
+msgstr "Editar arquivo"
+
+#: includes/class-userspn-common.php:326 includes/class-userspn-forms.php:494
+msgid "Edit files"
+msgstr "Editar arquivos"
+
+#: includes/class-userspn-common.php:313 includes/class-userspn-forms.php:431
+msgid "Edit image"
+msgstr "Editar imagem"
+
+#: includes/class-userspn-common.php:314 includes/class-userspn-forms.php:431
+msgid "Edit images"
+msgstr "Editar imagens"
+
+#: includes/class-userspn-settings.php:2599
+#: includes/class-userspn-settings.php:2672
+#: includes/class-userspn-settings.php:2751
+msgid "Edit profile"
+msgstr "Editar perfil"
+
+#: includes/class-userspn-common.php:317 includes/class-userspn-forms.php:452
+msgid "Edit video"
+msgstr "Editar vídeo"
+
+#: includes/class-userspn-common.php:318 includes/class-userspn-forms.php:452
+msgid "Edit videos"
+msgstr "Editar vídeos"
+
+#: includes/class-userspn-security.php:771
+msgid ""
+"El usuario ha sido registrado pero marcado como sospechoso.\n"
+"\n"
+msgstr "O usuário foi registrado, mas marcado como suspeito."
+
+#: includes/class-userspn-settings.php:2328
+#: includes/class-userspn-settings.php:2553
+#: includes/class-userspn-settings.php:2653
+#: includes/class-userspn-settings.php:2729
+#: includes/class-userspn-forms.php:114
+#: includes/class-userspn-2fa-profile.php:105
+#: includes/class-userspn-functions-user.php:2159
+#: includes/class-userspn-functions-user.php:2160
+#: includes/class-userspn-functions-user.php:2355
+#: includes/class-userspn-mailing.php:313
+msgid "Email"
+msgstr "E-mail"
+
+#: includes/class-userspn-functions-user.php:1770
+msgid "Email address"
+msgstr "Endereço de e-mail"
+
+#: includes/class-userspn-functions-user.php:1850
+msgid "Email address or username"
+msgstr "Endereço de e-mail ou nome de usuário"
+
+#: includes/class-userspn-settings.php:1533
+msgid "Email marketing and newsletter campaigns."
+msgstr "Campanhas de email marketing e newsletter."
+
+#: includes/class-userspn-settings.php:980
+#: includes/class-userspn-2fa-profile.php:165
+#: includes/class-userspn-2fa-profile.php:233
+msgid "Email verification code"
+msgstr "Código de verificação de e-mail"
+
+#: includes/class-userspn-security.php:766
+#, php-format
+msgid "Email: %s\n"
+msgstr "E-mail: %s"
+
+#: includes/class-userspn-functions-user.php:2356
+msgid "email@test.com"
+msgstr "email@test.com"
+
+#: templates/userspn-bot-analysis-popup.php:32
+msgid "Empty or generic profile data"
+msgstr "Dados de perfil vazios ou genéricos"
+
+#: includes/class-userspn-2fa-profile.php:203
+msgid "Enable 2FA"
+msgstr "Habilite a autenticação de dois fatores (2FA)"
+
+#: includes/class-userspn-settings.php:1220
+msgid "Enable Akismet Protection"
+msgstr "Habilitar proteção Akismet"
+
+#: includes/class-userspn-settings.php:1221
+msgid ""
+"Enable Akismet spam protection for user registration (requires Akismet "
+"plugin)."
+msgstr ""
+"Habilite a proteção contra spam do Akismet para registro do usuário (requer "
+"o plugin Akismet)."
+
+#: includes/class-userspn-tutorial.php:160
+msgid "Enable and configure tabs for your user profile popup."
+msgstr "Habilite e configure guias para o pop-up do seu perfil de usuário."
+
+#: includes/class-userspn-settings.php:641
+msgid "Enable Apple Sign In"
+msgstr "Ativar login com Apple"
+
+#: includes/class-userspn-2fa-profile.php:214
+msgid "Enable Email 2FA"
+msgstr "Habilite a autenticação de dois fatores por e-mail"
+
+#: includes/class-userspn-settings.php:1039
+msgid "Enable email code login"
+msgstr "Ativar login com código de e-mail"
+
+#: includes/class-userspn-tutorial.php:127
+msgid "Enable front-end registration"
+msgstr "Habilitar registro de front-end"
+
+#: includes/class-userspn-settings.php:588
+msgid "Enable GitHub Login"
+msgstr "Habilitar login no GitHub"
+
+#: includes/class-userspn-settings.php:429
+msgid "Enable Google Login"
+msgstr "Ativar login do Google"
+
+#: includes/class-userspn-settings.php:1164
+msgid "Enable Google reCAPTCHA v3"
+msgstr "Ative o Google reCAPTCHA v3"
+
+#: includes/class-userspn-settings.php:1165
+msgid "Enable Google reCAPTCHA v3 protection for user registration forms."
+msgstr ""
+"Ative a proteção Google reCAPTCHA v3 para formulários de registro de "
+"usuários."
+
+#: includes/class-userspn-settings.php:1229
+msgid "Enable Honeypot Protection"
+msgstr "Habilitar proteção Honeypot"
+
+#: includes/class-userspn-settings.php:482
+msgid "Enable Meta Login"
+msgstr "Habilitar Meta Login"
+
+#: includes/class-userspn-settings.php:1326
+msgid "Enable Passkeys (WebAuthn)"
+msgstr "Habilitar senhas (autenticação da Web)"
+
+#: includes/class-userspn-settings.php:1238
+msgid "Enable Rate Limiting"
+msgstr "Ativar limitação de frequência"
+
+#: includes/class-userspn-settings.php:1316
+msgid "Enable session management"
+msgstr "Habilitar gerenciamento de sessão"
+
+#: includes/class-userspn-settings.php:1048
+msgid "Enable strong password"
+msgstr "Habilitar senha forte"
+
+#: includes/class-userspn-settings.php:1049
+msgid "Enable strong password check for user registration forms."
+msgstr ""
+"Habilite a verificação de senha forte para formulários de registro de "
+"usuários."
+
+#: includes/class-userspn-2fa-profile.php:148
+msgid "Enable Two-Factor Authentication"
+msgstr "Habilite a autenticação de dois fatores"
+
+#: includes/class-userspn-settings.php:965
+msgid "Enable Two-Factor Authentication (2FA)"
+msgstr "Habilite a autenticação de dois fatores (2FA)"
+
+#: includes/class-userspn-settings.php:966
+msgid ""
+"Enable two-factor authentication to add an extra layer of security to user "
+"accounts."
+msgstr ""
+"Habilite a autenticação de dois fatores para adicionar uma camada extra de "
+"segurança às contas de usuário."
+
+#: includes/class-userspn-settings.php:535
+msgid "Enable X Login"
+msgstr "Ativar login X"
+
+#: includes/class-userspn-2fa-profile.php:101
+msgid "Enabled"
+msgstr "Ativado"
+
+#: includes/class-userspn-settings.php:820
+#: includes/class-userspn-settings.php:840
+msgid "Enabled roles"
+msgstr "Funções habilitadas"
+
+#: includes/class-userspn-tutorial.php:190
+msgid ""
+"Enhance your site security with two-factor authentication and social login "
+"options."
+msgstr ""
+"Melhore a segurança do seu site com autenticação de dois fatores e opções de"
+" login social."
+
+#: includes/class-userspn-settings.php:1595
+msgid "Enhance your workflow with these companion plugins."
+msgstr "Otimize seu fluxo de trabalho com esses plug-ins complementares."
+
+#: includes/public/class-userspn-public.php:162
+msgid "Enter a name for this passkey (e.g., \"My MacBook\"):"
+msgstr ""
+"Digite um nome para esta chave de acesso (por exemplo, “Meu MacBook”):"
+
+#: includes/class-userspn-settings.php:180
+msgid "Enter meta key"
+msgstr "Insira a meta-chave"
+
+#: includes/class-userspn-settings.php:171
+msgid "Enter page ID"
+msgstr "Insira o ID da página"
+
+#: includes/class-userspn-functions-user.php:1796
+msgid "Enter the 6-digit code sent to your email"
+msgstr "Digite o código de 6 dígitos que lhe enviamos por e-mail."
+
+#: includes/class-userspn-2fa-profile.php:192
+msgid "Enter the verification code from your app:"
+msgstr "Insira o código de verificação do seu aplicativo:"
+
+#: includes/class-userspn-2fa-login.php:167
+msgid "Enter the verification code from your authenticator app."
+msgstr "Insira o código de verificação do seu aplicativo autenticador."
+
+#: includes/class-userspn-settings.php:674
+msgid "Enter your Apple Key ID"
+msgstr "Digite sua chave de ID Apple"
+
+#: includes/class-userspn-settings.php:652
+msgid "Enter your Apple Service ID (Client ID)"
+msgstr "Insira seu ID de serviço Apple (ID de cliente)."
+
+#: includes/class-userspn-settings.php:663
+msgid "Enter your Apple Team ID"
+msgstr "Insira o ID do seu dispositivo Apple."
+
+#: includes/class-userspn-functions-user.php:1776
+msgid "Enter your email"
+msgstr "Digite seu e-mail"
+
+#: includes/class-userspn-functions-user.php:1948
+msgid "Enter your email to continue"
+msgstr "Digite seu e-mail para continuar."
+
+#: includes/class-userspn-settings.php:599
+msgid "Enter your GitHub Client ID"
+msgstr "Insira seu ID de cliente GitHub."
+
+#: includes/class-userspn-settings.php:610
+msgid "Enter your GitHub Client Secret"
+msgstr "Insira sua chave secreta do cliente GitHub."
+
+#: includes/class-userspn-settings.php:440
+msgid "Enter your Google Client ID"
+msgstr "Insira seu ID de cliente do Google."
+
+#: includes/class-userspn-settings.php:451
+msgid "Enter your Google Client Secret"
+msgstr "Insira sua chave secreta do cliente Google."
+
+#: includes/class-userspn-settings.php:493
+msgid "Enter your Meta App ID"
+msgstr "Insira seu ID do Meta App"
+
+#: includes/class-userspn-settings.php:504
+#| msgid "Enter your Facebook App Secret"
+msgid "Enter your Meta App Secret"
+msgstr "Insira o segredo do seu Meta App"
+
+#: includes/class-userspn-2fa-profile.php:274
+msgid "Enter your password to confirm:"
+msgstr "Digite sua senha para confirmar:"
+
+#: includes/class-userspn-settings.php:1186
+msgid "Enter your reCAPTCHA Secret Key"
+msgstr "Insira sua chave secreta reCAPTCHA"
+
+#: includes/class-userspn-settings.php:1175
+msgid "Enter your reCAPTCHA Site Key"
+msgstr "Insira a chave do site reCAPTCHA"
+
+#: includes/class-userspn-settings.php:546
+msgid "Enter your X Client ID"
+msgstr "Insira seu ID de cliente"
+
+#: includes/class-userspn-settings.php:557
+msgid "Enter your X Client Secret"
+msgstr "Insira sua chave secreta do cliente X."
+
+#: includes/class-userspn-settings.php:2601
+msgid "Enviar email"
+msgstr "Enviar e-mail"
+
+#: includes/class-userspn-settings.php:2161
+msgid "Error"
+msgstr "Erro"
+
+#: includes/class-userspn-settings.php:1659
+msgid "Error activating plugin."
+msgstr "Erro ao ativar o plugin."
+
+#: includes/class-userspn-security.php:841
+msgid "Error al eliminar el usuario."
+msgstr "Erro ao excluir usuário."
+
+#: includes/class-userspn-apple-oauth.php:152
+msgid "Error connecting to Apple."
+msgstr "Erro ao conectar-se à Apple."
+
+#: includes/class-userspn-facebook-oauth.php:125
+msgid "Error connecting to Facebook."
+msgstr "Erro ao conectar ao Facebook."
+
+#: includes/class-userspn-github-oauth.php:129
+msgid "Error connecting to GitHub."
+msgstr "Erro ao conectar-se ao GitHub."
+
+#: includes/class-userspn-google-oauth.php:128
+#: includes/class-userspn-ajax-nopriv.php:1252
+msgid "Error connecting to Google."
+msgstr "Erro ao conectar-se ao Google."
+
+#: includes/class-userspn-x-oauth.php:127
+msgid "Error connecting to X."
+msgstr "Erro ao conectar ao X."
+
+#: includes/class-userspn-github-oauth.php:265
+#: includes/class-userspn-apple-oauth.php:319
+#: includes/class-userspn-google-oauth.php:221
+#: includes/class-userspn-facebook-oauth.php:218
+#: includes/class-userspn-x-oauth.php:220
+#: includes/class-userspn-ajax-nopriv.php:1346
+msgid "Error creating user account."
+msgstr "Erro ao criar conta de usuário."
+
+#: includes/class-userspn-settings.php:1655
+msgid "Error exporting settings."
+msgstr "Erro ao exportar a configuração."
+
+#: includes/class-userspn-github-oauth.php:149
+#: includes/class-userspn-google-oauth.php:146
+#: includes/class-userspn-facebook-oauth.php:143
+#: includes/class-userspn-x-oauth.php:145
+#: includes/class-userspn-ajax-nopriv.php:1278
+msgid "Error getting user information."
+msgstr "Erro ao obter informações do usuário."
+
+#: includes/class-userspn-settings.php:1653
+msgid "Error importing settings."
+msgstr "Erro ao importar a configuração."
+
+#: includes/class-userspn-settings.php:1658
+msgid "Error installing plugin."
+msgstr "Erro ao instalar o plugin."
+
+#: includes/class-userspn-github-oauth.php:135
+#: includes/class-userspn-apple-oauth.php:158
+#: includes/class-userspn-google-oauth.php:134
+#: includes/class-userspn-facebook-oauth.php:131
+#: includes/class-userspn-x-oauth.php:133
+#: includes/class-userspn-ajax-nopriv.php:1262
+msgid "Error obtaining access token."
+msgstr "Falha ao obter token de acesso."
+
+#: includes/class-userspn-security.php:823
+msgid "Este usuario no está marcado como sospechoso."
+msgstr "Este usuário não está marcado como suspeito."
+
+#: includes/class-userspn-settings.php:2178
+#: includes/class-userspn-settings.php:2327
+msgid "Event"
+msgstr "Evento"
+
+#: includes/class-userspn-cron.php:32
+#| msgid "Every 5 minutes"
+msgid "Every 30 minutes"
+msgstr "a cada 30 minutos"
+
+#: includes/class-userspn-ajax.php:864
+msgid "Evolución histórica"
+msgstr "Evolução histórica"
+
+#: includes/class-userspn-ajax.php:860
+msgid "Evolución últimas 24 horas"
+msgstr "Evolução nas últimas 24 horas"
+
+#: includes/class-userspn-ajax.php:863
+msgid "Evolución último año"
+msgstr "Evolução no ano passado"
+
+#: includes/class-userspn-ajax.php:862
+msgid "Evolución últimos 30 días"
+msgstr "Evolução nos últimos 30 dias"
+
+#: includes/class-userspn-ajax.php:861
+msgid "Evolución últimos 7 días"
+msgstr "Evolução nos últimos 7 dias"
+
+#: includes/class-userspn-settings.php:1810
+msgid "Evolution last 24 hours"
+msgstr "A evolução dura 24 horas."
+
+#: includes/class-userspn-settings.php:1812
+msgid "Evolution last 30 days"
+msgstr "A evolução dura 30 dias."
+
+#: includes/class-userspn-settings.php:1811
+msgid "Evolution last 7 days"
+msgstr "A evolução durou 7 dias."
+
+#: includes/class-userspn-settings.php:1813
+msgid "Evolution last year"
+msgstr "Evolução no ano passado"
+
+#: includes/class-userspn-common.php:333
+#| msgid "Existing user. Plese login."
+msgid "Existing user. Please login."
+msgstr "Usuário existente. Faça login."
+
+#: includes/class-userspn-settings.php:1581
+msgid "Export settings"
+msgstr "Exportar configurações"
+
+#: includes/class-userspn-settings.php:106
+msgid "Extended registration"
+msgstr "Registro expandido"
+
+#: includes/class-userspn-tutorial.php:97
+msgid "Extended registration with custom fields"
+msgstr "Registro estendido com campos personalizados"
+
+#: includes/class-userspn-settings.php:143
+msgid "Extra fields in the user profile"
+msgstr "Campos extras no perfil do usuário"
+
+#: includes/class-userspn-facebook-oauth.php:82
+#: includes/class-userspn-ajax-nopriv.php:1039
+msgid "Facebook login is not available."
+msgstr "O login do Facebook não está disponível."
+
+#: includes/class-userspn-facebook-oauth.php:89
+#: includes/class-userspn-ajax-nopriv.php:1050
+msgid "Facebook login is not properly configured."
+msgstr "O login do Facebook não está configurado corretamente."
+
+#: includes/class-userspn-facebook-oauth.php:99
+msgid "Facebook login was cancelled."
+msgstr "O login do Facebook foi cancelado."
+
+#: includes/class-userspn-settings.php:2156
+msgid "Failed"
+msgstr "Falha"
+
+#: includes/class-userspn-apple-oauth.php:246
+msgid "Failed to decode ID token."
+msgstr "O token de identificação não pôde ser decodificado."
+
+#: includes/class-userspn-2fa-login.php:365
+msgid "Failed to send code. Please try again."
+msgstr "Não foi possível enviar o código. Tente novamente."
+
+#: includes/class-userspn-2fa.php:416
+msgid "Failed to send verification code."
+msgstr "Não foi possível enviar o código de verificação."
+
+#: includes/class-userspn-apple-oauth.php:223
+msgid "Failed to sign client secret."
+msgstr "O segredo do cliente não pôde ser assinado."
+
+#: includes/class-userspn-security.php:770
+#, php-format
+msgid ""
+"Fecha: %s\n"
+"\n"
+msgstr "Data: %s"
+
+#: includes/class-userspn-settings.php:2394
+msgid "fields"
+msgstr "campos"
+
+#: includes/class-userspn-tutorial.php:164
+msgid "File uploads by role"
+msgstr "Upload de arquivo por função"
+
+#: includes/class-userspn-settings.php:1696
+#: includes/class-userspn-functions-user.php:800
+#: includes/class-userspn-functions-user.php:926
+#: templates/userspn-footer.php:59
+msgid "Files"
+msgstr "Arquivos"
+
+#: includes/class-userspn-settings.php:2310
+msgid "Filter by date"
+msgstr "Filtrar por data"
+
+#: includes/class-userspn-settings.php:2309
+msgid "Filter by IP..."
+msgstr "Filtrar por IP..."
+
+#: includes/class-userspn-settings.php:2308
+msgid "Filter by user ID..."
+msgstr "Filtrar por ID de usuário..."
+
+#: includes/class-userspn-settings.php:664
+msgid "Find this in your Apple Developer account."
+msgstr "Você pode encontrá-lo em sua conta de desenvolvedor Apple."
+
+#: includes/class-userspn-tutorial.php:238
+msgid "Finish Tutorial"
+msgstr "Concluir o tutorial"
+
+#: includes/class-userspn-ajax.php:323
+msgid "First Name"
+msgstr "Primeiro nome"
+
+#: includes/class-userspn-settings.php:3233
+msgid "Footer Menu"
+msgstr "Menu de rodapé"
+
+#: includes/class-userspn-functions-user.php:1754
+#: includes/class-userspn-functions-user.php:2031
+msgid "Forgot your password?"
+msgstr "Esqueceu sua senha?"
+
+#: includes/class-userspn-settings.php:190
+msgid "Front-end users registration"
+msgstr "Registro do usuário da origem ao final"
+
+#: includes/class-userspn-settings.php:404
+msgid "Front-end users removal"
+msgstr "Excluindo usuários do front-end"
+
+#: includes/class-userspn-2fa-profile.php:178
+msgid "Generate QR Code"
+msgstr "Gerar código QR"
+
+#: includes/class-userspn-tutorial.php:103
+msgid "Get Started"
+msgstr "Começar"
+
+#: includes/class-userspn-settings.php:653
+msgid ""
+"Get your credentials from <a "
+"href=\"https://developer.apple.com/account/resources/identifiers/list/serviceId\""
+" target=\"_blank\">Apple Developer</a>."
+msgstr ""
+"Obtenha suas credenciais <a "
+"href=\"https://developer.apple.com/account/resources/identifiers/list/serviceId\""
+" target=\"_blank\">Apple Developer</a>."
+
+#: includes/class-userspn-settings.php:494
+#| msgid ""
+#| "Get your credentials from <a href=\"https://developers.facebook.com/apps\" "
+#| "target=\"_blank\">Facebook Developers</a>."
+msgid ""
+"Get your credentials from <a href=\"https://developers.facebook.com/apps\" "
+"target=\"_blank\">Meta for Developers</a>."
+msgstr ""
+"Obtenha suas credenciais em <a href=\"https://developers.facebook.com/apps\""
+" target=\"_blank\">Meta para desenvolvedores</a>."
+
+#: includes/class-userspn-settings.php:600
+msgid ""
+"Get your credentials from <a href=\"https://github.com/settings/developers\""
+" target=\"_blank\">GitHub Developer Settings</a>."
+msgstr ""
+"Obtenha suas credenciais nas configurações de desenvolvedor do GitHub <a "
+"href=\"https://github.com/settings/developers\" target=\"_blank\"></a>."
+
+#: includes/class-userspn-settings.php:441
+msgid ""
+"Get your credentials from the <a "
+"href=\"https://console.cloud.google.com/apis/credentials\" "
+"target=\"_blank\">Google Cloud Console</a>."
+msgstr ""
+"Obtenha suas credenciais no console <a "
+"href=\"https://console.cloud.google.com/apis/credentials\" "
+"target=\"_blank\">Google Cloud</a>."
+
+#: includes/class-userspn-settings.php:547
+msgid ""
+"Get your credentials from the <a "
+"href=\"https://developer.x.com/en/portal/dashboard\" target=\"_blank\">X "
+"Developer Portal</a>."
+msgstr ""
+"Obtenha suas credenciais no Portal do desenvolvedor <a "
+"href=\"https://developer.x.com/en/portal/dashboard\" "
+"target=\"_blank\">X.</a>"
+
+#: includes/class-userspn-settings.php:1187
+msgid "Get your Secret Key from Google reCAPTCHA console."
+msgstr "Obtenha sua chave secreta no console reCAPTCHA do Google."
+
+#: includes/class-userspn-settings.php:1176
+msgid "Get your Site Key from Google reCAPTCHA console."
+msgstr "Obtenha a chave do seu site no console do Google reCAPTCHA."
+
+#: includes/class-userspn-settings.php:598
+msgid "GitHub Client ID"
+msgstr "ID do cliente GitHub"
+
+#: includes/class-userspn-settings.php:609
+msgid "GitHub Client Secret"
+msgstr "Segredo do cliente GitHub"
+
+#: includes/class-userspn-settings.php:620
+msgid "GitHub Login CSS Class"
+msgstr "Classe CSS de login do GitHub"
+
+#: includes/class-userspn-github-oauth.php:82
+#: includes/class-userspn-ajax-nopriv.php:1079
+msgid "GitHub login is not available."
+msgstr "O login do GitHub não está disponível."
+
+#: includes/class-userspn-github-oauth.php:89
+#: includes/class-userspn-ajax-nopriv.php:1090
+msgid "GitHub login is not properly configured."
+msgstr "O login do GitHub não está configurado corretamente."
+
+#: includes/class-userspn-github-oauth.php:99
+msgid "GitHub login was cancelled."
+msgstr "Login do GitHub encerrado."
+
+#: includes/class-userspn-settings.php:439
+msgid "Google Client ID"
+msgstr "ID de cliente do Google"
+
+#: includes/class-userspn-settings.php:450
+msgid "Google Client Secret"
+msgstr "Segredo do cliente Google"
+
+#: includes/class-userspn-settings.php:461
+msgid "Google Login CSS Class"
+msgstr "Classe CSS de login do Google"
+
+#: includes/class-userspn-google-oauth.php:82
+#: includes/class-userspn-ajax-nopriv.php:996
+#: includes/class-userspn-ajax-nopriv.php:1208
+msgid "Google login is not available."
+msgstr "Fazer login com o Google não está disponível."
+
+#: includes/class-userspn-google-oauth.php:89
+#: includes/class-userspn-ajax-nopriv.php:1007
+#: includes/class-userspn-ajax-nopriv.php:1219
+msgid "Google login is not properly configured."
+msgstr "O login do Google não está configurado corretamente."
+
+#: includes/class-userspn-google-oauth.php:99
+msgid "Google login was cancelled."
+msgstr "O login do Google foi cancelado."
+
+#: includes/class-userspn-functions-user.php:621
+#: includes/class-userspn-mailing.php:204
+#: includes/class-userspn-ajax-nopriv.php:760
+msgid "Hello"
+msgstr "Olá"
+
+#: includes/class-userspn-2fa.php:402 includes/class-userspn-mailing.php:262
+#: includes/class-userspn-mailing.php:327
+#: includes/class-userspn-mailing.php:354
+#: includes/class-userspn-mailing.php:432
+#: includes/class-userspn-mailing.php:451
+#: includes/class-userspn-mailing.php:523
+#: includes/class-userspn-mailing.php:552
+#, php-format
+msgid "Hello %s,"
+msgstr "Olá %s,"
+
+#: includes/class-userspn-cron.php:202
+msgid ""
+"Hello [user_name], your account at [site_name] will be deleted on "
+"[deletion_date] due to inactivity ([days_remaining] days remaining). Please "
+"log in to keep your account active: [login_url]"
+msgstr ""
+"Olá [user_name], sua conta em [site_name] será excluída em [deletion_date] "
+"devido à inatividade (faltam dias para [days_remaining]). Faça login para "
+"manter sua conta ativa: [login_url]"
+
+#: includes/class-userspn-settings.php:1133
+msgid ""
+"Hello [user_name], your account at [site_name] will be deleted on "
+"[deletion_date] due to inactivity. Please log in to keep your account "
+"active."
+msgstr ""
+"Olá [user_name], sua conta no [site_name] será excluída no [deletion_date] "
+"devido à inatividade. Faça login para mantê-lo ativo."
+
+#: includes/class-userspn-settings.php:1501
+msgid "Hide image"
+msgstr "Ocultar imagem"
+
+#: includes/class-userspn-settings.php:1814
+msgid "Historical evolution"
+msgstr "Evolução histórica"
+
+#. Author URI of the plugin
+msgid "https://padresenlanube.com/"
+msgstr "https://padresenlanube.com/"
+
+#. URI of the plugin
+msgid "https://padresenlanube.com/plugins/userspn/"
+msgstr "https://padresenlanube.com/plugins/userspn/"
+
+#: includes/class-userspn-mailing.php:105
+msgid "I have read and accept"
+msgstr "eu li e aceito"
+
+#: includes/class-userspn-mailing.php:107
+msgid "I have read and accept Terms and conditions."
+msgstr "Li e aceito os termos e condições."
+
+#: includes/class-userspn-settings.php:153
+msgid ""
+"If enabled, a profile completion block will be shown in the profile popup."
+msgstr ""
+"Se ativado, um bloco de conclusão do perfil será exibido no pop-up do "
+"perfil."
+
+#: includes/class-userspn-settings.php:107
+msgid ""
+"If enabled, users must provide password and optional name/extra fields "
+"during registration. If disabled, only email is required and the user "
+"receives a password reset link by email."
+msgstr ""
+"Se ativado, os usuários deverão fornecer uma senha e, opcionalmente, um nome"
+" ou campos adicionais durante o registro. Se desativado, apenas o e-mail "
+"será necessário e o usuário receberá um link de redefinição de senha por "
+"e-mail."
+
+#: includes/class-userspn-ajax-nopriv.php:799
+msgid "If the email exists, a verification code has been sent."
+msgstr "Se o e-mail existir, um código de verificação foi enviado."
+
+#: includes/class-userspn-mailing.php:537
+#: includes/class-userspn-mailing.php:568
+msgid ""
+"If this was not you, please contact support immediately and change your "
+"password."
+msgstr ""
+"Se não foi você, entre em contato com o suporte imediatamente e altere sua "
+"senha."
+
+#: includes/class-userspn-settings.php:849
+msgid ""
+"If you check this option, admin dashboard user edition and creation pages "
+"will show the added profile extra fields at the bottom. Administrators and "
+"roles with access to this dashboard pages will be able to edit or add them "
+"on the creation of new contacts."
+msgstr ""
+"Se você marcar esta opção, as páginas de criação e edição de usuários do "
+"painel de administração exibirão os campos adicionais do perfil adicionado "
+"na parte inferior. Os administradores e funções com acesso às páginas deste "
+"painel poderão editá-las ou adicioná-las ao criar novos contatos."
+
+#: includes/class-userspn-settings.php:117
+msgid ""
+"If you check this option, the system will ask for the name and surname of "
+"the contact based on the WordPress custom database structure."
+msgstr ""
+"Se você marcar esta opção, o sistema solicitará o nome e o sobrenome do "
+"contato com base na estrutura de banco de dados personalizada do WordPress."
+
+#: includes/class-userspn-mailing.php:436
+#: includes/class-userspn-mailing.php:459
+msgid ""
+"If you did not disable 2FA on your account, please contact support "
+"immediately and change your password."
+msgstr ""
+"Se você não desativou a autenticação de dois fatores (2FA) para sua conta, "
+"entre em contato com o suporte imediatamente e altere sua senha."
+
+#: includes/class-userspn-mailing.php:339
+#: includes/class-userspn-mailing.php:371
+msgid ""
+"If you did not enable 2FA on your account, please contact support "
+"immediately."
+msgstr ""
+"Se você não ativou a autenticação de dois fatores (2FA) em sua conta, entre "
+"em contato com o suporte imediatamente."
+
+#: includes/class-userspn-2fa.php:405
+msgid ""
+"If you did not request this code, please ignore this email or contact "
+"support if you have concerns."
+msgstr ""
+"Se você não solicitou este código, ignore este e-mail ou entre em contato "
+"com o suporte se tiver alguma dúvida."
+
+#: includes/class-userspn-mailing.php:247
+#: includes/class-userspn-mailing.php:268
+msgid "If you did not request this code, please ignore this email."
+msgstr "Se você não solicitou este código, ignore este e-mail."
+
+#: includes/class-userspn-settings.php:1686
+#: includes/class-userspn-functions-user.php:787
+#: includes/class-userspn-functions-user.php:913
+#: templates/userspn-footer.php:49
+msgid "Image"
+msgstr "Imagem"
+
+#: includes/class-userspn-settings.php:1578
+msgid "Import settings"
+msgstr "Importar configurações"
+
+#: includes/class-userspn-mailing.php:338
+#: includes/class-userspn-mailing.php:368
+msgid "Important:"
+msgstr "Importante:"
+
+#: includes/class-userspn-settings.php:58
+msgid "In menu"
+msgstr "no cardápio"
+
+#: includes/class-userspn-functions-user.php:2396
+msgid "Include \"on\" for checked of leave the cell empty for unchecked"
+msgstr "Inclua \"on\" para marcar ou deixe a célula vazia para não marcar"
+
+#: includes/class-userspn-functions-user.php:1555
+msgid "Include your password to confirm deletion"
+msgstr "Inclua sua senha para confirmar a exclusão"
+
+#: includes/class-userspn-ajax-nopriv.php:1659
+msgid "Incorrect password. Please try again."
+msgstr "Senha incorreta. Tente novamente."
+
+#: includes/class-userspn-ajax-nopriv.php:936
+msgid "Incorrect verification code."
+msgstr "Código de verificação incorreto."
+
+#: includes/class-userspn-settings.php:2157
+msgid "Info"
+msgstr "Informação"
+
+#: includes/class-userspn-forms.php:103
+msgid "Input"
+msgstr "Entrada"
+
+#: includes/class-userspn-forms.php:134
+msgid "Input classes"
+msgstr "Aulas de entrada"
+
+#: includes/class-userspn-forms.php:95 includes/class-userspn-forms.php:96
+msgid "Input name"
+msgstr "Nome da entrada"
+
+#: includes/class-userspn-forms.php:139
+msgid "Input required"
+msgstr "Entrada obrigatória"
+
+#: includes/class-userspn-forms.php:110
+msgid "Input subtype"
+msgstr "Subtipo de entrada"
+
+#: includes/class-userspn-forms.php:100
+msgid "Input type"
+msgstr "Tipo de entrada"
+
+#: includes/class-userspn-settings.php:1619
+msgid "Install"
+msgstr "Instalar"
+
+#: includes/class-userspn-settings.php:1656
+msgid "Installing..."
+msgstr "Instalando..."
+
+#: includes/class-userspn-ajax.php:782
+msgid "Insufficient permissions"
+msgstr "Permissões insuficientes"
+
+#: includes/class-userspn-ajax.php:1486 includes/class-userspn-ajax.php:1507
+#: includes/class-userspn-ajax.php:1523
+msgid "Insufficient permissions."
+msgstr "Permissões insuficientes."
+
+#: includes/class-userspn-passkeys.php:138
+msgid "Invalid attestation object."
+msgstr "Objeto de certificação inválido."
+
+#: includes/class-userspn-passkeys.php:144
+#: includes/class-userspn-passkeys.php:299
+msgid "Invalid authenticator data."
+msgstr "Dados de autenticação inválidos."
+
+#: includes/class-userspn-passkeys.php:116
+#: includes/class-userspn-passkeys.php:279
+msgid "Invalid ceremony type."
+msgstr "Tipo de cerimônia inválido."
+
+#: includes/class-userspn-passkeys.php:111
+msgid "Invalid client data."
+msgstr "Dados do cliente inválidos."
+
+#: includes/class-userspn-ajax-nopriv.php:867
+msgid "Invalid code format."
+msgstr "Formato de código inválido."
+
+#: includes/class-userspn-passkeys.php:104
+#: includes/class-userspn-passkeys.php:241
+msgid "Invalid credential data."
+msgstr "Dados de credenciais inválidos."
+
+#: includes/class-userspn-ajax-nopriv.php:1405
+#: includes/class-userspn-ajax-nopriv.php:1442
+msgid "Invalid credentials."
+msgstr "Credenciais inválidas."
+
+#: includes/class-userspn-security.php:509
+#: includes/class-userspn-ajax-nopriv.php:859
+#: includes/class-userspn-ajax-nopriv.php:1396
+#: includes/class-userspn-ajax-nopriv.php:1433
+#: includes/class-userspn-ajax-nopriv.php:1556
+msgid "Invalid email address."
+msgstr "Endereço de e-mail inválido."
+
+#: includes/class-userspn-ajax.php:1111
+msgid "Invalid endpoint."
+msgstr "Ponto de extremidade inválido."
+
+#: includes/class-userspn-apple-oauth.php:239
+msgid "Invalid ID token format."
+msgstr "Formato de token de ID inválido."
+
+#: includes/class-userspn-settings.php:1654
+msgid "Invalid JSON file."
+msgstr "Arquivo JSON inválido."
+
+#: includes/class-userspn-ajax.php:1572
+msgid "Invalid passkey ID."
+msgstr "ID de senha inválida."
+
+#: includes/class-userspn-ajax.php:1371
+msgid "Invalid password. Please try again."
+msgstr "Senha incorreta. Tente novamente."
+
+#: includes/class-userspn-ajax.php:132
+msgid "Invalid role specified."
+msgstr "Função inválida especificada."
+
+#: includes/class-userspn-validation.php:162
+msgid "Invalid selection format."
+msgstr "Formato de seleção inválido."
+
+#: includes/class-userspn-ajax.php:1490
+msgid "Invalid session token."
+msgstr "Token de sessão inválido."
+
+#: includes/class-userspn-ajax.php:1172
+msgid "Invalid settings data."
+msgstr "Dados de configuração inválidos."
+
+#: includes/class-userspn-passkeys.php:329
+msgid "Invalid signature."
+msgstr "Assinatura inválida."
+
+#: includes/class-userspn-github-oauth.php:109
+#: includes/class-userspn-apple-oauth.php:114
+#: includes/class-userspn-google-oauth.php:109
+#: includes/class-userspn-facebook-oauth.php:109
+#: includes/class-userspn-x-oauth.php:99
+msgid "Invalid state parameter."
+msgstr "Parâmetro de status inválido."
+
+#: includes/class-userspn-ajax.php:712 includes/class-userspn-ajax.php:777
+#: includes/class-userspn-ajax.php:789
+msgid "Invalid user ID"
+msgstr "ID de usuário inválido"
+
+#: includes/class-userspn-passkeys.php:43 includes/class-userspn-2fa.php:374
+msgid "Invalid user."
+msgstr "Usuário inválido."
+
+#: includes/class-userspn-ajax-nopriv.php:878
+msgid "Invalid verification code."
+msgstr "Código de verificação inválido."
+
+#: includes/class-userspn-ajax.php:1309
+#: includes/class-userspn-ajax-nopriv.php:1452
+#: includes/class-userspn-2fa-login.php:448
+msgid "Invalid verification code. Please try again."
+msgstr "Código de verificação inválido. Tente novamente."
+
+#: includes/class-userspn-settings.php:2329
+msgid "IP"
+msgstr "PI"
+
+#: includes/class-userspn-security.php:768
+#, php-format
+msgid "IP: %s\n"
+msgstr "Endereço IP: %s"
+
+#: includes/class-userspn-privacy.php:71
+msgid "Language"
+msgstr "Idioma"
+
+#: includes/class-userspn-settings.php:1802
+msgid "Last day"
+msgstr "último dia"
+
+#: includes/class-userspn-privacy.php:122
+#: includes/class-userspn-privacy.php:221
+msgid "Last Login"
+msgstr "Último login"
+
+#: includes/class-userspn-settings.php:2730
+msgid "Last login"
+msgstr "Último login"
+
+#: includes/class-userspn-settings.php:1804
+msgid "Last month"
+msgstr "mês passado"
+
+#: includes/class-userspn-ajax.php:328
+msgid "Last Name"
+msgstr "Sobrenome"
+
+#: templates/userspn-footer.php:190
+msgid "Last used:"
+msgstr "Último uso:"
+
+#: includes/class-userspn-settings.php:1803
+msgid "Last week"
+msgstr "semana passada"
+
+#: includes/class-userspn-settings.php:1805
+msgid "Last year"
+msgstr "ano passado"
+
+#: includes/class-userspn-mailing.php:129
+msgid "Leave this field empty"
+msgstr "Deixe este campo vazio"
+
+#: includes/class-userspn-tutorial.php:92
+msgid ""
+"Let us guide you through the main features of this powerful user management "
+"plugin."
+msgstr ""
+"Deixe-nos guiá-lo pelos principais recursos deste poderoso plugin de "
+"gerenciamento de usuários."
+
+#: includes/class-userspn-settings.php:1239
+msgid "Limit registration attempts per IP address."
+msgstr "Limite as tentativas de registro por endereço IP."
+
+#: templates/userspn-footer.php:111
+msgid "Loading sessions..."
+msgstr "Carregando sessões..."
+
+#: includes/class-userspn-2fa-profile.php:50
+#: includes/class-userspn-functions-user.php:2544
+#: templates/userspn-footer.php:171
+msgid "Loading..."
+msgstr "Carregando..."
+
+#: includes/class-userspn-rest-api.php:317
+msgid "Log entry not found."
+msgstr "Entrada de registro não encontrada."
+
+#: includes/class-userspn-functions-user.php:1750
+#: includes/class-userspn-functions-user.php:1849
+msgid "Log In"
+msgstr "Acesso"
+
+#: includes/class-userspn-functions-user.php:1922
+msgid "Log Out"
+msgstr "Encerrar sessão"
+
+#: includes/class-userspn-settings.php:1756
+#: includes/class-userspn-functions-user.php:884
+#: includes/class-userspn-functions-user.php:1011
+#: templates/userspn-footer.php:227
+msgid "Log out"
+msgstr "Sair"
+
+#: includes/class-userspn-settings.php:2163
+#: includes/class-userspn-functions-user.php:1073
+#: includes/class-userspn-functions-user.php:1101
+#: templates/userspn-footer.php:255
+msgid "Login"
+msgstr "Acesso"
+
+#: includes/class-userspn-functions-user.php:280
+msgid "Login as"
+msgstr "Faça login como"
+
+#: includes/class-userspn-settings.php:2605
+#: includes/class-userspn-settings.php:2678
+#: includes/class-userspn-settings.php:2757
+msgid "Login as user"
+msgstr "Faça login como usuário"
+
+#: includes/class-userspn-settings.php:2164
+msgid "Login Failed"
+msgstr "Erro de login"
+
+#: includes/class-userspn-ajax-nopriv.php:986
+#: includes/class-userspn-ajax-nopriv.php:1321
+#: includes/class-userspn-ajax-nopriv.php:1492
+#: includes/class-userspn-ajax-nopriv.php:1544
+msgid "Login successful!"
+msgstr "Login bem sucedido!"
+
+#: includes/class-userspn-ajax-nopriv.php:1697
+msgid "Login successful. Redirecting..."
+msgstr "Login bem-sucedido. Redirecionando..."
+
+#: includes/class-userspn-mailing.php:240
+#: includes/class-userspn-mailing.php:261
+msgid "Login Verification Code"
+msgstr "Código de verificação de login"
+
+#: includes/class-userspn-functions-user.php:1762
+msgid "Login with email code"
+msgstr "Faça login com código de e-mail"
+
+#: includes/class-userspn-settings.php:1962
+msgid "Logins"
+msgstr "Logins"
+
+#: includes/class-userspn-settings.php:1875
+#: includes/class-userspn-settings.php:1967
+#, php-format
+msgid "Logins (%s)"
+msgstr "Logins (%s)"
+
+#: includes/class-userspn-settings.php:1833
+msgid "Logins in the last 24h"
+msgstr "Logins nas últimas 24 horas"
+
+#: includes/class-userspn-settings.php:1835
+msgid "Logins in the last month"
+msgstr "Logins no último mês"
+
+#: includes/class-userspn-settings.php:1834
+msgid "Logins in the last week"
+msgstr "Logins na última semana"
+
+#: includes/class-userspn-settings.php:1836
+msgid "Logins in the last year"
+msgstr "Logins no último ano"
+
+#: includes/class-userspn-settings.php:2165
+msgid "Logout"
+msgstr "Sair"
+
+#: includes/class-userspn-forms.php:322
+msgid "Lowercase & Uppercase"
+msgstr "Maiúsculas e minúsculas"
+
+#: includes/class-userspn-settings.php:1723
+#: includes/class-userspn-functions-user.php:839
+#: includes/class-userspn-functions-user.php:965
+#: templates/userspn-footer.php:94
+msgid "Mailing Manager - PN"
+msgstr "Gerenciador de correspondência - PN"
+
+#: includes/class-userspn-settings.php:1153
+msgid "MailPN email template"
+msgstr "Modelo de e-mail MailPN"
+
+#: includes/class-userspn-settings.php:1100
+msgid "MailPN template"
+msgstr "Modelo MailPN"
+
+#: includes/class-userspn-settings.php:1370
+msgid "Main Background Color"
+msgstr "Cor de fundo principal"
+
+#: includes/class-userspn-settings.php:1371
+msgid "Main background color used throughout the plugin interface."
+msgstr "Cor de fundo primária usada em toda a interface do plugin."
+
+#: includes/class-userspn-settings.php:1415
+msgid "Main Blue Color"
+msgstr "Cor azul principal"
+
+#: includes/class-userspn-settings.php:1416
+msgid "Main blue color used throughout the plugin interface."
+msgstr "Cor azul primária usada em toda a interface do plugin."
+
+#: includes/class-userspn-settings.php:1379
+msgid "Main Border Color"
+msgstr "Cor da borda principal"
+
+#: includes/class-userspn-settings.php:1380
+msgid "Main border color used throughout the plugin interface."
+msgstr "Cor da borda primária usada em toda a interface do plugin."
+
+#: includes/class-userspn-settings.php:1361
+msgid "Main Color"
+msgstr "Cor principal"
+
+#: includes/class-userspn-settings.php:1362
+msgid "Main color used throughout the plugin interface."
+msgstr "Cor principal usada em toda a interface do plugin."
+
+#: includes/class-userspn-mailing.php:338
+#: includes/class-userspn-mailing.php:369
+msgid ""
+"Make sure to save your backup codes in a secure location. You can use them "
+"if you lose access to your primary 2FA method."
+msgstr ""
+"Certifique-se de manter seus códigos de backup em um local seguro. Você "
+"poderá usá-los se perder o acesso ao seu método principal de autenticação de"
+" dois fatores (2FA)."
+
+#: includes/class-userspn-settings.php:1338
+msgid "Manage system settings for this plugin."
+msgstr "Gerencie as configurações do sistema para este plugin."
+
+#: includes/class-userspn-settings.php:250
+msgid "Manage tabs for the profile popup."
+msgstr "Gerencia guias pop-up de perfil."
+
+#: includes/class-userspn-settings.php:1426
+msgid "Manage user role assignments for this plugin."
+msgstr "Gerencie atribuições de funções de usuário para este plugin."
+
+#: includes/class-userspn-mailing.php:146
+msgid "Manage your subscription"
+msgstr "Gerencie sua assinatura"
+
+#: includes/class-userspn-settings.php:1248
+msgid "Max Registration Attempts"
+msgstr "Máximo de tentativas de registro"
+
+#: includes/class-userspn-settings.php:1277
+msgid ""
+"Maximum newsletter subscription attempts per IP (more strict than general "
+"rate limit). Leave empty to use general rate limit."
+msgstr ""
+"Máximo de tentativas de assinatura de newsletter por IP (mais rigoroso que o"
+" limite geral). Deixe em branco para usar o limite geral."
+
+#: includes/class-userspn-settings.php:922
+#: includes/class-userspn-settings.php:923
+#| msgid "Max number of activation emails"
+msgid "Maximum number of activation emails"
+msgstr "Número máximo de e-mails de ativação"
+
+#: includes/class-userspn-settings.php:1252
+msgid "Maximum registration attempts per IP per hour."
+msgstr "Máximo de tentativas de registro por IP por hora."
+
+#: includes/class-userspn-settings.php:2330
+msgid "Message"
+msgstr "Mensagem"
+
+#: includes/class-userspn-settings.php:1134
+msgid ""
+"Message body for the inactivity warning email. You can use [site_name], "
+"[user_name], [days_remaining], [deletion_date] and [login_url] as "
+"placeholders."
+msgstr ""
+"Corpo da mensagem do e-mail de aviso de inatividade. Você pode usar "
+"[site_name], [user_name], [days_remaining], [deletion_date] e [login_url] "
+"como espaços reservados."
+
+#: includes/class-userspn-settings.php:492
+msgid "Meta App ID"
+msgstr "Meta ID do aplicativo"
+
+#: includes/class-userspn-settings.php:503
+msgid "Meta App Secret"
+msgstr "Segredo do Meta App"
+
+#: includes/class-userspn-settings.php:179
+msgid "Meta key"
+msgstr "Meta-chave"
+
+#: includes/class-userspn-settings.php:514
+msgid "Meta Login CSS Class"
+msgstr "Classe CSS de meta-login"
+
+#: includes/class-userspn-2fa-profile.php:229
+#: includes/class-userspn-mailing.php:329
+#: includes/class-userspn-mailing.php:357
+msgid "Method:"
+msgstr "Método:"
+
+#: templates/userspn-bot-analysis-popup.php:33
+msgid "Multiple registrations from same IP"
+msgstr "Vários registros do mesmo IP"
+
+#: includes/class-userspn-forms.php:125
+msgid "Multiple selector"
+msgstr "Seletor múltiplo"
+
+#: includes/class-userspn-functions-user.php:701
+#: includes/class-userspn-functions-user.php:702
+msgid "Name"
+msgstr "Nome"
+
+#: includes/class-userspn-settings.php:116
+msgid "Name and surname in profile"
+msgstr "Nome e sobrenome no perfil"
+
+#: includes/class-userspn-settings.php:126
+msgid "Name compulsory"
+msgstr "Nome obrigatório"
+
+#: includes/class-userspn-tutorial.php:226
+msgid "Need help?"
+msgstr "Você precisa de ajuda?"
+
+#: includes/class-userspn-ajax.php:1414
+msgid ""
+"New backup codes have been generated. Previous codes are no longer valid."
+msgstr ""
+"Novos códigos de backup foram gerados. Os códigos anteriores não são mais "
+"válidos."
+
+#: includes/class-userspn-forms.php:90 includes/class-userspn-forms.php:96
+msgid "New field"
+msgstr "Novo campo"
+
+#: includes/class-userspn-settings.php:1888
+#: includes/class-userspn-settings.php:1960
+msgid "New users"
+msgstr "Novos usuários"
+
+#: includes/class-userspn-settings.php:1863
+#: includes/class-userspn-settings.php:1965
+#, php-format
+msgid "New users (%s)"
+msgstr "Novos usuários (%s)"
+
+#: includes/class-userspn-settings.php:1819
+msgid "New users in the last 24h"
+msgstr "Novos usuários nas últimas 24 horas"
+
+#: includes/class-userspn-settings.php:1821
+msgid "New users in the last month"
+msgstr "Novos usuários no último mês"
+
+#: includes/class-userspn-settings.php:1820
+msgid "New users in the last week"
+msgstr "Novos usuários na última semana"
+
+#: includes/class-userspn-settings.php:1822
+msgid "New users in the last year"
+msgstr "Novos usuários no último ano"
+
+#: includes/class-userspn-settings.php:866
+#: includes/class-userspn-settings.php:874
+#: includes/class-userspn-settings.php:1892
+#: includes/class-userspn-settings.php:1961
+msgid "Newsletter"
+msgstr "Boletim informativo"
+
+#: includes/class-userspn-settings.php:1869
+#: includes/class-userspn-settings.php:1966
+#, php-format
+msgid "Newsletter (%s)"
+msgstr "Boletim Informativo (%s)"
+
+#: includes/class-userspn-notifications.php:126
+msgid ""
+"Newsletter activation is currently disabled. Please contact the "
+"administrator."
+msgstr ""
+"A ativação do boletim informativo está desativada. Entre em contato com o "
+"administrador."
+
+#: includes/class-userspn-settings.php:912
+msgid "Newsletter activation required"
+msgstr "É necessária ativação do boletim informativo"
+
+#: includes/class-userspn-privacy.php:72
+msgid "Newsletter Active"
+msgstr "Boletim informativo ativo"
+
+#: includes/class-userspn-settings.php:892
+msgid "Newsletter exit popup"
+msgstr "Pop-up de saída do boletim informativo"
+
+#: includes/class-userspn-settings.php:902
+msgid "Newsletter is already loaded"
+msgstr "A newsletter já está carregada"
+
+#: includes/class-userspn-settings.php:1274
+msgid "Newsletter Max Attempts"
+msgstr "Boletim Max Tentativas"
+
+#: includes/class-userspn-settings.php:882
+msgid "Newsletter message"
+msgstr "Mensagem do boletim informativo"
+
+#: includes/class-userspn-settings.php:1286
+msgid "Newsletter Rate Limit Window (hours)"
+msgstr "Janela de limite de frequência do boletim informativo (horas)"
+
+#: includes/class-userspn-settings.php:1826
+msgid "Newsletter registrations in the last 24 hours"
+msgstr "Inscrições na newsletter nas últimas 24 horas"
+
+#: includes/class-userspn-settings.php:1828
+msgid "Newsletter registrations in the last month"
+msgstr "Inscrições na newsletter no último mês"
+
+#: includes/class-userspn-settings.php:1827
+msgid "Newsletter registrations in the last week"
+msgstr "Inscrições na newsletter na última semana"
+
+#: includes/class-userspn-settings.php:1829
+msgid "Newsletter registrations in the last year"
+msgstr "Inscrições na newsletter no último ano"
+
+#: includes/class-userspn-settings.php:1432
+#: includes/class-userspn-settings.php:1434
+#: includes/class-userspn-ajax.php:137 includes/class-userspn-forms.php:721
+msgid "Newsletter Subscriber"
+msgstr "Assinante do boletim informativo"
+
+#: includes/class-userspn-tutorial.php:278
+msgid "Next"
+msgstr "Seguinte"
+
+#: includes/class-userspn-forms.php:928
+msgid "No"
+msgstr "Não"
+
+#: includes/class-userspn-ajax-nopriv.php:1605
+msgid "No account found with this email or username."
+msgstr "Nenhuma conta encontrada com este e-mail ou nome de usuário."
+
+#: templates/userspn-footer.php:127
+msgid "No active sessions."
+msgstr "Não há sessões ativas."
+
+#: templates/userspn-bot-analysis-popup.php:35
+msgid "No activity since registration"
+msgstr "Nenhuma atividade desde o registro"
+
+#: includes/class-userspn-github-oauth.php:104
+#: includes/class-userspn-apple-oauth.php:109
+#: includes/class-userspn-google-oauth.php:104
+#: includes/class-userspn-facebook-oauth.php:104
+#: includes/class-userspn-x-oauth.php:95
+#: includes/class-userspn-ajax-nopriv.php:1230
+msgid "No authorization code received."
+msgstr "Nenhum código de autorização foi recebido."
+
+#: includes/class-userspn-ajax.php:708
+msgid "No avatar to remove"
+msgstr "Não há avatar para excluir"
+
+#: includes/class-userspn-passkeys.php:159
+msgid "No credential in authenticator data."
+msgstr "Não há credenciais nos dados do autenticador."
+
+#: includes/class-userspn-apple-oauth.php:174
+msgid "No email address received from Apple."
+msgstr "Nenhum endereço de e-mail foi recebido da Apple."
+
+#: includes/class-userspn-facebook-oauth.php:149
+msgid "No email address received from Facebook."
+msgstr "Nenhum endereço de e-mail foi recebido do Facebook."
+
+#: includes/class-userspn-github-oauth.php:195
+msgid "No email address received from GitHub."
+msgstr "Nenhum endereço de e-mail foi recebido do GitHub."
+
+#: includes/class-userspn-google-oauth.php:152
+#: includes/class-userspn-ajax-nopriv.php:1288
+msgid "No email address received from Google."
+msgstr "Nenhum endereço de e-mail foi recebido do Google."
+
+#: includes/class-userspn-forms.php:193
+msgid "No file found"
+msgstr "Arquivo não encontrado"
+
+#: includes/class-userspn-forms.php:920
+msgid "No file uploaded"
+msgstr "Nenhum arquivo enviado"
+
+#: includes/class-userspn-forms.php:1010
+msgid "No images uploaded"
+msgstr "Nenhuma imagem enviada"
+
+#: templates/userspn-footer.php:185
+msgid "No passkeys registered."
+msgstr "Nenhum código de acesso foi registrado."
+
+#: includes/class-userspn-ajax.php:1303
+msgid "No secret found. Please generate a new QR code."
+msgstr "Nenhum segredo foi encontrado. Gere um novo código QR."
+
+#: includes/class-userspn-settings.php:2428
+msgid "No security logs found. All clear!"
+msgstr "Nenhum registro de segurança encontrado. Tudo em ordem!"
+
+#: includes/class-userspn-x-oauth.php:152
+msgid "No user information received from X."
+msgstr "Nenhuma informação do usuário foi recebida do X."
+
+#: includes/class-userspn-forms.php:735
+#, php-format
+msgid "No users currently have the %s role."
+msgstr "Atualmente nenhum usuário possui a função %s."
+
+#: includes/class-userspn-ajax-nopriv.php:909
+msgid "No verification code found. Please request a new one."
+msgstr "Nenhum código de verificação encontrado. Solicite um novo."
+
+#: includes/class-userspn-2fa-profile.php:111
+msgid "Not enabled"
+msgstr "Não ativado"
+
+#: includes/class-userspn-forms.php:142
+msgid "Not required"
+msgstr "Não obrigatório"
+
+#: includes/class-userspn-settings.php:1691
+#: includes/class-userspn-privacy.php:73
+#: includes/class-userspn-functions-user.php:794
+#: includes/class-userspn-functions-user.php:920
+#: templates/userspn-footer.php:54
+msgid "Notifications"
+msgstr "Notificações"
+
+#: includes/class-userspn-settings.php:1722
+#: includes/class-userspn-functions-user.php:836
+#: includes/class-userspn-functions-user.php:962
+#: templates/userspn-footer.php:93
+msgid ""
+"Notifications are inactive. Please install and activate Mailing Manager - PN"
+" to allow integrated notifications in your platform."
+msgstr ""
+"As notificações estão inativas. Instale e ative o plugin Mailing Manager - "
+"PN para habilitar notificações integradas em sua plataforma."
+
+#: includes/class-userspn-notifications.php:187
+msgid "Notifications language"
+msgstr "Idioma de notificação"
+
+#: includes/class-userspn-forms.php:114
+msgid "Number"
+msgstr "Número"
+
+#: includes/class-userspn-forms.php:326
+msgid "Number (0-9)"
+msgstr "Número (0-9)"
+
+#: includes/class-userspn-functions-user.php:2387
+msgid "Number for"
+msgstr "Número para"
+
+#: includes/class-userspn-validation.php:101
+#, php-format
+msgid "Number must be at least %s."
+msgstr "O número deve ser pelo menos %s."
+
+#: includes/class-userspn-validation.php:110
+#, php-format
+msgid "Number must be at most %s."
+msgstr "O número deve ser no máximo %s."
+
+#: includes/class-userspn-settings.php:1092
+msgid ""
+"Number of days before account deletion to send the warning email. Must be "
+"less than the inactivity days."
+msgstr ""
+"Número de dias antes da exclusão da conta para enviar o e-mail de aviso. "
+"Deve ser menor que os dias de inatividade."
+
+#: includes/class-userspn-settings.php:947
+msgid ""
+"Number of days that must pass since registration for the account to be "
+"deleted if it has not been activated. Default: 5 days."
+msgstr ""
+"Número de dias que devem passar desde o registro antes que a conta seja "
+"excluída se não tiver sido ativada. Valor padrão: 5 dias."
+
+#: includes/class-userspn-settings.php:1307
+msgid ""
+"Number of days to keep audit log entries. Older entries are automatically "
+"deleted. Set 0 to keep forever."
+msgstr ""
+"Número de dias para reter entradas de log de auditoria. As entradas mais "
+"antigas são excluídas automaticamente. Defina 0 para mantê-los "
+"indefinidamente."
+
+#: includes/class-userspn-settings.php:1031
+msgid ""
+"Number of days users have to set up 2FA after it becomes required. Set to 0 "
+"to require immediate setup."
+msgstr ""
+"Número de dias que os usuários terão para configurar a autenticação de dois "
+"fatores (2FA) depois que ela se tornar obrigatória. Defina o valor como 0 "
+"para configuração imediata."
+
+#: includes/class-userspn-settings.php:1070
+msgid "Number of days without login before a user account is deleted."
+msgstr ""
+"Número de dias sem fazer login antes que uma conta de usuário seja excluída."
+
+#: includes/class-userspn-forms.php:130
+msgid "One option per line"
+msgstr "Uma opção por linha"
+
+#: includes/class-userspn-functions-user.php:1560
+#: includes/class-userspn-functions-user.php:2172
+msgid "Only letters, numbers and these symbols: !@#$%^&*()_+-=[]{}|;:,.<>?"
+msgstr "Apenas letras, números e estes símbolos: !@#$%^&*()_+-=[]{}|;:,.<>?"
+
+#: includes/class-userspn-settings.php:2274
+#: includes/class-userspn-settings.php:2304
+#: includes/class-userspn-settings.php:2410
+msgid "Open"
+msgstr "Abrir"
+
+#: includes/class-userspn-settings.php:32
+msgid ""
+"Opens your site in a new tab showing the profile popup as it appears to your"
+" visitors. Please save your settings before previewing."
+msgstr ""
+"Abra seu site em uma nova guia e exiba o pop-up do perfil conforme os "
+"visitantes o veem. Salve as configurações antes de visualizar."
+
+#: includes/class-userspn-apple-oauth.php:197
+msgid "OpenSSL extension is required for Apple Sign In."
+msgstr "A extensão OpenSSL é necessária para fazer login na Apple."
+
+#: includes/class-userspn-notifications.php:135
+msgid ""
+"Oppps! We are not able to verify your account. Please try to subscribe again"
+" or contact us."
+msgstr ""
+"Ops! Não podemos verificar sua conta. Por favor, tente se inscrever "
+"novamente ou entre em contato conosco."
+
+#: templates/userspn-footer.php:269
+msgid "or"
+msgstr "ou"
+
+#: includes/class-userspn-2fa-profile.php:183
+msgid "Or enter this code manually:"
+msgstr "Ou insira este código manualmente:"
+
+#: includes/class-userspn-forms.php:546 includes/class-userspn-forms.php:562
+msgid "Order element"
+msgstr "Ordenar elemento"
+
+#: includes/class-userspn-common.php:329
+msgid "Ordered element"
+msgstr "elemento ordenado"
+
+#: includes/class-userspn-settings.php:329
+msgid "Orders"
+msgstr "Pedidos"
+
+#: includes/class-userspn-passkeys.php:131
+#: includes/class-userspn-passkeys.php:292
+msgid "Origin mismatch."
+msgstr "Discrepância de origem."
+
+#. Author of the plugin
+msgid "Padres en la Nube"
+msgstr "Pais na nuvem"
+
+#: includes/class-userspn-blocks.php:154
+msgid "Page #%d (No title)"
+msgstr "Página #%d (sem título)"
+
+#: includes/class-userspn-settings.php:170
+msgid "Page ID"
+msgstr "ID da página"
+
+#: includes/class-userspn-security.php:772
+msgid ""
+"Para borrar este usuario directamente, haz clic en el siguiente enlace:\n"
+msgstr "Para excluir este usuário diretamente, clique no link a seguir:"
+
+#: includes/class-userspn-security.php:805
+msgid "Parámetros inválidos."
+msgstr "Parâmetros inválidos."
+
+#: includes/class-userspn-settings.php:2175
+#: includes/class-userspn-settings.php:2176
+#: includes/class-userspn-passkeys.php:178
+msgid "Passkey"
+msgstr "chave mestra"
+
+#: includes/class-userspn-ajax.php:1579
+msgid "Passkey deleted."
+msgstr "Senha excluída."
+
+#: includes/class-userspn-passkeys.php:379
+msgid "Passkey not found."
+msgstr "Senha não encontrada."
+
+#: includes/public/class-userspn-public.php:165
+msgid "Passkey registered successfully!"
+msgstr "A senha foi cadastrada com sucesso!"
+
+#: includes/class-userspn-ajax.php:1563
+msgid "Passkey registered successfully."
+msgstr "A senha foi registrada com sucesso."
+
+#: templates/userspn-footer.php:67 templates/userspn-footer.php:168
+msgid "Passkeys"
+msgstr "Senhas"
+
+#: includes/class-userspn-ajax.php:1536 includes/class-userspn-ajax.php:1551
+#: includes/class-userspn-ajax-nopriv.php:1499
+#: includes/class-userspn-ajax-nopriv.php:1514
+msgid "Passkeys are not enabled."
+msgstr "As senhas não estão habilitadas."
+
+#: includes/public/class-userspn-public.php:161
+msgid "Passkeys are not supported in this browser."
+msgstr "Este navegador não suporta senhas."
+
+#: templates/userspn-footer.php:169
+msgid ""
+"Passkeys let you sign in using your fingerprint, face, or device PIN instead"
+" of a password."
+msgstr ""
+"As chaves de acesso permitem que você faça login usando sua impressão "
+"digital, rosto ou PIN do dispositivo em vez de uma senha."
+
+#: includes/class-userspn-settings.php:2170
+#: includes/class-userspn-forms.php:114
+#: includes/class-userspn-2fa-profile.php:280
+#: includes/class-userspn-functions-user.php:1565
+#: includes/class-userspn-functions-user.php:1851
+#: includes/class-userspn-functions-user.php:2170
+#: includes/class-userspn-functions-user.php:2171
+msgid "Password"
+msgstr "Senha"
+
+#: includes/class-userspn-validation.php:65
+msgid ""
+"Password contains characters that are not allowed. Only letters, numbers, "
+"and these symbols are permitted: !@#$%^&*()_+-=[]{}|;:,.<>?"
+msgstr ""
+"A senha contém caracteres que não são permitidos. Somente letras, números e "
+"estes símbolos são permitidos: !@#$%^&*()_+-=[]{}|;:,.<>?"
+
+#: includes/class-userspn-forms.php:318
+msgid "Password strength checker"
+msgstr "Verificador de força de senha"
+
+#: includes/class-userspn-settings.php:684
+msgid "Paste the content of your .p8 private key file"
+msgstr "Cole o conteúdo do seu arquivo de chave privada .p8."
+
+#: includes/class-userspn-settings.php:356
+msgid "Payment methods"
+msgstr "Métodos de pagamento"
+
+#: includes/class-userspn-common.php:308
+msgid "Pending"
+msgstr "Pendente"
+
+#: includes/class-userspn-settings.php:1852
+#| msgid "Periodo:"
+msgid "Period:"
+msgstr "Período:"
+
+#: includes/class-userspn-forms.php:605
+msgid "Play audio"
+msgstr "Reproduzir áudio"
+
+#: includes/class-userspn-common.php:306
+msgid "Please complete all required fields"
+msgstr "Por favor preencha todos os campos obrigatórios"
+
+#: includes/class-userspn-mailing.php:201
+#: includes/class-userspn-mailing.php:204
+msgid "Please confirm your email address clicking in the link."
+msgstr "Por favor, confirme seu endereço de e-mail clicando no link."
+
+#: includes/class-userspn-common.php:311
+msgid "Please create a new user or login to save the information."
+msgstr ""
+"Por favor, crie um novo usuário ou faça login para salvar as informações."
+
+#: includes/class-userspn-2fa-profile.php:52
+msgid "Please enter a valid 6-digit code."
+msgstr "Insira um código válido de 6 dígitos."
+
+#: includes/class-userspn-validation.php:144
+msgid "Please enter a valid date."
+msgstr "Insira uma data válida."
+
+#: includes/class-userspn-validation.php:74
+#: includes/class-userspn-common.php:182
+#: includes/class-userspn-ajax-nopriv.php:787
+msgid "Please enter a valid email address."
+msgstr "Insira um endereço de e-mail válido."
+
+#: includes/class-userspn-validation.php:93
+msgid "Please enter a valid number."
+msgstr "Por favor insira um número válido."
+
+#: includes/class-userspn-validation.php:83
+msgid "Please enter a valid URL."
+msgstr "Insira um URL válido."
+
+#: includes/class-userspn-2fa-login.php:440
+msgid "Please enter a verification code."
+msgstr "Insira um código de verificação."
+
+#: includes/class-userspn-common.php:181
+#: includes/class-userspn-ajax-nopriv.php:1588
+#: includes/class-userspn-ajax-nopriv.php:1631
+msgid "Please enter your email or username."
+msgstr "Por favor, digite seu e-mail ou nome de usuário."
+
+#: includes/class-userspn-common.php:183
+#: includes/class-userspn-2fa-profile.php:53
+#: includes/class-userspn-ajax-nopriv.php:1640
+msgid "Please enter your password."
+msgstr "Por favor, digite sua senha."
+
+#: includes/class-userspn-functions-user.php:2368
+msgid ""
+"Please include data in YEAR-MONTH-DAY format as today is shown in the "
+"example."
+msgstr ""
+"Inclui os dados no formato ANO-MÊS-DIA conforme mostrado no exemplo de hoje."
+
+#: includes/class-userspn-functions-user.php:2374
+msgid ""
+"Please include EXACTLY one of the values shown in the example row separated "
+"by the symbol |."
+msgstr ""
+"Inclui EXATAMENTE um dos valores mostrados na linha de exemplo separado pelo"
+" símbolo |."
+
+#: includes/class-userspn-common.php:342
+msgid "Please provide at least field name and type."
+msgstr "Forneça pelo menos o nome e o tipo do campo."
+
+#: includes/class-userspn-2fa-profile.php:51
+msgid ""
+"Please save these backup codes in a secure location. You will not be able to"
+" see them again."
+msgstr ""
+"Mantenha esses códigos de backup em um local seguro. Você não poderá vê-los "
+"novamente."
+
+#: includes/class-userspn-common.php:348
+msgid ""
+"Please save your settings before previewing. The preview will show the last "
+"saved configuration. Continue?"
+msgstr ""
+"Salve suas configurações antes de visualizá-las. A visualização mostrará as "
+"últimas configurações salvas. Continuar?"
+
+#: includes/class-userspn-common.php:339
+msgid "Please select a file to upload."
+msgstr "Selecione um arquivo para carregar."
+
+#: includes/class-userspn-validation.php:153
+msgid "Please select a valid option."
+msgstr "Selecione uma opção válida."
+
+#: includes/class-userspn-validation.php:170
+msgid "Please select valid options."
+msgstr "Selecione opções válidas."
+
+#: includes/class-userspn-2fa.php:384
+#: includes/class-userspn-ajax-nopriv.php:815
+msgid "Please wait %d seconds before requesting a new code."
+msgstr "Aguarde %d segundos antes de solicitar um novo código."
+
+#: includes/class-userspn-common.php:331
+#| msgid ""
+#| "Please, include your account password to complete the operation."
+msgid "Please, include your account password to complete the operation"
+msgstr "Inclua a senha da sua conta para concluir a operação"
+
+#: includes/class-userspn-ajax.php:663
+msgid "Please, select a valid file."
+msgstr "Selecione um arquivo válido."
+
+#: includes/class-userspn-settings.php:1498
+#: includes/class-userspn-settings.php:1499
+msgid "Plugin main Banner"
+msgstr "Banner principal do plug-in"
+
+#: includes/class-userspn-common.php:349
+msgid "Position saved successfully"
+msgstr "Posição salva com sucesso"
+
+#: includes/class-userspn-tutorial.php:126
+msgid "Position the bubble in menu or custom location"
+msgstr "Coloque o balão no menu ou em um local personalizado."
+
+#: includes/class-userspn-passkeys.php:336
+msgid "Possible cloned authenticator detected."
+msgstr "Um possível autenticador clonado foi detectado."
+
+#: includes/class-userspn-settings.php:3003
+msgid "Powered by"
+msgstr "Desenvolvido por"
+
+#: includes/class-userspn-settings.php:30
+msgid "Preview profile"
+msgstr "Visualização do perfil"
+
+#: includes/class-userspn-settings.php:31
+msgid "Preview profile popup"
+msgstr "Pop-up de visualização do perfil"
+
+#: includes/class-userspn-settings.php:3231
+msgid "Primary Menu"
+msgstr "Menu principal"
+
+#: includes/class-userspn-settings.php:1683
+#: includes/class-userspn-functions-user.php:783
+#: includes/class-userspn-functions-user.php:909
+#: templates/userspn-footer.php:46
+msgid "Profile"
+msgstr "Perfil"
+
+#: includes/class-userspn-settings.php:54
+msgid "Profile bubble position"
+msgstr "Posição da bolha do perfil"
+
+#: includes/class-userspn-functions-user.php:1220
+msgid "Profile Completion"
+msgstr "Perfil completo"
+
+#: includes/class-userspn-settings.php:161
+msgid "Profile completion field"
+msgstr "Campo de preenchimento de perfil"
+
+#: includes/class-userspn-privacy.php:67
+msgid "Profile Image ID"
+msgstr "ID da foto do perfil"
+
+#: includes/class-userspn-functions-user.php:1419
+msgid "Profile picture"
+msgstr "foto do perfil"
+
+#: includes/class-userspn-functions-user.php:1420
+msgid "Profile picture of"
+msgstr "foto do perfil de"
+
+#: includes/class-userspn-settings.php:37
+msgid "Profile popup"
+msgstr "Pop-up de perfil"
+
+#: includes/class-userspn-tutorial.php:154
+msgid "Profile Tabs"
+msgstr "Guias de perfil"
+
+#: includes/class-userspn-functions-user.php:806
+#: includes/class-userspn-functions-user.php:932
+msgid "Purchases"
+msgstr "Compras"
+
+#: includes/class-userspn-settings.php:267
+msgid "Random images in avatar block"
+msgstr "Imagens aleatórias no bloco de avatar"
+
+#: includes/class-userspn-settings.php:2162
+msgid "Rate limit"
+msgstr "Limite de frequência"
+
+#: includes/class-userspn-settings.php:1261
+msgid "Rate Limit Window (hours)"
+msgstr "Janela de limite de frequência (horas)"
+
+#: includes/class-userspn-forms.php:580
+msgid "Ready to record"
+msgstr "Pronto para gravar"
+
+#: includes/class-userspn-privacy.php:177
+msgid "reCAPTCHA Score"
+msgstr "Pontuação reCAPTCHA"
+
+#: includes/class-userspn-settings.php:1196
+msgid "reCAPTCHA Score Threshold"
+msgstr "Limite de pontuação reCAPTCHA"
+
+#: includes/class-userspn-settings.php:1185
+msgid "reCAPTCHA Secret Key"
+msgstr "chave secreta reCAPTCHA"
+
+#: includes/class-userspn-settings.php:1174
+msgid "reCAPTCHA Site Key"
+msgstr "Chave do site reCAPTCHA"
+
+#: includes/class-userspn-security.php:51
+msgid "reCAPTCHA verification failed: Action mismatch."
+msgstr "Falha na verificação do reCAPTCHA: incompatibilidade de ação."
+
+#: includes/class-userspn-security.php:47
+msgid "reCAPTCHA verification failed: Invalid token."
+msgstr "Falha na verificação do reCAPTCHA: token inválido."
+
+#: includes/class-userspn-security.php:28
+msgid "reCAPTCHA verification failed: Missing credentials or token."
+msgstr "Falha na verificação do reCAPTCHA: credenciais ou token ausentes."
+
+#: includes/class-userspn-security.php:40
+msgid "reCAPTCHA verification failed: Unable to connect to Google."
+msgstr ""
+"Falha na verificação do ReCAPTCHA: não é possível conectar-se ao Google."
+
+#: includes/class-userspn-notifications.php:163
+msgid "Receive notifications"
+msgstr "Receba notificações"
+
+#: includes/class-userspn-settings.php:1608
+msgid "Recommended"
+msgstr "Recomendado"
+
+#: includes/class-userspn-settings.php:1594
+msgid "Recommended Plugins"
+msgstr "Plug-ins recomendados"
+
+#: includes/class-userspn-settings.php:1571
+msgid "Recommended plugins"
+msgstr "Plug-ins recomendados"
+
+#: includes/class-userspn-settings.php:200
+msgid "Redirect profile icon to a page"
+msgstr "Redirecionar ícone do perfil para uma página"
+
+#: includes/class-userspn-functions-user.php:1900
+msgid "Redirecting..."
+msgstr "Redirecionando..."
+
+#: includes/class-userspn-2fa-profile.php:246
+msgid "Regenerate Backup Codes"
+msgstr "Gerar novamente códigos de backup"
+
+#: includes/class-userspn-functions-user.php:1078
+#: includes/class-userspn-functions-user.php:1106
+#: includes/class-userspn-functions-user.php:2197
+#: templates/userspn-footer.php:258
+msgid "Register"
+msgstr "Cadastro"
+
+#: includes/class-userspn-settings.php:2166
+msgid "Registered"
+msgstr "Registrado"
+
+#: includes/public/class-userspn-public.php:163
+msgid "Registering..."
+msgstr "Registrando..."
+
+#: includes/class-userspn-security.php:126
+msgid "Registration blocked: Bot detected by honeypot."
+msgstr "Registro bloqueado: Bot detectado pelo honeypot."
+
+#: includes/class-userspn-security.php:110
+msgid "Registration blocked: Content appears to be spam."
+msgstr "Registro bloqueado: o conteúdo parece ser spam."
+
+#: includes/class-userspn-security.php:525
+msgid ""
+"Registration blocked: Email address appears to be automatically generated."
+msgstr ""
+"Registro bloqueado: O endereço de e-mail parece ser gerado automaticamente."
+
+#: includes/class-userspn-security.php:233
+msgid "Registration blocked: Suspicious activity detected."
+msgstr "Registro bloqueado: atividade suspeita detectada."
+
+#: includes/class-userspn-security.php:519
+msgid "Registration blocked: Temporary email addresses are not allowed."
+msgstr ""
+"Registro bloqueado: Endereços de e-mail temporários não são permitidos."
+
+#: includes/class-userspn-security.php:166
+msgid ""
+"Registration blocked: Too many attempts. Please try again in %d hour(s)."
+msgstr ""
+"Registro bloqueado: Muitas tentativas. Por favor, tente novamente em %d."
+
+#: includes/class-userspn-passkeys.php:98
+msgid "Registration challenge expired. Please try again."
+msgstr "O processo de registro expirou. Tente novamente."
+
+#: includes/class-userspn-settings.php:2554
+msgid "Registration data"
+msgstr "Dados cadastrais"
+
+#: includes/class-userspn-privacy.php:69
+msgid "Registration Date"
+msgstr "Data de registro"
+
+#: includes/class-userspn-settings.php:2654
+msgid "Registration date"
+msgstr "Data de registro"
+
+#: includes/class-userspn-privacy.php:175
+msgid "Registration IP"
+msgstr "Endereço IP de registro"
+
+#: includes/class-userspn-privacy.php:70
+msgid "Registration Method"
+msgstr "Método de registro"
+
+#: includes/class-userspn-privacy.php:68
+#: includes/class-userspn-functions-user.php:373
+msgid "Registration Page"
+msgstr "Página de registro"
+
+#: includes/class-userspn-privacy.php:176
+msgid "Registration User Agent"
+msgstr "Agente de usuário de registro"
+
+#: includes/class-userspn-mailing.php:526
+#: includes/class-userspn-mailing.php:556
+msgid "Remaining backup codes:"
+msgstr "Códigos de backup restantes:"
+
+#: includes/class-userspn-functions-user.php:1750
+#: includes/class-userspn-functions-user.php:2013
+msgid "Remember Me"
+msgstr "lembre-se de mim"
+
+#: includes/class-userspn-forms.php:164
+msgid "Remove"
+msgstr "Excluir"
+
+#: includes/class-userspn-forms.php:748
+#, php-format
+msgid "Remove %s Role"
+msgstr "Excluir função %s"
+
+#: includes/class-userspn-functions-user.php:1337
+msgid "Remove avatar"
+msgstr "Excluir avatar"
+
+#: includes/class-userspn-forms.php:550 includes/class-userspn-forms.php:566
+msgid "Remove element"
+msgstr "Excluir elemento"
+
+#: includes/class-userspn-forms.php:152 includes/class-userspn-forms.php:155
+msgid "Remove field"
+msgstr "Excluir campo"
+
+#: includes/class-userspn-functions-attachment.php:143
+msgid "Remove file"
+msgstr "Excluir arquivo"
+
+#: includes/class-userspn-ajax.php:276 includes/class-userspn-ajax.php:286
+#: includes/class-userspn-functions-user.php:1518
+#: includes/class-userspn-functions-user.php:1537
+#: includes/class-userspn-functions-user.php:1569
+msgid "Remove user"
+msgstr "Excluir usuário"
+
+#: includes/class-userspn-functions-user.php:1530
+msgid "Remove your user from the system. This action cannot be undone."
+msgstr "Exclua seu usuário do sistema. Esta ação não pode ser desfeita."
+
+#: includes/class-userspn-forms.php:143
+#: includes/class-userspn-functions-user.php:2355
+#: includes/class-userspn-functions-user.php:2362
+msgid "Required"
+msgstr "Obrigatório"
+
+#: includes/class-userspn-forms.php:790 includes/class-userspn-forms.php:858
+msgid "Required field"
+msgstr "Campo obrigatório"
+
+#: includes/class-userspn-2fa-profile.php:116
+msgid "Required for your role"
+msgstr "Obrigatório para sua função"
+
+#: includes/class-userspn-functions-user.php:1814
+#: includes/class-userspn-2fa-login.php:204
+msgid "Resend code"
+msgstr "Reenviar código"
+
+#: includes/class-userspn-settings.php:2417
+msgid "Resolve"
+msgstr "Resolver"
+
+#: includes/class-userspn-settings.php:2305
+#: includes/class-userspn-settings.php:2408
+#: includes/class-userspn-settings.php:2485
+msgid "Resolved"
+msgstr "Resolvido"
+
+#: includes/class-userspn-settings.php:703
+msgid "Return URLs (add BOTH):"
+msgstr "URL de retorno (adicionar AMBOS):"
+
+#: templates/userspn-footer.php:135
+msgid "Revoke"
+msgstr "Revogar"
+
+#: includes/class-userspn-functions-user.php:2355
+msgid "Role"
+msgstr "Função"
+
+#: includes/class-userspn-settings.php:2169
+msgid "Role Changed"
+msgstr "Mudança de função"
+
+#: includes/class-userspn-ajax.php:208
+msgid "Roles"
+msgstr "Funções"
+
+#: includes/class-userspn-settings.php:306
+#: includes/class-userspn-settings.php:307
+msgid "Roles allowed to upload files"
+msgstr "Funções com permissão para fazer upload de arquivos"
+
+#: includes/class-userspn-passkeys.php:150
+#: includes/class-userspn-passkeys.php:305
+msgid "RP ID mismatch."
+msgstr "Discrepância de ID de RP."
+
+#: includes/class-userspn-forms.php:171
+msgid "Save field"
+msgstr "Salvar campo"
+
+#: includes/class-userspn-settings.php:1513
+#: includes/class-userspn-settings.php:1585
+#: includes/class-userspn-notifications.php:195
+msgid "Save options"
+msgstr "Salvar opções"
+
+#: includes/class-userspn-common.php:312
+msgid "Saved successfully"
+msgstr "Salvo com sucesso"
+
+#: includes/class-userspn-2fa-profile.php:174
+msgid "Scan this QR code with your authenticator app:"
+msgstr "Digitalize este código QR com seu aplicativo autenticador:"
+
+#: includes/class-userspn-security.php:767
+#, php-format
+msgid "Score reCAPTCHA: %.2f (Umbral: %.2f)\n"
+msgstr "Pontuação reCAPTCHA: %.2f (Limite: %.2f)"
+
+#: includes/class-userspn-settings.php:1201
+msgid ""
+"Score threshold for blocking (0.1 = very strict, 1.0 = very permissive). "
+"Recommended: 0.5"
+msgstr ""
+"Limite de pontuação para bloqueio (0,1 = muito rigoroso, 1,0 = muito "
+"permissivo). Recomendado: 0,5"
+
+#: includes/class-userspn-security.php:764
+#, php-format
+msgid ""
+"Se ha detectado un posible registro fraudulento en %s:\n"
+"\n"
+msgstr "Um possível cadastro fraudulento foi detectado em %s:"
+
+#: includes/class-userspn-settings.php:3232
+msgid "Secondary Menu"
+msgstr "Menu secundário"
+
+#: includes/class-userspn-mailing.php:436
+#: includes/class-userspn-mailing.php:458
+msgid "Security Alert:"
+msgstr "Alerta de segurança:"
+
+#: includes/class-userspn-ajax.php:119
+msgid "Security check failed for role assignment."
+msgstr "Falha na verificação de segurança para atribuição de função."
+
+#: includes/class-userspn-2fa-login.php:419
+#: includes/class-userspn-2fa-login.php:502
+msgid "Security check failed."
+msgstr "A verificação de segurança falhou."
+
+#: includes/class-userspn-ajax-nopriv.php:173
+msgid "Security check failed. Please try again."
+msgstr "A verificação de segurança falhou. Tente novamente."
+
+#: includes/class-userspn-ajax.php:34
+#: includes/class-userspn-ajax-nopriv.php:33
+msgid "Security check failed: Invalid nonce."
+msgstr "Falha na verificação de segurança: nonce inválido."
+
+#: includes/class-userspn-ajax.php:25
+#: includes/class-userspn-ajax-nopriv.php:24
+msgid "Security check failed: Nonce is required."
+msgstr "Falha na verificação de segurança: Nonce necessário."
+
+#: includes/class-userspn-ajax-nopriv.php:177
+msgid "Security check passed. Proceeding with password reset..."
+msgstr ""
+"Aprovado na verificação de segurança. Continuando com a redefinição de "
+"senha..."
+
+#: includes/class-userspn-privacy.php:307
+msgid "Security log entries anonymized."
+msgstr "As entradas do log de segurança foram anonimizadas."
+
+#: includes/class-userspn-settings.php:1472
+#: includes/class-userspn-settings.php:1473
+#: includes/class-userspn-settings.php:2255
+msgid "Security Logs"
+msgstr "Registros de segurança"
+
+#: includes/class-userspn-settings.php:2261
+msgid ""
+"Security logs table not found. Please deactivate and reactivate the plugin "
+"to create it."
+msgstr ""
+"Tabela de log de segurança não encontrada. Desative e reative o plugin para "
+"criá-lo."
+
+#: includes/class-userspn-settings.php:955
+#: includes/class-userspn-tutorial.php:184
+msgid "Security Settings"
+msgstr "Configurações de segurança"
+
+#: includes/class-userspn-common.php:347
+msgid "Security validation failed. Please try again."
+msgstr "A validação de segurança falhou. Tente novamente."
+
+#: includes/class-userspn-forms.php:103
+msgid "Select"
+msgstr "Seletor"
+
+#: includes/class-userspn-common.php:323
+msgid "Select audio"
+msgstr "Selecione o áudio"
+
+#: includes/class-userspn-common.php:324
+msgid "Select audios"
+msgstr "Selecione áudios"
+
+#: includes/class-userspn-settings.php:277
+#: includes/class-userspn-settings.php:278
+msgid "Select avatar block images"
+msgstr "Selecione imagens de avatar"
+
+#: includes/class-userspn-common.php:327
+msgid "Select file"
+msgstr "Selecione o arquivo"
+
+#: includes/class-userspn-common.php:328
+msgid "Select files"
+msgstr "Selecione os arquivos"
+
+#: includes/class-userspn-common.php:315
+msgid "Select image"
+msgstr "Selecione a imagem"
+
+#: includes/class-userspn-common.php:316
+msgid "Select images"
+msgstr "Selecione imagens"
+
+#: includes/class-userspn-settings.php:69
+msgid "Select menu location"
+msgstr "Selecione a localização do menu"
+
+#: includes/class-userspn-forms.php:124
+msgid "Select multiple"
+msgstr "Selecione o tipo de seletor"
+
+#: includes/class-userspn-settings.php:241
+msgid "Select page"
+msgstr "Selecione a página"
+
+#: includes/class-userspn-forms.php:141
+msgid "Select requirement"
+msgstr "Selecione o requisito"
+
+#: includes/class-userspn-settings.php:1013
+msgid "Select roles for 2FA"
+msgstr "Selecione funções para autenticação de dois fatores (2FA)."
+
+#: includes/class-userspn-forms.php:113
+msgid "Select subtype"
+msgstr "Selecione o subtipo"
+
+#: includes/class-userspn-settings.php:218
+msgid "Select the content type for the redirect page."
+msgstr "Selecione o tipo de conteúdo da página de redirecionamento."
+
+#: includes/class-userspn-settings.php:1154
+msgid ""
+"Select the MailPN email template to use for the inactivity warning "
+"notification."
+msgstr ""
+"Selecione o modelo de e-mail MailPN a ser usado para a notificação de aviso "
+"de inatividade."
+
+#: includes/class-userspn-settings.php:162
+msgid "Select the page and meta key to track for profile completion."
+msgstr ""
+"Selecione a página e a meta-chave que deseja rastrear para completar o "
+"perfil."
+
+#: includes/class-userspn-settings.php:242
+msgid "Select the page where non-logged-in users will be redirected."
+msgstr ""
+"Selecione a página para a qual os usuários que não estiverem logados serão "
+"redirecionados."
+
+#: includes/class-userspn-settings.php:1014
+msgid ""
+"Select the user roles that will be required to use two-factor "
+"authentication. Hold Ctrl (Windows) or Cmd (Mac) to select multiple roles."
+msgstr ""
+"Selecione as funções de usuário que exigirão autenticação de dois fatores. "
+"Pressione e segure Ctrl (Windows) ou Cmd (Mac) para selecionar várias "
+"funções."
+
+#: includes/class-userspn-forms.php:102
+msgid "Select type"
+msgstr "Selecione o tipo"
+
+#: includes/class-userspn-forms.php:738
+msgid "Select Users"
+msgstr "Selecione usuários"
+
+#: includes/class-userspn-common.php:319
+msgid "Select video"
+msgstr "Selecione o vídeo"
+
+#: includes/class-userspn-common.php:320
+msgid "Select videos"
+msgstr "Selecione vídeos"
+
+#: includes/class-userspn-forms.php:121
+msgid "Selector subtype"
+msgstr "Selecione o subtipo"
+
+#: includes/class-userspn-settings.php:1080
+msgid ""
+"Send an email notification to users before their account is deleted due to "
+"inactivity."
+msgstr ""
+"Envie uma notificação por e-mail aos usuários antes que suas contas sejam "
+"excluídas por inatividade."
+
+#: includes/class-userspn-settings.php:2674
+#: includes/class-userspn-settings.php:2753
+msgid "Send email"
+msgstr "Enviar e-mail"
+
+#: includes/class-userspn-functions-user.php:1782
+msgid "Send verification code"
+msgstr "Enviar código de verificação"
+
+#: includes/class-userspn-settings.php:1079
+msgid "Send warning before deletion"
+msgstr "Enviar aviso antes da exclusão"
+
+#: includes/class-userspn-blocks.php:196
+msgid "Sequential Login Block"
+msgstr "Bloco de login sequencial"
+
+#: includes/class-userspn-settings.php:2174
+msgid "Session"
+msgstr "Sessão"
+
+#: includes/class-userspn-2fa-login.php:507
+msgid "Session expired. Please login again."
+msgstr "A sessão expirou. Faça login novamente."
+
+#: includes/class-userspn-x-oauth.php:108
+msgid "Session expired. Please try again."
+msgstr "A sessão expirou. Por favor, tente novamente."
+
+#: includes/class-userspn-ajax.php:1494
+msgid "Session revoked."
+msgstr "Sessão revogada."
+
+#: templates/userspn-footer.php:63
+msgid "Sessions"
+msgstr "Sessões"
+
+#: includes/class-userspn-settings.php:97
+msgid "Set custom position"
+msgstr "Definir posição personalizada"
+
+#: includes/class-userspn-settings.php:821
+msgid ""
+"Set up the roles to get dashboard access. This option takes priority over "
+"the previous one. If a role appears in both fields, this \"Enabled roles\" "
+"field will be the one taken into account and the access will be provided."
+msgstr ""
+"Configure funções para acessar o painel de controle. Esta opção tem "
+"prioridade sobre a anterior. Caso apareça uma função em ambos os campos, "
+"este campo “Funções Habilitadas” será o considerado e o acesso será "
+"fornecido."
+
+#: includes/class-userspn-settings.php:841
+msgid ""
+"Set up the roles to get the admin bar. This option takes priority over the "
+"previous one. If a role appears in both fields, this \"Enabled roles\" field"
+" will be the one taken into account and the administration bar will be "
+"displayed."
+msgstr ""
+"Configure funções para obter a barra de administração. Esta opção tem "
+"prioridade sobre a anterior. Caso apareça uma função em ambos os campos, "
+"este campo “Funções habilitadas” será levado em consideração e a barra de "
+"administração será exibida."
+
+#: includes/class-userspn-settings.php:2173
+#: includes/class-userspn-settings.php:3177
+#: includes/class-userspn-settings.php:3246
+msgid "Settings"
+msgstr "Configurações"
+
+#: includes/class-userspn-settings.php:1652
+msgid "Settings imported successfully. Reloading..."
+msgstr "Configuração importada com sucesso. Recarregando..."
+
+#: includes/class-userspn-settings.php:471
+#: includes/class-userspn-settings.php:524
+#: includes/class-userspn-settings.php:577
+#: includes/class-userspn-settings.php:630
+#: includes/class-userspn-settings.php:704
+msgid "Setup Instructions"
+msgstr "Instruções de configuração"
+
+#: includes/class-userspn-settings.php:152
+msgid "Show profile completion block"
+msgstr "Mostrar bloco de conclusão de perfil"
+
+#: includes/class-userspn-settings.php:1346
+msgid "Show settings banner image"
+msgstr "Mostrar imagem do banner de configurações"
+
+#: includes/class-userspn-settings.php:1347
+msgid "Show the banner image at the top of the settings page."
+msgstr ""
+"Mostre a imagem do banner na parte superior da página de configurações."
+
+#: includes/class-userspn-security.php:774
+msgid "Si no haces nada, el usuario podrá acceder normalmente a la web."
+msgstr "Se você não fizer nada, o usuário poderá acessar o site normalmente."
+
+#: includes/class-userspn-functions-user.php:1947
+msgid "Sign In"
+msgstr "Faça login"
+
+#: templates/userspn-footer.php:274
+msgid "Sign in with Passkey"
+msgstr "Faça login com sua senha"
+
+#: includes/class-userspn-common.php:184
+msgid "Signing in..."
+msgstr "Fazendo login..."
+
+#: includes/class-userspn-forms.php:125
+msgid "Simple selector"
+msgstr "Seletor simples"
+
+#: includes/class-userspn-tutorial.php:87
+#: includes/class-userspn-tutorial.php:119
+#: includes/class-userspn-tutorial.php:155
+#: includes/class-userspn-tutorial.php:185
+msgid "Skip tutorial"
+msgstr "Pular tutorial"
+
+#: includes/class-userspn-settings.php:418
+#: includes/class-userspn-functions-user.php:1685
+msgid "Social Login"
+msgstr "Login social"
+
+#: includes/class-userspn-tutorial.php:95
+msgid "Social login with Google, Facebook, GitHub, and Apple"
+msgstr "Login social com Google, Facebook, GitHub e Apple."
+
+#: includes/class-userspn-tutorial.php:198
+msgid "Social Login:"
+msgstr "Login Social:"
+
+#: includes/class-userspn-forms.php:330
+msgid "Special Character (!@#$%^&*)"
+msgstr "Caractere especial (!@#$%^&*)"
+
+#: includes/class-userspn-settings.php:991
+msgid "Specify roles to which 2FA will apply"
+msgstr ""
+"Especifica as funções às quais a autenticação de dois fatores (2FA) será "
+"aplicada."
+
+#: templates/userspn-bot-analysis-popup.php:42
+msgid "Start Analysis"
+msgstr "Iniciar análise"
+
+#: includes/class-userspn-forms.php:589
+msgid "Start recording"
+msgstr "Comece a gravar"
+
+#: includes/class-userspn-settings.php:1462
+#: includes/class-userspn-settings.php:1463
+msgid "Statistics"
+msgstr "Estatísticas"
+
+#: includes/class-userspn-settings.php:2332
+msgid "Status"
+msgstr "Estado"
+
+#: includes/class-userspn-2fa-profile.php:223
+msgid "Status:"
+msgstr "Estado:"
+
+#: includes/class-userspn-tutorial.php:258
+msgid "Step %d of %d"
+msgstr "Etapa %d de %d"
+
+#: includes/class-userspn-forms.php:612
+msgid "Stop audio"
+msgstr "Parar áudio"
+
+#: includes/class-userspn-forms.php:596
+msgid "Stop recording"
+msgstr "Pare de gravar"
+
+#. Description of the plugin
+msgid ""
+"Streamline user management on your WordPress site with this powerful plugin."
+" Enable custom registration forms, secure logins, custom login page styling,"
+" passkeys (WebAuthn), session management, audit logging, GDPR compliance, "
+"REST API, and seamless profile management for your users."
+msgstr ""
+"Otimize o gerenciamento de usuários em seu site WordPress com este plugin "
+"poderoso. Habilite formulários de registro personalizados, logins seguros, "
+"layout de página de login personalizado, chaves de acesso (WebAuthn), "
+"gerenciamento de sessão, registro de auditoria, conformidade com GDPR, API "
+"REST e gerenciamento contínuo de perfis para seus usuários."
+
+#: includes/class-userspn-settings.php:1124
+msgid ""
+"Subject line for the inactivity warning email. You can use [site_name], "
+"[user_name], [days_remaining] and [deletion_date] as placeholders."
+msgstr ""
+"Assunto do email de aviso de inatividade. Você pode usar [nombre_del_sitio],"
+" [nombre_de_usuario], [días_restantes] e [fecha_de_eliminación] como espaços"
+" reservados."
+
+#: includes/class-userspn-mailing.php:97
+msgid "Submit"
+msgstr "Enviar"
+
+#: includes/class-userspn-settings.php:2154
+msgid "Success"
+msgstr "Sucesso"
+
+#: includes/class-userspn-settings.php:2282
+msgid "Successful"
+msgstr "Bem sucedido"
+
+#: includes/class-userspn-functions-user.php:710
+#: includes/class-userspn-functions-user.php:711
+msgid "Surname"
+msgstr "Sobrenomes"
+
+#: includes/class-userspn-settings.php:135
+msgid "Surname compulsory"
+msgstr "Sobrenome obrigatório"
+
+#: includes/class-userspn-settings.php:2158
+#: includes/class-userspn-settings.php:2159
+msgid "Suspicious"
+msgstr "Suspeito"
+
+#: templates/userspn-bot-analysis-popup.php:30
+msgid "Suspicious email patterns (sequential, temp emails)"
+msgstr "Padrões de e-mail suspeitos (e-mails sequenciais e temporais)"
+
+#: templates/userspn-bot-analysis-popup.php:34
+msgid "Suspicious user agent strings"
+msgstr "Sequências de agente de usuário suspeitas"
+
+#: includes/class-userspn-settings.php:1337
+msgid "System"
+msgstr "Sistema"
+
+#: includes/class-userspn-settings.php:249
+msgid "Tabs"
+msgstr "Cortina estilo italiano"
+
+#: includes/class-userspn-settings.php:1540
+msgid "Task and project management."
+msgstr "Gerenciamento de tarefas e projetos."
+
+#: includes/class-userspn-forms.php:114
+msgid "Text"
+msgstr "Texto"
+
+#: includes/class-userspn-functions-user.php:2384
+#: includes/class-userspn-functions-user.php:2399
+msgid "Text for"
+msgstr "Texto para"
+
+#: includes/class-userspn-validation.php:124
+msgid "Text must be at least %d characters long."
+msgstr "O texto deve ter pelo menos caracteres %d."
+
+#: includes/class-userspn-validation.php:133
+msgid "Text must be at most %d characters long."
+msgstr "O texto deve ter no máximo caracteres %d."
+
+#: includes/class-userspn-forms.php:103
+msgid "Textarea"
+msgstr "Área de texto"
+
+#: includes/class-userspn-notifications.php:117
+msgid ""
+"The activation link has expired. Please request a new activation email."
+msgstr "O link de ativação expirou. Solicite um novo e-mail de ativação."
+
+#: includes/class-userspn-common.php:340
+msgid "The field has been removed."
+msgstr "O campo foi removido."
+
+#: includes/class-userspn-common.php:341
+msgid "The field has been saved successfully."
+msgstr "O campo foi salvo com sucesso."
+
+#: includes/class-userspn-forms.php:156
+msgid "The field will be removed. This action cannot be undone."
+msgstr "O campo será removido. Esta ação não pode ser desfeita."
+
+#: includes/class-userspn-common.php:337
+msgid "The file has been removed."
+msgstr "O arquivo foi excluído."
+
+#: includes/class-userspn-common.php:336
+msgid "The file has been uploaded successfully."
+msgstr "O arquivo foi carregado com sucesso."
+
+#: includes/class-userspn-settings.php:675
+msgid "The ID of your Sign In with Apple private key."
+msgstr "O ID da sua chave privada Sign in with Apple."
+
+#: includes/class-userspn-common.php:330
+#| msgid "The password is not correct. Please try again."
+msgid "The password is not correct. Please try again"
+msgstr "A senha não está correta. Por favor, tente novamente."
+
+#: includes/class-userspn-settings.php:685
+msgid ""
+"The private key from your Sign In with Apple key (.p8 file). Keep this "
+"secure!"
+msgstr ""
+"A chave privada da sua conta Sign in with Apple (arquivo .p8). Mantenha-a "
+"segura!"
+
+#: includes/class-userspn-common.php:332
+msgid "The user has been successfully removed from the system. Reloading..."
+msgstr "O usuário foi removido com sucesso do sistema. Recarregando..."
+
+#: includes/class-userspn-ajax-nopriv.php:924
+msgid "The verification code has expired. Please request a new one."
+msgstr "O código de verificação expirou. Solicite um novo."
+
+#: includes/class-userspn-settings.php:2766
+msgid "There are no access records for this period"
+msgstr "Não há registros de acesso para este período."
+
+#: includes/class-userspn-functions-user.php:1312
+msgid "There are no extra fields in the profile"
+msgstr "Não há campos extras no perfil"
+
+#: includes/class-userspn-settings.php:2613
+msgid "There are no new users during this period"
+msgstr "Não há novos usuários durante este período."
+
+#: includes/class-userspn-settings.php:2686
+msgid "There were no newsletter sign-ups during this period."
+msgstr "Não foram registadas novas subscrições à newsletter neste período."
+
+#: includes/class-userspn-mailing.php:330
+#: includes/class-userspn-mailing.php:359
+msgid ""
+"This adds an extra layer of security to your account by requiring a "
+"verification code when you log in."
+msgstr ""
+"Isso adiciona uma camada extra de segurança à sua conta, exigindo um código "
+"de verificação no login."
+
+#: templates/userspn-bot-analysis-popup.php:46
+msgid ""
+"This analysis is based on patterns and may produce false positives. Always "
+"review results carefully before taking action."
+msgstr ""
+"Esta análise é baseada em padrões e pode gerar falsos positivos. Sempre "
+"revise os resultados cuidadosamente antes de agir."
+
+#: includes/class-userspn-blocks.php:174
+msgid ""
+"This block displays the user profile content directly on the page. If the "
+"user is logged in, it shows the profile editing form with tabs for Profile, "
+"Image, Notifications, and Advanced options. If the user is not logged in, it"
+" shows login and registration forms."
+msgstr ""
+"Este bloco exibe o conteúdo do perfil do usuário diretamente na página. Se o"
+" usuário estiver logado, exibe o formulário de edição do perfil com guias "
+"para Perfil, Foto, Notificações e Opções Avançadas. Caso o usuário não "
+"esteja logado, exibe os formulários de login e cadastro."
+
+#: includes/class-userspn-2fa.php:404
+msgid "This code will expire in 10 minutes."
+msgstr "Este código irá expirar em 10 minutos."
+
+#: includes/class-userspn-mailing.php:246
+#: includes/class-userspn-mailing.php:267
+msgid "This code will expire in 15 minutes."
+msgstr "Este código irá expirar em 15 minutos."
+
+#: includes/class-userspn-validation.php:48
+msgid "This field"
+msgstr "Este campo"
+
+#: includes/class-userspn-settings.php:611
+msgid "This is your application secret from GitHub Developer Settings."
+msgstr ""
+"Esta é a chave secreta do seu aplicativo, obtida nas configurações do "
+"desenvolvedor do GitHub."
+
+#: includes/class-userspn-settings.php:558
+msgid "This is your application secret from the X Developer Portal."
+msgstr "Esta é a chave secreta do seu aplicativo X Developer Portal."
+
+#: includes/class-userspn-settings.php:452
+msgid "This is your application secret key from Google Cloud Console."
+msgstr "Esta é a chave secreta do seu aplicativo no console do Google Cloud."
+
+#: includes/class-userspn-settings.php:505
+#| msgid "This is your application secret key from Facebook Developers."
+msgid "This is your application secret key from Meta for Developers."
+msgstr "Esta é a chave secreta do seu aplicativo Meta Developer."
+
+#: includes/class-userspn-ajax-nopriv.php:776
+#: includes/class-userspn-ajax-nopriv.php:847
+msgid "This login method is not available."
+msgstr "Este método de login não está disponível."
+
+#: includes/class-userspn-2fa-login.php:520
+msgid "This method does not support resending codes."
+msgstr "Este método não oferece suporte ao encaminhamento de código."
+
+#: includes/class-userspn-settings.php:308
+#| msgid ""
+#| "This option allow only specific roles to have the option to upload files to "
+#| "the system. If this option is empty and \"User files\" field is on, all the "
+#| "roles will be able to upload files to the system."
+msgid ""
+"This option allow only specific roles to have the option to upload files to "
+"the system. If this option is empty and \"User files\" field is on, all the "
+"roles will be able to upload files to the system. Administrators will be "
+"allways allowed."
+msgstr ""
+"Esta opção permite que apenas funções específicas carreguem arquivos no "
+"sistema. Se esta opção estiver vazia e o campo “Arquivos do Usuário” estiver"
+" habilitado, todas as funções poderão fazer upload de arquivos para o "
+"sistema."
+
+#: includes/class-userspn-settings.php:268
+#: includes/class-userspn-settings.php:279
+msgid ""
+"This option allow you to include custom images to be shown randomly in the "
+"avatar image block."
+msgstr ""
+"Esta opção permite incluir imagens personalizadas que serão exibidas "
+"aleatoriamente no bloco de imagens do avatar."
+
+#: includes/class-userspn-settings.php:385
+msgid ""
+"This option allows users to access to the password change integrated "
+"function."
+msgstr ""
+"Esta opção permite que os usuários acessem o recurso integrado de alteração "
+"de senha."
+
+#: includes/class-userspn-settings.php:191
+msgid ""
+"This option allows users to create their account from the front-end profile "
+"popup."
+msgstr ""
+"Esta opção permite que os usuários criem suas contas a partir do pop-up do "
+"perfil front-end."
+
+#: includes/class-userspn-settings.php:375
+msgid ""
+"This option allows users to do user from the advanced option in the profile "
+"popup."
+msgstr ""
+"Esta opção permite que os usuários façam alterações na opção avançada na "
+"janela pop-up do perfil."
+
+#: includes/class-userspn-settings.php:405
+msgid ""
+"This option allows users to remove their account from the advanced option in"
+" the profile popup."
+msgstr ""
+"Esta opção permite que os usuários excluam suas contas na opção avançada na "
+"janela pop-up do perfil."
+
+#: includes/class-userspn-settings.php:296
+msgid ""
+"This option allows users to upload and manage their files to the system."
+msgstr ""
+"Esta opção permite aos usuários fazer upload e gerenciar seus arquivos no "
+"sistema."
+
+#: includes/class-userspn-settings.php:738
+msgid "This option changes the main login page logo."
+msgstr "Esta opção altera o logotipo na página principal de login."
+
+#: includes/class-userspn-settings.php:750
+msgid ""
+"This option changes your main login page header logo link text. By default "
+"\"Powered by WordPress\"."
+msgstr ""
+"Esta opção altera o texto do link do logotipo do cabeçalho na página de "
+"login principal. Por padrão, \"Desenvolvido por WordPress\"."
+
+#: includes/class-userspn-settings.php:762
+msgid ""
+"This option changes your main login page logo link. By default "
+"https://wordpress.org/."
+msgstr ""
+"Esta opção altera o link do logotipo na sua página de login principal. "
+"https://wordpress.org/. padrão"
+
+#: includes/class-userspn-settings.php:395
+msgid ""
+"This option force system to use the password recovery WordPress tool by "
+"default. It will generate an unique nonce and will send it to the user to "
+"change password safely."
+msgstr ""
+"Esta opção força o sistema a usar a ferramenta de recuperação de senha do "
+"WordPress por padrão. Ele irá gerar um nonce exclusivo e enviá-lo ao usuário"
+" para alterar a senha com segurança."
+
+#: includes/class-userspn-settings.php:924
+msgid ""
+"This option set up the maximum numer of activating emails allowed to be sent"
+" from the platform."
+msgstr ""
+"Esta opção configura o número máximo de e-mails de ativação que podem ser "
+"enviados da plataforma."
+
+#: includes/class-userspn-settings.php:287
+msgid ""
+"This option shows a notifications tab in the profile popup that allows users"
+" to manage their notifications."
+msgstr ""
+"Esta opção exibe uma guia de notificações no pop-up do perfil que permite "
+"aos usuários gerenciar suas notificações."
+
+#: includes/class-userspn-settings.php:318
+msgid ""
+"This option shows a purchases tab in the profile popup that allows users to "
+"manage their WooCommerce orders, downloads and account details."
+msgstr ""
+"Esta opção exibe uma guia de compras no pop-up do perfil que permite aos "
+"usuários gerenciar seus pedidos, downloads e detalhes da conta WooCommerce."
+
+#: includes/class-userspn-settings.php:858
+msgid ""
+"This option will allow administrators to login as any user on the platform "
+"with no administrator role. Please use this option with caution and "
+"responsibility, always with the consent of the users. It carries privacy and"
+" security risks."
+msgstr ""
+"Esta opção permitirá que os administradores façam login como qualquer "
+"usuário sem função de administrador da plataforma. Utilize esta opção com "
+"cautela e responsabilidade, sempre com o consentimento dos usuários. Isso "
+"acarreta riscos de privacidade e segurança."
+
+#: includes/class-userspn-functions-user.php:275
+msgid ""
+"This option will allow you to login the platform as the current user "
+"profile. This won´t work for administrator profiles, but any other contact "
+"all across the website."
+msgstr ""
+"Esta opção permitirá que você faça login na plataforma com o perfil de "
+"usuário atual. Isso não funcionará para perfis de administrador, mas sim "
+"para quaisquer outros contatos em todo o site."
+
+#: includes/class-userspn-settings.php:801
+msgid ""
+"This option will modify also the dashboard main top left logo link using the"
+" link and text set above."
+msgstr ""
+"Esta opção também modificará o link principal do logotipo superior esquerdo "
+"do painel de administração usando o link e o texto definidos acima."
+
+#: includes/class-userspn-settings.php:791
+msgid ""
+"This option will modify also the dashboard main top left logo using the "
+"image set above."
+msgstr ""
+"Esta opção também modificará o link principal do logotipo superior esquerdo "
+"do painel de administração usando o link e o texto definidos acima."
+
+#: includes/class-userspn-settings.php:729
+msgid "This option will modify the dashboard main login page aspect."
+msgstr ""
+"Esta opção alterará a aparência da página de login do painel principal."
+
+#: includes/class-userspn-notifications.php:164
+msgid ""
+"This option will set if you receive notifications from the system. If you "
+"uncheck it you won't receive no notifications from the system."
+msgstr ""
+"Esta opção configurará se você receberá notificações do sistema. Se você "
+"desmarcar, não receberá nenhuma notificação do sistema."
+
+#: includes/class-userspn-settings.php:259
+msgid ""
+"This options allow contacts to include a custom Profile Pictures in their "
+"profiles."
+msgstr ""
+"Essas opções permitem que os contatos incluam imagens de perfil "
+"personalizadas em seus perfis."
+
+#: includes/class-userspn-settings.php:1299
+msgid ""
+"This tool analyzes existing users to identify potential bots based on "
+"various patterns and behaviors such as suspicious email patterns, bot-like "
+"usernames, empty profiles, multiple registrations from same IP, and lack of "
+"activity."
+msgstr ""
+"Esta ferramenta analisa usuários existentes para identificar bots em "
+"potencial com base em vários padrões e comportamentos, como padrões de "
+"e-mail suspeitos, nomes de usuário semelhantes a bots, perfis vazios, vários"
+" registros do mesmo IP e falta de atividade."
+
+#: templates/userspn-bot-analysis-popup.php:25
+msgid ""
+"This tool analyzes existing users to identify potential bots based on "
+"various patterns and behaviors."
+msgstr ""
+"Esta ferramenta analisa usuários existentes para identificar bots em "
+"potencial com base em vários padrões e comportamentos."
+
+#: includes/class-userspn-settings.php:1651
+msgid "This will overwrite your current settings. Continue?"
+msgstr "Isso substituirá suas configurações atuais. Continuar?"
+
+#: includes/class-userspn-forms.php:114
+msgid "Time"
+msgstr "Hora"
+
+#: includes/class-userspn-settings.php:1289
+msgid ""
+"Time window in hours for newsletter rate limiting. Leave empty to use "
+"general rate limit."
+msgstr ""
+"Janela de tempo em horas para limitar a frequência da newsletter. Deixe este"
+" campo em branco para usar o limite geral de frequência."
+
+#: includes/class-userspn-settings.php:1265
+msgid "Time window in hours for rate limiting."
+msgstr "Janela de tempo em horas para limitação de frequência."
+
+#: includes/class-userspn-tutorial.php:133
+msgid "Tip:"
+msgstr "Dica:"
+
+#: includes/class-userspn-ajax.php:880
+msgid "Todas las altas en newsletter"
+msgstr "Todas as inscrições na newsletter"
+
+#: includes/class-userspn-ajax.php:887
+msgid "Todos los accesos"
+msgstr "Todo o acesso"
+
+#: includes/class-userspn-ajax.php:873
+msgid "Todos los usuarios"
+msgstr "Todos os usuários"
+
+#: includes/class-userspn-functions-user.php:2003
+msgid "Toggle password visibility"
+msgstr "Mostrar/ocultar senha"
+
+#: includes/class-userspn-ajax-nopriv.php:900
+msgid "Too many failed attempts. Please request a new code."
+msgstr "Muitas tentativas fracassadas. Solicite um novo código."
+
+#: includes/class-userspn-settings.php:1797
+#: includes/class-userspn-ajax.php:856
+msgid "total"
+msgstr "total"
+
+#: includes/class-userspn-settings.php:2270
+msgid "Total events"
+msgstr "Total de eventos"
+
+#: includes/class-userspn-forms.php:630
+msgid "Transcribe Audio"
+msgstr "Transcrever áudio"
+
+#: includes/class-userspn-forms.php:651
+msgid "Transcribed text will appear here..."
+msgstr "O texto transcrito aparecerá aqui..."
+
+#: includes/class-userspn-2fa-profile.php:95
+msgid "Two-Factor Authentication (2FA)"
+msgstr "Autenticação de dois fatores (2FA)"
+
+#: includes/class-userspn-tutorial.php:96
+#: includes/class-userspn-tutorial.php:192
+msgid "Two-factor authentication (2FA)"
+msgstr "Autenticação de dois fatores (2FA)"
+
+#: includes/class-userspn-mailing.php:431
+#: includes/class-userspn-mailing.php:446
+#: includes/class-userspn-mailing.php:450
+msgid "Two-Factor Authentication Disabled"
+msgstr "Autenticação de dois fatores desativada"
+
+#: includes/class-userspn-mailing.php:326
+#: includes/class-userspn-mailing.php:349
+#: includes/class-userspn-mailing.php:353
+msgid "Two-Factor Authentication Enabled"
+msgstr "Autenticação de dois fatores habilitada"
+
+#: includes/class-userspn-mailing.php:433
+#: includes/class-userspn-mailing.php:452
+msgid "Two-factor authentication has been disabled on your account."
+msgstr "A autenticação de dois fatores foi desativada para sua conta."
+
+#: includes/class-userspn-ajax.php:1389
+msgid "Two-factor authentication has been disabled."
+msgstr "A autenticação de dois fatores foi desativada."
+
+#: includes/class-userspn-ajax.php:1329
+msgid "Two-factor authentication has been enabled successfully."
+msgstr "A autenticação de dois fatores foi habilitada com sucesso."
+
+#: includes/class-userspn-mailing.php:328
+#: includes/class-userspn-mailing.php:355
+msgid ""
+"Two-factor authentication has been successfully enabled on your account."
+msgstr ""
+"A autenticação de dois fatores foi ativada com sucesso para sua conta."
+
+#: includes/class-userspn-ajax.php:1403
+msgid "Two-factor authentication is not enabled."
+msgstr "A autenticação de dois fatores não está habilitada."
+
+#: includes/class-userspn-2fa-login.php:88
+msgid ""
+"Two-factor authentication is required for your account. Please contact an "
+"administrator or set up 2FA in your profile."
+msgstr ""
+"A autenticação de dois fatores é necessária para sua conta. Contate um "
+"administrador ou configure a autenticação de dois fatores em seu perfil."
+
+#: includes/class-userspn-ajax.php:1377
+#: includes/class-userspn-2fa-profile.php:293
+msgid ""
+"Two-factor authentication is required for your role and cannot be disabled."
+msgstr ""
+"A autenticação de dois fatores é necessária para sua função e não pode ser "
+"desativada."
+
+#: includes/class-userspn-ajax-nopriv.php:1683
+#: includes/class-userspn-2fa-login.php:112
+msgid "Two-factor authentication required."
+msgstr "É necessária autenticação de dois fatores."
+
+#: includes/class-userspn-ajax.php:1353
+msgid "Two-factor authentication via email has been enabled successfully."
+msgstr "A autenticação de dois fatores via e-mail foi habilitada com sucesso."
+
+#: includes/class-userspn-blocks.php:192
+msgid "Two-step sequential login with stacked email and password fields."
+msgstr ""
+"Login sequencial em duas etapas com campos de e-mail e senha empilhados."
+
+#: includes/class-userspn-sessions.php:130
+msgid "Unknown browser"
+msgstr "Navegador desconhecido"
+
+#: includes/class-userspn-sessions.php:127
+msgid "Unknown device"
+msgstr "Dispositivo desconhecido"
+
+#: includes/class-userspn-sessions.php:131
+msgid "Unknown OS"
+msgstr "Sistema operacional desconhecido"
+
+#: includes/class-userspn-passkeys.php:251
+msgid "Unknown passkey."
+msgstr "Senha desconhecida."
+
+#: includes/class-userspn-functions-user.php:1306
+msgid "Update profile"
+msgstr "Atualizar perfil"
+
+#: includes/class-userspn-ajax.php:231
+msgid "Update user"
+msgstr "Atualizar usuário"
+
+#: includes/class-userspn-settings.php:2168
+msgid "Updated"
+msgstr "Atualizado"
+
+#: includes/class-userspn-functions-attachment.php:101
+#: includes/class-userspn-functions-user.php:2480
+#: includes/class-userspn-functions-user.php:2483
+msgid "Upload"
+msgstr "Carregar"
+
+#: includes/class-userspn-functions-user.php:1340
+msgid "Upload avatar"
+msgstr "Carregar avatar"
+
+#: includes/class-userspn-functions-attachment.php:93
+msgid "Upload your private file"
+msgstr "Carregue seu arquivo privado"
+
+#: includes/class-userspn-forms.php:114
+msgid "Url"
+msgstr "url"
+
+#: includes/class-userspn-2fa-login.php:210
+msgid "Use backup code"
+msgstr "Use o código de backup"
+
+#: includes/class-userspn-tutorial.php:134
+msgid ""
+"Use the preview button at the top to see how your profile popup looks to "
+"visitors."
+msgstr ""
+"Use o botão de visualização na parte superior para ver a aparência do pop-up"
+" do seu perfil para os visitantes."
+
+#: includes/class-userspn-settings.php:394
+msgid "Use WordPress password recovery system"
+msgstr "Use o sistema de recuperação de senha do WordPress"
+
+#: includes/class-userspn-settings.php:2326
+#: includes/class-userspn-settings.php:2552
+#: includes/class-userspn-settings.php:2652
+#: includes/class-userspn-settings.php:2728
+msgid "User"
+msgstr "Usuário"
+
+#: includes/class-userspn-security.php:769
+#, php-format
+msgid "User Agent: %s\n"
+msgstr "Agente do usuário: %s"
+
+#: includes/class-userspn-functions-user.php:1326
+msgid "User avatar (recommended square images)"
+msgstr "Avatar do usuário (recomenda-se imagens quadradas)"
+
+#: includes/class-userspn-common.php:334
+#| msgid "User created. Plese login."
+msgid "User created. Please login."
+msgstr "Usuário criado. Faça login."
+
+#: includes/class-userspn-ajax.php:202 includes/class-userspn-ajax.php:278
+msgid "User ID#"
+msgstr "ID do usuário #"
+
+#: includes/class-userspn-functions-user.php:246
+msgid "User management - PN Extra profile fields"
+msgstr "Gerenciamento de usuários - campos adicionais de perfil PN"
+
+#: includes/class-userspn-ajax.php:775
+msgid "User marked as bot"
+msgstr "Usuário marcado como bot"
+
+#: includes/class-userspn-ajax.php:787
+msgid "User marked as human"
+msgstr "Usuário marcado como humano"
+
+#: includes/class-userspn-rest-api.php:141
+#: includes/class-userspn-rest-api.php:149
+#: includes/class-userspn-rest-api.php:188
+#: includes/class-userspn-rest-api.php:339
+#: includes/class-userspn-rest-api.php:349
+#: includes/class-userspn-rest-api.php:359
+#: includes/class-userspn-2fa-login.php:514
+msgid "User not found."
+msgstr "Usuário não encontrado."
+
+#: includes/class-userspn-passkeys.php:155
+#: includes/class-userspn-passkeys.php:310
+msgid "User not present."
+msgstr "Usuário não presente."
+
+#: includes/class-userspn-tutorial.php:163
+msgid "User notifications tab"
+msgstr "guia de notificações do usuário"
+
+#: includes/class-userspn-blocks.php:178
+msgid "User Profile Block"
+msgstr "Bloqueio de perfil de usuário"
+
+#: includes/class-userspn-settings.php:1425
+msgid "User Roles"
+msgstr "Funções de usuário"
+
+#: includes/class-userspn-settings.php:857
+msgid "Users auto-login"
+msgstr "Login automático do usuário"
+
+#: includes/class-userspn-settings.php:295
+msgid "Users files"
+msgstr "Arquivos de usuário"
+
+#: includes/class-userspn-settings.php:1457
+msgid "Users manager"
+msgstr "Gerenciador de usuários"
+
+#. Name of the plugin
+#| msgid "Users management - PN"
+msgid "Users manager - PN"
+msgstr "Gerenciamento de usuários - PN"
+
+#: includes/class-userspn-settings.php:1507
+msgid "Users manager - PN Settings"
+msgstr "Gerenciador de usuários - Opções de PN"
+
+#: templates/userspn-bot-analysis-popup.php:40
+msgid "Users to analyze:"
+msgstr "Usuários para analisar:"
+
+#: includes/class-userspn-forms.php:727
+#, php-format
+msgid "Users with %s Role"
+msgstr "Usuários com função %s"
+
+#: includes/class-userspn-privacy.php:49
+msgid "UsersPN Data"
+msgstr "Dados do usuárioPN"
+
+#: includes/class-userspn-privacy.php:30
+#: includes/class-userspn-privacy.php:151
+msgid "UsersPN Login History"
+msgstr "Histórico de login do UsersPN"
+
+#: includes/class-userspn-privacy.php:228
+msgid "UsersPN OAuth Connections"
+msgstr "Conexões UsersPN OAuth"
+
+#: includes/class-userspn-privacy.php:38
+msgid "UsersPN OAuth Data"
+msgstr "Dados OAuth de usuáriosPN"
+
+#: includes/class-userspn-privacy.php:99
+msgid "UsersPN Profile"
+msgstr "Perfil de usuáriosPN"
+
+#: includes/class-userspn-privacy.php:26
+msgid "UsersPN Profile Data"
+msgstr "Dados do perfil UsersPN"
+
+#: includes/class-userspn-privacy.php:192
+msgid "UsersPN Security"
+msgstr "Segurança de usuáriosPN"
+
+#: includes/class-userspn-privacy.php:34
+msgid "UsersPN Security Data"
+msgstr "Dados de segurança do usuárioPN"
+
+#: includes/class-userspn-security.php:836
+#, php-format
+msgid "Usuario %s eliminado correctamente."
+msgstr "Usuário %s excluído com sucesso."
+
+#: includes/class-userspn-security.php:837
+msgid "Usuario eliminado"
+msgstr "Usuário excluído"
+
+#: includes/class-userspn-security.php:817
+msgid "Usuario no encontrado."
+msgstr "Usuário não encontrado."
+
+#: includes/class-userspn-security.php:765
+#, php-format
+msgid "Usuario: %s\n"
+msgstr "Usuário: %s"
+
+#: includes/class-userspn-ajax.php:872
+msgid "Usuarios nuevos en el último año"
+msgstr "Novos usuários no último ano"
+
+#: includes/class-userspn-ajax.php:871
+msgid "Usuarios nuevos en el último mes"
+msgstr "Novos usuários no último mês"
+
+#: includes/class-userspn-ajax.php:870
+msgid "Usuarios nuevos en la última semana"
+msgstr "Novos usuários na última semana"
+
+#: includes/class-userspn-ajax.php:869
+msgid "Usuarios nuevos en las últimas 24h"
+msgstr "Novos usuários nas últimas 24 horas"
+
+#: includes/class-userspn-settings.php:523
+msgid "Valid OAuth Redirect URIs (add BOTH):"
+msgstr "URIs de redirecionamento OAuth válidos (adicione AMBOS):"
+
+#: includes/class-userspn-security.php:812
+msgid "Verificación de seguridad fallida."
+msgstr "A verificação de segurança falhou."
+
+#: includes/class-userspn-2fa-login.php:173
+msgid "Verification Code"
+msgstr "código de verificação"
+
+#: includes/class-userspn-ajax-nopriv.php:1421
+msgid "Verification code sent to your email."
+msgstr "Um código de verificação foi enviado para seu e-mail."
+
+#: includes/class-userspn-2fa-login.php:196
+msgid "Verify"
+msgstr "Verifique"
+
+#: includes/class-userspn-2fa-login.php:243
+msgid "Verify Backup Code"
+msgstr "Verifique o código de backup"
+
+#: includes/class-userspn-functions-user.php:1809
+msgid "Verify code"
+msgstr "Verifique o código"
+
+#: includes/class-userspn-common.php:185
+msgid "Verifying..."
+msgstr "Verificando..."
+
+#: includes/class-userspn-functions-user.php:1244
+msgid "View details"
+msgstr "Ver detalhes"
+
+#: includes/class-userspn-settings.php:2160
+msgid "Warning"
+msgstr "Aviso"
+
+#: includes/class-userspn-settings.php:1132
+msgid "Warning email message"
+msgstr "Mensagem de e-mail de aviso"
+
+#: includes/class-userspn-settings.php:1122
+msgid "Warning email subject"
+msgstr "Assunto do email de aviso"
+
+#: includes/class-userspn-settings.php:1109
+msgid "Warning notification method"
+msgstr "Método de notificação de aviso"
+
+#: includes/class-userspn-mailing.php:530
+#: includes/class-userspn-mailing.php:561
+#: templates/userspn-bot-analysis-popup.php:46
+msgid "Warning:"
+msgstr "Aviso:"
+
+#: includes/class-userspn-common.php:343
+msgid ""
+"We have sent you an activation email. Please check your inbox or spam "
+"folder."
+msgstr ""
+"Enviamos a você um e-mail de ativação. Verifique sua caixa de entrada ou "
+"pasta de spam."
+
+#: includes/class-userspn-common.php:346
+msgid "We have sent you an email. Please check your inbox or spam folder."
+msgstr ""
+"Enviamos um e-mail para você. Verifique sua caixa de entrada ou pasta de "
+"spam."
+
+#: includes/class-userspn-functions-user.php:620
+#: includes/class-userspn-ajax-nopriv.php:759
+msgid "Welcome to our newsletter"
+msgstr "Bem-vindo ao nosso boletim informativo"
+
+#: includes/class-userspn-tutorial.php:86
+msgid "Welcome to UsersPN"
+msgstr "Bem-vindo ao UsuáriosPN"
+
+#: includes/class-userspn-settings.php:201
+msgid ""
+"When enabled, clicking the profile icon will redirect non-logged-in users to"
+" a page instead of opening the popup. Create a page with the shortcodes "
+"[userspn-login] and [userspn-user-register-form] for the login and "
+"registration forms."
+msgstr ""
+"Quando ativado, clicar no ícone do perfil redirecionará os usuários não "
+"logados para uma página em vez de abrir a janela pop-up. Crie uma página com"
+" os códigos de acesso [userspn-login] e [userspn-user-register-form] para os"
+" formulários de login e registro."
+
+#: includes/class-userspn-settings.php:1211
+msgid ""
+"When enabled, registrations with reCAPTCHA scores below the threshold will "
+"be blocked. When disabled, they will be logged but allowed."
+msgstr ""
+"A ativação desta opção bloqueará registros com pontuações reCAPTCHA abaixo "
+"do limite. Ao desativá-lo, eles serão logados, mas permitidos."
+
+#: includes/class-userspn-settings.php:992
+msgid ""
+"When enabled, you can select specific user roles that will be required to "
+"use 2FA."
+msgstr ""
+"Quando ativado, você pode selecionar funções de usuário específicas que "
+"precisarão usar autenticação de dois fatores (2FA)."
+
+#: includes/class-userspn-settings.php:913
+msgid ""
+"When this option is active, the system asks contacts to verify their emails "
+"via a link sent to their email address as they register in the platform."
+msgstr ""
+"Quando esta opção está ativa, o sistema solicita aos contatos que verifiquem"
+" seus e-mails por meio de um link enviado para o seu endereço de e-mail no "
+"momento do cadastro na plataforma."
+
+#: includes/class-userspn-settings.php:893
+msgid ""
+"When this option is active, the system shows a popup when a contact tries to"
+" exit page without completing the newsletter registration form."
+msgstr ""
+"Quando esta opção está ativa, o sistema exibe uma janela pop-up quando um "
+"contato tenta sair da página sem preencher o formulário de cadastro na "
+"newsletter."
+
+#: includes/class-userspn-settings.php:934
+msgid ""
+"When this option is active, the system will automatically delete user "
+"accounts that have registered for the newsletter but have not activated "
+"their account after a specified number of days."
+msgstr ""
+"Quando esta opção estiver ativa, o sistema excluirá automaticamente as "
+"contas de usuários que se registraram para receber a newsletter, mas não "
+"ativaram sua conta após um determinado número de dias."
+
+#: includes/class-userspn-2fa-profile.php:211
+msgid ""
+"When you log in, a verification code will be sent to your email address."
+msgstr ""
+"Ao fazer login, um código de verificação será enviado para seu endereço de "
+"e-mail."
+
+#: includes/class-userspn-ajax.php:278
+msgid ""
+"will be removed completely from the system. This action cannot be undone. "
+"Are you sure?"
+msgstr ""
+"será completamente removido do sistema. Esta ação não pode ser desfeita. "
+"Você tem certeza?"
+
+#: includes/class-userspn-ajax.php:1089
+msgid "WooCommerce is not available."
+msgstr "WooCommerce não está disponível."
+
+#: includes/class-userspn-tutorial.php:165
+msgid "WooCommerce purchases (if installed)"
+msgstr "Compras WooCommerce (se instalado)"
+
+#: includes/class-userspn-settings.php:317
+msgid "WooCommerce purchases tab"
+msgstr "Guia de compras WooCommerce"
+
+#: includes/class-userspn-settings.php:545
+msgid "X Client ID"
+msgstr "ID do cliente"
+
+#: includes/class-userspn-settings.php:556
+msgid "X Client Secret"
+msgstr "Segredo do cliente X"
+
+#: includes/class-userspn-settings.php:567
+msgid "X Login CSS Class"
+msgstr "Classe CSS de login X"
+
+#: includes/class-userspn-x-oauth.php:76
+#: includes/class-userspn-ajax-nopriv.php:1160
+msgid "X login is not available."
+msgstr "O login X não está disponível."
+
+#: includes/class-userspn-x-oauth.php:83
+#: includes/class-userspn-ajax-nopriv.php:1171
+msgid "X login is not properly configured."
+msgstr "O login X não está configurado corretamente."
+
+#: includes/class-userspn-x-oauth.php:91
+msgid "X login was cancelled."
+msgstr "O login do X foi cancelado."
+
+#: includes/class-userspn-forms.php:928
+msgid "Yes"
+msgstr "Sim"
+
+#: includes/class-userspn-functions-user.php:1918
+msgid "You are already logged in."
+msgstr "Você já está logado."
+
+#: includes/class-userspn-functions-user.php:2219
+msgid ""
+"You are already registered and logged in the system. So you cannot create a "
+"new user. Please close your session to register a new account."
+msgstr ""
+"Você já está cadastrado e logado no sistema, portanto não pode criar um novo"
+" usuário. Saia para registrar uma nova conta."
+
+#: includes/class-userspn-mailing.php:146
+msgid "You are already subscribed to the newsletter"
+msgstr "Você já está inscrito na newsletter"
+
+#: includes/class-userspn-ajax-nopriv.php:222
+#: includes/class-userspn-ajax-nopriv.php:273
+#: includes/class-userspn-ajax-nopriv.php:282
+msgid "You are not authorized to perform this action."
+msgstr "Você não tem permissão para executar esta ação."
+
+#: includes/class-userspn-functions-user.php:2219
+msgid "You are registered"
+msgstr "Você está registrado"
+
+#: includes/class-userspn-mailing.php:531
+#: includes/class-userspn-mailing.php:562
+msgid ""
+"You are running low on backup codes. Please generate new backup codes from "
+"your profile settings."
+msgstr ""
+"Você está ficando sem códigos de backup. Gere novos códigos de backup a "
+"partir das configurações do seu perfil."
+
+#: includes/class-userspn-settings.php:46
+msgid ""
+"You can disable the popup access temporarily by checking on this checkbox."
+msgstr ""
+"Você pode desativar o acesso pop-up temporariamente marcando esta caixa de "
+"seleção."
+
+#: includes/class-userspn-mailing.php:534
+#: includes/class-userspn-mailing.php:565
+msgid ""
+"You can generate new backup codes at any time from your profile settings."
+msgstr ""
+"Você pode gerar novos códigos de backup a qualquer momento nas configurações"
+" do seu perfil."
+
+#: includes/class-userspn-settings.php:144
+#| msgid ""
+#| "You can include the fields that will be asked in the user registration. The "
+#| "base registration will include email and password. The fields that you add "
+#| "here will be included below the two base email and password fields."
+msgid ""
+"You can include the fields that will be asked in the profile popup. The base"
+" login or registration will include email and password. The fields that you "
+"add here will be included below the two base email and password fields."
+msgstr ""
+"Você pode incluir os campos que serão solicitados no cadastro do usuário. O "
+"cadastro base incluirá email e senha. Os campos que você adicionar aqui "
+"serão incluídos abaixo dos dois campos básicos de e-mail e senha."
+
+#: includes/class-userspn-mailing.php:435
+#: includes/class-userspn-mailing.php:456
+msgid ""
+"You can re-enable two-factor authentication at any time from your profile "
+"settings."
+msgstr ""
+"Você pode reativar a autenticação de dois fatores a qualquer momento nas "
+"configurações do seu perfil."
+
+#: includes/class-userspn-settings.php:830
+msgid "You can remove the front-end admin bar by contacts role."
+msgstr ""
+"Você pode remover a barra de administração front-end com base no recurso de "
+"contatos."
+
+#: includes/class-userspn-settings.php:810
+msgid ""
+"You can revoke the accesss to certain roles to the administrator dashboard "
+"completely."
+msgstr ""
+"Você pode revogar completamente o acesso a determinadas funções no painel do"
+" administrador."
+
+#: includes/class-userspn-functions-attachment.php:93
+msgid "You can upload files to the system and access them from your profile."
+msgstr ""
+"Você pode fazer upload de arquivos para o sistema e acessá-los em seu "
+"perfil."
+
+#: includes/class-userspn-ajax.php:110 includes/class-userspn-forms.php:716
+msgid "You do not have permission to manage user roles."
+msgstr "Você não tem permissão para gerenciar funções de usuário."
+
+#: includes/class-userspn-ajax.php:834
+msgid "You do not have permission to view this data."
+msgstr "Você não tem permissão para visualizar esses dados."
+
+#: includes/class-userspn-2fa-profile.php:138
+msgid "You have %d days remaining to set up two-factor authentication."
+msgstr ""
+"Você tem %d dias restantes para configurar a autenticação de dois fatores."
+
+#: includes/class-userspn-functions-user.php:621
+#: includes/class-userspn-ajax-nopriv.php:760
+msgid "You have been subscribed to our newsletter. Welcome aboard!"
+msgstr "Você se inscreveu em nossa newsletter. Bem-vindo!"
+
+#: includes/class-userspn-mailing.php:144
+msgid "You have disabled your email notifications."
+msgstr "Você desativou suas notificações por e-mail."
+
+#: includes/class-userspn-mailing.php:201
+#: includes/class-userspn-mailing.php:204
+msgid "You have just subscribed to our newsletter."
+msgstr "Você acabou de se inscrever em nossa mailing list."
+
+#: includes/class-userspn-functions-user.php:679
+msgid "You have not registered any field yet"
+msgstr "Você ainda não registrou nenhum campo"
+
+#: includes/class-userspn-ajax.php:974
+msgid "You must be logged in to create a new asset."
+msgstr "Você deve fazer login para criar um novo ativo."
+
+#: includes/class-userspn-ajax.php:1081 includes/class-userspn-ajax.php:1271
+#: includes/class-userspn-ajax.php:1292 includes/class-userspn-ajax.php:1337
+#: includes/class-userspn-ajax.php:1361 includes/class-userspn-ajax.php:1396
+#: includes/class-userspn-ajax.php:1421 includes/class-userspn-ajax.php:1478
+#: includes/class-userspn-ajax.php:1499 includes/class-userspn-ajax.php:1516
+#: includes/class-userspn-ajax.php:1533 includes/class-userspn-ajax.php:1548
+#: includes/class-userspn-ajax.php:1568 includes/class-userspn-ajax.php:1584
+msgid "You must be logged in."
+msgstr "Você deve estar conectado."
+
+#: includes/class-userspn-tutorial.php:222
+msgid ""
+"You now know the basics of UsersPN. Start by configuring your profile popup "
+"and enabling the features you need."
+msgstr ""
+"Agora você conhece o básico do UsersPN. Comece configurando o pop-up do seu "
+"perfil e ativando os recursos necessários."
+
+#: includes/class-userspn-mailing.php:241
+msgid "You requested to login using a verification code."
+msgstr "Você solicitou fazer login usando um código de verificação."
+
+#: includes/class-userspn-mailing.php:263
+msgid "You requested to login using a verification code. Here is your code:"
+msgstr ""
+"Você solicitou fazer login usando um código de verificação. Aqui está o seu "
+"código:"
+
+#: includes/class-userspn-mailing.php:333
+#: includes/class-userspn-mailing.php:362
+msgid ""
+"You will need to use your authenticator app to generate verification codes "
+"when logging in."
+msgstr ""
+"Você precisará usar seu aplicativo autenticador para gerar códigos de "
+"verificação ao fazer login."
+
+#: includes/class-userspn-mailing.php:335
+#: includes/class-userspn-mailing.php:364
+msgid "You will receive verification codes by email when logging in."
+msgstr "Você receberá códigos de verificação por e-mail após o login."
+
+#: includes/class-userspn-tutorial.php:219
+msgid "You're All Set!"
+msgstr "Está tudo pronto!"
+
+#: includes/class-userspn-cron.php:197
+msgid "Your account at [site_name] will be deleted due to inactivity"
+msgstr "Sua conta em [site_name] será excluída devido à inatividade."
+
+#: includes/class-userspn-common.php:335
+msgid ""
+"Your account has been created. Please check your email to set your password."
+msgstr "Sua conta foi criada. Verifique seu e-mail para definir sua senha."
+
+#: includes/class-userspn-mailing.php:434
+#: includes/class-userspn-mailing.php:454
+msgid ""
+"Your account is now protected only by your password. We recommend keeping "
+"2FA enabled for better security."
+msgstr ""
+"Sua conta agora está protegida apenas por sua senha. Recomendamos manter a "
+"autenticação de dois fatores (2FA) habilitada para maior segurança."
+
+#: includes/class-userspn-functions-user.php:1551
+msgid "Your account removal will be permanent. This action cannot be undone!"
+msgstr ""
+"A exclusão da sua conta será permanente. Esta ação não pode ser desfeita!"
+
+#: includes/class-userspn-settings.php:1123
+msgid "Your account will be deleted due to inactivity"
+msgstr "Sua conta será excluída devido à inatividade."
+
+#: includes/class-userspn-2fa-profile.php:254
+msgid "Your backup codes:"
+msgstr "Seus códigos de backup:"
+
+#: includes/class-userspn-mailing.php:124
+msgid "Your email"
+msgstr "Seu e-mail"
+
+#: includes/class-userspn-common.php:344
+msgid "Your email has received too many emails. Please contact us."
+msgstr "Seu e-mail recebeu muitos e-mails. Entre em contato conosco."
+
+#: includes/class-userspn-notifications.php:108
+msgid "Your email is already activated. No further action is needed."
+msgstr "Seu e-mail agora está ativado. Você não precisa fazer mais nada."
+
+#: includes/class-userspn-ajax.php:660
+msgid "Your file has been uploaded succesfully."
+msgstr "Seu arquivo foi enviado com sucesso."
+
+#: includes/class-userspn-mailing.php:257
+msgid "Your login verification code"
+msgstr "Seu código de verificação de login"
+
+#: includes/class-userspn-functions-user.php:1052
+#: includes/class-userspn-functions-user.php:1056
+#: includes/class-userspn-functions-user.php:1063
+msgid "Your profile"
+msgstr "Seu perfil"
+
+#: includes/class-userspn-functions-user.php:1062
+msgid "Your profile link button"
+msgstr "Botão de link para seu perfil"
+
+#: includes/class-userspn-2fa.php:403
+#, php-format
+msgid "Your two-factor authentication code is: %s"
+msgstr "Seu código de autenticação de dois fatores é: %s"
+
+#: includes/class-userspn-mailing.php:242
+msgid "Your verification code is:"
+msgstr "Seu código de verificação é:"
+
+#: includes/class-userspn-mailing.php:125
+msgid "your@email.com"
+msgstr "seu@email.com"
+
+#: includes/class-userspn-settings.php:1142
+msgid "— Select a template —"
+msgstr "— Selecione um modelo —"
+
+#: includes/class-userspn-blocks.php:146
+msgid "— Select destination page —"
+msgstr "— Selecione a página de destino —"
+
+#: includes/class-userspn-settings.php:470
+msgid ""
+"⚠️ Add BOTH URLs to Google Cloud Console. The system will try the primary "
+"URL first and use the fallback if needed."
+msgstr ""
+"⚠️ Adicione AMBOS os URLs ao console do Google Cloud. O sistema tentará "
+"primeiro o URL principal e usará o alternativo, se necessário."
+
+#: includes/class-userspn-settings.php:523
+#| msgid ""
+#| "⚠️ Add BOTH URLs to Facebook App Dashboard → Products → Facebook Login → "
+#| "Settings. The system will try the primary URL first and use the fallback if "
+#| "needed."
+msgid ""
+"⚠️ Add BOTH URLs to Meta App Dashboard → Products → Facebook Login → "
+"Settings. The system will try the primary URL first and use the fallback if "
+"needed."
+msgstr ""
+"⚠️ Adicione AMBOS os URLs ao Meta App Dashboard → Produtos → Login do "
+"Facebook → Configurações. O sistema tentará primeiro o URL principal e usará"
+" o alternativo, se necessário."
+
+#: includes/class-userspn-settings.php:576
+msgid ""
+"⚠️ Add BOTH URLs to your X App in the Developer Portal. The system will try "
+"the primary URL first and use the fallback if needed."
+msgstr ""
+"⚠️ Adicione AMBOS os URLs ao seu aplicativo X no Portal do Desenvolvedor. O "
+"sistema tentará usar primeiro o URL principal e, se necessário, usar o "
+"alternativo."
+
+#: includes/class-userspn-settings.php:703
+msgid ""
+"⚠️ Add BOTH URLs when configuring your Apple Service ID. The system will try"
+" the primary URL first and use the fallback if needed."
+msgstr ""
+"⚠️ Adicione AMBOS os URLs ao configurar seu ID de serviço Apple. O sistema "
+"tentará usar primeiro o URL principal e, se necessário, usar o alternativo."
+
+#: includes/class-userspn-settings.php:629
+msgid ""
+"⚠️ Add BOTH URLs when creating your GitHub OAuth App. The system will try "
+"the primary URL first and use the fallback if needed."
+msgstr ""
+"⚠️ Adicione AMBOS os URLs ao criar seu aplicativo GitHub OAuth. O sistema "
+"tentará usar primeiro o URL principal e, se necessário, usar o alternativo."
+
+msgid "Customers Manager"
+msgstr "Gerente de clientes"
+
+msgid "Users Manager"
+msgstr "Gerenciador de usuários"
+
+msgid "Tasks Manager"
+msgstr "Gerenciador de tarefas"
+
+msgid "Cookies Manager"
+msgstr "Gerenciador de cookies"
+
+msgid "Learning Manager"
+msgstr "Gerente de treinamento"
+
+msgid "Users Manager Settings"
+msgstr "Configurações do gerenciador de usuários"
