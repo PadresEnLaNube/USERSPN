@@ -115,21 +115,20 @@ msgstr "[%s] Codi d'autenticació de dos factors"
 #: includes/class-userspn-mailing.php:524
 #: includes/class-userspn-mailing.php:553
 msgid "A backup code was used to log into your account."
-msgstr ""
-"S'ha utilitzat un codi de seguretat per iniciar sessió al vostre compte."
+msgstr "S'ha utilitzat un codi de seguretat per iniciar sessió al teu compte."
 
 #: includes/class-userspn-2fa-login.php:363
 msgid "A new code has been sent to your email."
-msgstr "S'ha enviat un codi nou al vostre correu electrònic."
+msgstr "S'ha enviat un codi nou al teu correu electrònic."
 
 #: includes/class-userspn-2fa-login.php:530
 msgid "A new verification code has been sent to your email."
-msgstr "S'ha enviat un codi de verificació nou al vostre correu electrònic."
+msgstr "S'ha enviat un codi de verificació nou al teu correu electrònic."
 
 #: includes/class-userspn-2fa-login.php:162
 msgid "A verification code has been sent to your email address."
 msgstr ""
-"S'ha enviat un codi de verificació a la vostra adreça de correu electrònic."
+"S'ha enviat un codi de verificació a la teva adreça de correu electrònic."
 
 #: includes/class-userspn-ajax-nopriv.php:838
 msgid "A verification code has been sent to your email."
@@ -378,12 +377,12 @@ msgid ""
 "Allow users to login using a verification code sent to their email address."
 msgstr ""
 "Permetre als usuaris iniciar sessió mitjançant un codi de verificació enviat"
-" a la vostra adreça de correu electrònic."
+" a la seva adreça de correu electrònic."
 
 #: includes/class-userspn-settings.php:642
 msgid "Allow users to register and login using their Apple ID."
 msgstr ""
-"Permetre als usuaris registrar-se i iniciar sessió utilitzant el vostre ID "
+"Permetre als usuaris registrar-se i iniciar sessió utilitzant el seu ID "
 "d'Apple."
 
 #: includes/class-userspn-settings.php:589
@@ -590,9 +589,9 @@ msgid ""
 "As you login with a new account, you will lose access to yours, so it´s "
 "better if you open this link in a private window or other browser."
 msgstr ""
-"En iniciar sessió amb un nou compte, perdreu l'accés a la vostra, per la "
-"qual cosa és millor que obriu aquest enllaç en una finestra privada o un "
-"altre navegador."
+"En iniciar sessió amb un nou compte, perdràs l'accés a la teva, per la qual "
+"cosa és millor que obris aquest enllaç en una finestra privada o un altre "
+"navegador."
 
 #: includes/class-userspn-forms.php:747
 #, php-format
@@ -680,8 +679,8 @@ msgid ""
 "Backup codes can be used if you lose access to your authenticator app or "
 "email."
 msgstr ""
-"Pots utilitzar codis de seguretat si perdeu l'accés a la vostra aplicació "
-"d'autenticació o al vostre correu electrònic."
+"Pots utilitzar codis de seguretat si perds l'accés a la teva aplicació "
+"d'autenticació o al teu correu electrònic."
 
 #: includes/class-userspn-2fa-profile.php:237
 msgid "Backup codes remaining:"
@@ -764,8 +763,8 @@ msgid ""
 "Change your profile access password. The process will send you an email to "
 "your account to secure the process."
 msgstr ""
-"Canvieu la contrasenya d'accés al perfil. El procés us enviarà un correu "
-"electrònic al vostre compte per assegurar el procés."
+"Canvia la contrasenya d'accés al perfil. El procés t'enviarà un correu "
+"electrònic al teu compte per assegurar el procés."
 
 #: includes/class-userspn-tutorial.php:227
 msgid ""
@@ -781,9 +780,9 @@ msgid ""
 "For example, if you are using the shortcode [userspn-newsletter] in the page"
 " footer, you should check this option."
 msgstr ""
-"Marqueu aquesta opció si ja tens un formulari de butlletí informatiu "
-"carregat a la pàgina. Per exemple, si utilitzeu el codi curt [userspn-"
-"newsletter] al peu de pàgina, hauríeu de marcar aquesta opció."
+"Marqua aquesta opció si ja tens un formulari de butlletí informatiu carregat"
+" a la pàgina. Per exemple, si utilitzes el codi curt [userspn-newsletter] al"
+" peu de pàgina, hauries de marcar aquesta opció."
 
 #: includes/class-userspn-settings.php:98
 msgid ""
@@ -802,7 +801,7 @@ msgid ""
 "Choose how to send the inactivity warning. Install and activate MailPN to "
 "use email templates."
 msgstr ""
-"Trieu com enviar l'advertiment d'inactivitat. Instal·la i activa MailPN per "
+"Tria com enviar l'advertiment d'inactivitat. Instal·la i activa MailPN per "
 "utilitzar plantilles de correu electrònic."
 
 #: includes/class-userspn-settings.php:1111
@@ -810,25 +809,25 @@ msgid ""
 "Choose how to send the inactivity warning: a built-in default template, a "
 "custom message or a MailPN email template."
 msgstr ""
-"Trieu com enviar l'advertiment d'inactivitat: una plantilla per defecte "
+"Tria com enviar l'advertiment d'inactivitat: una plantilla per defecte "
 "integrada, un missatge personalitzat o una plantilla de correu electrònic de"
 " MailPN."
 
 #: includes/class-userspn-settings.php:70
 msgid "Choose the navigation menu where you want to add the profile icon."
-msgstr "Seleccioneu el menú de navegació on vols afegir la icona de perfil."
+msgstr "Selecciona el menú de navegació on vols afegir la icona de perfil."
 
 #: includes/class-userspn-settings.php:977
 msgid "Choose the two-factor authentication method."
-msgstr "Trieu el mètode d'autenticació de dos factors."
+msgstr "Tria el mètode d'autenticació de dos factors."
 
 #: includes/class-userspn-settings.php:55
 msgid "Choose where to display the profile bubble."
-msgstr "Trieu on mostrar la bombolla de perfil."
+msgstr "Tria on mostrar la bombolla de perfil."
 
 #: includes/class-userspn-2fa-profile.php:152
 msgid "Choose your 2FA method:"
-msgstr "Trieu el vostre mètode d'autenticació de dos factors:"
+msgstr "Tria el teu mètode d'autenticació de dos factors:"
 
 #: includes/class-userspn-forms.php:135
 msgid "Classes separated by spaces"
@@ -1172,7 +1171,7 @@ msgstr "Detalls"
 
 #: includes/class-userspn-settings.php:829
 msgid "Disable admin bar"
-msgstr "Deshabiliteu la barra d'administració"
+msgstr "Deshabilita la barra d'administració"
 
 #: includes/class-userspn-settings.php:809
 msgid "Disable dashboard access"
@@ -1180,7 +1179,7 @@ msgstr "Desactivar l'accés al tauler de control"
 
 #: includes/class-userspn-settings.php:45
 msgid "Disable Profile popup"
-msgstr "Deshabiliteu la finestra emergent del perfil"
+msgstr "Deshabilita la finestra emergent del perfil"
 
 #: includes/class-userspn-2fa-profile.php:269
 msgid "Disable Two-Factor Authentication"
@@ -1327,8 +1326,8 @@ msgstr ""
 #: includes/class-userspn-tutorial.php:160
 msgid "Enable and configure tabs for your user profile popup."
 msgstr ""
-"Habilita i configura les pestanyes per a la finestra emergent del vostre "
-"perfil d'usuari."
+"Habilita i configura les pestanyes per a la finestra emergent del teu perfil"
+" d'usuari."
 
 #: includes/class-userspn-settings.php:641
 msgid "Enable Apple Sign In"
@@ -1439,7 +1438,7 @@ msgstr ""
 #: includes/public/class-userspn-public.php:162
 msgid "Enter a name for this passkey (e.g., \"My MacBook\"):"
 msgstr ""
-"Introduïu un nom per a aquesta clau d'accés (per exemple, \"El meu "
+"Introdueix un nom per a aquesta clau d'accés (per exemple, \"El meu "
 "MacBook\"):"
 
 #: includes/class-userspn-settings.php:180
@@ -1448,11 +1447,11 @@ msgstr "Introduir clau meta"
 
 #: includes/class-userspn-settings.php:171
 msgid "Enter page ID"
-msgstr "Introduïu l'ID de la pàgina"
+msgstr "Introdueix l'ID de la pàgina"
 
 #: includes/class-userspn-functions-user.php:1796
 msgid "Enter the 6-digit code sent to your email"
-msgstr "Introduïu el codi de 6 dígits que us enviem per correu electrònic."
+msgstr "Introdueix el codi de 6 dígits que t'enviem per correu electrònic."
 
 #: includes/class-userspn-2fa-profile.php:192
 msgid "Enter the verification code from your app:"
@@ -1461,7 +1460,7 @@ msgstr "Introdueix el codi de verificació de la teva aplicació:"
 #: includes/class-userspn-2fa-login.php:167
 msgid "Enter the verification code from your authenticator app."
 msgstr ""
-"Introduïu el codi de verificació de la vostra aplicació d'autenticació."
+"Introdueix el codi de verificació de la teva aplicació d'autenticació."
 
 #: includes/class-userspn-settings.php:674
 msgid "Enter your Apple Key ID"
@@ -1469,11 +1468,11 @@ msgstr "Introdueix el teu ID d'Apple Key"
 
 #: includes/class-userspn-settings.php:652
 msgid "Enter your Apple Service ID (Client ID)"
-msgstr "Introduïu el vostre ID de servei d'Apple (ID de client)."
+msgstr "Introdueix el teu ID de servei d'Apple (ID de client)."
 
 #: includes/class-userspn-settings.php:663
 msgid "Enter your Apple Team ID"
-msgstr "Introduïu el vostre ID d'equip d'Apple."
+msgstr "Introdueix el teu ID d'equip d'Apple."
 
 #: includes/class-userspn-functions-user.php:1776
 msgid "Enter your email"
@@ -1485,19 +1484,19 @@ msgstr "Introdueix el teu correu electrònic per continuar."
 
 #: includes/class-userspn-settings.php:599
 msgid "Enter your GitHub Client ID"
-msgstr "Introduïu el vostre ID de client de GitHub."
+msgstr "Introdueix el teu ID de client de GitHub."
 
 #: includes/class-userspn-settings.php:610
 msgid "Enter your GitHub Client Secret"
-msgstr "Introduïu la vostra clau secreta de client de GitHub."
+msgstr "Introdueix la teva clau secreta de client de GitHub."
 
 #: includes/class-userspn-settings.php:440
 msgid "Enter your Google Client ID"
-msgstr "Introduïu el vostre ID de client de Google."
+msgstr "Introdueix el teu ID de client de Google."
 
 #: includes/class-userspn-settings.php:451
 msgid "Enter your Google Client Secret"
-msgstr "Introduïu la vostra clau secreta de client de Google."
+msgstr "Introdueix la teva clau secreta de client de Google."
 
 #: includes/class-userspn-settings.php:493
 msgid "Enter your Meta App ID"
@@ -1522,11 +1521,11 @@ msgstr "Introdueix la teva clau de lloc reCAPTCHA"
 
 #: includes/class-userspn-settings.php:546
 msgid "Enter your X Client ID"
-msgstr "Introduïu el vostre ID de client X"
+msgstr "Introdueix el teu ID de client X"
 
 #: includes/class-userspn-settings.php:557
 msgid "Enter your X Client Secret"
-msgstr "Introduïu la vostra clau secreta de client X."
+msgstr "Introdueix la teva clau secreta de client X."
 
 #: includes/class-userspn-settings.php:2601
 msgid "Enviar email"
@@ -1744,7 +1743,7 @@ msgstr "Filtra per ID d'usuari..."
 
 #: includes/class-userspn-settings.php:664
 msgid "Find this in your Apple Developer account."
-msgstr "Pots trobar-lo al vostre compte de desenvolupador d'Apple."
+msgstr "Pots trobar-lo al teu compte de desenvolupador d'Apple."
 
 #: includes/class-userspn-tutorial.php:238
 msgid "Finish Tutorial"
@@ -1836,7 +1835,7 @@ msgstr "Aconsegueix la clau secreta de la consola Google reCAPTCHA."
 
 #: includes/class-userspn-settings.php:1176
 msgid "Get your Site Key from Google reCAPTCHA console."
-msgstr "Obtingueu la vostra clau de lloc des de la consola Google reCAPTCHA."
+msgstr "Obtén la teva clau de lloc des de la consola Google reCAPTCHA."
 
 #: includes/class-userspn-settings.php:598
 msgid "GitHub Client ID"
@@ -1926,7 +1925,7 @@ msgid ""
 "active."
 msgstr ""
 "Hola [user_name], el teu compte a [site_name] s'eliminarà el [deletion_date]"
-" per inactivitat. Inicieu sessió per mantenir-la activa."
+" per inactivitat. Inicia sessió per mantenir-la activa."
 
 #: includes/class-userspn-settings.php:1501
 msgid "Hide image"
@@ -1980,8 +1979,8 @@ msgid ""
 "If this was not you, please contact support immediately and change your "
 "password."
 msgstr ""
-"Si aquest no era tu, poseu-vos en contacte amb el servei d'assistència "
-"immediatament i canvieu la contrasenya."
+"Si aquest no era tu, posa't en contacte amb el servei d'assistència "
+"immediatament i canvia la contrasenya."
 
 #: includes/class-userspn-settings.php:849
 msgid ""
@@ -1990,7 +1989,7 @@ msgid ""
 "roles with access to this dashboard pages will be able to edit or add them "
 "on the creation of new contacts."
 msgstr ""
-"Si marqueu aquesta opció, les pàgines d'edició i creació d'usuaris del "
+"Si marques aquesta opció, les pàgines d'edició i creació d'usuaris del "
 "tauler d'administració mostraran els camps addicionals del perfil afegit a "
 "la part inferior. Els administradors i els rols amb accés a les pàgines "
 "d'aquest panell podran editar-les o afegir-les en crear contactes nous."
@@ -2000,7 +1999,7 @@ msgid ""
 "If you check this option, the system will ask for the name and surname of "
 "the contact based on the WordPress custom database structure."
 msgstr ""
-"Si marqueu aquesta opció, el sistema us demanarà el nom i cognom del "
+"Si marques aquesta opció, el sistema et demanarà el nom i cognom del "
 "contacte basant-se en l'estructura de base de dades personalitzada de "
 "WordPress."
 
@@ -2010,9 +2009,9 @@ msgid ""
 "If you did not disable 2FA on your account, please contact support "
 "immediately and change your password."
 msgstr ""
-"Si no has desactivat l'autenticació de dos factors (2FA) al vostre compte, "
-"poseu-vos en contacte amb el servei d'assistència immediatament i canvieu la"
-" contrasenya."
+"Si no has desactivat l'autenticació de dos factors (2FA) al teu compte, "
+"posa't en contacte amb el servei d'assistència immediatament i canvia la "
+"contrasenya."
 
 #: includes/class-userspn-mailing.php:339
 #: includes/class-userspn-mailing.php:371
@@ -2020,21 +2019,21 @@ msgid ""
 "If you did not enable 2FA on your account, please contact support "
 "immediately."
 msgstr ""
-"Si no has activat l'autenticació de dos factors (2FA) al vostre compte, "
-"poseu-vos en contacte amb el servei d'assistència immediatament."
+"Si no has activat l'autenticació de dos factors (2FA) al teu compte, posa't "
+"en contacte amb el servei d'assistència immediatament."
 
 #: includes/class-userspn-2fa.php:405
 msgid ""
 "If you did not request this code, please ignore this email or contact "
 "support if you have concerns."
 msgstr ""
-"Si no has sol·licitat aquest codi, ignoreu aquest correu electrònic o poseu-"
-"vos en contacte amb el servei d'assistència si tens cap dubte."
+"Si no has sol·licitat aquest codi, ignora aquest correu electrònic o posa't "
+"en contacte amb el servei d'assistència si tens cap dubte."
 
 #: includes/class-userspn-mailing.php:247
 #: includes/class-userspn-mailing.php:268
 msgid "If you did not request this code, please ignore this email."
-msgstr "Si no has sol·licitat aquest codi, ignoreu aquest correu electrònic."
+msgstr "Si no has sol·licitat aquest codi, ignora aquest correu electrònic."
 
 #: includes/class-userspn-settings.php:1686
 #: includes/class-userspn-functions-user.php:787
@@ -2066,7 +2065,7 @@ msgstr "Inclou la contrasenya per confirmar l'eliminació"
 
 #: includes/class-userspn-ajax-nopriv.php:1659
 msgid "Incorrect password. Please try again."
-msgstr "Contrasenya incorrecta. Torneu-ho a provar."
+msgstr "Contrasenya incorrecta. Torna-ho a provar."
 
 #: includes/class-userspn-ajax-nopriv.php:936
 msgid "Incorrect verification code."
@@ -2175,7 +2174,7 @@ msgstr "ID de clau d'accés no vàlid."
 
 #: includes/class-userspn-ajax.php:1371
 msgid "Invalid password. Please try again."
-msgstr "Contrasenya incorrecta. Torneu-ho a provar."
+msgstr "Contrasenya incorrecta. Torna-ho a provar."
 
 #: includes/class-userspn-ajax.php:132
 msgid "Invalid role specified."
@@ -2222,7 +2221,7 @@ msgstr "Codi de verificació no vàlid."
 #: includes/class-userspn-ajax-nopriv.php:1452
 #: includes/class-userspn-2fa-login.php:448
 msgid "Invalid verification code. Please try again."
-msgstr "Codi de verificació no vàlid. Torneu-ho a provar."
+msgstr "Codi de verificació no vàlid. Torna-ho a provar."
 
 #: includes/class-userspn-settings.php:2329
 msgid "IP"
@@ -2279,7 +2278,7 @@ msgid ""
 "Let us guide you through the main features of this powerful user management "
 "plugin."
 msgstr ""
-"Permeteu-nos guiar-vos a través de les principals característiques d'aquest "
+"Permet-nos guiar-te a través de les principals característiques d'aquest "
 "potent plugin de gestió d'usuaris."
 
 #: includes/class-userspn-settings.php:1239
@@ -2321,7 +2320,7 @@ msgstr "Tancar sessió"
 #: includes/class-userspn-functions-user.php:1101
 #: templates/userspn-footer.php:255
 msgid "Login"
-msgstr "Accés"
+msgstr "Inicia sessió"
 
 #: includes/class-userspn-functions-user.php:280
 msgid "Login as"
@@ -2396,7 +2395,7 @@ msgstr "Majúscules i minúscules"
 #: includes/class-userspn-functions-user.php:965
 #: templates/userspn-footer.php:94
 msgid "Mailing Manager - PN"
-msgstr "Mailing Manager - PN"
+msgstr "Gestor de correus electrònics - PN"
 
 #: includes/class-userspn-settings.php:1153
 msgid "MailPN email template"
@@ -2446,9 +2445,9 @@ msgid ""
 "Make sure to save your backup codes in a secure location. You can use them "
 "if you lose access to your primary 2FA method."
 msgstr ""
-"Assegureu-vos de desar els vostres codis de seguretat en un lloc segur. "
-"Podràs fer-los servir si perds l'accés al teu mètode principal "
-"d'autenticació de dos factors (2FA)."
+"Assegura't de desar els teus codis de seguretat en un lloc segur. Podràs "
+"fer-los servir si perds l'accés al teu mètode principal d'autenticació de "
+"dos factors (2FA)."
 
 #: includes/class-userspn-settings.php:1338
 msgid "Manage system settings for this plugin."
@@ -2604,7 +2603,7 @@ msgid ""
 "Newsletter activation is currently disabled. Please contact the "
 "administrator."
 msgstr ""
-"L'activació del butlletí informatiu està deshabilitada. Contacteu amb "
+"L'activació del butlletí informatiu està deshabilitada. Contacta amb "
 "l'administrador."
 
 #: includes/class-userspn-settings.php:912
@@ -2840,7 +2839,7 @@ msgstr ""
 #: includes/class-userspn-settings.php:1070
 msgid "Number of days without login before a user account is deleted."
 msgstr ""
-"Nombre de dies sense iniciar sessió abans que elimineu un compte d'usuari."
+"Nombre de dies sense iniciar sessió abans que eliminis un compte d'usuari."
 
 #: includes/class-userspn-forms.php:130
 msgid "One option per line"
@@ -2875,7 +2874,7 @@ msgid ""
 "Oppps! We are not able to verify your account. Please try to subscribe again"
 " or contact us."
 msgstr ""
-"Ups! No podem verificar el vostre compte. Intenta subscriure't novament o "
+"Ups! No podem verificar el teu compte. Intenta subscriure't novament o "
 "contacta'ns."
 
 #: templates/userspn-footer.php:269
@@ -2965,8 +2964,8 @@ msgid ""
 "Passkeys let you sign in using your fingerprint, face, or device PIN instead"
 " of a password."
 msgstr ""
-"Les claus d'accés us permeten iniciar sessió utilitzant la vostra empremta "
-"dactilar, el vostre rostre o el PIN del vostre dispositiu en lloc d'una "
+"Les claus d'accés et permeten iniciar sessió utilitzant la teva empremta "
+"dactilar, el teu rostre o el PIN del teu dispositiu en lloc d'una "
 "contrasenya."
 
 #: includes/class-userspn-settings.php:2170
@@ -3024,45 +3023,45 @@ msgstr ""
 
 #: includes/class-userspn-common.php:311
 msgid "Please create a new user or login to save the information."
-msgstr "Creeu un nou usuari o inicieu sessió per desar la informació."
+msgstr "Crea un nou usuari o inicia sessió per desar la informació."
 
 #: includes/class-userspn-2fa-profile.php:52
 msgid "Please enter a valid 6-digit code."
-msgstr "Introduïu un codi vàlid de 6 dígits."
+msgstr "Introdueix un codi vàlid de 6 dígits."
 
 #: includes/class-userspn-validation.php:144
 msgid "Please enter a valid date."
-msgstr "Si us plau, introduïu una data vàlida."
+msgstr "Introdueix una data vàlida."
 
 #: includes/class-userspn-validation.php:74
 #: includes/class-userspn-common.php:182
 #: includes/class-userspn-ajax-nopriv.php:787
 msgid "Please enter a valid email address."
-msgstr "Si us plau, introduïu una adreça de correu electrònic vàlida."
+msgstr "Introdueix una adreça de correu electrònic vàlida."
 
 #: includes/class-userspn-validation.php:93
 msgid "Please enter a valid number."
-msgstr "Si us plau, introduïu un número vàlid."
+msgstr "Introdueix un número vàlid."
 
 #: includes/class-userspn-validation.php:83
 msgid "Please enter a valid URL."
-msgstr "Introduïu un URL vàlid."
+msgstr "Introdueix una URL vàlida."
 
 #: includes/class-userspn-2fa-login.php:440
 msgid "Please enter a verification code."
-msgstr "Si us plau, introduïu un codi de verificació."
+msgstr "Si us plau, introdueix un codi de verificació."
 
 #: includes/class-userspn-common.php:181
 #: includes/class-userspn-ajax-nopriv.php:1588
 #: includes/class-userspn-ajax-nopriv.php:1631
 msgid "Please enter your email or username."
-msgstr "Si us plau, introduïu el vostre correu electrònic o nom d'usuari."
+msgstr "Si us plau, introdueix el teu correu electrònic o nom d'usuari."
 
 #: includes/class-userspn-common.php:183
 #: includes/class-userspn-2fa-profile.php:53
 #: includes/class-userspn-ajax-nopriv.php:1640
 msgid "Please enter your password."
-msgstr "Si us plau, introduïu la contrasenya."
+msgstr "Si us plau, introdueix la contrasenya."
 
 #: includes/class-userspn-functions-user.php:2368
 msgid ""
@@ -3081,7 +3080,7 @@ msgstr ""
 
 #: includes/class-userspn-common.php:342
 msgid "Please provide at least field name and type."
-msgstr "Proporcioneu almenys el nom i el tipus de camp."
+msgstr "Proporciona almenys el nom i el tipus de camp."
 
 #: includes/class-userspn-2fa-profile.php:51
 msgid ""
@@ -3101,15 +3100,15 @@ msgstr ""
 
 #: includes/class-userspn-common.php:339
 msgid "Please select a file to upload."
-msgstr "Seleccioneu un fitxer per carregar."
+msgstr "Selecciona un fitxer per carregar."
 
 #: includes/class-userspn-validation.php:153
 msgid "Please select a valid option."
-msgstr "Seleccioneu una opció vàlida."
+msgstr "Selecciona una opció vàlida."
 
 #: includes/class-userspn-validation.php:170
 msgid "Please select valid options."
-msgstr "Seleccioneu opcions vàlides."
+msgstr "Selecciona opcions vàlides."
 
 #: includes/class-userspn-2fa.php:384
 #: includes/class-userspn-ajax-nopriv.php:815
@@ -3125,7 +3124,7 @@ msgstr ""
 
 #: includes/class-userspn-ajax.php:663
 msgid "Please, select a valid file."
-msgstr "Seleccioneu un fitxer vàlid."
+msgstr "Selecciona un fitxer vàlid."
 
 #: includes/class-userspn-settings.php:1498
 #: includes/class-userspn-settings.php:1499
@@ -3326,7 +3325,7 @@ msgstr "Registre bloquejat: Massa intents. Intenta-ho de nou a %d hores."
 
 #: includes/class-userspn-passkeys.php:98
 msgid "Registration challenge expired. Please try again."
-msgstr "El procés de registre ha caducat. Torneu-ho a provar."
+msgstr "El procés de registre ha caducat. Torna-ho a provar."
 
 #: includes/class-userspn-settings.php:2554
 msgid "Registration data"
@@ -3553,7 +3552,7 @@ msgid ""
 "Security logs table not found. Please deactivate and reactivate the plugin "
 "to create it."
 msgstr ""
-"No s'ha trobat la taula de registres de seguretat. Desactiva i reactiveu el "
+"No s'ha trobat la taula de registres de seguretat. Desactiva i reactiva el "
 "complement per crear-la."
 
 #: includes/class-userspn-settings.php:955
@@ -3571,7 +3570,7 @@ msgstr "Selector"
 
 #: includes/class-userspn-common.php:323
 msgid "Select audio"
-msgstr "Seleccionar àudio"
+msgstr "Selecciona un àudio"
 
 #: includes/class-userspn-common.php:324
 msgid "Select audios"
@@ -3584,7 +3583,7 @@ msgstr "Selecciona les imatges de l'Avatar"
 
 #: includes/class-userspn-common.php:327
 msgid "Select file"
-msgstr "Seleccioneu Fitxer"
+msgstr "Selecciona un fitxer"
 
 #: includes/class-userspn-common.php:328
 msgid "Select files"
@@ -3616,7 +3615,7 @@ msgstr "Selecciona el requisit"
 
 #: includes/class-userspn-settings.php:1013
 msgid "Select roles for 2FA"
-msgstr "Seleccioneu els rols per a l'autenticació de dos factors (2FA)."
+msgstr "Selecciona els rols per a l'autenticació de dos factors (2FA)."
 
 #: includes/class-userspn-forms.php:113
 msgid "Select subtype"
@@ -3624,21 +3623,20 @@ msgstr "Seleccionar subtipus"
 
 #: includes/class-userspn-settings.php:218
 msgid "Select the content type for the redirect page."
-msgstr ""
-"Seleccioneu el tipus de contingut per a la pàgina de redireccionament."
+msgstr "Selecciona el tipus de contingut per a la pàgina de redireccionament."
 
 #: includes/class-userspn-settings.php:1154
 msgid ""
 "Select the MailPN email template to use for the inactivity warning "
 "notification."
 msgstr ""
-"Seleccioneu la plantilla de correu electrònic de MailPN que s'utilitzarà per"
-" a la notificació d'advertiment d'inactivitat."
+"Selecciona la plantilla de correu electrònic de MailPN que s'utilitzarà per "
+"a la notificació d'advertiment d'inactivitat."
 
 #: includes/class-userspn-settings.php:162
 msgid "Select the page and meta key to track for profile completion."
 msgstr ""
-"Seleccioneu la pàgina i la clau meta que vols rastrejar per completar el "
+"Selecciona la pàgina i la clau meta que vols rastrejar per completar el "
 "perfil."
 
 #: includes/class-userspn-settings.php:242
@@ -3652,9 +3650,9 @@ msgid ""
 "Select the user roles that will be required to use two-factor "
 "authentication. Hold Ctrl (Windows) or Cmd (Mac) to select multiple roles."
 msgstr ""
-"Seleccioneu els rols d'usuari que requeriran l'autenticació de dos factors. "
-"Mantingueu premuda la tecla Ctrl (Windows) o Cmd (Mac) per seleccionar "
-"diversos rols."
+"Selecciona els rols d'usuari que requeriran l'autenticació de dos factors. "
+"Mantén premuda la tecla Ctrl (Windows) o Cmd (Mac) per seleccionar diversos "
+"rols."
 
 #: includes/class-userspn-forms.php:102
 msgid "Select type"
@@ -3681,8 +3679,8 @@ msgid ""
 "Send an email notification to users before their account is deleted due to "
 "inactivity."
 msgstr ""
-"Enviar una notificació per correu electrònic als usuaris abans que el vostre"
-" compte sigui eliminat per inactivitat."
+"Enviar una notificació per correu electrònic als usuaris abans que el seu "
+"compte sigui eliminat per inactivitat."
 
 #: includes/class-userspn-settings.php:2674
 #: includes/class-userspn-settings.php:2753
@@ -3781,7 +3779,7 @@ msgstr ""
 
 #: includes/class-userspn-security.php:774
 msgid "Si no haces nada, el usuario podrá acceder normalmente a la web."
-msgstr "Si no feu res, l'usuari podrà accedir normalment a la web."
+msgstr "Si no fas res, l'usuari podrà accedir normalment a la web."
 
 #: includes/class-userspn-functions-user.php:1947
 msgid "Sign In"
@@ -3789,7 +3787,7 @@ msgstr "Iniciar sessió"
 
 #: templates/userspn-footer.php:274
 msgid "Sign in with Passkey"
-msgstr "Inicieu sessió amb la clau d'accés"
+msgstr "Inicia sessió amb la clau d'accés"
 
 #: includes/class-userspn-common.php:184
 msgid "Signing in..."
@@ -3869,7 +3867,7 @@ msgid ""
 " passkeys (WebAuthn), session management, audit logging, GDPR compliance, "
 "REST API, and seamless profile management for your users."
 msgstr ""
-"Optimitza la gestió d'usuaris al vostre lloc WordPress amb aquest potent "
+"Optimitza la gestió d'usuaris al teu lloc WordPress amb aquest potent "
 "plugin. Habilita formularis de registre personalitzats, inicis de sessió "
 "segurs, disseny personalitzat de la pàgina d'inici de sessió, claus d'accés "
 "(WebAuthn), gestió de sessions, registre d'auditoria, compliment del RGPD, "
@@ -3951,7 +3949,7 @@ msgstr "El text ha de tenir com a màxim %d caràcters."
 
 #: includes/class-userspn-forms.php:103
 msgid "Textarea"
-msgstr "Textarea"
+msgstr "Àrea de text"
 
 #: includes/class-userspn-notifications.php:117
 msgid ""
@@ -3982,7 +3980,7 @@ msgstr "El fitxer s'ha carregat correctament."
 
 #: includes/class-userspn-settings.php:675
 msgid "The ID of your Sign In with Apple private key."
-msgstr "L'ID de la vostra clau privada d'iniciar sessió amb Apple."
+msgstr "L'ID de la teva clau privada d'iniciar sessió amb Apple."
 
 #: includes/class-userspn-common.php:330
 #| msgid "The password is not correct. Please try again."
@@ -3994,8 +3992,8 @@ msgid ""
 "The private key from your Sign In with Apple key (.p8 file). Keep this "
 "secure!"
 msgstr ""
-"La clau privada del vostre compte d'iniciar sessió amb Apple (arxiu .p8). "
-"Mantingueu-la segura!"
+"La clau privada del teu compte d'iniciar sessió amb Apple (arxiu .p8). "
+"Mantén-la segura!"
 
 #: includes/class-userspn-common.php:332
 msgid "The user has been successfully removed from the system. Reloading..."
@@ -4029,7 +4027,7 @@ msgid ""
 "This adds an extra layer of security to your account by requiring a "
 "verification code when you log in."
 msgstr ""
-"Això afegeix una capa addicional de seguretat al vostre compte, ja que "
+"Això afegeix una capa addicional de seguretat al teu compte, ja que "
 "requereix un codi de verificació en iniciar sessió."
 
 #: templates/userspn-bot-analysis-popup.php:46
@@ -4069,20 +4067,20 @@ msgstr "Aquest camp"
 #: includes/class-userspn-settings.php:611
 msgid "This is your application secret from GitHub Developer Settings."
 msgstr ""
-"Aquesta és la clau secreta de la vostra aplicació, obtinguda de la "
+"Aquesta és la clau secreta de la teva aplicació, obtinguda de la "
 "configuració per a desenvolupadors de GitHub."
 
 #: includes/class-userspn-settings.php:558
 msgid "This is your application secret from the X Developer Portal."
 msgstr ""
-"Aquesta és la clau secreta de la vostra aplicació del Portal per a "
+"Aquesta és la clau secreta de la teva aplicació del Portal per a "
 "Desenvolupadors X."
 
 #: includes/class-userspn-settings.php:452
 msgid "This is your application secret key from Google Cloud Console."
 msgstr ""
-"Aquesta és la clau secreta de la vostra aplicació des de la consola de "
-"Google Cloud."
+"Aquesta és la clau secreta de la teva aplicació des de la consola de Google "
+"Cloud."
 
 #: includes/class-userspn-settings.php:505
 #| msgid "This is your application secret key from Facebook Developers."
@@ -4121,7 +4119,7 @@ msgid ""
 "This option allow you to include custom images to be shown randomly in the "
 "avatar image block."
 msgstr ""
-"Aquesta opció us permet incloure imatges personalitzades que es mostraran "
+"Aquesta opció et permet incloure imatges personalitzades que es mostraran "
 "aleatòriament al bloc d'imatges de l'avatar."
 
 #: includes/class-userspn-settings.php:385
@@ -4137,8 +4135,8 @@ msgid ""
 "This option allows users to create their account from the front-end profile "
 "popup."
 msgstr ""
-"Aquesta opció permet als usuaris crear el vostre compte des del popup de "
-"perfil del front-end."
+"Aquesta opció permet als usuaris crear el seu compte des del popup de perfil"
+" del front-end."
 
 #: includes/class-userspn-settings.php:375
 msgid ""
@@ -4153,7 +4151,7 @@ msgid ""
 "This option allows users to remove their account from the advanced option in"
 " the profile popup."
 msgstr ""
-"Aquesta opció permet als usuaris eliminar el vostre compte des de l'opció "
+"Aquesta opció permet als usuaris eliminar el seu compte des de l'opció "
 "avançada a la finestra emergent del perfil."
 
 #: includes/class-userspn-settings.php:296
@@ -4209,7 +4207,7 @@ msgid ""
 " to manage their notifications."
 msgstr ""
 "Aquesta opció mostra una pestanya de notificacions a la finestra emergent "
-"del perfil que permet als usuaris administrar les vostres notificacions."
+"del perfil que permet als usuaris administrar les seves notificacions."
 
 #: includes/class-userspn-settings.php:318
 msgid ""
@@ -4238,7 +4236,7 @@ msgid ""
 "profile. This won´t work for administrator profiles, but any other contact "
 "all across the website."
 msgstr ""
-"Aquesta opció us permetrà iniciar sessió a la plataforma amb el perfil "
+"Aquesta opció et permetrà iniciar sessió a la plataforma amb el perfil "
 "d'usuari actual. Això no funcionarà per a perfils d'administrador, sinó per "
 "a qualsevol altre contacte a tot el lloc web."
 
@@ -4271,7 +4269,7 @@ msgid ""
 "This option will set if you receive notifications from the system. If you "
 "uncheck it you won't receive no notifications from the system."
 msgstr ""
-"Aquesta opció configurarà si rebeu notificacions del sistema. Si la "
+"Aquesta opció configurarà si reps notificacions del sistema. Si la "
 "desmarques no rebràs cap notificació del sistema."
 
 #: includes/class-userspn-settings.php:259
@@ -4280,7 +4278,7 @@ msgid ""
 "profiles."
 msgstr ""
 "Aquestes opcions permeten als contactes incloure imatges de perfil "
-"personalitzades als vostres perfils."
+"personalitzades als seus perfils."
 
 #: includes/class-userspn-settings.php:1299
 msgid ""
@@ -4387,7 +4385,7 @@ msgstr "Autenticació de dos factors habilitada"
 #: includes/class-userspn-mailing.php:433
 #: includes/class-userspn-mailing.php:452
 msgid "Two-factor authentication has been disabled on your account."
-msgstr "L'autenticació de dos factors s'ha desactivat al vostre compte."
+msgstr "L'autenticació de dos factors s'ha desactivat al teu compte."
 
 #: includes/class-userspn-ajax.php:1389
 msgid "Two-factor authentication has been disabled."
@@ -4402,7 +4400,7 @@ msgstr "L‟autenticació de dos factors s‟ha habilitat correctament."
 msgid ""
 "Two-factor authentication has been successfully enabled on your account."
 msgstr ""
-"L'autenticació de dos factors s'ha activat correctament al vostre compte."
+"L'autenticació de dos factors s'ha activat correctament al teu compte."
 
 #: includes/class-userspn-ajax.php:1403
 msgid "Two-factor authentication is not enabled."
@@ -4413,9 +4411,8 @@ msgid ""
 "Two-factor authentication is required for your account. Please contact an "
 "administrator or set up 2FA in your profile."
 msgstr ""
-"Cal autenticació de dos factors per al teu compte. Poseu-vos en contacte amb"
-" un administrador o configureu l'autenticació de dos factors al vostre "
-"perfil."
+"Cal autenticació de dos factors per al teu compte. Posa't en contacte amb un"
+" administrador o configura l'autenticació de dos factors al teu perfil."
 
 #: includes/class-userspn-ajax.php:1377
 #: includes/class-userspn-2fa-profile.php:293
@@ -4474,7 +4471,7 @@ msgstr "Actualitzat"
 #: includes/class-userspn-functions-user.php:2480
 #: includes/class-userspn-functions-user.php:2483
 msgid "Upload"
-msgstr "Carregar"
+msgstr "Puja"
 
 #: includes/class-userspn-functions-user.php:1340
 msgid "Upload avatar"
@@ -4486,7 +4483,7 @@ msgstr "Puja el teu arxiu privat"
 
 #: includes/class-userspn-forms.php:114
 msgid "Url"
-msgstr "Url"
+msgstr "URL"
 
 #: includes/class-userspn-2fa-login.php:210
 msgid "Use backup code"
@@ -4728,13 +4725,13 @@ msgid ""
 "We have sent you an activation email. Please check your inbox or spam "
 "folder."
 msgstr ""
-"Us hem enviat un correu electrònic d'activació. Revisa la safata d'entrada o"
-" la carpeta de correu brossa."
+"T'hem enviat un correu electrònic d'activació. Revisa la safata d'entrada o "
+"la carpeta de correu brossa."
 
 #: includes/class-userspn-common.php:346
 msgid "We have sent you an email. Please check your inbox or spam folder."
 msgstr ""
-"T'hem enviat un correu electrònic. Reviseu la vostra safata d'entrada o la "
+"T'hem enviat un correu electrònic. Revisa la teva safata d'entrada o la "
 "carpeta de correu no desitjat."
 
 #: includes/class-userspn-functions-user.php:620
@@ -4755,7 +4752,7 @@ msgid ""
 msgstr ""
 "Quan està habilitada, en fer clic a la icona de perfil, els usuaris que no "
 "hagin iniciat sessió seran redirigits a una pàgina en comptes d'obrir la "
-"finestra emergent. Creeu una pàgina amb els codis curts [userspn-login] i "
+"finestra emergent. Crea una pàgina amb els codis curts [userspn-login] i "
 "[userspn-user-register-form] per als formularis d'inici de sessió i "
 "registre."
 
@@ -4782,8 +4779,8 @@ msgid ""
 "via a link sent to their email address as they register in the platform."
 msgstr ""
 "Quan aquesta opció està activa, el sistema sol·licita als contactes que "
-"verifiquin els vostres correus electrònics a través d'un enllaç enviat a la "
-"vostra adreça de correu electrònic quan es registren a la plataforma."
+"verifiquin els seus correus electrònics a través d'un enllaç enviat a la "
+"seva adreça de correu electrònic quan es registren a la plataforma."
 
 #: includes/class-userspn-settings.php:893
 msgid ""
@@ -4808,7 +4805,7 @@ msgstr ""
 msgid ""
 "When you log in, a verification code will be sent to your email address."
 msgstr ""
-"En iniciar sessió, s'enviarà un codi de verificació a la vostra adreça de "
+"En iniciar sessió, s'enviarà un codi de verificació a la teva adreça de "
 "correu electrònic."
 
 #: includes/class-userspn-ajax.php:278
@@ -4921,8 +4918,8 @@ msgid ""
 " login or registration will include email and password. The fields that you "
 "add here will be included below the two base email and password fields."
 msgstr ""
-"Pots incloure els camps que us demanaran al registre d'usuari. El registre "
-"base inclou correu electrònic i contrasenya. Els camps que afegiu aquí "
+"Pots incloure els camps que et demanaran al registre d'usuari. El registre "
+"base inclou correu electrònic i contrasenya. Els camps que afegeixes aquí "
 "s'inclouran sota els dos camps bàsics de correu electrònic i contrasenya."
 
 #: includes/class-userspn-mailing.php:435
@@ -4932,7 +4929,7 @@ msgid ""
 "settings."
 msgstr ""
 "Pots tornar a activar l'autenticació de dos factors en qualsevol moment des "
-"de la configuració del vostre perfil."
+"de la configuració del teu perfil."
 
 #: includes/class-userspn-settings.php:830
 msgid "You can remove the front-end admin bar by contacts role."
@@ -4971,7 +4968,7 @@ msgstr "T'has subscrit al nostre butlletí. Benvingut!"
 
 #: includes/class-userspn-mailing.php:144
 msgid "You have disabled your email notifications."
-msgstr "Has desactivat les vostres notificacions per correu electrònic."
+msgstr "Has desactivat les teves notificacions per correu electrònic."
 
 #: includes/class-userspn-mailing.php:201
 #: includes/class-userspn-mailing.php:204
@@ -5020,7 +5017,7 @@ msgid ""
 "You will need to use your authenticator app to generate verification codes "
 "when logging in."
 msgstr ""
-"Haureu d'utilitzar la vostra aplicació d'autenticació per generar codis de "
+"Hauràs d'utilitzar la teva aplicació d'autenticació per generar codis de "
 "verificació en iniciar sessió."
 
 #: includes/class-userspn-mailing.php:335
@@ -5049,15 +5046,13 @@ msgid ""
 "Your account is now protected only by your password. We recommend keeping "
 "2FA enabled for better security."
 msgstr ""
-"El vostre compte ara només està protegit per la vostra contrasenya. "
-"Recomanem mantenir l'autenticació de dos factors (2FA) activada per a més "
-"seguretat."
+"El teu compte ara només està protegit per la teva contrasenya. Recomanem "
+"mantenir l'autenticació de dos factors (2FA) activada per a més seguretat."
 
 #: includes/class-userspn-functions-user.php:1551
 msgid "Your account removal will be permanent. This action cannot be undone!"
 msgstr ""
-"L'eliminació del vostre compte serà permanent. Aquesta acció no es pot "
-"desfer!"
+"L'eliminació del teu compte serà permanent. Aquesta acció no es pot desfer!"
 
 #: includes/class-userspn-settings.php:1123
 msgid "Your account will be deleted due to inactivity"
@@ -5065,7 +5060,7 @@ msgstr "El teu compte serà eliminat per inactivitat."
 
 #: includes/class-userspn-2fa-profile.php:254
 msgid "Your backup codes:"
-msgstr "Els vostres codis de seguretat:"
+msgstr "Els teus codis de seguretat:"
 
 #: includes/class-userspn-mailing.php:124
 msgid "Your email"
@@ -5073,19 +5068,19 @@ msgstr "El teu correu electrònic"
 
 #: includes/class-userspn-common.php:344
 msgid "Your email has received too many emails. Please contact us."
-msgstr "El vostre correu ha rebut massa correus. Si us plau, contacta'ns."
+msgstr "El teu correu ha rebut massa correus. Si us plau, contacta'ns."
 
 #: includes/class-userspn-notifications.php:108
 msgid "Your email is already activated. No further action is needed."
-msgstr "El vostre correu electrònic ja està activat. No cal fer res més."
+msgstr "El teu correu electrònic ja està activat. No cal fer res més."
 
 #: includes/class-userspn-ajax.php:660
 msgid "Your file has been uploaded succesfully."
-msgstr "El vostre fitxer ha pujat amb èxit."
+msgstr "El teu fitxer ha pujat amb èxit."
 
 #: includes/class-userspn-mailing.php:257
 msgid "Your login verification code"
-msgstr "El vostre codi de verificació d'inici de sessió"
+msgstr "El teu codi de verificació d'inici de sessió"
 
 #: includes/class-userspn-functions-user.php:1052
 #: includes/class-userspn-functions-user.php:1056
@@ -5095,12 +5090,12 @@ msgstr "El teu perfil"
 
 #: includes/class-userspn-functions-user.php:1062
 msgid "Your profile link button"
-msgstr "Botó d'enllaç al vostre perfil"
+msgstr "Botó d'enllaç al teu perfil"
 
 #: includes/class-userspn-2fa.php:403
 #, php-format
 msgid "Your two-factor authentication code is: %s"
-msgstr "El vostre codi d'autenticació de dos factors és: %s"
+msgstr "El teu codi d'autenticació de dos factors és: %s"
 
 #: includes/class-userspn-mailing.php:242
 msgid "Your verification code is:"
@@ -5108,7 +5103,7 @@ msgstr "El teu codi de verificació és:"
 
 #: includes/class-userspn-mailing.php:125
 msgid "your@email.com"
-msgstr "your@email.com"
+msgstr "teu@email.com"
 
 #: includes/class-userspn-settings.php:1142
 msgid "— Select a template —"
@@ -5123,7 +5118,7 @@ msgid ""
 "⚠️ Add BOTH URLs to Google Cloud Console. The system will try the primary "
 "URL first and use the fallback if needed."
 msgstr ""
-"⚠️ Afegiu AMBDÓS URL a la consola de Google Cloud. El sistema intentarà "
+"⚠️ Afegeix AMBDÓS URL a la consola de Google Cloud. El sistema intentarà "
 "primer amb l'URL principal i utilitzarà l'alternativa si cal."
 
 #: includes/class-userspn-settings.php:523
@@ -5145,9 +5140,9 @@ msgid ""
 "⚠️ Add BOTH URLs to your X App in the Developer Portal. The system will try "
 "the primary URL first and use the fallback if needed."
 msgstr ""
-"⚠️ Afegiu AMBDÓS URL a la seva aplicació X al Portal per a desenvolupadors. "
-"El sistema intentarà utilitzar primer l'URL principal i, si cal, utilitzarà "
-"l'alternativa."
+"⚠️ Afegeix AMBDÓS URL a la seva aplicació X al Portal per a desenvolupadors."
+" El sistema intentarà utilitzar primer l'URL principal i, si cal, utilitzarà"
+" l'alternativa."
 
 #: includes/class-userspn-settings.php:703
 msgid ""
@@ -5184,3 +5179,2064 @@ msgstr "Gestor de formació"
 
 msgid "Users Manager Settings"
 msgstr "Configuració del gestor d'usuaris"
+
+msgid ""
+"Discovery index of registered PN Suite abilities (definitions and schemas "
+"only)."
+msgstr ""
+"Índex de descoberta de les habilitats registrades de PN Suite (només "
+"definicions i esquemes)."
+
+msgid "PN Suite OpenAPI document"
+msgstr "Document OpenAPI de PN Suite"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "Log in"
+msgstr "Accés"
+
+msgid "Session expired. Please log in again."
+msgstr "La sessió ha caducat. Si us plau, torna a iniciar sessió."
+
+msgid "Exact account username (user_login)."
+msgstr "Nom d'usuari del compte exacte (user_login)."
+
+msgid "Telegram bot"
+msgstr "Bot de Telegram"
+
+msgid "Too many failed attempts. Please log in again."
+msgstr "Massa intents fallits. Si us plau, torna a iniciar sessió."
+
+msgid "e.g. Premium"
+msgstr "p. ex. Premium"
+
+msgid ""
+"Date: %s\n"
+"\n"
+msgstr "Data:%s"
+
+msgid "Invitation revoked."
+msgstr "Invitació revocada."
+
+msgid "Custom Redirect URL (optional fallback)"
+msgstr "URL de redirecció personalitzat (alternativa opcional)"
+
+msgid "Access until"
+msgstr "Accés fins"
+
+msgid "Maximum number of events to return."
+msgstr "Nombre màxim d'esdeveniments per tornar."
+
+msgid "[%s] Confirm linking your account"
+msgstr "[%s] Confirma l'enllaç del teu compte"
+
+msgid "Exact account email address."
+msgstr "Adreça de correu electrònic del compte exacta."
+
+msgid "%1$s by %2$s"
+msgstr "%1$sper%2$s"
+
+msgid "User: %s\n"
+msgstr "Usuari:%s"
+
+msgid ""
+"Page holding the [userspn_membership] shortcode. Used as the return address "
+"after checkout and the billing portal, and linked from restricted-content "
+"messages."
+msgstr ""
+"Pàgina que conté el codi curt[userspn_membership]. S'utilitza com a adreça "
+"de retorn després de la compra i el portal de facturació, i s'enllaça des de"
+" missatges de contingut restringit."
+
+msgid "Enable AI integrations"
+msgstr "Activa les integracions d'IA"
+
+msgid "Create your first invitation"
+msgstr "Crea la teva primera invitació"
+
+msgid ""
+"Master switch for the whole PN suite. Switch it off and we will not send you"
+" anything on any channel, whatever the options below say."
+msgstr ""
+"Interruptor principal per a tota la suite PN. Apagua'l i no t'enviarem res a"
+" cap canal, sigui el que diguin les opcions següents."
+
+msgid ""
+"From Meta for Developers, under WhatsApp > API Setup. Digits only; it is an "
+"ID, not the phone number itself."
+msgstr ""
+"Des de Meta per a desenvolupadors, a WhatsApp > Configuració de l'API. Només"
+" dígits; és un identificador, no el número de telèfon en si."
+
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr "El rol%1$ss'ha assignat correctament als usuaris de%2$d."
+
+msgid "Payment past due — please update your payment method"
+msgstr "Pagament vençut: actualitza la teva forma de pagament"
+
+msgid "Licence renewed"
+msgstr "Llicència renovada"
+
+msgid "month"
+msgid_plural "months"
+msgstr[0] "mes"
+msgstr[1] "mesos"
+
+msgid ""
+"Your own notification preferences live in one central place: the "
+"Notifications tab of your profile popup, or your WordPress profile settings."
+" Both edit the same data."
+msgstr ""
+"Les teves pròpies preferències de notificació es troben en un lloc central: "
+"la pestanya Notificacions de la finestra emergent del teu perfil o la "
+"configuració del teu perfil de WordPress. Tots dos editen les mateixes "
+"dades."
+
+msgid "Provide exactly one of user_id, email or login."
+msgstr ""
+"Proporciona exactament un d'user_id, correu electrònic o inici de sessió."
+
+msgid "Custom message (optional)"
+msgstr "Missatge personalitzat (opcional)"
+
+msgid "day"
+msgid_plural "days"
+msgstr[0] "dia"
+msgstr[1] "dies"
+
+msgid ""
+"We sent a confirmation link to your email address. Please use it to link "
+"this account."
+msgstr ""
+"Hem enviat un enllaç de confirmació a la teva adreça de correu electrònic. "
+"Utilitza'l per enllaçar aquest compte."
+
+msgid ""
+"Let AI agents and automation tools discover and safely use UsersPN. "
+"Abilities and REST routes that touch user or security data always require an"
+" authenticated administrator (WordPress Application Passwords); only the "
+"ability index, the OpenAPI document and /llms.txt are public, and they "
+"contain definitions only, never user data. UsersPN sends no outgoing "
+"webhooks: identity and security events are never pushed to third parties."
+msgstr ""
+"Permet que els agents d'IA i les eines d'automatització descobreixin i facin"
+" servir UsersPN de manera segura. Les habilitats i les rutes REST que toquen"
+" dades d'usuari o de seguretat sempre requereixen un administrador "
+"autenticat (contrasenyes de l'aplicació de WordPress); només l'índex "
+"d'habilitats, el document OpenAPI i /llms.txt són públics i només contenen "
+"definicions, mai dades d'usuari. UsersPN no envia webhooks de sortida: els "
+"esdeveniments d'identitat i seguretat mai s'envien a tercers."
+
+msgid ""
+"Restricted content is replaced by the members-only message (UsersPN > Access"
+" & approvals) in the page, excerpts, feeds and the REST API. Titles remain "
+"visible in listings."
+msgstr ""
+"El contingut restringit se substitueix pel missatge només per a membres "
+"(UsersPN > Accés i aprovacions) a la pàgina, extractes, fonts i l'API REST. "
+"Els títols romanen visibles a les llistes."
+
+msgid "%1$s may use %2$s"
+msgstr "%1$spot utilitzar%2$s"
+
+msgid ""
+"A new user has registered and is awaiting approval.\n"
+"\n"
+"Username: %1$s\n"
+"Email: %2$s\n"
+"\n"
+"Review pending registrations: %3$s\n"
+msgstr ""
+"S'ha registrat un nou usuari i està pendent d'aprovació.\n"
+"\n"
+"Nom d'usuari: %1$s\n"
+"Correu electrònic: %2$s\n"
+"\n"
+"Revisa els registres pendents: %3$s"
+
+msgid "Step %1$d of %2$d"
+msgstr "Pas %1$d de %2$d"
+
+msgid "register"
+msgstr "registre"
+
+msgid ""
+"Update your payment method, download invoices or cancel in the secure Stripe"
+" portal."
+msgstr ""
+"Actualitza el teu mètode de pagament, baixa factures o cancel·la'l al portal"
+" segur de Stripe."
+
+msgid "Follow-up reminder"
+msgstr "Recordatori de seguiment"
+
+msgid ""
+"Create the bot with @BotFather and paste its token. Stored encrypted and "
+"never shown again; leave the masked value untouched to keep the current "
+"token, clear the field and save to remove it."
+msgstr ""
+"Crea el bot amb @BotFather i enganxa el seu testimoni. Emmagatzemat xifrat i"
+" mai més es mostra; deixa el valor emmascarat sense tocar per mantenir el "
+"testimoni actual, esborra el camp i desa per eliminar-lo."
+
+msgid "Connected. No message was sent."
+msgstr "Connectat. No s'ha enviat cap missatge."
+
+msgid "Invitations"
+msgstr "Invitacions"
+
+msgid "Registration Approval Status"
+msgstr "Estat d'aprovació del registre"
+
+msgid "Active, cancels at the end of the paid period"
+msgstr "Actiu, cancel·la al final del període de pagament"
+
+msgid "Create invitation"
+msgstr "Crea una invitació"
+
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr "Mira PN Suite Pro a padresenlanube.com"
+
+msgid "[%s] Possible fraudulent registration detected"
+msgstr "[%s] S'ha detectat un possible registre fraudulent"
+
+msgid "Stripe rejected the request (%s)."
+msgstr "Stripe ha rebutjat la sol·licitud (%s)."
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Flow proceeds to password entry and authentication on submission."
+msgstr ""
+"El flux continua amb l'entrada i l'autenticació de la contrasenya en enviar-"
+"lo."
+
+msgid ""
+"Your email is not verified with the provider. Please sign in with your "
+"password or another method."
+msgstr ""
+"El teu correu electrònic no està verificat amb el proveïdor. Inicia la "
+"sessió amb la teva contrasenya o amb un altre mètode."
+
+msgid "Appointment booked"
+msgstr "Cita reservada"
+
+msgid "Edit plan"
+msgstr "Edita el pla"
+
+msgid ""
+"Registration rejected. The account stays blocked and can still be approved "
+"later."
+msgstr ""
+"Inscripció rebutjada. El compte es manté bloquejat i encara es pot aprovar "
+"més tard."
+
+msgid ""
+"Page invitation links point to, ideally the page with your registration "
+"form. The invite token is moved into a secure cookie and removed from the "
+"URL on arrival."
+msgstr ""
+"Els enllaços d'invitació a la pàgina apunten, idealment a la pàgina amb el "
+"teu formulari de registre. El testimoni d'invitació es mou a una galeta "
+"segura i s'elimina de l'URL en arribar."
+
+msgid "Phone number ID"
+msgstr "Identificador del número de telèfon"
+
+msgid "Unknown channel."
+msgstr "Canal desconegut."
+
+msgid ""
+"Interval count multiplies the interval (e.g. monthly every 3 = quarterly). "
+"Stripe caps it per interval; values above the cap are reduced when saving."
+msgstr ""
+"El recompte d'intervals multiplica l'interval (per exemple, mensual cada 3 ="
+" trimestral). La ratlla la tapa per interval; els valors per sobre del límit"
+" es redueixen en desar."
+
+msgid "Require user verification for passkeys"
+msgstr "Requereix la verificació de l'usuari per a les claus d'accés"
+
+msgid "Sequential Login Settings"
+msgstr "Configuració d'inici de sessió seqüencial"
+
+msgid ""
+"Your account registration was not approved. Please contact the site "
+"administrator if you think this is a mistake."
+msgstr ""
+"El registre del teu compte no s'ha aprovat. Posa't en contacte amb "
+"l'administrador del lloc si creus que es tracta d'un error."
+
+msgid ""
+"Administrator only. Look up a single WordPress user by user_id, email or "
+"login (provide exactly one) and return minimal account data: id, login, "
+"email, display name, roles, registration date, last login, registration "
+"method, whether two-factor authentication is enabled (and its method) and "
+"how many passkeys are registered. Use it to verify that an account exists "
+"and how it is secured before acting on it. Read-only, no side effects. "
+"Password hashes, 2FA secrets or backup codes, passkey credentials, session "
+"tokens and IP addresses are never returned."
+msgstr ""
+"Només administrador. Busqua un sol usuari de WordPress per user_id, correu "
+"electrònic o inici de sessió (proporciona'n exactament un) i retorna dades "
+"mínimes del compte: identificador, inici de sessió, correu electrònic, nom "
+"visualitzat, rols, data de registre, darrer inici de sessió, mètode de "
+"registre, si l'autenticació de dos factors està activada (i el seu mètode) i"
+" quantes claus de contrasenya estan registrades. Utilitza'l per verificar "
+"que existeix un compte i com està protegit abans d'actuar-hi. Només lectura,"
+" sense efectes secundaris. Els hash de contrasenyes, els secrets 2FA o els "
+"codis de seguretat, les credencials de clau de pas, els testimonis de sessió"
+" i les adreces IP no es retornen mai."
+
+msgid "International format with country code, for example +34600123456."
+msgstr "Format internacional amb codi de país, per exemple +34600123456."
+
+msgid ""
+"You can replay this tutorial any time with the “Repeat tutorial” button in "
+"the settings footer."
+msgstr ""
+"Pots tornar a reproduir aquest tutorial en qualsevol moment amb el botó "
+"\"Repetir tutorial\" al peu de configuració."
+
+msgid "Enable SMS notifications for the suite"
+msgstr "Activa les notificacions per SMS per a la suite"
+
+msgid "Only return events for this user ID (0 = events with no user)."
+msgstr ""
+"Retorna només esdeveniments per a aquest ID d'usuari (0 = esdeveniments "
+"sense usuari)."
+
+msgid "Require administrator approval for new registrations"
+msgstr "Requereix l'aprovació de l'administrador per a nous registres"
+
+msgid ""
+"You already have an active subscription. Use \"Manage billing\" to change or"
+" cancel it."
+msgstr ""
+"Ja té una subscripció activa. Utilitza \"Gestiona la facturació\" per "
+"canviar-la o cancel·lar-la."
+
+msgid "Test your login"
+msgstr "Prova el teu inici de sessió"
+
+msgid "Button text"
+msgstr "Text del botó"
+
+msgid "[%s] New user registration awaiting approval"
+msgstr "[%s] Registre d'usuari nou pendent d'aprovació"
+
+msgid "Stripe connection works."
+msgstr "La connexió de banda funciona."
+
+msgid "Only return events at or after this ISO 8601 date-time (site time)."
+msgstr ""
+"Retorna només els esdeveniments a partir d'aquesta data i hora ISO 8601 "
+"(hora del lloc)."
+
+msgid "The provider answered with HTTP %d."
+msgstr "El proveïdor va respondre amb HTTP%d."
+
+msgid "Pro active"
+msgstr "Pro actiu"
+
+msgid ""
+"When no role is selected, the content is also limited to logged-in users."
+msgstr ""
+"Quan no se selecciona cap rol, el contingut també es limita als usuaris que "
+"han iniciat sessió."
+
+msgid "Test connection"
+msgstr "Provar la connexió"
+
+msgid ""
+"We could not open the billing portal. Please contact the site administrator."
+msgstr ""
+"No hem pogut obrir el portal de facturació. Posa't en contacte amb "
+"l'administrador del lloc."
+
+msgid "create an account"
+msgstr "crear un compte"
+
+msgid "Offer this plan in the member portal"
+msgstr "Ofereix aquest pla al portal dels membres"
+
+msgid "Your email is not verified with the provider."
+msgstr "El teu correu electrònic no està verificat amb el proveïdor."
+
+msgid "[%s] Your registration was not approved"
+msgstr "[%s] El teu registre no s'ha aprovat"
+
+msgid ""
+"Paid memberships are off. Add your Stripe secret key below to switch them "
+"on; until then the member portal shortcode renders nothing and checkout is "
+"disabled."
+msgstr ""
+"Les subscripcions de pagament estan desactivades. Afegeix la teva clau "
+"secreta de Stripe a continuació per activar-les; fins aleshores, el codi "
+"curt del portal dels membres no mostra res i la compra està desactivada."
+
+msgid "User %s deleted successfully."
+msgstr "L'usuari%ss'ha suprimit correctament."
+
+msgid "Plan deleted. Existing members keep their access until it expires."
+msgstr ""
+"S'ha suprimit el pla. Els membres existents mantenen el seu accés fins que "
+"caduqui."
+
+msgid "Use 0 for no expiry."
+msgstr "Utilitza 0 sense caducitat."
+
+msgid ""
+"Email uses your account address. For Telegram, WhatsApp and SMS, add your "
+"destination and tick the consent box: without both, nothing is sent on that "
+"channel even if you switch events on below. Untick consent at any time to "
+"stop that channel."
+msgstr ""
+"El correu electrònic utilitza l'adreça del teu compte. Per a Telegram, "
+"WhatsApp i SMS, afegeix la teva destinació i marqua la casella de "
+"consentiment: sense tots dos, no s'enviarà res en aquest canal encara que "
+"actives els esdeveniments a continuació. Desmarqua el consentiment en "
+"qualsevol moment per aturar aquest canal."
+
+msgid "Bot username (optional)"
+msgstr "Nom d'usuari del bot (opcional)"
+
+msgid ""
+"That does not look like a Stripe secret key (sk_… or rk_…) or webhook "
+"signing secret (whsec_…). Nothing was changed for that field."
+msgstr ""
+"Això no sembla una clau secreta de Stripe (sk_... o rk_...) o un secret de "
+"signatura de webhook (whsec_...). No es va canviar res per a aquest camp."
+
+msgid "Log in to subscribe"
+msgstr "Inicia sessió per subscriure't"
+
+msgid "To delete this user directly, click the following link:\n"
+msgstr "Per eliminar aquest usuari directament, fes clic al següent enllaç:"
+
+msgid "Security alert"
+msgstr "Alerta de seguretat"
+
+msgid "Enter a valid Telegram bot username, for example @MySiteBot."
+msgstr ""
+"Introdueix un nom d'usuari del bot de Telegram vàlid, per exemple "
+"@MySiteBot."
+
+msgid "MailPN is not active; suite email falls back to WordPress (wp_mail)."
+msgstr ""
+"MailPN no està actiu; El correu electrònic de la suite torna a WordPress "
+"(wp_mail)."
+
+msgid "MailPN"
+msgstr "MailPN"
+
+msgid "WhatsApp Cloud API"
+msgstr "API de WhatsApp Cloud"
+
+msgid "Access starts"
+msgstr "Comença l'accés"
+
+msgid "Lifetime access."
+msgstr "Accés de per vida."
+
+msgid "You do not have permission to approve users."
+msgstr "No tens permís per aprovar usuaris."
+
+msgid "Display user profile or login/registration forms."
+msgstr ""
+"Mostra el perfil d'usuari o els formularis d'inici de sessió/registre."
+
+msgid "You do not have permission to access this page."
+msgstr "No tens permís per accedir a aquesta pàgina."
+
+msgid "User Profile"
+msgstr "Perfil d'usuari"
+
+msgid "Sequential Login"
+msgstr "Inici de sessió seqüencial"
+
+msgid "Membership settings saved."
+msgstr "S'ha desat la configuració de la pertinença."
+
+msgid "That role cannot be assigned by invitation."
+msgstr "Aquest rol no es pot assignar per invitació."
+
+msgid ""
+"Open Telegram, message the site bot once, then paste the numeric chat ID it "
+"gives you (or a public @channel name)."
+msgstr ""
+"Obre Telegram, envia un missatge al bot del lloc i, a continuació, enganxa "
+"l'identificador de xat numèric que et proporciona (o un nom de @canal "
+"públic)."
+
+msgid "Default content"
+msgstr "Contingut per defecte"
+
+msgid "New sign-in alert"
+msgstr "Nova alerta d'inici de sessió"
+
+msgid ""
+"Your account is awaiting administrator approval, so you cannot sign in yet. "
+"You will receive an email once it has been approved."
+msgstr ""
+"El teu compte està esperant l'aprovació de l'administrador, de manera que "
+"encara no pots iniciar la sessió. Rebràs un correu electrònic un cop hagi "
+"estat aprovat."
+
+msgid ""
+"Generic OpenID Connect single sign-on (authorization code + PKCE) for "
+"Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 and similar"
+msgstr ""
+"Inici de sessió únic genèric OpenID Connect (codi d'autorització + PKCE) per"
+" a Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 i similars"
+
+msgid "Any logged-in user"
+msgstr "Qualsevol usuari registrat"
+
+msgid "Bot token"
+msgstr "Token de bot"
+
+msgid "Memberships are currently unavailable."
+msgstr "Actualment, les abonaments no estan disponibles."
+
+msgid "Add plan"
+msgstr "Afegeix pla"
+
+msgid "Delete this plan? Existing members keep access until it expires."
+msgstr ""
+"Vols suprimir aquest pla? Els membres existents mantenen l'accés fins que "
+"caduqui."
+
+msgid ""
+"Register the pn/user-lookup and pn/security-events abilities (WordPress "
+"Abilities API), the /wp-json/pn/v1/ REST routes and discovery index, and "
+"contribute to the shared PN Suite /llms.txt. Turning this off removes all of"
+" them. Administrator access is always required for user and security data."
+msgstr ""
+"Registra les habilitats pn/user-lookup i pn/security-events (API de "
+"WordPress Abilities), les rutes /wp-json/pn/v1/ REST i l'índex de "
+"descobriment i contribueix a la PN Suite compartida /llms.txt. En "
+"desactivar-ho, s'eliminen tots. L'accés d'administrador sempre és necessari "
+"per a les dades d'usuari i de seguretat."
+
+msgid "<a href=\"%1$s\">Log in</a> or <a href=\"%2$s\">create an account</a>."
+msgstr "<a href=\"%1$s\">Inicia sessió</a>o<a href=\"%2$s\">crea un compte</a>."
+
+msgid ""
+"Roles with administrator capabilities cannot be sold. Create a dedicated "
+"role (e.g. \"Member\") and restrict content to it."
+msgstr ""
+"Els rols amb capacitats d'administrador no es poden vendre. Crea una funció "
+"dedicada (p. ex., \"Membre\") i restringeix-hi el contingut."
+
+msgid "SMS (Twilio)"
+msgstr "SMS (Twilio)"
+
+msgid "Appointment cancelled"
+msgstr "Cita cancel·lada"
+
+msgid ""
+"Stripe rejected the secret key. Check the key and, for restricted keys, its "
+"permissions."
+msgstr ""
+"Stripe va rebutjar la clau secreta. Comprova la clau i, per a les claus "
+"restringides, els seus permisos."
+
+msgid ""
+"Off by default. When on, new accounts (UsersPN form, WordPress registration "
+"and social sign-up) stay pending and cannot sign in until approved under "
+"Registration approvals. Accounts created by an administrator and "
+"registrations with a valid invitation skip approval. The administrator and "
+"the new user are emailed."
+msgstr ""
+"Desactivat per defecte. Quan està activat, els comptes nous (formulari "
+"d'UsersPN, registre de WordPress i registre social) romanen pendents i no "
+"poden iniciar sessió fins que s'aprovin sota les aprovacions del registre. "
+"Els comptes creats per un administrador i els registres amb una invitació "
+"vàlida omet l'aprovació. L'administrador i el nou usuari reben un correu "
+"electrònic."
+
+msgid "Yearly"
+msgstr "Anual"
+
+msgid ""
+"Invitation created. Copy the link below now: for security it cannot be shown"
+" again."
+msgstr ""
+"Invitació creada. Copia ara l'enllaç següent: per seguretat no es pot tornar"
+" a mostrar."
+
+msgid "Suite Integrations"
+msgstr "Integracions de Suite"
+
+msgid ""
+"Thanks for registering on %s. Your account is awaiting administrator "
+"approval and you will receive another email once it has been approved. Until"
+" then you cannot sign in.\n"
+msgstr ""
+"Gràcies per registrar-te a%s. El teu compte està esperant l'aprovació de "
+"l'administrador i rebràs un altre correu electrònic un cop hagi estat "
+"aprovat. Fins aleshores no pots iniciar la sessió."
+
+msgid "Login URL"
+msgstr "URL d'inici de sessió"
+
+msgid "Cookie scan alert"
+msgstr "Alerta d'exploració de galetes"
+
+msgid "Content access"
+msgstr "Accés al contingut"
+
+msgid "Lesson reminder"
+msgstr "Recordatori de la lliçó"
+
+msgid "Log in to manage your membership."
+msgstr "Inicia sessió per gestionar la teva pertinença."
+
+msgid "Stripe settings"
+msgstr "Configuració de ratlles"
+
+msgid ""
+"Only return this event type, e.g. login_failed, login_success, "
+"user_registered, 2fa_enabled, passkey_registered, role_changed."
+msgstr ""
+"Torna només aquest tipus d'esdeveniment, p. ex. login_failed, login_success,"
+" user_registered, 2fa_enabled, passkey_registered, rol_changed."
+
+msgid "Plugin"
+msgstr "Connector"
+
+msgid "Revoked"
+msgstr "Revocat"
+
+msgid "Repeat tutorial"
+msgstr "Repeteix el tutorial"
+
+msgid "Too many attempts. Please try again later."
+msgstr "Massa intents. Torna-ho a provar més tard."
+
+msgid "Access expires"
+msgstr "L'accés caduca"
+
+msgid "Not connected yet"
+msgstr "Encara no està connectat"
+
+msgid "That plan is not available right now."
+msgstr "Aquest pla no està disponible ara mateix."
+
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+"PN Suite Pro està actiu en aquest lloc, així que no hi ha res per "
+"actualitzar aquí."
+
+msgid "Sender number or Messaging Service SID"
+msgstr "Número de remitent o SID del servei de missatgeria"
+
+msgid "UsersPN Memberships"
+msgstr "Membres de UsersPN"
+
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+"Marcador de posició de preus: els plans i els preus es publicaran a "
+"padresenlanube.com."
+
+msgid "Step 2 Button Text"
+msgstr "Pas 2 Text del botó"
+
+msgid "List PN Suite abilities"
+msgstr "Llista les habilitats de PN Suite"
+
+msgid "Look up a user"
+msgstr "Busqua un usuari"
+
+msgid "Subscription confirmed"
+msgstr "Subscripció confirmada"
+
+msgid ""
+"Membership data erased locally. Any Stripe subscription must be cancelled in"
+" Stripe separately."
+msgstr ""
+"Les dades de pertinença s'han esborrat localment. Qualsevol subscripció a "
+"Stripe s'ha de cancel·lar a Stripe per separat."
+
+msgid "Invalid parameters."
+msgstr "Paràmetres no vàlids."
+
+msgid ""
+"Good news: your account on %1$s has been approved. You can now sign in here:"
+" %2$s\n"
+msgstr ""
+"Bones notícies: el teu compte a %1$s ha estat aprovat. Ara pots iniciar la "
+"sessió aquí: %2$s"
+
+msgid "Quiz result"
+msgstr "Resultat del qüestionari"
+
+msgid ""
+"The WhatsApp phone number ID must contain digits only. You will find it in "
+"Meta for Developers, under WhatsApp > API Setup."
+msgstr ""
+"L'identificador del número de telèfon de WhatsApp només ha de contenir "
+"dígits. El trobaràs a Meta per a desenvolupadors, a WhatsApp > Configuració "
+"de l'API."
+
+msgid "UsersPN Access & approvals"
+msgstr "UsersPN Accés i aprovacions"
+
+msgid "Campaign activity summary"
+msgstr "Resum de l'activitat de la campanya"
+
+msgid "[%s] You already have an account"
+msgstr "[%s] Ja té un compte"
+
+msgid ""
+"Already a member, or want to join? <a href=\"%s\">See membership plans</a>."
+msgstr ""
+"Ja ets membre o vols unir-te?<a href=\"%s\">Veure els plans de membres</a>."
+
+msgid "Invitation link (shown once):"
+msgstr "Enllaç d'invitació (que es mostra una vegada):"
+
+msgid "Enable WhatsApp notifications for the suite"
+msgstr "Activa les notificacions de WhatsApp per a la suite"
+
+msgid "All off"
+msgstr "Tot apagat"
+
+msgid "Settings saved."
+msgstr "S'ha desat la configuració."
+
+msgid "[%s] Your account has been approved"
+msgstr "[%s] El teu compte ha estat aprovat"
+
+msgid "User verification required."
+msgstr "Es requereix verificació d'usuari."
+
+msgid "Expired"
+msgstr "Caducat"
+
+msgid "Unknown"
+msgstr "Desconegut"
+
+msgid "Access until %s."
+msgstr "Accés fins a%s."
+
+msgid "One-time payment"
+msgstr "Pagament únic"
+
+msgid "What you receive, per plugin and channel"
+msgstr "Què rep, per connector i canal"
+
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+"La comprovació de seguretat ha fallat. Torna a carregar la pàgina i torna-ho"
+" a provar."
+
+msgid "Newsletter and marketing emails"
+msgstr "Butlletí de notícies i correus electrònics de màrqueting"
+
+msgid "Not configured"
+msgstr "No configurat"
+
+msgid "Connection error"
+msgstr "Error de connexió"
+
+msgid "Checkout success URL"
+msgstr "URL de la compra correcta"
+
+msgid "Expires"
+msgstr "Caduca"
+
+msgid "User approved. They have been emailed and can now sign in."
+msgstr ""
+"Usuari aprovat. Se'ls ha enviat un correu electrònic i ja poden iniciar la "
+"sessió."
+
+msgid ""
+"%s is switched on for some events, but you will not receive anything there "
+"until you add your destination and tick the consent box."
+msgstr ""
+"%sestà activat per a alguns esdeveniments, però no rebràs res fins que no "
+"afegeixis la teva destinació i marqua la casella de consentiment."
+
+msgid "Pending registrations"
+msgstr "Inscripcions pendents"
+
+msgid "Billing interval"
+msgstr "Interval de facturació"
+
+msgid ""
+"Content restriction itself is configured per post in the \"UsersPN content "
+"access\" meta box, or inline with the [userspn_restrict] shortcode and the "
+"\"Restricted content\" block."
+msgstr ""
+"La restricció de contingut en si es configura per publicació al metaquadre "
+"\"Accés al contingut UsersPN\" o en línia amb el codi "
+"curt[userspn_restrict]i el bloc \"Contingut restringit\"."
+
+msgid ""
+"Suite integrations saved. Use “Test connection” to verify each channel; no "
+"message is sent by the test."
+msgstr ""
+"S'han desat les integracions de la suite. Utilitza \"Prova connexió\" per "
+"verificar cada canal; La prova no envia cap missatge."
+
+msgid "Show Remember Me checkbox"
+msgstr "Mostra la casella de selecció Recorda'm"
+
+msgid "Checkout cancelled. No charge was made."
+msgstr "S'ha cancel·lat el pagament. No es va fer cap càrrec."
+
+msgid "User deleted"
+msgstr "Usuari suprimit"
+
+msgid "All time"
+msgstr "Tot el temps"
+
+msgid "Uses"
+msgstr "Usos"
+
+msgid "Membership plans"
+msgstr "Plans d'afiliació"
+
+msgid "You do not have permission to edit this item."
+msgstr "No tens permís per editar aquest element."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers only, for example 123456789) or a "
+"public @channel name."
+msgstr ""
+"Introdueix un identificador de xat de Telegram vàlid (només números, per "
+"exemple 123456789) o un nom de @canal públic."
+
+msgid "Weekly"
+msgstr "Setmanalment"
+
+msgid "Booking created"
+msgstr "Reserva creada"
+
+msgid "123456789:AA…"
+msgstr "123456789:AA..."
+
+msgid "The \"since\" value must be a valid date-time."
+msgstr "El valor \"des de\" ha de ser una data-hora vàlida."
+
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For UsersPN it adds:"
+msgstr ""
+"PN Suite Pro és un complement independent per a tota la suite PN, venut i "
+"instal·lat fora de WordPress.org. Per a UsersPN afegeix:"
+
+msgid "Access token"
+msgstr "Fitxa d'accés"
+
+msgid "Stripe secret key"
+msgstr "Clau secreta de Stripe"
+
+msgid "Lifetime"
+msgstr "Tota la vida"
+
+msgid "Access & approvals"
+msgstr "Accés i aprovacions"
+
+msgid "%d day of access per payment."
+msgid_plural "%d days of access per payment."
+msgstr[0] "%d dia d'accés per pagament."
+msgstr[1] "%d dies d'accés per pagament."
+
+msgid "Channels per plugin"
+msgstr "Canals per connector"
+
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "setmana"
+msgstr[1] "setmanes"
+
+msgid ""
+"Save first, then test each connection. Tests only read account information; "
+"they never send a message."
+msgstr ""
+"Desa primer i després prova cada connexió. Les proves només llegeixen la "
+"informació del compte; no envien mai cap missatge."
+
+msgid "Created"
+msgstr "Creat"
+
+msgid "No user information received from Facebook."
+msgstr "No s'ha rebut cap informació d'usuari de Facebook."
+
+msgid ""
+"A plan grants its role while the membership is active, which is what the "
+"\"UsersPN content access\" restriction and the [userspn_restrict] shortcode "
+"check. Editing a plan does not change existing subscriptions or the role "
+"already granted; new checkouts use the new values."
+msgstr ""
+"Un pla atorga el seu paper mentre la pertinença està activa, que és el que "
+"comprova la restricció \"Accés al contingut UsersPN\" i el codi "
+"curt[userspn_restrict]. L'edició d'un pla no canvia les subscripcions "
+"existents ni el rol ja concedit; les noves caixes utilitzen els nous valors."
+
+msgid "New client created"
+msgstr "Nou client creat"
+
+msgid "Last tested: %s"
+msgstr "Darrera prova:%s"
+
+msgid "There is no billing account for your user yet."
+msgstr "Encara no hi ha cap compte de facturació per al teu usuari."
+
+msgid ""
+"From the Twilio Console dashboard. Both values are stored encrypted and "
+"never shown again; leave masked values untouched to keep them, clear a field"
+" and save to remove it."
+msgstr ""
+"Des del tauler de la consola Twilio. Tots dos valors s'emmagatzemen xifrats "
+"i no es tornen a mostrar mai més; deixar sense tocar els valors emmascarats "
+"per mantenir-los, esborrar un camp i desar per eliminar-lo."
+
+msgid "No memberships yet."
+msgstr "Encara no hi ha membres."
+
+msgid "Twilio Auth Token"
+msgstr "Token d'autenticació de Twilio"
+
+msgid ""
+"Leave everything unchecked to keep this content public. Administrators "
+"always have access."
+msgstr ""
+"Deixa-ho tot sense marcar per mantenir aquest contingut públic. Els "
+"administradors sempre tenen accés."
+
+msgid ""
+"Your invitation has been applied. Create your account and it will be "
+"approved automatically with the invited role."
+msgstr ""
+"S'ha aplicat la teva invitació. Crea el teu compte i s'aprovarà "
+"automàticament amb el rol convidat."
+
+msgid "Error deleting the user."
+msgstr "S'ha produït un error en suprimir l'usuari."
+
+msgid "Default title"
+msgstr "Títol per defecte"
+
+msgid "Member portal URL"
+msgstr "URL del portal dels membres"
+
+msgid "Meta login is not properly configured."
+msgstr "L'inici de sessió meta no està configurat correctament."
+
+msgid "Task completed"
+msgstr "Tasca completada"
+
+msgid "WhatsApp Business account ID (optional)"
+msgstr "ID del compte de WhatsApp Business (opcional)"
+
+msgid ""
+"Shown to users so they know which bot to message first to get their chat ID."
+msgstr ""
+"Es mostra als usuaris perquè sàpiguen a quin bot enviar primer per obtenir "
+"el seu identificador de xat."
+
+msgid "Drip days"
+msgstr "Dies de goteig"
+
+msgid "Restricted content"
+msgstr "Contingut restringit"
+
+msgid "Optional custom URL if not selecting a page above."
+msgstr "URL personalitzat opcional si no selecciones una pàgina a dalt."
+
+msgid "Restricted content message"
+msgstr "Missatge de contingut restringit"
+
+msgid "Subscription period / lifetime"
+msgstr "Període de subscripció / vida útil"
+
+msgid "Support"
+msgstr "Suport"
+
+msgid ""
+"Administrator only. Return the most recent UsersPN security/audit events "
+"(logins, failed logins, registrations, 2FA and passkey changes, role and "
+"settings changes, session revocations), newest first. Optionally filter by "
+"event name, user_id or a \"since\" date-time, and cap the result with limit "
+"(default 20, max 100). Use it to check for suspicious sign-in activity or to"
+" confirm that an expected account event happened. Read-only, no side "
+"effects. Email addresses, IP addresses, user agents and the raw event "
+"payload are deliberately omitted."
+msgstr ""
+"Només administrador. Retorna els esdeveniments d'auditoria/seguretat "
+"d'UsersPN més recents (inicis de sessió, inicis de sessió fallits, "
+"registres, canvis de claus d'accés i 2FA, canvis de rol i configuració, "
+"revocacions de sessions), primer els més nous. Opcionalment, filtra per nom "
+"de l'esdeveniment, user_id o una data-hora \"des de\" i limita el resultat "
+"amb un límit (per defecte 20, màxim 100). Utilitza'l per comprovar si hi ha "
+"activitat d'inici de sessió sospitosa o per confirmar que s'ha produït un "
+"esdeveniment esperat del compte. Només lectura, sense efectes secundaris. "
+"Les adreces de correu electrònic, les adreces IP, els agents d'usuari i la "
+"càrrega útil d'esdeveniments en brut s'ometen deliberadament."
+
+msgid "Stripe customer ID"
+msgstr "Identificador de client de Stripe"
+
+msgid "Suite Pro"
+msgstr "Suite Pro"
+
+msgid ""
+"Only show the inner blocks to logged-in users or to selected roles. Everyone"
+" else sees the members-only message."
+msgstr ""
+"Mostra només els blocs interiors als usuaris que han iniciat sessió o als "
+"rols seleccionats. Tots els altres veuen el missatge només per a membres."
+
+msgid ""
+"Require biometric or PIN verification (UV flag) for passkey sign-in. "
+"Recommended when passkeys are used as the only sign-in factor."
+msgstr ""
+"Requereix una verificació biomètrica o PIN (bandera UV) per iniciar la "
+"sessió amb clau d'accés. Es recomana quan s'utilitzen claus d'accés com a "
+"únic factor d'inici de sessió."
+
+msgid "In Stripe > Developers > Webhooks add an endpoint with this URL:"
+msgstr ""
+"A Stripe > Desenvolupadors > Webhooks, afegeix un punt final amb aquest URL:"
+
+msgid "You do not have permission to change these settings."
+msgstr "No tens permís per canviar aquesta configuració."
+
+msgid "Approve"
+msgstr "Aprovar"
+
+msgid "Price"
+msgstr "Preu"
+
+msgid "This user is not flagged as suspicious."
+msgstr "Aquest usuari no està marcat com a sospitós."
+
+msgid "Course completed"
+msgstr "Curs finalitzat"
+
+msgid ""
+"Enter the Twilio sender as an international number, for example "
+"+34600123456, or a Messaging Service SID (MG…)."
+msgstr ""
+"Introdueix el remitent Twilio com a número internacional, per exemple "
+"+34600123456, o un SID del servei de missatgeria (MG...)."
+
+msgid "Enable Telegram notifications for the suite"
+msgstr "Activa les notificacions de Telegram per a la suite"
+
+msgid "Reject"
+msgstr "Rebutjar"
+
+msgid ""
+"Permanent token of the Meta app / system user with "
+"whatsapp_business_messaging permission. Stored encrypted and never shown "
+"again; leave the masked value untouched to keep it, clear the field and save"
+" to remove it."
+msgstr ""
+"Fitxa permanent de l'usuari del sistema/aplicació Meta amb permís de "
+"missatgeria_de_whatsapp_business. Emmagatzemat xifrat i mai més es mostra; "
+"deixa el valor emmascarat sense tocar per mantenir-lo, esborra el camp i "
+"desa per eliminar-lo."
+
+msgid "You do not have a membership yet."
+msgstr "Encara no tens una subscripció."
+
+msgid "Your current plan"
+msgstr "El teu pla actual"
+
+msgid "Consent recorded"
+msgstr "Consentiment gravat"
+
+msgid ""
+"Connect the notification channels shared by the whole PN suite. Users choose"
+" per plugin, event and channel in their profile Notifications tab; nothing "
+"is sent on Telegram, WhatsApp or SMS until the channel is connected here and"
+" the user has added a destination and given consent. API keys are stored "
+"encrypted, shown masked, and never included in settings exports."
+msgstr ""
+"Connecta els canals de notificació compartits per tota la suite PN. Els "
+"usuaris trien per connector, esdeveniment i canal a la pestanya "
+"Notificacions del seu perfil; No s'envia res a Telegram, WhatsApp o SMS fins"
+" que el canal no està connectat aquí i l'usuari ha afegit una destinació i "
+"ha donat el seu consentiment. Les claus de l'API s'emmagatzemen xifrades, es"
+" mostren emmascarades i mai s'inclouen a les exportacions de configuració."
+
+msgid "Where we can reach you"
+msgstr "On et podem arribar"
+
+msgid "Suite notification destinations and consent"
+msgstr "Destinacions de notificació de la suite i consentiment"
+
+msgid ""
+"Membership revoked. The role was removed; cancel the subscription in Stripe "
+"too if it is still billing."
+msgstr ""
+"Membre revocat. El paper va ser eliminat; cancel·la també la subscripció a "
+"Stripe si encara està facturant."
+
+msgid ""
+"Optional. Point this to the page holding your UsersPN registration form."
+msgstr ""
+"Opcional. Apunta-ho a la pàgina que conté el teu formulari de registre "
+"UsersPN."
+
+msgid ""
+"A secret key is saved but the webhook signing secret is missing, so payments"
+" cannot activate memberships yet. Create the webhook endpoint in Stripe (URL"
+" below) and paste its signing secret."
+msgstr ""
+"S'ha desat una clau secreta, però falta el secret de signatura del webhook, "
+"de manera que els pagaments encara no poden activar les pertinences. Crea el"
+" punt final del webhook a Stripe (URL a continuació) i enganxa'n el secret "
+"de signatura."
+
+msgid "Invoice created"
+msgstr "Factura creada"
+
+msgid "Maximum uses"
+msgstr "Màxims usos"
+
+msgid "Two-step sequential login form with stacked email and password fields."
+msgstr ""
+"Formulari d'inici de sessió seqüencial de dos passos amb camps de correu "
+"electrònic i contrasenya apilats."
+
+msgid "Documentation"
+msgstr "Documentació"
+
+msgid "year"
+msgid_plural "years"
+msgstr[0] "any"
+msgstr[1] "anys"
+
+msgid "Notification preferences saved."
+msgstr "S'han desat les preferències de notificació."
+
+msgid "Email is sent through MailPN."
+msgstr "El correu electrònic s'envia a través de MailPN."
+
+msgid "Invitation ID"
+msgstr "ID de la invitació"
+
+msgid "Review membership plans"
+msgstr "Revisar els plans de membres"
+
+msgid ""
+"UsersPN free stays complete: every current feature keeps working without "
+"Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+"UsersPN gratuït es manté completa: totes les funcions actuals segueixen "
+"funcionant sense Pro, sense res bloquejat, limitat en el temps o amb quota "
+"limitada."
+
+msgid "Restricted content — "
+msgstr "Contingut restringit -"
+
+msgid "Course enrolment confirmed"
+msgstr "Inscripció al curs confirmada"
+
+msgid "Members"
+msgstr "Membres"
+
+msgid "Memberships"
+msgstr "Membres"
+
+msgid "Stripe subscription ID"
+msgstr "Identificador de subscripció a Stripe"
+
+msgid "Destination Page:"
+msgstr "Pàgina de destinació:"
+
+msgid "Test Stripe connection"
+msgstr "Connexió de la banda de prova"
+
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr "El rol%1$ss'ha eliminat correctament dels usuaris de%2$d."
+
+msgid "Connected as %s. No message was sent."
+msgstr "Connectat com a%s. No s'ha enviat cap missatge."
+
+msgid ""
+"Three-letter ISO code for all plans, e.g. EUR or USD. Changing it does not "
+"convert existing plan prices."
+msgstr ""
+"Codi ISO de tres lletres per a tots els plans, p. EUR o USD. Canviar-lo no "
+"converteix els preus del pla existent."
+
+msgid "Suite notification preferences"
+msgstr "Preferències de notificació de la suite"
+
+msgid "Plan saved."
+msgstr "Pla guardat."
+
+msgid ""
+"Shown instead of role-restricted content. HTML is allowed. Use {login_url} "
+"and {register_url} as link placeholders; if you use neither, login/register "
+"links are appended. Leave empty for the default message."
+msgstr ""
+"Es mostra en lloc de contingut restringit per rols. HTML està permès. "
+"Utilitza{login_url}i{register_url}com a marcadors de posició d'enllaç; si no"
+" utilitzes cap dels dos, s'afegeixen els enllaços d'inici de "
+"sessió/registre. Deixa en blanc el missatge predeterminat."
+
+msgid "Confirm account linking"
+msgstr "Confirma l'enllaç del compte"
+
+msgid "Set up registration"
+msgstr "Configura el registre"
+
+msgid ""
+"UsersPN: the PHP sodium extension is not available, so OAuth client secrets "
+"cannot be encrypted at rest. Please enable sodium on your server."
+msgstr ""
+"UsersPN: l'extensió de sodi PHP no està disponible, de manera que els "
+"secrets del client OAuth no es poden xifrar en repòs. Si us plau, activa el "
+"sodi al teu servidor."
+
+msgid "Used up"
+msgstr "Esgotat"
+
+msgid "Subscribe"
+msgstr "Subscriu-te"
+
+msgid ""
+"PN Suite abilities exposed over REST. Authenticate with a WordPress "
+"Application Password (Users → Profile → Application Passwords) belonging to "
+"a user with the capability each operation requires."
+msgstr ""
+"Habilitats de PN Suite exposades durant REST. Autentiqua't amb una "
+"contrasenya d'aplicació de WordPress (Usuaris → Perfil → Contrasenyes "
+"d'aplicació) que pertanyi a un usuari amb la capacitat que requereix cada "
+"operació."
+
+msgid "WhatsApp phone"
+msgstr "Telèfon de WhatsApp"
+
+msgid ""
+"Conditional CRM automations, agency reports and white-label branding across "
+"the suite"
+msgstr ""
+"Automatitzacions CRM condicionals, informes d'agències i marca blanca a tota"
+" la suite"
+
+msgid "Telegram chat ID"
+msgstr "ID de xat de Telegram"
+
+msgid "Rejected registrations"
+msgstr "Inscripcions rebutjades"
+
+msgid "Role granted"
+msgstr "Rol concedit"
+
+msgid "Step 1 Button Text"
+msgstr "Pas 1 Text del botó"
+
+msgid "Manage billing"
+msgstr "Gestionar la facturació"
+
+msgid "Registration approvals"
+msgstr "Aprovacions de registre"
+
+msgid ""
+"Sorry, your registration on %s was not approved. Please contact the site "
+"administrator if you think this is a mistake.\n"
+msgstr ""
+"Ho sentim, el teu registre a%sno s'ha aprovat. Posa't en contacte amb "
+"l'administrador del lloc si creus que es tracta d'un error."
+
+msgid "Stripe subscription"
+msgstr "Subscripció a Stripe"
+
+msgid "Daily"
+msgstr "Diàriament"
+
+msgid "Hide WooCommerce account icon"
+msgstr "Amaga la icona del compte de WooCommerce"
+
+msgid "You do not have permission to revoke invitations."
+msgstr "No tens permís per revocar invitacions."
+
+msgid ""
+"Whoever registers through the link receives the selected role and skips "
+"registration approval. The token is stored hashed, so the link is shown only"
+" once."
+msgstr ""
+"Qui es registra a través de l'enllaç rep el rol seleccionat i se salta "
+"l'aprovació del registre. El testimoni s'emmagatzema amb hash, de manera que"
+" l'enllaç només es mostra una vegada."
+
+msgid "Enter phone numbers in international format, for example +34600123456."
+msgstr ""
+"Introdueix números de telèfon en format internacional, per exemple "
+"+34600123456."
+
+msgid "The WhatsApp business account ID must contain digits only."
+msgstr ""
+"L'identificador del compte d'empresa de WhatsApp només ha de contenir "
+"dígits."
+
+msgid "UsersPN membership"
+msgstr "Pertinença a UsersPN"
+
+msgid "Compliance alert"
+msgstr "Alerta de compliment"
+
+msgid ""
+"Showing the 100 most recently registered members. Revoking removes access "
+"here; cancel the subscription in Stripe as well if it should stop billing "
+"(refunds in Stripe do not revoke access automatically)."
+msgstr ""
+"Es mostren els 100 membres registrats més recentment. La revocació elimina "
+"l'accés aquí; cancel·la també la subscripció a Stripe si ha de deixar de "
+"facturar (els reemborsaments a Stripe no revoquen l'accés automàticament)."
+
+msgid "Administrator access is required."
+msgstr "Es requereix accés d'administrador."
+
+msgid "Registration approval"
+msgstr "Aprovació del registre"
+
+msgid ""
+"Days to wait after the first payment before the role (and therefore "
+"restricted content) is granted. 0 = immediate. Renewals are never delayed."
+msgstr ""
+"Dies d'espera després del primer pagament abans de concedir el rol (i, per "
+"tant, el contingut restringit). 0 = immediat. Les renovacions mai es "
+"retarden."
+
+msgid "This account is linked to a different identity."
+msgstr "Aquest compte està enllaçat amb una identitat diferent."
+
+msgid "Certificate issued"
+msgstr "Certificat expedit"
+
+msgid ""
+"Enable these events: checkout.session.completed, invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. Then paste the"
+" endpoint signing secret here. Memberships activate only through this signed"
+" webhook, never from the browser return."
+msgstr ""
+"Activa aquests esdeveniments: checkout.session.completed, invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. A continuació,"
+" enganxa aquí el secret de signatura del punt final. Les pertinences només "
+"s'activen mitjançant aquest webhook signat, mai des del retorn del "
+"navegador."
+
+msgid "Save settings"
+msgstr "Desa la configuració"
+
+msgid "Configured, not tested yet"
+msgstr "Configurat, encara no provat"
+
+msgid "Priority support"
+msgstr "Suport prioritari"
+
+msgid "Invitation landing URL"
+msgstr "URL de destinació de la invitació"
+
+msgid "If you do nothing, the user will be able to access the site normally."
+msgstr "Si no fas res, l'usuari podrà accedir al lloc amb normalitat."
+
+msgid "Webhook signing secret"
+msgstr "Secret de signatura del webhook"
+
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to register on %1$s with your email address, but you already have an account. You can sign in here:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you forgot your password, reset it here:\n"
+"\n"
+"%3$s\n"
+"\n"
+"If this was not you, ignore this email.\n"
+"\n"
+"%1$s"
+msgstr ""
+"hola,\n"
+"\n"
+"Algú ha intentat registrar-se a %1$s amb la teva adreça de correu electrònic, però ja té un compte. Pots iniciar la sessió aquí:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Si has oblidat la teva contrasenya, restableix-la aquí:\n"
+"\n"
+"%3$s\n"
+"\n"
+"Si no vas ser tu, ignora aquest correu electrònic.\n"
+"\n"
+"%1$s"
+
+msgid "Customers Manager (CRM)"
+msgstr "Gestor de clients (CRM)"
+
+msgid "Recent security events"
+msgstr "Esdeveniments de seguretat recents"
+
+msgid "Optional. Defaults to the member portal URL."
+msgstr "Opcional. Per defecte, l'URL del portal dels membres."
+
+msgid ""
+"The user has been registered but flagged as suspicious.\n"
+"\n"
+msgstr "L'usuari s'ha registrat però s'ha marcat com a sospitós."
+
+msgid "Meta login is not available."
+msgstr "L'inici de sessió meta no està disponible."
+
+msgid ""
+"Days of access each payment buys. 0 = until the subscription period ends "
+"(recurring plans) or lifetime (one-time plans). Set it when access should "
+"differ from the billing period, e.g. pay monthly, access 45 days."
+msgstr ""
+"Dies d'accés que compra cada pagament. 0 = fins que finalitzi el període de "
+"subscripció (plans recurrents) o durant tota la vida (plans únics). "
+"Defineix-lo quan l'accés hagi de diferir del període de facturació, p. paga "
+"mensualment, accedeix 45 dies."
+
+msgid "e.g. Spring cohort"
+msgstr "p. ex. Cohort de primavera"
+
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Review security settings"
+msgstr "Revisa la configuració de seguretat"
+
+msgid "We could not start the checkout. Please try again in a moment."
+msgstr ""
+"No hem pogut començar la caixa. Si us plau, torna-ho a provar d'aquí a un "
+"moment."
+
+msgid "Create invitation link"
+msgstr "Crea un enllaç d'invitació"
+
+msgid ""
+"Optional. Point this to the page holding your UsersPN login form. Defaults "
+"to the WordPress login page, returning to the restricted content after sign-"
+"in."
+msgstr ""
+"Opcional. Apunta-ho a la pàgina que conté el teu formulari d'inici de sessió"
+" UsersPN. Per defecte, la pàgina d'inici de sessió de WordPress torna al "
+"contingut restringit després d'iniciar la sessió."
+
+msgid "I agree to receive PN suite notifications on Telegram at this chat ID."
+msgstr ""
+"Accepto rebre notificacions de la suite PN a Telegram en aquest "
+"identificador de xat."
+
+msgid "You do not have permission to do this."
+msgstr "No tens permís per fer-ho."
+
+msgid "Confirm and sign in"
+msgstr "Confirma i inicia la sessió"
+
+msgid ""
+"The plan needs a name, a price above zero and a role that can be granted."
+msgstr ""
+"El pla necessita un nom, un preu per sobre de zero i un paper que es pugui "
+"concedir."
+
+msgid ""
+"These are the same preferences as the Notifications tab in your profile "
+"popup: change them in either place and both stay in sync."
+msgstr ""
+"Aquestes són les mateixes preferències que la pestanya Notificacions de la "
+"finestra emergent del teu perfil: canvia-les a qualsevol lloc i es "
+"mantindran sincronitzades."
+
+msgid "AI integrations"
+msgstr "Integracions d'IA"
+
+msgid "Monthly"
+msgstr "Mensual"
+
+msgid "Invalid ID token."
+msgstr "El testimoni d'identificació no és vàlid."
+
+msgid "PN Suite"
+msgstr "Suite PN"
+
+msgid "Expires after (days)"
+msgstr "Caduca després de (dies)"
+
+msgid "Your access starts on %s."
+msgstr "El teu accés comença a%s."
+
+msgid "Access ended on %s."
+msgstr "L'accés va finalitzar el%s."
+
+msgid "Drip delay (days)"
+msgstr "Retard del degoteig (dies)"
+
+msgid "Marketing messages. Off until you opt in."
+msgstr "Missatges de màrqueting. Desactiva fins que t'activis."
+
+msgid "Visible to the selected roles (administrators always)."
+msgstr "Visible per als rols seleccionats (administradors sempre)."
+
+msgid "Automation alert"
+msgstr "Alerta d'automatització"
+
+msgid "You do not have permission to reject users."
+msgstr "No tens permís per rebutjar usuaris."
+
+msgid "New lead received"
+msgstr "Nou client potencial rebut"
+
+msgid "Configure registration"
+msgstr "Configura el registre"
+
+msgid "No invitations yet."
+msgstr "Encara no hi ha invitacions."
+
+msgid "Save plan"
+msgstr "Desa el pla"
+
+msgid "Log in to manage your notification preferences."
+msgstr "Inicia sessió per gestionar les teves preferències de notificació."
+
+msgid "You do not have permission to remove this item."
+msgstr "No tens permís per eliminar aquest element."
+
+msgid "Licence expiring soon"
+msgstr "La llicència caducarà aviat"
+
+msgid "Appointment reminder"
+msgstr "Recordatori de cita"
+
+msgid ""
+"Email is sent through WordPress (wp_mail). Install MailPN for templates and "
+"tracking."
+msgstr ""
+"El correu electrònic s'envia a través de WordPress (wp_mail). Instal·la "
+"MailPN per a plantilles i seguiment."
+
+msgid ""
+"Members manage payment methods, invoices and cancellation in the Stripe-"
+"hosted billing portal; enable it once in Stripe under Settings > Billing > "
+"Customer portal. Card data never reaches this site."
+msgstr ""
+"Els membres gestionen els mètodes de pagament, les factures i la "
+"cancel·lació al portal de facturació allotjat a Stripe; habilita'l una "
+"vegada a Stripe a Configuració > Facturació > Portal del client. Les dades "
+"de la targeta no arriben mai a aquest lloc."
+
+msgid "I agree to receive PN suite notifications on WhatsApp at this number."
+msgstr "Accepto rebre notificacions de PN Suite a WhatsApp en aquest número."
+
+msgid "Sign-in and account security notices."
+msgstr "Avisos d'inici de sessió i de seguretat del compte."
+
+msgid "Stripe is not configured."
+msgstr "Stripe no està configurat."
+
+msgid "Add the credentials and save before testing. Nothing was sent."
+msgstr ""
+"Afegeix les credencials i desa-les abans de provar. No es va enviar res."
+
+msgid ""
+"Choose the page to redirect users to after successful login. If an already "
+"logged-in user visits this form, they will be automatically redirected to "
+"this page."
+msgstr ""
+"Tria la pàgina a la qual redirigir els usuaris després d'iniciar sessió "
+"correctament. Si un usuari que ja ha iniciat sessió visita aquest formulari,"
+" es redirigirà automàticament a aquesta pàgina."
+
+msgid ""
+"Add the %s credentials before switching the channel on. Nothing was saved."
+msgstr ""
+"Afegeix les credencials%sabans d'encendre el canal. No es va salvar res."
+
+msgid "[%s] Your account is awaiting approval"
+msgstr "[%s] El teu compte està pendent d'aprovació"
+
+msgid "Plan"
+msgstr "Pla"
+
+msgid "Something went wrong. Please try again."
+msgstr "Alguna cosa va fallar. Si us plau, torna-ho a provar."
+
+msgid ""
+"Payment received. Your membership activates as soon as Stripe confirms it, "
+"usually within a few seconds — refresh this page if it does not show yet."
+msgstr ""
+"Pagament rebut. La teva subscripció s'activa tan bon punt ho confirma "
+"Stripe, normalment en pocs segons; actualitza aquesta pàgina si encara no es"
+" mostra."
+
+msgid "Cancel editing"
+msgstr "Cancel·la l'edició"
+
+msgid "Confirm linking this sign-in method to your account?"
+msgstr ""
+"Vols confirmar l'enllaç d'aquest mètode d'inici de sessió al teu compte?"
+
+msgid ""
+"Transactional notices default to email on; everything else is off until you "
+"switch it on. Channels the site has not connected yet are shown disabled and"
+" keep your previous choice."
+msgstr ""
+"Els avisos de transaccions s'activaran per correu electrònic; tota la resta "
+"està apagada fins que l'encén. Els canals al qual el lloc encara no s'ha "
+"connectat es mostren desactivats i mantén la teva elecció anterior."
+
+msgid "SMS phone"
+msgstr "Telèfon SMS"
+
+msgid ""
+"Revoke this membership now? The role is removed immediately. This does not "
+"cancel billing in Stripe."
+msgstr ""
+"Vols revocar aquesta subscripció ara? El paper s'elimina immediatament. Això"
+" no cancel·la la facturació a Stripe."
+
+msgid ""
+"This content is available to members only. <a href=\"%1$s\">Log in</a> or <a"
+" href=\"%2$s\">create an account</a> to continue reading."
+msgstr ""
+"Aquest contingut només està disponible per als membres.<a "
+"href=\"%1$s\">Inicia sessió</a>o<a href=\"%2$s\">crea un compte</a>per "
+"continuar llegint."
+
+msgid "Currency"
+msgstr "Moneda"
+
+msgid "Access days"
+msgstr "Dies d'accés"
+
+msgid "Telegram"
+msgstr "Telegrama"
+
+msgid "Online courses, lessons, quizzes and certificates."
+msgstr "Cursos en línia, lliçons, proves i certificats."
+
+msgid "reCAPTCHA score: %1$.2f (Threshold: %2$.2f)\n"
+msgstr "Puntuació reCAPTCHA: %1$.2f (Llindar: %2$.2f)"
+
+msgid "Visible to any logged-in user (administrators always)."
+msgstr ""
+"Visible per a qualsevol usuari que hagi iniciat sessió (administradors "
+"sempre)."
+
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+"Una llicència per a tota la suite (1, 5 o llocs il·limitats), amb "
+"actualitzacions signades de padresenlanube.com"
+
+msgid "You do not have permission to create invitations."
+msgstr "No tens permís per crear invitacions."
+
+msgid "Destination Page (after login)"
+msgstr "Pàgina de destinació (després de la sessió)"
+
+msgid "Registration URL"
+msgstr "URL de registre"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Task assigned to you"
+msgstr "Tasca que se t'ha assignat"
+
+msgid "You do not have permission to duplicate this item."
+msgstr "No tens permís per duplicar aquest element."
+
+msgid "Course enrollment"
+msgstr "Matrícula del curs"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "Account updates"
+msgstr "Actualitzacions del compte"
+
+msgid ""
+"Shown instead of the content. Leave empty to use the site-wide message from "
+"UsersPN > Access & approvals."
+msgstr ""
+"Es mostra en lloc del contingut. Deixa'l en blanc per utilitzar el missatge "
+"de tot el lloc de UsersPN > Accés i aprovacions."
+
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to sign in with %1$s using your email address. If this was you, confirm linking that identity to your account:\n"
+"\n"
+"%2$s\n"
+"\n"
+"The link expires in 30 minutes. If this was not you, ignore this email; no changes were made.\n"
+"\n"
+"%3$s"
+msgstr ""
+"hola,\n"
+"\n"
+"Algú ha intentat iniciar la sessió amb %1$s utilitzant la teva adreça electrònica. Si aquest eres tu, confirma l'enllaç d'aquesta identitat al teu compte:\n"
+"\n"
+"%2$s\n"
+"\n"
+"L'enllaç caduca en 30 minuts. Si no vas ser tu, ignora aquest correu electrònic; no es van fer canvis.\n"
+"\n"
+"%3$s"
+
+msgid "Twilio Account SID"
+msgstr "SID del compte Twilio"
+
+msgid "Configure the newsletter form"
+msgstr "Configura el formulari del butlletí"
+
+msgid "Access starts %d day after payment."
+msgid_plural "Access starts %d days after payment."
+msgstr[0] "L'accés comença %d dia després del pagament."
+msgstr[1] "L'accés comença %d dies després del pagament."
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid ""
+"From Stripe > Developers > API keys. Stored encrypted (enc:v1:) and never "
+"shown again; leave the masked value untouched to keep the current key, clear"
+" the field and save to switch memberships off. Use a test key (sk_test_…) "
+"while setting up."
+msgstr ""
+"Des de Stripe > Desenvolupadors > Claus API. S'emmagatzema xifrat (enc:v1:) "
+"i no es mostra mai més; deixa el valor emmascarat sense tocar per mantenir "
+"la clau actual, esborra el camp i desa per desactivar les pertinences. "
+"Utilitza una clau de prova (sk_test_…) durant la configuració."
+
+msgid "Lead assigned to you"
+msgstr "Client potencial assignat a tu"
+
+msgid ""
+"Registration approval is currently off, so new accounts can sign in "
+"immediately. Enable it under Settings if you want to review registrations "
+"first. Accounts already pending or rejected stay blocked until approved "
+"here."
+msgstr ""
+"Actualment, l'aprovació del registre està desactivada, de manera que els "
+"comptes nous poden iniciar la sessió immediatament. Activa'l a Configuració "
+"si primer vols revisar els registres. Els comptes que ja estan pendents o "
+"rebutjats romanen bloquejats fins que s'aprovin aquí."
+
+msgid "every"
+msgstr "cada"
+
+msgid ""
+"International format with country code, for example +34600123456. It can be "
+"the same number as WhatsApp."
+msgstr ""
+"Format internacional amb codi de país, per exemple +34600123456. Pot ser el "
+"mateix número que WhatsApp."
+
+msgid "Suite product updates"
+msgstr "Actualitzacions de productes de Suite"
+
+msgid "UsersPN content access"
+msgstr "Accés al contingut UsersPN"
+
+msgid ""
+"A possible fraudulent registration was detected on %s:\n"
+"\n"
+msgstr "S'ha detectat un possible registre fraudulent a%s:"
+
+msgid "Campaign sent report"
+msgstr "Informe enviat de la campanya"
+
+msgid "WordPress Application Password for an administrator account."
+msgstr "Contrasenya d'aplicació de WordPress per a un compte d'administrador."
+
+msgid "WordPress user ID."
+msgstr "ID d'usuari de WordPress."
+
+msgid "Cancelled"
+msgstr "Cancel·lat"
+
+msgid "Open your notification preferences"
+msgstr "Obre les teves preferències de notificació"
+
+msgid "Could not verify your identity with the provider."
+msgstr "No s'ha pogut verificar la teva identitat amb el proveïdor."
+
+msgid ""
+"When the profile icon is shown in the navigation menu, hide the WooCommerce "
+"My Account icon/link in the header so only the Users Manager profile icon is"
+" visible."
+msgstr ""
+"Quan es mostri la icona del perfil al menú de navegació, amagua la "
+"icona/enllaç del meu compte de WooCommerce a la capçalera de manera que "
+"només es vegi la icona del perfil del gestor d'usuaris."
+
+msgid "Login, registration, social login, 2FA and passkeys."
+msgstr ""
+"Inici de sessió, registre, inici de sessió social, 2FA i claus de pas."
+
+msgid "MailPN is active and sends suite email."
+msgstr "MailPN està actiu i envia un correu electrònic de suite."
+
+msgid "Task due reminder"
+msgstr "Recordatori de la tasca deguda"
+
+msgid "Label"
+msgstr "Etiqueta"
+
+msgid "%s — PN Suite API"
+msgstr "%s— PN Suite API"
+
+msgid ""
+"Which plugins may use each connected channel. Email is always available so "
+"transactional notices keep working; users still choose per event in their "
+"profile."
+msgstr ""
+"Quins connectors poden utilitzar cada canal connectat. El correu electrònic "
+"està sempre disponible, de manera que els avisos de transaccions segueixen "
+"funcionant; els usuaris encara trien per esdeveniment al seu perfil."
+
+msgid "Checkout cancel URL"
+msgstr "URL de cancel·lació de pagament"
+
+msgid "Sending..."
+msgstr "Enviant..."
+
+msgid ""
+"Abilities provided by the PN Suite plugins (UsersPN, MailPN, PN Customers "
+"Manager, PN Tasks Manager, PN Cookies Manager, PN Learning Manager)."
+msgstr ""
+"Habilitats proporcionades pels complements de PN Suite (UsersPN, MailPN, PN "
+"Customers Manager, PN Tasks Manager, PN Cookies Manager, PN Learning "
+"Manager)."
+
+msgid "None."
+msgstr "Cap."
+
+msgid "Sequential Login (Preview)"
+msgstr "Inici de sessió seqüencial (visualització prèvia)"
+
+msgid "Consent report"
+msgstr "Informe de consentiment"
+
+msgid "Email only"
+msgstr "Només correu electrònic"
+
+msgid ""
+"Your account is awaiting administrator approval, so memberships are not "
+"available yet."
+msgstr ""
+"El teu compte està esperant l'aprovació de l'administrador, de manera que "
+"les abonaments encara no estan disponibles."
+
+msgid "Show Forgot Password link"
+msgstr "Mostra l'enllaç He oblidat la contrasenya"
+
+msgid "Save integrations"
+msgstr "Desa integracions"
+
+msgid ""
+"Your account is awaiting administrator approval. You will receive an email "
+"once it has been approved."
+msgstr ""
+"El teu compte està esperant l'aprovació de l'administrador. Rebràs un correu"
+" electrònic un cop hagi estat aprovat."
+
+msgid "I agree to receive PN suite notifications by SMS at this number."
+msgstr "Accepto rebre notificacions de PN Suite per SMS a aquest número."
+
+msgid ""
+"Your account has been created and is awaiting administrator approval. You "
+"will receive an email once it has been approved."
+msgstr ""
+"El teu compte s'ha creat i està esperant l'aprovació de l'administrador. "
+"Rebràs un correu electrònic un cop hagi estat aprovat."
+
+msgid "Access duration (days)"
+msgstr "Durada de l'accés (dies)"
+
+msgid "Step 1: Email Address -> Step 2: Password"
+msgstr "Pas 1: Adreça de correu electrònic -> Pas 2: Contrasenya"
+
+msgid "(no title) #%d"
+msgstr "(sense títol) #%d"
+
+msgid "Send test message"
+msgstr "Envia missatge de prova"
+
+msgid "Test destination"
+msgstr "Destinació de prova"
+
+msgid "Test message"
+msgstr "Missatge de prova"
+
+msgid ""
+"Prefilled with your configured destination. Message the bot first, or "
+"Telegram will reject the test. The test destination is not saved."
+msgstr ""
+"Omplert amb la teva destinació configurada. Escriu primer al bot o Telegram "
+"rebutjarà la prova. La destinació de prova no es desa."
+
+msgid ""
+"Prefilled with your configured destination. Uses the approved template "
+"configured in MailPN when there is one; otherwise free-form text, which Meta"
+" only delivers inside an open 24-hour window. The test destination is not "
+"saved."
+msgstr ""
+"Omplert amb la teva destinació configurada. Fa servir la plantilla aprovada "
+"configurada a MailPN si n'hi ha; si no, text lliure, que Meta només lliura "
+"dins d'una finestra oberta de 24 hores. La destinació de prova no es desa."
+
+msgid ""
+"Save first, then test each connection. “Test connection” only reads account "
+"information; “Send test message” sends a real message to the test "
+"destination."
+msgstr ""
+"Desa primer i després prova cada connexió. «Prova la connexió» només llegeix"
+" informació del compte; «Envia missatge de prova» envia un missatge real a "
+"la destinació de prova."
+
+msgid ""
+"Suite integrations saved. Test the connection or send a test message to "
+"verify each channel."
+msgstr ""
+"Integracions de la suite desades. Prova la connexió o envia un missatge de "
+"prova per verificar cada canal."
+
+msgid ""
+"Add the credentials and save before sending a test message. Nothing was "
+"sent."
+msgstr ""
+"Afegeix les credencials i desa abans d'enviar un missatge de prova. No s'ha "
+"enviat res."
+
+msgid ""
+"Add a test destination first: your Telegram chat ID or WhatsApp phone, in "
+"your profile Notifications tab or in the test field here."
+msgstr ""
+"Afegeix primer una destinació de prova: el teu ID de xat de Telegram o el "
+"teu telèfon de WhatsApp, a la pestanya Notificacions del perfil o al camp de"
+" prova d'aquí."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers, groups are negative) or @channel."
+msgstr ""
+"Introdueix un ID de xat de Telegram vàlid (números; els grups són negatius) "
+"o @canal."
+
+msgid ""
+"Enter a valid WhatsApp phone in international format, for example "
+"+34600123456."
+msgstr ""
+"Introdueix un telèfon de WhatsApp vàlid en format internacional, per exemple"
+" +34600123456."
+
+msgid "Wait a few seconds before sending another test message."
+msgstr "Espera uns segons abans d'enviar un altre missatge de prova."
+
+msgid ""
+"Test message from %1$s. If you can read this, %2$s notifications are "
+"working."
+msgstr ""
+"Missatge de prova de %1$s. Si pots llegir això, les notificacions de %2$s "
+"funcionen."
+
+msgid "Test message sent to %1$s. Check your %2$s app."
+msgstr "Missatge de prova enviat a %1$s. Revisa la teva aplicació de %2$s."
+
+msgid "Allowed roles"
+msgstr "Rols permesos"
+
+msgid "Select roles…"
+msgstr "Selecciona rols…"
+
+msgid "Search roles…"
+msgstr "Cerca rols…"
+
+msgid ""
+"Search and select one or more roles. Leave it empty to allow any logged-in "
+"user."
+msgstr ""
+"Cerca i selecciona un o més rols. Deixa-ho buit per permetre qualsevol "
+"usuari amb sessió iniciada."
+
+msgid "No roles match your search."
+msgstr "Cap rol coincideix amb la teva cerca."
+
+msgid "No roles available."
+msgstr "No hi ha rols disponibles."
+
+msgid "Clear all"
+msgstr "Esborra-ho tot"
+
+msgid "Remove %s"
+msgstr "Treu %s"
+
+#: includes/class-userspn-forms.php
+msgid "Options"
+msgstr "Opcions"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Option"
+msgstr "Opció"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Order option"
+msgstr "Ordena l'opció"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move up"
+msgstr "Puja"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move down"
+msgstr "Baixa"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Remove option"
+msgstr "Elimina l'opció"
+
+#: includes/class-userspn-forms.php
+msgid "Add option"
+msgstr "Afegeix una opció"
+
+#: includes/class-userspn-forms.php
+msgid "Paste list"
+msgstr "Enganxa la llista"
+
+#: includes/class-userspn-forms.php
+msgid "Paste options"
+msgstr "Enganxa les opcions"
+
+#: includes/class-userspn-forms.php
+msgid "Write or paste one option per line. If they come separated by commas in a single line, they will also be split."
+msgstr "Escriu o enganxa una opció per línia. Si vénen separades per comes en una sola línia, també se separaran."
+
+#: includes/class-userspn-forms.php
+msgid "Add to the current options"
+msgstr "Afegeix a les opcions actuals"
+
+#: includes/class-userspn-forms.php
+msgid "Replace the current options"
+msgstr "Substitueix les opcions actuals"
+
+#: includes/class-userspn-common.php
+msgid "Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options."
+msgstr "Les opcions han de tenir etiquetes úniques: dues opcions amb la mateixa etiqueta desarien el mateix valor. Canvia el nom o elimina les opcions marcades."
+
+#: includes/class-userspn-common.php
+msgid "Please write or paste at least one option first."
+msgstr "Escriu o enganxa almenys una opció primer."

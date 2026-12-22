@@ -1045,27 +1045,28 @@ input:checked+.userspn-slider:before {
 
 #userspn-login input[type="submit"],
 .userspn-btn {
-  background-color: var(--userspn-color-main);
-  color: #fff;
+  background-color: var(--userspn-color-main) !important;
+  color: #fff !important;
   display: inline-block;
   margin: auto;
-  font-family: var(--wp--preset--font-family--manrope);
-  font-weight: var(--wp--preset--font-weight--normal);
-  font-size: var(--wp--preset--font-size--normal);
-  border-radius: 4px;
-  height: auto;
+  font-family: var(--wp--preset--font-family--manrope) !important;
+  font-weight: var(--wp--preset--font-weight--normal) !important;
+  font-size: var(--wp--preset--font-size--normal) !important;
+  border-radius: 4px !important;
+  height: auto !important;
   text-align: center;
   box-shadow: none;
-  line-height: 20px;
-  border: none;
-  padding: 15px 35px;
+  line-height: 20px !important;
+  border: none !important;
+  padding: 15px 35px !important;
   -webkit-transition: all 0.5s ease-in-out;
   -moz-transition: all 0.5s ease-in-out;
   -ms-transition: all 0.5s ease-in-out;
   -o-transition: all 0.5s ease-in-out;
   transition: all 0.5s ease-in-out;
-  cursor: pointer;
-  text-decoration: none;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
 }
 
 #userspn-login input[type="submit"]:hover,
@@ -1075,14 +1076,14 @@ input:checked+.userspn-slider:before {
 }
 
 .userspn-btn-mini {
-  line-height: 20px;
-  padding: 5px 30px;
+  line-height: 20px !important;
+  padding: 5px 30px !important;
 }
 
 .userspn-btn-transparent {
-  border: 3px solid var(--userspn-color-main);
-  color: var(--userspn-color-main);
-  background: transparent;
+  border: 3px solid var(--userspn-color-main) !important;
+  color: var(--userspn-color-main) !important;
+  background: transparent !important;
 }
 
 .userspn-btn-transparent:hover {
@@ -1345,7 +1346,7 @@ textarea {
   text-align: left;
   white-space: normal;
   line-height: 25px;
-  z-index: 999999;
+  z-index: 2147483647;
 }
 
 .userspn-main-message a {
@@ -2862,6 +2863,12 @@ input:checked+.userspn-slider:before {
 .userspn-pn-notif-consent{display:block;margin-top:8px}
 .userspn-pn-notif-plugin{margin-bottom:24px}
 .userspn-pn-notif-plugin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.userspn-pn-notif-toggle{background:none;border:none;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;color:inherit;font:inherit;text-align:left}
+.userspn-pn-notif-chevron{display:inline-block;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;flex:0 0 auto}
+.userspn-pn-notif-collapsed .userspn-pn-notif-chevron{transform:rotate(-45deg)}
+.userspn-pn-notif-plugin-body[hidden]{display:none}
+.userspn-pn-notif-plugin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.userspn-pn-notif-plugin-off .userspn-pn-notif-table-wrap{opacity:.45}
 .userspn-pn-notif-table-wrap{overflow-x:auto}
 .userspn-pn-notif-table{width:100%;border-collapse:collapse}
 .userspn-pn-notif-table th,.userspn-pn-notif-table td{padding:8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;vertical-align:top}
@@ -2914,8 +2921,14 @@ input:checked+.userspn-slider:before {
   input.userspn-input, select.userspn-input, textarea.userspn-input { font-size: 16px; max-width: 100%; box-sizing: border-box; }
   :is(div,section,form,article,aside,li,td)[class*="userspn-"] :is(input[type="checkbox"], input[type="radio"]) { width: 20px; height: 20px; flex: none; }
   .userspn-switch input[type="checkbox"] { width: 0; height: 0; }
-  /* 44px tap area around the 24px switch without stretching the pill. */
-  .userspn-switch { padding: 10px 0; }
+  /* 44px tap area around the 24px switch without stretching the pill.
+     The total height must grow to 44px with the padding: the switch is
+     box-sizing:border-box, so with the height stuck at 24px the 10px
+     top/bottom padding crushed the track to 4px and the knob spilled
+     out of a thin line (fixed in 1.1.132). With height:44px the slider
+     (top:10px/bottom:10px over the 44px box) stays a 24px pill,
+     centred, and its knob keeps its own top:50% centring. */
+  .userspn-switch { height: 44px; padding: 10px 0; }
   .userspn-switch .userspn-slider { top: 10px; bottom: 10px; }
   .userspn-pn-notif-table,.userspn-sl-table { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden;
     -webkit-overflow-scrolling: touch; }
@@ -2945,3 +2958,155 @@ input:checked+.userspn-slider:before {
 @media (prefers-reduced-motion: reduce) {
   .userspn-btn:hover { transform: none; }
 }
+
+/* pn-suite-selector-overflow-fix: selectors/forms never exceed their container (mobile) */
+[class*="-input-wrapper"],[class*="-selector"],[class*="-selector__control"],[class*="-selector__menu"]{box-sizing:border-box;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,select[class*="-field"]{box-sizing:border-box;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+[class*="-selector__value-container"]{box-sizing:border-box;min-width:0;max-width:100%}
+[class*="-selector__single-value"],[class*="-selector__placeholder"],[class*="-selector__multi-value__label"]{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__input"]{box-sizing:border-box;min-width:0!important;max-width:100%}
+[class*="-selector__menu"]{left:0;right:auto;width:100%;overflow-x:hidden}
+[class*="-selector__option"]{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__search"] input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+@media (max-width:782px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
+
+/* pn-suite-popup-zindex-20261220: suite popups above cookies button/banner (999900-999930).
+   Rescaled 2026-12-22 (userspn-popup-layer-ladder): every layer moved to the top of the
+   valid 32-bit range with no ties, so the main message and tooltips also stay above an
+   open popup (popup is 2147483640, overlay 2147483639). */
+.userspn-tooltip-box,.hostpn-tooltip-box{z-index:2147483643!important}
+.userspn-tutorial-overlay{z-index:2147483644!important}
+.userspn-tutorial-spotlight{z-index:2147483645!important}
+.userspn-tutorial-box{z-index:2147483646!important}
+.userspn-main-message{z-index:2147483647!important}
+
+/* pn-suite-button-flex-stretch-guard-20261220: action buttons can never be inflated by a flex column
+   (flex-basis becomes height) or by theme button rules. */
+.userspn-btn, .userspn-btn-mini, .userspn-btn-small, .userspn-profile-popup-btn { height: auto !important; max-height: 72px; box-sizing: border-box;text-shadow:none !important;}
+
+/* pn-suite-no-icons-in-text-buttons-20261220: buttons carry text only; decorative icons inside text
+   buttons are hidden. Icon-only buttons (aria-label/title) keep theirs. */
+button:not([aria-label]):not([title]) > .material-icons-outlined:not(:only-child),
+button:not([aria-label]):not([title]) > .material-symbols-outlined:not(:only-child),
+button:not([aria-label]):not([title]) > .material-icons:not(:only-child),
+a[class*="-btn"]:not([aria-label]):not([title]) > .material-icons-outlined:not(:only-child),
+a[class*="-btn"]:not([aria-label]):not([title]) > .material-symbols-outlined:not(:only-child),
+a[class*="-btn"]:not([aria-label]):not([title]) > .material-icons:not(:only-child) { display: none !important; }
+/* pn-suite-slider-align-fix-20261220: knob centred on the track in every switch variant.
+   The knob uses top:50% and a negative margin-top of half its height
+   instead of bottom offsets, so it stays centred whatever the track
+   height; switches never shrink inside flex rows. */
+.userspn-switch { box-sizing: border-box; flex-shrink: 0; }
+.userspn-slider:before { top: 50%; bottom: auto; margin-top: -9px; }
+
+/* userspn-profile-field-sections-20261221: titles that group the
+   extra profile fields by section in the profile, registration and
+   settings preview renders. */
+.userspn-profile-fields-section-title { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.12); }
+
+/* userspn-selector-width-fix-20261221: a field row can never be widened
+   by its contents. The wrapper builder lays fields out with
+   display:inline-table columns; in auto table layout a column grows to
+   the widest unbreakable content (a selector chip with a long label),
+   which pushed the profile popup form past the popup width. The chain
+   wrapper -> column -> field now shrinks (min-width:0, max-width:100%),
+   and inside the profile popup, the profile edit form and the register
+   form those columns use fixed table layout, so the set widths are
+   honoured and long content wraps or ellipsizes instead of widening
+   the form. Companion rules live in userspn-selector.css. */
+.userspn-input-wrapper { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.userspn-input-wrapper .userspn-display-inline-table { min-width: 0; max-width: 100%; }
+.userspn-input-wrapper .userspn-input-field { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.userspn-popup .userspn-input-wrapper .userspn-display-inline-table,
+#userspn-profile-edit .userspn-input-wrapper .userspn-display-inline-table,
+#userspn-user-register-fields .userspn-input-wrapper .userspn-display-inline-table { table-layout: fixed; }
+#userspn-profile-popup .userspn-popup-content { min-width: 0; overflow-x: hidden; }
+
+/* userspn-select-options-builder-20261221: row based editor for the
+   options of select fields in the field editor. One row per option:
+   drag handle, label input, move up/down and remove actions. Flex
+   rows keep every control inside the editor width (companion to the
+   userspn-selector-width-fix above): the label input is the only
+   flexible element and it can shrink (min-width:0). */
+.userspn-select-options-rows { box-sizing: border-box; max-width: 100%; margin-bottom: 10px; }
+.userspn-select-option-row { display: flex; align-items: center; gap: 8px; box-sizing: border-box; max-width: 100%; margin-bottom: 8px; }
+.userspn-select-option-row .userspn-select-option-label { flex: 1 1 auto; min-width: 0; }
+.userspn-select-option-row .userspn-select-option-sorting { flex: 0 0 auto; }
+.userspn-select-option-row > a { flex: 0 0 auto; line-height: 1; text-decoration: none; }
+.userspn-select-option-row-duplicate .userspn-select-option-label { border-color: #b32d2e !important; box-shadow: 0 0 0 1px #b32d2e; }
+.userspn-select-options-error { color: #b32d2e; margin: 0 0 10px; }
+.userspn-select-options-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.userspn-select-options-rows .ui-sortable-helper { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.userspn-select-options-rows .ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
+
+/* userspn-field-drag-order-20261222: while a field of the settings
+   editor list is being dragged, the helper keeps a solid
+   background and the placeholder stays visible, like the select
+   options rows above. */
+.userspn-user-register-fields-edition .ui-sortable-helper { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.userspn-user-register-fields-edition .ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
+
+/* userspn-field-drag-order-20261222 (1.1.130), handle out of the
+   toggle since 1.1.131: the drag handle of each field header is no
+   longer a child of the .userspn-toggle anchor (the suite "text
+   buttons carry no icons" rule above hides, with !important, every
+   material icon inside a -btn anchor that has no title/aria-label
+   of its own, and the toggle anchor has neither, so the handle was
+   born hidden). The builder prints it as first child of
+   .userspn-toggle-wrapper and these rules, scoped to the field
+   editor list so no other toggle of the plugin is affected, lay it
+   over the start of the header bar. Every render of the builder
+   (the settings editor for the 'option' form type, the post meta
+   form editors and the AJAX "add field" response) lands inside
+   .userspn-user-register-fields-edition, so the scoping is
+   complete and no unscoped rule is needed.
+   1.1.132, from Felix's phone screenshots: the solid main-colour
+   header block read as too strong, so inside this list only the
+   anchor trades its filled background for a transparent one with a
+   thick 2px border in the very colour .userspn-btn paints its
+   background with (--userspn-color-main, the per-site setting) and
+   its text goes back to the normal dark colour
+   (--userspn-color-main-alt); the anchor becomes a flex row so the
+   field name is vertically centred however tall the header grows,
+   and the handle is centred with top:50%/translateY(-50%) against
+   the wrapper (whose height is the header's) instead of the fixed
+   50px box that left it low on taller mobile headers, at 24px and
+   weight 600 (the local Material Symbols font is variable, so the
+   'wght' axis applies) in the main colour, matching the border.
+   The add/clear icon stays hidden by the anti-icon rule above: it
+   is a material icon inside a -btn anchor without title/aria-label
+   and not an only child, flex layout does not change that. */
+/* userspn-field-editor-spacing-20261222 (1.1.141): Felix, testing
+   on his phone, found the field blocks of this editor sitting too
+   close together: each block is a .userspn-toggle-wrapper carrying
+   the generic userspn-mb-10 utility (10px), which reads cramped
+   now that the headers are transparent with a thick border. Inside
+   this list only, the blocks get 18px of air under them; the
+   scoped selector outranks the utility class, and no other toggle
+   of the plugin is affected. The section rows of the sections
+   editor already breathe at 30px (userspn-mb-30 since 1.1.132), so
+   they are left as they are. */
+.userspn-user-register-fields-edition .userspn-toggle-wrapper { position: relative; margin-bottom: 18px; }
+.userspn-user-register-fields-edition .userspn-field-sorting { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; z-index: 2; font-size: 24px; font-variation-settings: 'wght' 600; line-height: 1; margin-right: 0; opacity: 0.85; cursor: move; color: var(--userspn-color-main); }
+.userspn-user-register-fields-edition .userspn-toggle-wrapper > a.userspn-toggle { display: flex; align-items: center; padding-left: 42px !important; background-color: transparent !important; border: 2px solid var(--userspn-color-main) !important; color: var(--userspn-color-main-alt) !important; }
+
+/* userspn-profile-transparent-fields-20261222: in the user facing
+   profile forms (the profile edit form, which is also the form
+   shown inside the profile popup, and the register form) the
+   section blocks and the field controls let the surface behind
+   them show through: transparent background, with every border
+   exactly as it was (the input border, the selector control
+   border and the section content left line all stay). The
+   selector dropdown menu keeps its white background so its
+   options stay readable over the page content, and the selected
+   value chips were already transparent. The settings editor and
+   wp-admin keep the default white inputs. */
+#userspn-profile-edit .userspn-section-wrapper,
+#userspn-user-register-fields .userspn-section-wrapper,
+#userspn-profile-edit input.userspn-input,
+#userspn-profile-edit textarea.userspn-input,
+#userspn-user-register-fields input.userspn-input,
+#userspn-user-register-fields textarea.userspn-input,
+#userspn-profile-edit .userspn-selector__control,
+#userspn-user-register-fields .userspn-selector__control { background-color: transparent; }

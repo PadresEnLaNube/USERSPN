@@ -118,6 +118,21 @@ class USERSPN_Validation {
                         )
                     );
                 }
+                // userspn-number-min-max-decimals-20261222: a number
+                // field can forbid decimals. Fields saved before this
+                // setting existed have no 'decimals' key in their
+                // config and keep accepting decimals, as they always
+                // have. Like every invalid value in this class, the
+                // failure surfaces through userspn_sanitizer(), which
+                // turns the WP_Error into an empty saved value.
+                if ($type === 'number' && array_key_exists('decimals', $field_config) && !filter_var($field_config['decimals'], FILTER_VALIDATE_BOOLEAN)) {
+                    if (floor((float) $value) != (float) $value) {
+                        return new WP_Error(
+                            'number_decimals_not_allowed',
+                            __('Decimals are not allowed in this field.', 'userspn')
+                        );
+                    }
+                }
                 break;
                 
             case 'text':

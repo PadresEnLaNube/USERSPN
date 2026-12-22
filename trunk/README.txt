@@ -4,10 +4,10 @@ Donate link: https://padresenlanube.com/
 Tags: user registration, social login, two factor, passkeys, membership
 Requires at least: 5.9.0
 Tested up to: 7.2
-Stable tag: 1.1.93
+Stable tag: 1.1.143
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Login and registration for WordPress: social login, two-factor authentication, passkeys, custom forms and full session control.
+Login and registration for WordPress: social login (Google, Meta, X, GitHub, Apple), two-factor authentication, passkeys, sequential login, custom forms with field sections, role-based content restriction, paid memberships with Stripe, registration approval, invitation links, AI abilities and full session control.
 
 == Description ==
 
@@ -41,13 +41,23 @@ The plugin includes a sophisticated form builder that allows you to create custo
 
 * **Complex Fields**: Multi-field groups (html_multi) that allow creating repeating field sets with drag-and-drop reordering, conditional fields that show/hide based on parent field values, and field sections with collapsible groups.
 
+* **Profile Field Sections**: Group extra profile fields into named, collapsible sections. Create and manage sections from settings, assign fields to sections, and reorder with drag-and-drop.
+
+* **Options Builder for Select Fields**: Manage options with drag handle, move buttons, "Add option" and "Paste list" popup with duplicate detection.
+
+* **Number Field Constraints**: Configurable minimum, maximum and "allow decimals" with server-side validation.
+
 All form fields support: custom CSS classes, required field validation, placeholder text, help descriptions, default values, conditional display logic, and custom validation rules.
 
 **Authentication & Login Features:**
 
-* **Social Login Integration**: Allow users to register and login using their social media accounts. Supports Google, Facebook, GitHub, and Apple Sign In. Each provider includes automatic user creation, profile data synchronization, and secure OAuth 2.0 authentication with both REST API and admin-ajax.php fallback endpoints for maximum compatibility.
+* **Social Login Integration**: Allow users to register and login using their social media accounts. Supports Google, Meta (Facebook), X (Twitter), GitHub, and Apple Sign In. Each provider includes automatic user creation, profile data synchronization, and secure OAuth 2.0 authentication with both REST API and admin-ajax.php fallback endpoints for maximum compatibility.
+
+* **X (Twitter) Social Login**: OAuth 2.0 with PKCE. Administrators can assign a custom CSS class per provider so any page element triggers the OAuth flow.
 
 * **Email Code Login**: Passwordless authentication option that sends a 6-digit verification code to the user's email. Features include 15-minute code expiration, rate limiting (1 code per minute), brute force protection (maximum 5 attempts), auto-focus navigation between digit inputs, paste support for quick entry, and resend functionality with countdown timer. Integrates with MailPN for customizable email templates.
+
+* **Sequential Login**: A modern two-step login form where users enter their email or username first, then their password on a second screen with animated transitions. Available as [userspn-sequential-login] shortcode and Gutenberg block.
 
 * **Registration Source Tracking**: Automatically tracks which page users registered from, storing the URL in user metadata. Includes admin column with filtering capabilities to analyze user acquisition sources and registration patterns.
 
@@ -161,6 +171,12 @@ The plugin provides numerous shortcodes for easy integration:
 * **Customizable Styling**: Extensive CSS classes and structure allow for easy theme customization. All components follow consistent naming conventions.
 
 * **WooCommerce Compatibility**: Designed to work seamlessly with WooCommerce, avoiding conflicts during checkout processes.
+
+* **Hide WooCommerce Account Icon**: When the profile icon is in the navigation menu, the WooCommerce My Account icon can be hidden.
+
+* **Lazy Settings Sections**: Settings page uses deferred section loading via AJAX on first open.
+
+* **Suite Integrations**: Real test messages can be sent to Telegram and WhatsApp from the integrations section.
 
 * **Cron Jobs**: Built-in scheduled tasks for maintenance, cleanup, and automated processes.
 
@@ -280,26 +296,13 @@ The plugin follows WordPress coding standards and uses an object-oriented archit
 
 === Key Developer Files ===
 
-* `includes/class-userspn-ai.php` — AI/automation layer: WordPress Abilities API (pn/user-lookup, pn/security-events), pn/v1 REST discovery, OpenAPI document, shared llms.txt
-* `includes/class-userspn-features.php` — Role-based content restriction, registration approval, invitation links
-* `includes/class-userspn-memberships.php` — Paid memberships with Stripe Checkout, webhook handling, hourly cron expiry
-* `includes/class-userspn-notifications.php` — Suite notification preferences (email, Telegram, WhatsApp, SMS), integrations section, profile screen section
-* `includes/class-userspn-security.php` — Encrypted secrets (sodium), rate limiting, social account linking, reCAPTCHA, Akismet, honeypot, bot analysis, audit log
-
-=== Public Helper Methods ===
-
-* `USERSPN_Security::encrypt_secret( $plain )` / `decrypt_secret( $stored )` — Sodium-based secret encryption with enc:v1: prefix and automatic plain-text migration
-* `USERSPN_Security::get_secret_option( $key )` — Read and transparently migrate a secret option
-* `USERSPN_Security::mask_secret( $plain )` — Masked representation for settings screens (asterisks + last 4 characters)
-* `USERSPN_Security::social_login_link_check( $user, $provider, $provider_id )` — Safe social identity linking with confirmation email
-* `USERSPN_Security::rate_limit_hit( $context, $identifier, $limit, $window )` / `rate_limit_clear()` — Generic transient-based rate limiter
-* `USERSPN_Common::userspn_frontend_assets_needed()` — Whether the current front-end request needs the UsersPN assets
-* `USERSPN_Common::userspn_is_own_admin_screen( $hook_suffix )` — Whether the wp-admin screen needs UsersPN assets
-* `USERSPN_2FA_Login::start_pending_login( $user_id )` / `get_pending_login()` / `clear_pending_login()` — Session-free pending 2FA login management
-* `USERSPN_2FA::get_otpauth_url( $user_id, $secret )` — TOTP otpauth:// URL for local QR generation
-* `USERSPN_Mailing::userspn_newsletter_activation_token( $user_id )` — Session-independent HMAC token for email activation links
-* `userspn_notification_allowed( $user_id, $plugin, $event, $channel )` — Check whether a notification may be sent
-* `userspn_notification_destination( $user_id, $channel )` — Get the user's destination for a notification channel
+* `class-userspn-ai.php` - AI and automation layer
+* `class-userspn-features.php` - Content restriction, approval, invitations, memberships
+* `class-userspn-passkeys.php` - WebAuthn passkey authentication
+* `class-userspn-sessions.php` - Session management
+* `class-userspn-rest-api.php` - Admin REST API endpoints
+* `class-userspn-privacy.php` - GDPR personal data exporter and eraser
+* `class-userspn-validation.php` - Input validation
 
 === Available Hooks ===
 
@@ -370,6 +373,112 @@ AI crawlers are not blocked by default. To opt out, disallow them in your `robot
 
 
 == Changelog ==
+
+= 1.1.143 =
+* Improvement: settings screens now breathe like MailPN's. Its Forms builder prints a 10px bottom margin utility on every field wrapper; this plugin's builder does not, so its settings rows sat 10px tighter. The same 10px row margin now applies to the settings fields in wp-admin, and the settings form carries the same 30px inner padding as the rest of the suite. No other screen changes.
+
+= 1.1.142 =
+* Fix: on pages that also carry the (hidden) profile popup, mobile browsers could offer the site's saved password when tapping an unrelated text input, such as a chatbot message box, as if it were the login username field. The real credential fields now declare what they are: the registration form's email field declares autocomplete="email" and its password field autocomplete="new-password" (and the Forms builder now prints the autocomplete token a field definition sets, so the registration honeypot's existing "off" is honoured too), and the email-code login field declares autocomplete="email". The sequential login form already declared username / current-password and is unchanged; the classic login tab keeps rendering through WordPress core's wp_login_form(). No behaviour changes.
+
+= 1.1.141 =
+* Improvement: more air between the field blocks of the extra profile fields editor (Users Manager > Settings, "Profile popup"). The blocks sat 10px apart, which read cramped on mobile now that the field headers are transparent with a thick border; inside that editor list they now sit 18px apart. No other screen changes.
+
+= 1.1.140 =
+* Enhancement: the UsersPN abilities now declare MCP metadata (meta.mcp.public, type tool), so the official WordPress MCP Adapter exposes them on its default server when AI integrations are enabled. Execution still requires the same capabilities as before.
+
+= 1.1.125 =
+* Fix: Plugin Check fixes: added the translators comments the checker requires next to four gettext calls with placeholders (the redirect page options, the post search results and the two membership access labels). No behaviour changes.
+
+= 1.1.124 =
+* Fix: the plugin's main message (the "Saved successfully" confirmation and the other notices) now stays visible above an open popup. The message layer sat far below the popup layer: on desktop the centred popup left room around it, but on mobile the popup is full-screen and covered the message completely, so a profile save looked like it had no confirmation. Every layer of the popup system was rescaled to the top of the valid z-index range with no ties, keeping the intended relative order: overlay 2147483639, popup 2147483640, tooltips 2147483643, tutorial layers 2147483644 to 2147483646, and the main message on top at 2147483647. The same values are now used in every stylesheet that defines these layers (front end and wp-admin alike), so no definition contradicts another.
+* Fix: the "Paste options" popup and the "Remove field" confirmation dialog of the profile field options builder now show the official close (x) button in the top corner, like every other popup of the plugin. The popup system only injects that button when a popup contains no element with the close class, and the "Cancel" link of these two dialogs carries that class, so the injection was skipped and the dialogs had no x. The button is now part of the dialogs' own markup (the same button, with the same styling, that the popup system injects into the other popups), and the "Cancel" link keeps working exactly as before.
+
+= 1.1.123 =
+* Fix: popups opened inside wp-admin (for example the "Paste list" popup of the profile field options builder) no longer end up hidden under the dim overlay. The popup and overlay z-index values were above the maximum value browsers accept, so both were clamped to the same number and the winner was decided by document order — and in wp-admin the overlay was moved to the page body after the popup, covering it. The popup layer now uses the highest valid z-index and the overlay sits exactly one step below it, and the popup system now places the overlay at body level before the popup itself, so popups always stack above the overlay in every context (front end and wp-admin). No other behaviour changes.
+* Improvement: the collapsible profile field sections (profile popup, registration form, wp-admin profile and the settings form viewer) now use the plugin's own toggle component — the same .userspn-toggle / .userspn-toggle-content accordion the settings pages and the field editor use — instead of the bespoke button-and-chevron pattern added in 1.1.121, whose CSS and click handler were removed so only one toggle system remains. The first section still starts open and the rest closed, the "General" section behaves like any other, and collapsing a section is still purely visual: its fields stay in the form and are saved as before.
+* Fix: the profile avatar that the plugin adds to the navigation menu is now only ever injected into a header menu. The script previously used the first menu found anywhere on the page, which on mobile could be a footer menu, leaving the avatar floating below the footer; every lookup (block navigation, Bridge theme and the classic menu fallback) is now scoped to the site header, and if no header menu is detectable nothing is injected. Desktop behaviour is unchanged.
+
+= 1.1.122 =
+* Fix: the "Paste list" popup of the profile field options builder (and the "Remove field" confirmation dialog of the same editor) now use the complete official popup structure of the plugin (the .userspn-popup wrapper with its .userspn-popup-content card inside), like every other UsersPN popup. The paste dialog was missing that structure, so it did not stack above the global popup overlay: it opened dimmed and unreachable. The options builder also remembers which builder each paste popup belongs to when it is opened, because the official popup system moves the popup to the end of the page body; pasting with "Add" or "Replace" now reliably lands in the right field, exactly as before in every other respect (split by lines or commas, add or replace, same stored format).
+* Fix: clearing a single-choice selector field in the profile now sticks. The form did send the empty value and it was stored, but on the next render the select had no option marked as selected, so the browser auto-selected the first option and the field "came back" with that value (and would have been saved again with it). Single selects now always render an empty option (labelled with the field placeholder when one is set) and mark it selected when the stored value is empty, so a cleared field stays visibly empty everywhere the fields are rendered: profile popup, registration form, wp-admin profile and settings forms. Multiple selectors, text fields, textareas, checkboxes and radios already kept their cleared values and are unchanged.
+
+= 1.1.121 =
+* Improvement: the extra profile field sections are now collapsible everywhere the fields are shown grouped by section: the profile popup and profile shortcode, the registration form, the wp-admin user profile and the "Current form" viewer in Settings. Each section shows its name in a header with a toggle (the same pattern as the per-plugin groups of the Notifications tab): the first section starts open and the rest start closed, and the built-in "General" section behaves like any other section. Collapsing a section is only visual: its fields stay in the form and are still saved when you update the profile or register, exactly as before. Sites that never defined a section keep the previous flat list of fields, unchanged.
+
+
+= 1.1.120 =
+* Improvement: the options of a "select" field in the extra profile fields editor are no longer typed into a "one option per line" textarea. There is now a proper options builder: one row per option with a drag handle to reorder (plus move up and move down buttons, which also work on touch screens), a remove button per row, an "Add option" button and a "Paste list" popup that splits pasted text into options (one per line, or comma separated in a single line) and can add them to the current options or replace them. Empty rows are discarded when saving, and two options with the same label (ignoring case and accents) are highlighted and block the save, because they would store the same value. Nothing changes in what is stored: the options are still the same list of labels, saved one per line exactly as before, so the profile popup, the registration form, the selector and every integration keep working unchanged. A field whose options were merged into one by the bug fixed in 1.1.119 shows up as a single row with the merged text: delete that row and add or paste the real options to repair the field.
+
+
+= 1.1.119 =
+* Fix: saving a "select" field in the extra profile fields editor merged all of its options into a single one. Root cause: the save handler read the "one option per line" textarea with sanitize_text_field(), which converts line breaks into spaces, and only split the text into lines afterwards, so the field was stored with one single option whose label was every label joined together (for example "Generador Manifestante Proyector Reflector" with the value "generador-manifestante-proyector-reflector"). The handler now reads the textarea with sanitize_textarea_field(), which preserves the line breaks, and trims each line and discards the empty ones when building the options. Fields that were already saved with merged options are not repaired automatically: edit each affected field, put its options back one per line and save it again.
+
+= 1.1.118 =
+* Fix: selector fields in the profile popup (and in the registration form and the WordPress profile screen) could grow wider than their container: the selected values were painted on a single line that overflowed to the right, widening the whole form past the popup. Root cause: the selected-value chip (.userspn-selector__multi-value) had no max-width or min-width:0 and its label is kept on one line, so a chip could never shrink below the full width of its longest label; and the field rows are laid out with display:inline-table columns, whose auto layout grows a column to the widest unbreakable content. The UsersPN selector now carries the full containment pattern already used by the PN Customers Manager selector, with explicit userspn-prefixed rules: every selector box is border-box with max-width:100% and min-width:0, selected values wrap inside the control, a long chip or single value is cut with an ellipsis, the search input can shrink, and the dropdown stays inside the available width. The form side is contained too: the wrapper -> column -> field chain shrinks (min-width:0, max-width:100%), the columns use fixed table layout in the profile popup, the profile edit form and the register form, and the profile popup content no longer scrolls sideways. Presentation only: opening, searching, selecting and saving work exactly as before.
+
+= 1.1.117 =
+* Fix: no extra profile field was rendered in the profile popup or in the WordPress profile screen (only the save button appeared). Root cause: the form wrappers USERSPN_Forms::userspn_input_wrapper_builder() and userspn_input_display_wrapper() treated the presence of a 'section' key as a legacy structural marker and only painted something for the values 'start' or 'end'; since 1.1.114 every profile field carries 'section' with its profile section id ('general', ...), so every field fell into that branch and silently rendered nothing. The structural branch now only triggers for exactly 'start' or 'end' (the settings screens keep using those markers unchanged); any other value renders the field normally. Grouping (userspn_user_register_group_fields()) and saving (userspn_profile_save_fields()) were audited and already use the current section semantics, so they are unchanged.
+* Improvement: the Notifications tab of the profile popup (and the same central preferences form in the WordPress profile screen and the [userspn-notifications] shortcode) no longer shows one long list. Each suite plugin is now a collapsed section: the plugin name in the header opens and closes its events-by-channel table, and each header carries a master switch for that plugin. The switch is on when the plugin has any active notification; switching it off and saving turns every notification of that plugin off, while switching it on keeps the individual event switches exactly as they are.
+* Improvement: the suite button classes (.userspn-btn, .userspn-btn-mini and .userspn-btn-transparent) now pin their essential properties with !important, so themes can no longer restyle them, and they never render a text shadow (text-shadow: none !important).
+
+= 1.1.116 =
+* Fix: the plugin text domain is now actually loaded (corrupted "Text Domain" header and a text domain load hook registered after it had already fired), so the plugin interface is translated again.
+
+= 1.1.115 =
+* Fix: the "Extra fields in the user profile" editor in Users Manager > Settings (Profile popup section) was hidden behind the "Extended registration" toggle, so on sites with extended registration off there was no visible way to define the extra profile fields, nor to reach the "Profile field sections" manager and the per-field "Section" selector added in 1.1.114. The editor is now always shown in the same place: the extra fields are also asked in the profile popup and in the admin user editor, not only in the extended registration form. No stored data changes: existing fields, sections and user meta are untouched.
+* Fix: USERSPN_Functions_User::userspn_user_register_get_fields() is now declared static (it never used $this). The static sections API userspn_user_register_get_field_sections() called it with self::, which throws an Error on PHP 8 and broke consumers such as the PN Customers Manager chatbot node popup. Existing instance calls keep working.
+
+= 1.1.114 =
+* Feature: the extra profile fields can now be grouped into sections. In Users Manager > Settings, the "Extra fields in the user profile" editor includes a "Profile field sections" manager to create sections (name and order), and each field editor has a "Section" selector to assign the field to a section (or leave it in the default "General" section). The user profile shows the fields grouped under their section titles in the frontend profile form, the registration form and the wp-admin user profile. Existing fields and user data are untouched: fields defined before this version belong to the "General" section until they are reassigned. Other PN suite plugins can read the full structure with USERSPN_Functions_User::userspn_user_register_get_field_sections() (or the userspn_get_profile_field_sections() function and the userspn_register_field_sections filter); every field returned by userspn_user_register_get_fields() now also carries 'section', 'section_label' and 'section_order' keys.
+
+= 1.1.113 =
+* Improvement: Buttons with text no longer include icons (tutorial navigation, security log actions and the passkey sign-in button). Icon-only buttons with tooltips and social sign-in icon buttons are unchanged.
+= 1.1.112 =
+* Improvement: all loading states now use the official USERSPN_Data::userspn_loader() loader. The "Loading..." / "Loading sessions..." placeholders in the profile footer (passkeys and sessions tabs) were replaced with the Data loader, and the busy states of the bot-analysis retry button and the two-factor buttons now show the official mini loader instead of "Loading..." text. The avatar image alt text is unchanged (it is not a loader).
+
+= 1.1.111 =
+* Improvement: all popups are now generated only with the plugin popup class (userspn-popup + shared userspn-popup-overlay + USERSPN_Popups API). The "Current form" viewer in the register fields editor was not a real popup (its trigger carried the popup class and the viewer was a plain hidden div that nothing opened): the trigger now uses userspn-popup-open and the viewer is a userspn-popup with userspn-popup-content. The bot analysis popup no longer toggles the shared overlay by hand or registers its own close/overlay handlers; it opens through USERSPN_Popups and closes with the global popup handlers. The recommended plugins popup content no longer uses an inline padding style (userspn-p-30 class instead).
+
+= 1.1.109 =
+* Fix: the AI abilities existence check no longer calls wp_get_ability()/wp_get_ability_category() (they trigger a WP_Abilities_Registry::get_registered "Ability not found" _doing_it_wrong notice for abilities that are not registered yet). Only the notice-free wp_has_ability()/wp_has_ability_category() checks are used now.
+
+
+= 1.1.108 =
+* Fix: switch slider knobs are now vertically centred on the track in every variant and switches no longer shrink in flex rows; settings footer icons no longer show a link underline.
+
+= 1.1.107 =
+* Fix: test messages sent to Telegram and WhatsApp no longer show HTML entities literally (for example "&amp;" in the site name); entities are decoded before the message leaves WordPress.
+
+= 1.1.106 =
+* Fix: the welcome tutorial popup now scrolls internally: the step body scrolls inside the box while the header and footer stay fixed (sticky), so the last options and the Finish button are always reachable, also on mobile.
+
+= 1.1.105 =
+* Fix: the first submenu under Users Manager is now "Settings", like the rest of the PN suite, instead of repeating the plugin name. Menu order is now Settings, Statistics, Security Logs, Memberships and Access & approvals.
+
+= 1.1.104 =
+* Improvement: in the Restricted content block, allowed roles are now chosen with the plugin's searchable multi-select (chips + search) instead of one checkbox per role. Saved blocks keep working unchanged: the same roles attribute is stored.
+
+= 1.1.102 =
+* Buttons carry text only (no decorative icons); the booking configuration popup is titled Configuration with a plain Save button.
+
+
+= 1.1.101 =
+* New: Suite Integrations can send a real Telegram/WhatsApp test message to a test destination (prefilled with your configured destination, never saved), next to the read-only connection test. WhatsApp reuses the approved template configured in MailPN when there is one.
+
+= 1.1.100 =
+* Fix: buttons can no longer stretch to giant heights in flex column layouts (landscape phones).
+
+= 1.1.99 =
+* Full i18n review (7 languages): fixed plural/context translation lookups, false friends, untranslated strings and informal address forms; regenerated .po/.mo/.l10n.php.
+
+= 1.1.98 =
+* Fix: auto-login ("Login as") links now use a signed, expiring token instead of a WordPress nonce bound to the administrator session, so they work in a private/logged-out window. Users without a stored secret token get one generated when the link is created. Legacy links carrying the raw secret only work with a nonce valid for the current session.
+
+= 1.1.95 =
+* Fix: positional (html_multi) form arrays keep empty and duplicate entries, so row indexes stay aligned between sibling fields. Previously empty/duplicate values were filtered per field, shifting later rows (for example a new child surname could be saved on the previous child in Padres en la Nube).
+
+= 1.1.94 =
+* New: "Hide WooCommerce account icon" setting under Profile popup. When the profile icon is shown in the navigation menu, the WooCommerce My Account icon block is removed from the header (with a CSS fallback for classic themes/menu links), so only the Users Manager profile icon is visible in the navigation bar. Profile-icon placement settings are also exposed to the REST settings endpoint for administrators.
 
 = 1.1.93 =
 * Mobile/tablet usability (360/768/1024px, desktop unchanged): profile-popup tab bar scrolls horizontally instead of clipping tabs (it was overflow:hidden), WooCommerce subtabs and social/profile triggers reach 44px touch targets (nav-menu avatar stays 30px inside a 44px target), form fields use 16px on phones so iOS Safari does not auto-zoom, notification/analytics tables scroll inside their containers, the profile popup keeps a tablet margin and uses full dynamic viewport height with safe-area padding on phones, the fixed 800px popup player no longer overflows, profile-completion links are 44px with readable muted text, the outline button variant meets contrast on small screens, and keyboard focus is visible on tabs/buttons. No new strings, no JS or markup changes.

@@ -20,7 +20,11 @@
 }
 
 #userspn-profile-menu-container .userspn-profile-icon{
-    font-size: 30px !important;
+    /* 1.1.126: menu bubble 25% smaller (30px -> 22.5px), both states.
+       1.1.130: this stays as the pre-JS fallback cap; the script now
+       applies the exact 75% of the size the source bubble carries
+       (e.g. 50px -> 37.5px) as an inline !important style. */
+    font-size: 22.5px !important;
 }
 
 /* Hide original profile element when menu feature is enabled */
@@ -92,14 +96,22 @@ body.userspn-profile-menu-enabled .userspn-profile {
 }
 
 /* Avatar sizing when in menu */
+/* 1.1.130: the #userspn-profile-menu-container selectors make the
+   fallback cap apply on classic themes too (Astra's menu <ul> has
+   neither a .wp-block-navigation, .menu or .nav-menu ancestor, so
+   the 1.1.126 caps never matched there and the clone kept the full
+   source size). The script overrides these values inline with the
+   exact 75% of the source size once it runs. */
 .wp-block-navigation .userspn-profile-in-menu .userspn-avatar-blank,
 .menu .userspn-profile-in-menu .userspn-avatar-blank,
 .nav-menu .userspn-profile-in-menu .userspn-avatar-blank,
 .wp-block-navigation .userspn-profile-container .userspn-avatar-blank,
 .menu .userspn-profile-container .userspn-avatar-blank,
-.nav-menu .userspn-profile-container .userspn-avatar-blank {
-    width: 30px !important;
-    height: 30px !important;
+.nav-menu .userspn-profile-container .userspn-avatar-blank,
+#userspn-profile-menu-container .userspn-avatar-blank {
+    /* 1.1.126: menu bubble 25% smaller (30px -> 22.5px), both states */
+    width: 22.5px !important;
+    height: 22.5px !important;
 }
 
 /* First character styling when in menu */
@@ -108,9 +120,11 @@ body.userspn-profile-menu-enabled .userspn-profile {
 .nav-menu .userspn-profile-in-menu .userspn-avatar-first-char,
 .wp-block-navigation .userspn-profile-container .userspn-avatar-first-char,
 .menu .userspn-profile-container .userspn-avatar-first-char,
-.nav-menu .userspn-profile-container .userspn-avatar-first-char {
-    line-height: 30px !important;
-    font-size: 15px !important;
+.nav-menu .userspn-profile-container .userspn-avatar-first-char,
+#userspn-profile-menu-container .userspn-avatar-first-char {
+    /* 1.1.126: menu bubble 25% smaller (30px -> 22.5px, 15px -> 11.25px) */
+    line-height: 22.5px !important;
+    font-size: 11.25px !important;
 }
 
 /* Profile popup button image sizing when in menu */
@@ -119,9 +133,11 @@ body.userspn-profile-menu-enabled .userspn-profile {
 .nav-menu .userspn-profile-in-menu .userspn-profile-popup-btn img,
 .wp-block-navigation .userspn-profile-container .userspn-profile-popup-btn img,
 .menu .userspn-profile-container .userspn-profile-popup-btn img,
-.nav-menu .userspn-profile-container .userspn-profile-popup-btn img {
-    width: 30px !important;
-    height: 30px !important;
+.nav-menu .userspn-profile-container .userspn-profile-popup-btn img,
+#userspn-profile-menu-container .userspn-profile-popup-btn img {
+    /* 1.1.126: menu bubble 25% smaller (30px -> 22.5px), both states */
+    width: 22.5px !important;
+    height: 22.5px !important;
 }
 
 /* Extra specific override for the original profile element */
@@ -156,7 +172,8 @@ body.userspn-profile-menu-enabled .userspn-profile:not(.userspn-profile-in-menu)
   .userspn-icon-new { font-size: 96px !important; padding: 24px 0; }
 }
 
-/* Profile trigger in the nav menu: avatar stays 30px, target becomes 44px. */
+/* Profile trigger in the nav menu: avatar stays 22.5px (25% smaller since
+   1.1.126), target becomes 44px. */
 @media (max-width: 1024px) {
   .userspn-profile-container .userspn-profile-popup-btn,
   .userspn-profile-in-menu.userspn-profile-popup-btn,

@@ -15,6 +15,49 @@ if (!defined('ABSPATH')) {
  */
 class USERSPN_Ajax_Nopriv {
   /**
+   * Whether a user meta key names plugin-internal or WordPress-core
+   * state that a request must never write directly: membership
+   * status/role (trusted by the memberships cron to grant roles),
+   * payment, approval, invitation, 2FA/passkey, social-link and
+   * reCAPTCHA state, the core capability keys and the session token
+   * store. Profile extra fields (userspn_user_*) and standard
+   * profile keys (first_name, last_name, ...) are NOT internal and
+   * keep saving exactly as before.
+   *
+   * @since    1.1.139
+   */
+  private static function is_internal_meta_key($key) {
+    $key = (string) $key;
+    $prefixes = [
+      'userspn_membership_',
+      'userspn_stripe_',
+      'userspn_approval_',
+      'userspn_invitation_',
+      'userspn_2fa_',
+      'userspn_totp_',
+      'userspn_passkey_',
+      'userspn_social_',
+      'userspn_recaptcha_',
+      'userspn_pending_link_',
+      'session_tokens',
+    ];
+    foreach ($prefixes as $prefix) {
+      if (strpos($key, $prefix) === 0) {
+        return true;
+      }
+    }
+    $exact = [
+      'wp_capabilities',
+      'wp_user_level',
+      'userspn_approval_status',
+      'userspn_role',
+      'rich_editing',
+      'admin_color',
+    ];
+    return in_array($key, $exact, true);
+  }
+
+  /**
    * Load the plugin templates.
    *
    * @since    1.0.0
@@ -45,6 +88,17 @@ class USERSPN_Ajax_Nopriv {
         $key = is_array($key) ? $key : [];
         return array(
           'id' => isset($key['id']) && is_scalar($key['id']) ? sanitize_key($key['id']) : '',
+          // userspn-symbol-field-save-20261222: the name the browser
+          // actually posted (the field id verbatim). Field ids built
+          // from labels with symbols or non-ASCII characters contain
+          // percent-encoded sequences (e.g. %e2%99%80) that
+          // sanitize_key() rewrites (e29980), so looking the value up
+          // in $_POST by the sanitized id alone never found it and
+          // the field saved empty while the form reported success.
+          // The raw name is kept ONLY to find the posted value; the
+          // storage key stays the sanitized id, exactly where these
+          // values have always been written.
+          'raw_id' => isset($key['id']) && is_scalar($key['id']) ? (string) $key['id'] : '',
           'node' => isset($key['node']) && is_scalar($key['node']) ? sanitize_key($key['node']) : '',
           'type' => isset($key['type']) && is_scalar($key['type']) ? sanitize_key($key['type']) : '',
           'multiple' => isset($key['multiple']) && is_scalar($key['multiple']) ? sanitize_text_field($key['multiple']) : ''
@@ -56,6 +110,9 @@ class USERSPN_Ajax_Nopriv {
           $key = is_array($key) ? $key : [];
           return array(
             'id' => isset($key['id']) && is_scalar($key['id']) ? sanitize_key($key['id']) : '',
+            // userspn-symbol-field-save-20261222: see the raw_id note
+            // in the userspn_ajax_keys map above.
+            'raw_id' => isset($key['id']) && is_scalar($key['id']) ? (string) $key['id'] : '',
             'node' => isset($key['node']) && is_scalar($key['node']) ? sanitize_key($key['node']) : '',
             'type' => isset($key['type']) && is_scalar($key['type']) ? sanitize_key($key['type']) : '',
             'multiple' => isset($key['multiple']) && is_scalar($key['multiple']) ? sanitize_text_field($key['multiple']) : ''
@@ -68,7 +125,10 @@ class USERSPN_Ajax_Nopriv {
       if (!empty($userspn_ajax_keys)) {
         foreach ($userspn_ajax_keys as $userspn_key) {
           // Robust detection of multiple-value fields
-          $raw_id = isset($userspn_key['id']) ? $userspn_key['id'] : '';
+          // userspn-symbol-field-save-20261222: prefer the raw posted
+          // name (see the intake map); the sanitized id is only the
+          // storage key, it is not how the browser names the input.
+          $raw_id = isset($userspn_key['raw_id']) && $userspn_key['raw_id'] !== '' ? $userspn_key['raw_id'] : (isset($userspn_key['id']) ? $userspn_key['id'] : '');
           $clear_key = str_replace('[]', '', $raw_id);
           
           // DEBUG: Log key processing for select-multiple
@@ -134,15 +194,22 @@ class USERSPN_Ajax_Nopriv {
                 }, $unslashed_array);
               }
 
-              // Keep only non-empty values
-              $sanitized_array = array_filter($sanitized_array, function($v) { return $v !== '' && $v !== null; });
-              
-              // Normalize: cast to int if all numeric, unique, and reindex
-              $all_numeric = !empty($sanitized_array) && count(array_filter($sanitized_array, 'is_numeric')) === count($sanitized_array);
-              if ($all_numeric) {
-                $sanitized_array = array_map('intval', $sanitized_array);
+              // Positional (html_multi) arrays must keep empty and
+              // duplicate entries: each index is one row, and dropping
+              // a value here shifts every later row of that field
+              // against its sibling fields (e.g. a new child's surname
+              // landing on the previous child). Only select-multiple
+              // values are a set, so only they are filtered/deduped.
+              if ($is_select_multiple) {
+                $sanitized_array = array_filter($sanitized_array, function($v) { return $v !== '' && $v !== null; });
+                $all_numeric = !empty($sanitized_array) && count(array_filter($sanitized_array, 'is_numeric')) === count($sanitized_array);
+                if ($all_numeric) {
+                  $sanitized_array = array_map('intval', $sanitized_array);
+                }
+                $sanitized_array = array_values(array_unique($sanitized_array));
+              } else {
+                $sanitized_array = array_values($sanitized_array);
               }
-              $sanitized_array = array_values(array_unique($sanitized_array));
 
               $userspn_key_value[$userspn_clear_key] = $sanitized_array;
             } else {
@@ -151,7 +218,10 @@ class USERSPN_Ajax_Nopriv {
             }
           } else {
             $sanitized_key = sanitize_key($userspn_key['id']);
-            $unslashed_value = !empty($_POST[$sanitized_key]) ? wp_unslash($_POST[$sanitized_key]) : '';
+            // userspn-symbol-field-save-20261222: the value was
+            // posted under the raw field name; the sanitized key is
+            // only a fallback for clients posting the storage key.
+            $unslashed_value = !empty($_POST[$raw_id]) ? wp_unslash($_POST[$raw_id]) : (!empty($_POST[$sanitized_key]) ? wp_unslash($_POST[$sanitized_key]) : '');
             
             $userspn_key_id = !empty($unslashed_value) ? 
               USERSPN_Forms::userspn_sanitizer(
@@ -233,11 +303,18 @@ class USERSPN_Ajax_Nopriv {
                           // Key already has correct prefix
                         }
 
-                        update_user_meta($user_id, $userspn_key, $userspn_value);
-                        
+                        // Internal state keys (membership, payment,
+                        // approval, 2FA, core capabilities...) are
+                        // never written from a request: the memberships
+                        // cron trusts userspn_membership_* to grant
+                        // roles, so a forged key here would escalate.
+                        if (!self::is_internal_meta_key($userspn_key)) {
+                          update_user_meta($user_id, $userspn_key, $userspn_value);
+                        }
+
                         // Additionally write to the original (non-prefixed) key
                         // This keeps standard WP fields (first_name, last_name, etc.) and legacy meta in sync
-                        if (!empty($original_key) && strpos((string)$original_key, 'userspn_') !== 0) {
+                        if (!empty($original_key) && strpos((string)$original_key, 'userspn_') !== 0 && !self::is_internal_meta_key($original_key)) {
                           update_user_meta($user_id, $original_key, $userspn_value);
                         }
                       }
@@ -306,15 +383,9 @@ class USERSPN_Ajax_Nopriv {
                           // Key already has correct prefix
                         }
 
-                        // Generic normalization for any multiple field saved as array
-                        if (is_array($userspn_value)) {
-                          $values = array_filter($userspn_value, function($v) { return $v !== '' && $v !== null; });
-                          $all_numeric = !empty($values) && count(array_filter($values, 'is_numeric')) === count($values);
-                          if ($all_numeric) {
-                            $values = array_map('intval', $values);
-                          }
-                          $userspn_value = array_values(array_unique($values));
-                        }
+                        // Positional arrays are saved as submitted:
+                        // filtering/deduping would shift row indexes
+                        // between sibling html_multi fields.
 
                         update_post_meta($post_id, $userspn_key, $userspn_value);
                       }
@@ -360,6 +431,20 @@ class USERSPN_Ajax_Nopriv {
                       if (in_array($userspn_key, $userspn_allowed_options)) {
                         update_option($userspn_key, $userspn_value);
                       }
+                    }
+                  }
+
+                  // pn-suite-integrations-settings-section-20261220: the Suite Integrations section
+                  // is part of this settings form, so the settings
+                  // Save button persists it in the same request.
+                  if (isset($_POST['pn_integrations_nonce']) && class_exists('USERSPN_Notifications')) {
+                    $pn_int_result = USERSPN_Notifications::save_integrations_from_request();
+                    if (empty($pn_int_result['success'])) {
+                      echo wp_json_encode([
+                        'error_key' => 'userspn_suite_integrations_error',
+                        'error_content' => isset($pn_int_result['message']) ? $pn_int_result['message'] : '',
+                      ]);
+                      exit;
                     }
                   }
 
@@ -583,7 +668,7 @@ class USERSPN_Ajax_Nopriv {
               }
 
               foreach ($userspn_key_value as $key => $value) {
-                if (!in_array($key, ['action', 'userspn_ajax_nopriv', 'userspn_ajax_nopriv_type', 'userspn_email', 'userspn_password', 'g-recaptcha-response', 'userspn_honeypot_field'])) {
+                if (!in_array($key, ['action', 'userspn_ajax_nopriv', 'userspn_ajax_nopriv_type', 'userspn_email', 'userspn_password', 'g-recaptcha-response', 'userspn_honeypot_field']) && !self::is_internal_meta_key($key)) {
                   update_user_meta($user_id, $key, $value);
                 }
               }

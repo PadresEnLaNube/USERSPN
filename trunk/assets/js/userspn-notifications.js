@@ -73,12 +73,59 @@
     // Per-plugin bulk switches: "Email only" / "All off".
     $(document).on('click', '.userspn-pn-notif-bulk', function () {
       var mode = $(this).attr('data-bulk');
-      $(this).closest('.userspn-pn-notif-plugin')
+      var $plugin = $(this).closest('.userspn-pn-notif-plugin');
+      if (mode === 'email') {
+        // "Email only" turns notifications on: enable the section first.
+        pnSetPluginEnabled($plugin, true);
+      }
+      $plugin
         .find('input[type="checkbox"][name^="pn_prefs["]:not(:disabled)')
         .each(function () {
           var isEmail = /\]\[email\]$/.test(this.name);
           this.checked = mode === 'email' ? isEmail : false;
         });
+      if (mode === 'off') {
+        pnSetPluginEnabled($plugin, false);
+      }
+    });
+
+    // Collapsible per-plugin sections: the header toggles its table.
+    $(document).on('click', '.userspn-pn-notif-toggle', function () {
+      var $plugin = $(this).closest('.userspn-pn-notif-plugin');
+      var $body = $plugin.find('.userspn-pn-notif-plugin-body').first();
+      var expanded = $(this).attr('aria-expanded') === 'true';
+      $(this).attr('aria-expanded', expanded ? 'false' : 'true');
+      $plugin.toggleClass('userspn-pn-notif-collapsed', expanded);
+      if (expanded) {
+        $body.attr('hidden', '');
+      } else {
+        $body.removeAttr('hidden');
+      }
+    });
+
+    // Per-plugin master switch: off unchecks and disables the whole
+    // table (the server also forces every preference of the plugin off
+    // on save); on re-enables only the switches it disabled itself, so
+    // channels the site has not connected stay disabled.
+    function pnSetPluginEnabled($plugin, enabled) {
+      var $master = $plugin.find('input[type="checkbox"][name^="pn_plugin_enabled["]').first();
+      $master.prop('checked', enabled);
+      $plugin.toggleClass('userspn-pn-notif-plugin-off', !enabled);
+      $plugin.find('input[type="checkbox"][name^="pn_prefs["]').each(function () {
+        var $input = $(this);
+        if (!enabled) {
+          if (!$input.prop('disabled')) {
+            $input.data('pn-master-disabled', true);
+            $input.prop('checked', false).prop('disabled', true);
+          }
+        } else if ($input.data('pn-master-disabled')) {
+          $input.removeData('pn-master-disabled');
+          $input.prop('disabled', false);
+        }
+      });
+    }
+    $(document).on('change', 'input[type="checkbox"][name^="pn_plugin_enabled["]', function () {
+      pnSetPluginEnabled($(this).closest('.userspn-pn-notif-plugin'), this.checked);
     });
 
     // ---- Suite Integrations (admin settings) ----
@@ -89,10 +136,26 @@
         $form.find('.userspn-pn-int-feedback'));
     });
 
+    $(document).on('click', '.userspn-pn-int-send-test', function () {
+      var $button = $(this);
+      var channel = $button.attr('data-channel');
+      var $form = $button.closest('.userspn-suite-integrations-form, #userspn-suite-integrations');
+      var $result = $form.find('.userspn-pn-int-send-test-result[data-channel="' + channel + '"]');
+      var destination = $form.find('.userspn-pn-int-test-destination[data-channel="' + channel + '"]').val() || '';
+      $button.prop('disabled', true);
+      $result.text('…');
+      pnPostForm($form, 'userspn_suite_integrations_send_test',
+        { pn_channel: channel, pn_test_destination: destination }, null,
+        function (result) {
+          $result.text(result.message || '');
+          $button.prop('disabled', false);
+        });
+    });
+
     $(document).on('click', '.userspn-pn-int-test', function () {
       var $button = $(this);
       var channel = $button.attr('data-channel');
-      var $form = $button.closest('.userspn-suite-integrations-form');
+      var $form = $button.closest('.userspn-suite-integrations-form, #userspn-suite-integrations'); // pn-suite-integrations-settings-section-20261220
       var $result = $form.find('.userspn-pn-int-test-result[data-channel="' + channel + '"]');
       $button.prop('disabled', true);
       $result.text('…');

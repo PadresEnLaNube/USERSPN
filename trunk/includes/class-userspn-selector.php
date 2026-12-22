@@ -43,16 +43,16 @@ class USERSPN_Selector {
 
         wp_enqueue_style(
             'userspn-selector',
-            plugin_dir_url(__FILE__) . 'assets/css/userspn-selector.css',
+            ( defined( 'USERSPN_URL' ) ? USERSPN_URL : plugin_dir_url( __FILE__ ) ) . 'assets/css/userspn-selector.css',
             array(),
-            '1.0.0'
+            ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/userspn-selector.css' ) ? filemtime( USERSPN_DIR . 'assets/css/userspn-selector.css' ) : ( '1.0.0' ) )
         );
 
         wp_enqueue_script(
             'userspn-selector',
-            plugin_dir_url(__FILE__) . 'assets/js/userspn-selector.js',
+            ( defined( 'USERSPN_URL' ) ? USERSPN_URL : plugin_dir_url( __FILE__ ) ) . 'assets/js/userspn-selector.js',
             array('jquery'),
-            '1.0.0',
+            ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/js/userspn-selector.js' ) ? filemtime( USERSPN_DIR . 'assets/js/userspn-selector.js' ) : ( '1.0.0' ) ),
             true
         );
 

@@ -54,7 +54,7 @@ class USERSPN_Admin {
 		if (!USERSPN_Common::userspn_is_own_admin_screen(is_string($hook_suffix) ? $hook_suffix : '')) {
 			return;
 		}
-		wp_enqueue_style($this->plugin_name . '-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], $this->version, 'all');
+		wp_enqueue_style($this->plugin_name . '-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/admin/userspn-admin.css' ) ? filemtime( USERSPN_DIR . 'assets/css/admin/userspn-admin.css' ) : ( $this->version ) ), 'all');
 	}
 
 	/**

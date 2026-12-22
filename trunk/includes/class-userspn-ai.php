@@ -263,8 +263,7 @@ class USERSPN_AI {
 			$this->category_registered = true;
 			return;
 		}
-		if ((function_exists('wp_has_ability_category') && wp_has_ability_category(self::ABILITY_CATEGORY))
-			|| (function_exists('wp_get_ability_category') && wp_get_ability_category(self::ABILITY_CATEGORY))) {
+		if ((function_exists('wp_has_ability_category') && wp_has_ability_category(self::ABILITY_CATEGORY))) {
 			$this->category_registered = true;
 			add_filter('pn_ai_ability_category_registered', '__return_true');
 			return;
@@ -293,8 +292,7 @@ class USERSPN_AI {
 
 		$all_registered = true;
 		foreach ($this->get_ability_definitions() as $id => $definition) {
-			if ((function_exists('wp_has_ability') && wp_has_ability($id))
-				|| (function_exists('wp_get_ability') && wp_get_ability($id))) {
+			if ((function_exists('wp_has_ability') && wp_has_ability($id))) {
 				continue;
 			}
 			$result = wp_register_ability($id, [
@@ -307,6 +305,7 @@ class USERSPN_AI {
 				'permission_callback' => [$this, 'permission_check'],
 				'meta' => [
 					'show_in_rest' => true,
+					'mcp' => ['public' => true, 'type' => 'tool'],
 					'annotations' => [
 						'readonly' => true,
 						'destructive' => false,

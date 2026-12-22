@@ -15,6 +15,29 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class USERSPN_Settings
 {
+  /**
+   * Enqueue the lazy settings-sections script (settings page only).
+   *
+   * userspn-lazy-settings-sections-20261222: the script fetches each
+   * deferred Forms section the first time it is opened and, before any
+   * save, loads every section that has not been opened yet so the
+   * settings request always carries the complete form. The nonce is
+   * the private dispatcher's own ('userspn-nonce'), the same one the
+   * deferred fields editor already posts with.
+   */
+  public function userspn_enqueue_settings_lazy() {
+    wp_enqueue_script('userspn-settings-lazy', USERSPN_URL . 'assets/js/userspn-settings-lazy.js', ['jquery'], USERSPN_VERSION, true);
+    wp_localize_script('userspn-settings-lazy', 'userspnSettingsLazy', [
+      'ajaxUrl' => admin_url('admin-ajax.php'),
+      'nonce' => wp_create_nonce('userspn-nonce'),
+      'mode' => 'dispatcher',
+      'prefix' => 'userspn',
+      'slug' => 'userspn',
+      'saveSelector' => '#userspn-settings-save',
+      'errorMessage' => __('An error has occurred. Please try again in a few minutes.', 'userspn'),
+    ]);
+  }
+
   public function get_options()
   {
     global $wp_roles;
@@ -71,6 +94,16 @@ class USERSPN_Settings
       'parent_option' => 'menu',
       'label' => __('Select menu location', 'userspn'),
       'description' => __('Choose the navigation menu where you want to add the profile icon.', 'userspn'),
+    ];
+    $userspn_options['userspn_hide_woocommerce_account_icon'] = [
+      'id' => 'userspn_hide_woocommerce_account_icon',
+      'class' => 'userspn-input userspn-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'parent' => 'userspn_bubble_position_type',
+      'parent_option' => 'menu',
+      'label' => __('Hide WooCommerce account icon', 'userspn'),
+      'description' => __('When the profile icon is shown in the navigation menu, hide the WooCommerce My Account icon/link in the header so only the Users Manager profile icon is visible.', 'userspn'),
     ];
     $userspn_options['userspn_bubble_position_x'] = [
       'id' => 'userspn_bubble_position_x',
@@ -137,14 +170,45 @@ class USERSPN_Settings
       'parent_option' => 'on',
       'label' => __('Surname compulsory', 'userspn'),
     ];
-    $userspn_options['userspn_user_register_fields'] = [
-      'id' => 'userspn_user_register_fields',
-      'input' => 'html',
-      'html_content' => '[userspn-user-register-fields]',
+    // The extra field editor as a conditional subsection since
+    // 1.1.132, at Felix's request: it gets its own collapsible
+    // subsection inside "Profile popup" and the whole subsection only
+    // shows while "Extended registration" is on. This deliberately
+    // reverses 1.1.115, which kept the editor always visible because
+    // the fields are also asked in the profile popup; only the
+    // editor's visibility in these settings changes, the fields keep
+    // working in the profile popup, the registration form and the
+    // admin user editor exactly as before. The conditioning uses this
+    // page's own parent/parent_option mechanism: the section renderer
+    // prints the keys as data attributes on the section wrapper and
+    // userspn_form_update() shows and hides the subsection live with
+    // the toggle, like any other conditioned field. The label and
+    // description move to the subsection header (the section renderer
+    // prints the description as its info block), so the editor itself
+    // renders at full width inside the subsection.
+    $userspn_options['userspn_section_user_register_fields_start'] = [
+      'id' => 'userspn_section_user_register_fields_start',
+      'section' => 'start',
       'parent' => 'userspn_extended_registration',
       'parent_option' => 'on',
       'label' => __('Extra fields in the user profile', 'userspn'),
       'description' => __('You can include the fields that will be asked in the profile popup. The base login or registration will include email and password. The fields that you add here will be included below the two base email and password fields.', 'userspn'),
+    ];
+    // userspn-deferred-field-editor-20261222: since 1.1.134 the
+    // settings page renders only the deferred placeholder of the
+    // editor (see USERSPN_Functions_User::userspn_user_register_fields_deferred()):
+    // the full editor is ~290 KB of HTML generated eagerly at page
+    // build, which stalled the settings load on mobile when opening
+    // this subsection. The editor itself is fetched by AJAX the
+    // first time the subsection is expanded; its own shortcode and
+    // every other surface keep working unchanged.
+    $userspn_options['userspn_user_register_fields'] = [
+      'id' => 'userspn_user_register_fields',
+      'input' => 'html',
+      'html_content' => '[userspn-user-register-fields-deferred]',
+    ];
+    $userspn_options['userspn_section_user_register_fields_end'] = [
+      'section' => 'end',
     ];
     $userspn_options['userspn_profile_completion'] = [
       'id' => 'userspn_profile_completion',
@@ -204,7 +268,9 @@ class USERSPN_Settings
       'description' => __('When enabled, clicking the profile icon will redirect non-logged-in users to a page instead of opening the popup. Create a page with the shortcodes [userspn-login] and [userspn-user-register-form] for the login and registration forms.', 'userspn'),
     ];
 
+    // userspn-html-multi-selector-fix-20261220: page selector options
     $redirect_post_types = get_post_types(['public' => true], 'objects');
+    unset($redirect_post_types['attachment']);
     $redirect_post_type_options = [];
     foreach ($redirect_post_types as $pt) {
       $redirect_post_type_options[$pt->name] = $pt->labels->singular_name;
@@ -222,16 +288,25 @@ class USERSPN_Settings
     ];
 
     $redirect_selected_post_type = get_option('userspn_profile_redirect_post_type', 'page');
+    if (!is_string($redirect_selected_post_type) || !isset($redirect_post_type_options[$redirect_selected_post_type])) {
+      $redirect_selected_post_type = 'page';
+    }
     $redirect_pages = get_posts([
       'post_type' => $redirect_selected_post_type,
       'posts_per_page' => -1,
-      'post_status' => 'publish',
+      'post_status' => ['publish', 'draft', 'pending', 'private'],
       'orderby' => 'title',
       'order' => 'ASC',
+      'suppress_filters' => false,
     ]);
-    $redirect_page_options = [];
+    $redirect_page_options = ['' => __('Select page', 'userspn')];
     foreach ($redirect_pages as $rp) {
-      $redirect_page_options[$rp->ID] = $rp->post_title;
+      /* translators: %d: post ID. */
+      $rp_title = $rp->post_title !== '' ? html_entity_decode($rp->post_title, ENT_QUOTES, 'UTF-8') : sprintf(__('(no title) #%d', 'userspn'), $rp->ID);
+      if ($rp->post_status !== 'publish') {
+        $rp_title .= ' (' . $rp->post_status . ')';
+      }
+      $redirect_page_options[$rp->ID] = $rp_title;
     }
 
     $userspn_options['userspn_profile_redirect_page_id'] = [
@@ -1497,6 +1572,18 @@ class USERSPN_Settings
     // 80.4 PN Tasks Manager, 80.5 PN Cookies Manager, 80.6 PN Learning Manager.
     add_menu_page(__('Users Manager', 'userspn'), __('Users Manager', 'userspn'), 'administrator', 'userspn_options', [$this, 'userspn_options'], esc_url(USERSPN_URL . 'assets/media/userspn-menu-icon.svg'), 80.3);
 
+    // First submenu is Settings, like the rest of the PN suite: without an
+    // explicit submenu using the parent slug, WordPress repeats the parent
+    // title ("Users Manager") as the first submenu item.
+    add_submenu_page(
+      'userspn_options',
+      __('Settings', 'userspn'),
+      __('Settings', 'userspn'),
+      'administrator',
+      'userspn_options',
+      [$this, 'userspn_options']
+    );
+
     // Add Statistics submenu under UsersPN
     add_submenu_page(
       'userspn_options',
@@ -1590,13 +1677,20 @@ class USERSPN_Settings
       <h1 class="userspn-mb-30"><?php esc_html_e('Users Manager Settings', 'userspn'); ?></h1>
       <div class="userspn-options-fields userspn-mb-30 userspn-settings-pb-80">
         <form action="" method="post" id="userspn_form" class="userspn-form">
-          <?php foreach ($this->get_options() as $userspn_option): ?>
+          <?php // userspn-lazy-settings-sections-20261222: render the sections deferred (header + loader only); each section's fields are fetched by AJAX the first time it is opened, and the settings-lazy script loads any section still pending before a save. ?>
+          <?php USERSPN_Forms::userspn_set_deferred_sections(true); ?>
+          <?php $this->userspn_enqueue_settings_lazy(); ?>
+          <?php foreach ($this->get_options() as $userspn_option_key => $userspn_option): ?>
+            <?php // A lazy section is addressed by its start marker's 'id'; a few starts (e.g. "Profile popup") only carry their options-array key, so copy the key in as the id for this render. ?>
+            <?php if (isset($userspn_option['section']) && $userspn_option['section'] === 'start' && empty($userspn_option['id'])) { $userspn_option['id'] = $userspn_option_key; } ?>
             <?php USERSPN_Forms::userspn_input_wrapper_builder($userspn_option, 'option'); ?>
           <?php endforeach ?>
-          <input type="submit" name="userspn_submit" id="userspn_submit" class="userspn-settings-hidden-submit" data-userspn-type="option" value="<?php esc_attr_e('Save options', 'userspn'); ?>">
+          <?php USERSPN_Forms::userspn_set_deferred_sections(false); ?>
+          <?php // pn-suite-integrations-settings-section-20261220: integrations live inside the settings form ?>
+          <?php USERSPN_Notifications::render_integrations_section(); ?>
+          <input type="submit" name="userspn_submit" id="userspn_submit" class="userspn-settings-hidden-submit" data-userspn-type="option" value="<?php esc_attr_e('Save', 'userspn'); ?>">
         </form>
       </div>
-      <?php USERSPN_Notifications::render_integrations_section(); ?>
       <?php $this->userspn_render_suite_pro_section(); ?>
     </div>
 
@@ -1620,7 +1714,7 @@ class USERSPN_Settings
       'mailpn' => [
         'name' => 'MailPN',
         'file' => 'mailpn/mailpn.php',
-        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 840 720"><path d="m558-240-170-170 56-56 114 114 226-226 56 56zM400-680 720-880H80zm0 80-320-200v400h206l80 80H80Q47-320 23.5-343.5 0-367 0-400V-880Q0-913 23.5-936.5 47-960 80-960h640q33 0 56.5 23.5 23.5 23.5 23.5 56.5v174l-80 80v-174zm0 0zm0-80zm0 80z" fill="#ffcc00"/></svg>',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 840 720"><path d="m558-240-170-170 56-56 114 114 226-226 56 56zM400-680 720-880H80zm0 80-320-200v400h206l80 80H80Q47-320 23.5-343.5 0-367 0-400V-880Q0-913 23.5-936.5 47-960 80-960h640q33 0 56.5 23.5 23.5 23.5 56.5v174l-80 80v-174zm0 0zm0-80zm0 80z" fill="#ffcc00"/></svg>',
         'settings_page' => 'mailpn_options',
         'desc' => __('Email marketing and newsletter campaigns.', 'userspn'),
       ],
@@ -1641,7 +1735,7 @@ class USERSPN_Settings
       'pn-learning-manager' => [
         'name' => 'PN Learning Manager',
         'file' => 'pn-learning-manager/pn-learning-manager.php',
-        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l4 2.18V17h2V9.72L12 12l8.18-4.55L21 9V17h2V9L12 3z" fill="#7b1fa2"/></svg>',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z" fill="#16ecff"/></svg>',
         'settings_page' => 'pn-learning-manager-options',
         'desc' => __('Online courses, lessons, quizzes and certificates.', 'userspn'),
       ],
@@ -1667,28 +1761,24 @@ class USERSPN_Settings
           <span class="userspn-settings-footer-version">v<?php echo esc_html(USERSPN_VERSION); ?></span>
         </div>
         <div class="userspn-settings-footer-right">
-          <button type="button" id="userspn-settings-repeat-tutorial" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Repeat tutorial', 'userspn'); ?>">
+          <button type="button" id="userspn-settings-repeat-tutorial" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Repeat tutorial', 'userspn'); ?>" aria-label="<?php esc_attr_e('Repeat tutorial', 'userspn'); ?>">
             <span class="material-icons-outlined">school</span>
-            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Repeat tutorial', 'userspn'); ?></span>
           </button>
-          <button type="button" id="userspn-settings-recommended" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn pn-cm-rp-btn userspn-tooltip" title="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>">
-            <span class="material-icons-outlined">add</span>
-            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Recommended plugins', 'userspn'); ?></span>
+          <button type="button" id="userspn-settings-recommended" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn pn-cm-rp-btn userspn-tooltip" title="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>" aria-label="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>">
+            
             <?php if ($pn_rp_badge > 0) : ?>
               <span class="pn-cm-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
             <?php endif; ?>
           </button>
           <input type="file" id="userspn-settings-import-file" class="userspn-settings-hidden-input" accept=".json">
-          <button type="button" id="userspn-settings-import" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Import settings', 'userspn'); ?>">
+          <button type="button" id="userspn-settings-import" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Import settings', 'userspn'); ?>" aria-label="<?php esc_attr_e('Import settings', 'userspn'); ?>">
             <span class="material-icons-outlined">file_upload</span>
-            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Import', 'userspn'); ?></span>
           </button>
-          <button type="button" id="userspn-settings-export" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Export settings', 'userspn'); ?>">
+          <button type="button" id="userspn-settings-export" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Export settings', 'userspn'); ?>" aria-label="<?php esc_attr_e('Export settings', 'userspn'); ?>">
             <span class="material-icons-outlined">file_download</span>
-            <span class="userspn-settings-footer-btn-label"><?php esc_html_e('Export', 'userspn'); ?></span>
           </button>
           <button type="button" id="userspn-settings-save" class="userspn-btn userspn-btn-mini">
-            <?php esc_html_e('Save options', 'userspn'); ?>
+            <?php esc_html_e('Save', 'userspn'); ?>
           </button>
         </div>
       </div>
@@ -1696,7 +1786,7 @@ class USERSPN_Settings
 
     <!-- Recommended plugins popup -->
     <div id="userspn-recommended-plugins" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
-      <div class="userspn-popup-content" style="padding:30px;">
+      <div class="userspn-popup-content userspn-p-30">
         <h3 style="margin:0 0 8px;"><?php esc_html_e('Recommended Plugins', 'userspn'); ?></h3>
         <p style="color:#787c82;margin:0 0 20px;"><?php esc_html_e('Enhance your workflow with these companion plugins.', 'userspn'); ?></p>
         <div class="pn-cm-rp-list">
@@ -1874,7 +1964,7 @@ class USERSPN_Settings
   public function userspn_dashboard_page()
   {
     // Load scripts and styles
-    wp_enqueue_style('userspn-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], USERSPN_VERSION);
+    wp_enqueue_style('userspn-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/admin/userspn-admin.css' ) ? filemtime( USERSPN_DIR . 'assets/css/admin/userspn-admin.css' ) : ( USERSPN_VERSION ) ));
     wp_enqueue_script('userspn-popups', USERSPN_URL . 'assets/js/userspn-popups.js', ['jquery'], USERSPN_VERSION, true);
 
     // Period selector
@@ -2237,7 +2327,7 @@ class USERSPN_Settings
     // Check if table exists
     $table_exists = $wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name));
 
-    wp_enqueue_style('userspn-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], USERSPN_VERSION);
+    wp_enqueue_style('userspn-admin', USERSPN_URL . 'assets/css/admin/userspn-admin.css', [], ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/admin/userspn-admin.css' ) ? filemtime( USERSPN_DIR . 'assets/css/admin/userspn-admin.css' ) : ( USERSPN_VERSION ) ));
 
     // Get logs and stats
     $logs = [];
@@ -2416,7 +2506,7 @@ class USERSPN_Settings
         <div style="flex:1;"></div>
 
         <button type="button" id="userspn-logs-delete-old" class="userspn-sl-btn-danger">
-          <span class="dashicons dashicons-trash"></span>
+          
           <?php esc_html_e('Delete logs older than 30 days', 'userspn'); ?>
         </button>
       </div>
@@ -2517,7 +2607,7 @@ class USERSPN_Settings
                   <td>
                     <?php if (!$log->resolved): ?>
                       <button type="button" class="userspn-sl-btn-resolve userspn-log-resolve" data-id="<?php echo esc_attr($log->id); ?>">
-                        <span class="dashicons dashicons-saved"></span>
+                        
                         <?php esc_html_e('Resolve', 'userspn'); ?>
                       </button>
                     <?php endif; ?>
@@ -2663,11 +2753,11 @@ class USERSPN_Settings
         $edit_url = admin_url('user-edit.php?user_id=' . $user->ID);
         $html .= '<tr>';
         $html .= '<td><a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-analytics-link">';
-        $html .= '<i class="material-icons-outlined userspn-analytics-icon">person</i>';
+        $html .= '';
         $html .= esc_html($user->user_login);
         $html .= '</a></td>';
         $html .= '<td><a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-analytics-link">';
-        $html .= '<i class="material-icons-outlined userspn-analytics-icon">alternate_email</i>';
+        $html .= '';
         $html .= esc_html($user->user_email);
         $html .= '</a></td>';
         $html .= '<td>';
@@ -2702,13 +2792,13 @@ class USERSPN_Settings
         $html .= '</td>';
         $html .= '<td class="userspn-analytics-actions">';
         $html .= '<a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Edit profile', 'userspn') . '">';
-        $html .= '<i class="material-icons-outlined">edit</i></a>';
+        $html .= '</a>';
         $html .= '<a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-tooltip" title="' . esc_attr__('Send email', 'userspn') . '">';
-        $html .= '<i class="material-icons-outlined">mail</i></a>';
+        $html .= '</a>';
         if ($auto_login_on && !user_can($user->ID, 'administrator')) {
           $login_url = $user_functions->userspn_link_magic($user->ID, home_url());
           $html .= '<a href="' . esc_url($login_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Login as user', 'userspn') . '">';
-          $html .= '<i class="material-icons-outlined">login</i></a>';
+          $html .= '</a>';
         }
         $html .= '</td>';
         $html .= '</tr>';
@@ -2763,11 +2853,11 @@ class USERSPN_Settings
         $edit_url = admin_url('user-edit.php?user_id=' . $user->ID);
         $html .= '<tr>';
         $html .= '<td><a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-analytics-link">';
-        $html .= '<i class="material-icons-outlined userspn-analytics-icon">person</i>';
+        $html .= '';
         $html .= esc_html($user->user_login);
         $html .= '</a></td>';
         $html .= '<td><a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-analytics-link">';
-        $html .= '<i class="material-icons-outlined userspn-analytics-icon">alternate_email</i>';
+        $html .= '';
         $html .= esc_html($user->user_email);
         $html .= '</a></td>';
         $html .= '<td><i class="material-icons-outlined userspn-analytics-icon">calendar_today</i>';
@@ -2775,13 +2865,13 @@ class USERSPN_Settings
         $html .= '</td>';
         $html .= '<td class="userspn-analytics-actions">';
         $html .= '<a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Edit profile', 'userspn') . '">';
-        $html .= '<i class="material-icons-outlined">edit</i></a>';
+        $html .= '</a>';
         $html .= '<a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-tooltip" title="' . esc_attr__('Send email', 'userspn') . '">';
-        $html .= '<i class="material-icons-outlined">mail</i></a>';
+        $html .= '</a>';
         if ($auto_login_on && !user_can($user->ID, 'administrator')) {
           $login_url = $user_functions->userspn_link_magic($user->ID, home_url());
           $html .= '<a href="' . esc_url($login_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Login as user', 'userspn') . '">';
-          $html .= '<i class="material-icons-outlined">login</i></a>';
+          $html .= '</a>';
         }
         $html .= '</td>';
         $html .= '</tr>';
@@ -2842,11 +2932,11 @@ class USERSPN_Settings
           $edit_url = admin_url('user-edit.php?user_id=' . $user->ID);
           $html .= '<tr>';
           $html .= '<td><a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-analytics-link">';
-          $html .= '<i class="material-icons-outlined userspn-analytics-icon">person</i>';
+          $html .= '';
           $html .= esc_html($user->user_login);
           $html .= '</a></td>';
           $html .= '<td><a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-analytics-link">';
-          $html .= '<i class="material-icons-outlined userspn-analytics-icon">alternate_email</i>';
+          $html .= '';
           $html .= esc_html($user->user_email);
           $html .= '</a></td>';
           $html .= '<td><i class="material-icons-outlined userspn-analytics-icon">login</i>';
@@ -2854,13 +2944,13 @@ class USERSPN_Settings
           $html .= '</td>';
           $html .= '<td class="userspn-analytics-actions">';
           $html .= '<a href="' . esc_url($edit_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Edit profile', 'userspn') . '">';
-          $html .= '<i class="material-icons-outlined">edit</i></a>';
+          $html .= '</a>';
           $html .= '<a href="mailto:' . esc_attr($user->user_email) . '" class="userspn-tooltip" title="' . esc_attr__('Send email', 'userspn') . '">';
-          $html .= '<i class="material-icons-outlined">mail</i></a>';
+          $html .= '</a>';
           if ($auto_login_on && !user_can($user->ID, 'administrator')) {
             $login_url = $user_functions->userspn_link_magic($user->ID, home_url());
             $html .= '<a href="' . esc_url($login_url) . '" target="_blank" class="userspn-tooltip" title="' . esc_attr__('Login as user', 'userspn') . '">';
-            $html .= '<i class="material-icons-outlined">login</i></a>';
+            $html .= '</a>';
           }
           $html .= '</td>';
           $html .= '</tr>';

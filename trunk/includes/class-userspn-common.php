@@ -468,7 +468,7 @@ class USERSPN_Common {
 		}
 
 		if (!wp_style_is($this->plugin_name . '-selector', 'enqueued')) {
-			wp_enqueue_style($this->plugin_name . '-selector', USERSPN_URL . 'assets/css/userspn-selector.css', [], $this->version, 'all');
+			wp_enqueue_style($this->plugin_name . '-selector', USERSPN_URL . 'assets/css/userspn-selector.css', [], ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/userspn-selector.css' ) ? filemtime( USERSPN_DIR . 'assets/css/userspn-selector.css' ) : ( $this->version ) ), 'all');
     	}
 
 		if (!wp_style_is($this->plugin_name . '-popups', 'enqueued')) {
@@ -487,7 +487,7 @@ class USERSPN_Common {
 			wp_enqueue_style($this->plugin_name . '-datatables', USERSPN_URL . 'assets/css/datatables.min.css', [], $this->version, 'all');
 		}
 
-		wp_enqueue_style($this->plugin_name, USERSPN_URL . 'assets/css/userspn.css', [], $this->version, 'all');
+		wp_enqueue_style($this->plugin_name, USERSPN_URL . 'assets/css/userspn.css', [], ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/userspn.css' ) ? filemtime( USERSPN_DIR . 'assets/css/userspn.css' ) : ( $this->version ) ), 'all');
 		wp_enqueue_style('userspn-profile-completion', USERSPN_URL . 'assets/css/userspn-profile-completion.css', [], $this->version, 'all');
 		wp_enqueue_style('userspn-sequential-login', USERSPN_URL . 'assets/css/userspn-sequential-login.css', [$this->plugin_name], $this->version, 'all');
 
@@ -579,17 +579,27 @@ class USERSPN_Common {
 		wp_enqueue_script($this->plugin_name, USERSPN_URL . 'assets/js/userspn.js', ['jquery'], $script_version, true);
 		wp_enqueue_script($this->plugin_name . '-ajax', USERSPN_URL . 'assets/js/userspn-ajax.js', ['jquery'], $this->version, true);
 		wp_enqueue_script($this->plugin_name . '-aux', USERSPN_URL . 'assets/js/userspn-aux.js', ['jquery'], $this->version, true);
-		wp_enqueue_script($this->plugin_name . '-forms', USERSPN_URL . 'assets/js/userspn-forms.js', ['jquery', 'jquery-ui-sortable'], $this->version, true);
-		wp_enqueue_script($this->plugin_name . '-input-editor-builder', USERSPN_URL . 'assets/js/userspn-input-editor-builder.js', ['jquery'], $this->version, true);
+		// jquery-touch-punch since 1.1.132: jQuery UI widgets only
+		// listen to mouse events, so without this WordPress core bridge
+		// none of the plugin's sortables (the multi rows here, the
+		// field list and the select options in the editor builder)
+		// can be dragged on touch screens.
+		wp_enqueue_script($this->plugin_name . '-forms', USERSPN_URL . 'assets/js/userspn-forms.js', ['jquery', 'jquery-ui-sortable', 'jquery-touch-punch'], $this->version, true);
+		// Since 1.1.130 jquery-ui-sortable is a declared dependency
+		// (the field list drag-order uses it): before, the script only
+		// relied on the library having been enqueued earlier in this
+		// same function, with no dependency guarantee.
+		wp_enqueue_script($this->plugin_name . '-input-editor-builder', USERSPN_URL . 'assets/js/userspn-input-editor-builder.js', ['jquery', 'jquery-ui-sortable', 'jquery-touch-punch'], $this->version, true);
 		wp_enqueue_script($this->plugin_name . '-profile-progress', USERSPN_URL . 'assets/js/userspn-profile-progress.js', ['jquery'], $this->version, true);
 
 		// Load bot analysis script and Chart.js only on plugin admin pages
 		if (is_admin()) {
 			$screen = get_current_screen();
 			if ($screen && strpos($screen->id, 'userspn') !== false) {
-				wp_enqueue_script($this->plugin_name . '-bot-analysis', USERSPN_URL . 'assets/js/userspn-bot-analysis.js', ['jquery'], $this->version, true);
-				// phpcs:ignore PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent
-				wp_enqueue_script('chart-js', 'https://cdn.jsdelivr.net/npm/chart.js', [], '4.4.0', true);
+				// Chart.js is bundled locally (assets/js/vendor/chart-4.min.js,
+				// v4.4.7, MIT) instead of loaded from the jsDelivr CDN.
+				wp_enqueue_script('chart-js', USERSPN_URL . 'assets/js/vendor/chart-4.min.js', [], '4.4.7', true);
+				wp_enqueue_script($this->plugin_name . '-bot-analysis', USERSPN_URL . 'assets/js/userspn-bot-analysis.js', ['jquery', 'chart-js', $this->plugin_name . '-popups'], $this->version, true);
 			}
 		}
 
@@ -763,7 +773,18 @@ class USERSPN_Common {
 			'no_file_selected' => esc_html(__('Please select a file to upload.', 'userspn')),
 			'field_removed' => esc_html(__('The field has been removed.', 'userspn')),
 			'field_saved' => esc_html(__('The field has been saved successfully.', 'userspn')),
+			'section_saved' => esc_html(__('The section has been saved successfully.', 'userspn')),
+			'section_removed' => esc_html(__('The section has been removed.', 'userspn')),
+			'section_remove' => esc_html(__('Remove section', 'userspn')),
+			'section_provide' => esc_html(__('Please provide a section name.', 'userspn')),
 			'field_provide' => esc_html(__('Please provide at least field name and type.', 'userspn')),
+			'option_placeholder' => esc_html(__('Option', 'userspn')),
+			'order_option' => esc_html(__('Order option', 'userspn')),
+			'move_up' => esc_html(__('Move up', 'userspn')),
+			'move_down' => esc_html(__('Move down', 'userspn')),
+			'remove_option' => esc_html(__('Remove option', 'userspn')),
+			'options_duplicate' => esc_html(__('Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options.', 'userspn')),
+			'options_paste_empty' => esc_html(__('Please write or paste at least one option first.', 'userspn')),
 			'activation_email' => esc_html(__('We have sent you an activation email. Please check your inbox or spam folder.', 'userspn')),
 			'email_too_many' => esc_html(__('Your email has received too many emails. Please contact us.', 'userspn')),
 			'newsletter_subscribed' => esc_html(__('Congratulations! You have been successfully subscribed to our newsletter.', 'userspn')),

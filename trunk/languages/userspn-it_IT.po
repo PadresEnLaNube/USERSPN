@@ -259,7 +259,7 @@ msgstr "Aggiungi nuovo campo"
 #: templates/userspn-footer.php:174
 #: includes/public/class-userspn-public.php:164
 msgid "Add Passkey"
-msgstr "Aggiungi chiave di accesso"
+msgstr "Aggiungi passkey"
 
 #: includes/class-userspn-settings.php:696
 msgid ""
@@ -645,7 +645,7 @@ msgstr ""
 #: includes/class-userspn-tutorial.php:235
 #: includes/class-userspn-tutorial.php:275
 msgid "Back"
-msgstr "indietro"
+msgstr "Indietro"
 
 #: includes/class-userspn-functions-user.php:1787
 #: includes/class-userspn-functions-user.php:1819
@@ -848,7 +848,7 @@ msgstr "Codici copiati negli appunti."
 
 #: includes/class-userspn-common.php:307
 msgid "Completed"
-msgstr "Finito"
+msgstr "Completato"
 
 #: includes/class-userspn-tutorial.php:199
 msgid ""
@@ -909,7 +909,7 @@ msgstr "Continua con Google"
 
 #: includes/class-userspn-functions-user.php:1703
 msgid "Continue with Meta"
-msgstr "Continua con Obiettivo"
+msgstr "Continua con Meta"
 
 #: includes/class-userspn-functions-user.php:1711
 msgid "Continue with X"
@@ -1055,7 +1055,7 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:720
 msgid "Dashboard"
-msgstr "Cruscotto"
+msgstr "Bacheca"
 
 #: includes/class-userspn-settings.php:728
 msgid "Dashboard main login page"
@@ -1144,7 +1144,7 @@ msgstr "Elimina i record più vecchi di 30 giorni"
 
 #: includes/public/class-userspn-public.php:166
 msgid "Delete this passkey?"
-msgstr "Eliminare questo passcode?"
+msgstr "Eliminare questa passkey?"
 
 #: includes/class-userspn-settings.php:933
 msgid "Delete unactivated accounts"
@@ -1367,7 +1367,7 @@ msgstr "Abilita Meta Login"
 
 #: includes/class-userspn-settings.php:1326
 msgid "Enable Passkeys (WebAuthn)"
-msgstr "Abilita password (autenticazione Web)"
+msgstr "Abilita le passkey (WebAuthn)"
 
 #: includes/class-userspn-settings.php:1238
 msgid "Enable Rate Limiting"
@@ -1581,7 +1581,7 @@ msgstr "Errore durante l'importazione della configurazione."
 
 #: includes/class-userspn-settings.php:1658
 msgid "Error installing plugin."
-msgstr "Errore durante l'installazione del plug-in."
+msgstr "Errore durante l'installazione del plugin."
 
 #: includes/class-userspn-github-oauth.php:135
 #: includes/class-userspn-apple-oauth.php:158
@@ -2159,7 +2159,7 @@ msgstr "File JSON non valido."
 
 #: includes/class-userspn-ajax.php:1572
 msgid "Invalid passkey ID."
-msgstr "ID chiave di accesso non valido."
+msgstr "ID passkey non valido."
 
 #: includes/class-userspn-ajax.php:1371
 msgid "Invalid password. Please try again."
@@ -2491,11 +2491,11 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:492
 msgid "Meta App ID"
-msgstr "ID dell'app meta"
+msgstr "ID app Meta"
 
 #: includes/class-userspn-settings.php:503
 msgid "Meta App Secret"
-msgstr "Segreto della meta app"
+msgstr "Segreto app Meta"
 
 #: includes/class-userspn-settings.php:179
 msgid "Meta key"
@@ -2712,7 +2712,7 @@ msgstr "Nessuna immagine caricata"
 
 #: templates/userspn-footer.php:185
 msgid "No passkeys registered."
-msgstr "Nessun codice di accesso è stato registrato."
+msgstr "Nessuna passkey registrata."
 
 #: includes/class-userspn-ajax.php:1303
 msgid "No secret found. Please generate a new QR code."
@@ -2841,7 +2841,7 @@ msgstr "Solo lettere, numeri e questi simboli: !@#$%^&*()_+-=[]{}|;:,.<>?"
 #: includes/class-userspn-settings.php:2304
 #: includes/class-userspn-settings.php:2410
 msgid "Open"
-msgstr "Aperto"
+msgstr "Apri"
 
 #: includes/class-userspn-settings.php:32
 msgid ""
@@ -2915,37 +2915,37 @@ msgstr "Parametri non validi."
 #: includes/class-userspn-settings.php:2176
 #: includes/class-userspn-passkeys.php:178
 msgid "Passkey"
-msgstr "chiave maestra"
+msgstr "Passkey"
 
 #: includes/class-userspn-ajax.php:1579
 msgid "Passkey deleted."
-msgstr "Password cancellata."
+msgstr "Passkey eliminata."
 
 #: includes/class-userspn-passkeys.php:379
 msgid "Passkey not found."
-msgstr "Password non trovata."
+msgstr "Passkey non trovata."
 
 #: includes/public/class-userspn-public.php:165
 msgid "Passkey registered successfully!"
-msgstr "La password è stata registrata con successo!"
+msgstr "Passkey registrata con successo!"
 
 #: includes/class-userspn-ajax.php:1563
 msgid "Passkey registered successfully."
-msgstr "La password è stata registrata con successo."
+msgstr "Passkey registrata con successo."
 
 #: templates/userspn-footer.php:67 templates/userspn-footer.php:168
 msgid "Passkeys"
-msgstr "Password"
+msgstr "Passkey"
 
 #: includes/class-userspn-ajax.php:1536 includes/class-userspn-ajax.php:1551
 #: includes/class-userspn-ajax-nopriv.php:1499
 #: includes/class-userspn-ajax-nopriv.php:1514
 msgid "Passkeys are not enabled."
-msgstr "Le password non sono abilitate."
+msgstr "Le passkey non sono abilitate."
 
 #: includes/public/class-userspn-public.php:161
 msgid "Passkeys are not supported in this browser."
-msgstr "Questo browser non supporta le password."
+msgstr "Questo browser non supporta le passkey."
 
 #: templates/userspn-footer.php:169
 msgid ""
@@ -2963,7 +2963,7 @@ msgstr ""
 #: includes/class-userspn-functions-user.php:2170
 #: includes/class-userspn-functions-user.php:2171
 msgid "Password"
-msgstr "Parola d'ordine"
+msgstr "Password"
 
 #: includes/class-userspn-validation.php:65
 msgid ""
@@ -3510,12 +3510,12 @@ msgstr "Il controllo di sicurezza non è riuscito. Riprova."
 #: includes/class-userspn-ajax.php:34
 #: includes/class-userspn-ajax-nopriv.php:33
 msgid "Security check failed: Invalid nonce."
-msgstr "Controllo di sicurezza fallito: nonce valido."
+msgstr "Controllo di sicurezza non riuscito: nonce non valido."
 
 #: includes/class-userspn-ajax.php:25
 #: includes/class-userspn-ajax-nopriv.php:24
 msgid "Security check failed: Nonce is required."
-msgstr "Controllo di sicurezza non riuscito: non richiesto."
+msgstr "Controllo di sicurezza non riuscito: è richiesto un nonce."
 
 #: includes/class-userspn-ajax-nopriv.php:177
 msgid "Security check passed. Proceeding with password reset..."
@@ -3552,7 +3552,7 @@ msgstr "Convalida della sicurezza non riuscita. Riprova."
 
 #: includes/class-userspn-forms.php:103
 msgid "Select"
-msgstr "Selettore"
+msgstr "Selezione"
 
 #: includes/class-userspn-common.php:323
 msgid "Select audio"
@@ -3774,7 +3774,7 @@ msgstr "Accedi"
 
 #: templates/userspn-footer.php:274
 msgid "Sign in with Passkey"
-msgstr "Accedi con la tua password"
+msgstr "Accedi con passkey"
 
 #: includes/class-userspn-common.php:184
 msgid "Signing in..."
@@ -3865,9 +3865,8 @@ msgid ""
 "Subject line for the inactivity warning email. You can use [site_name], "
 "[user_name], [days_remaining] and [deletion_date] as placeholders."
 msgstr ""
-"Oggetto dell'e-mail di avviso di inattività. Puoi utilizzare "
-"[nombre_del_sitio], [nombre_de_usuario], [días_restantes] e "
-"[fecha_de_eliminación] come segnaposto."
+"Oggetto dell'e-mail di avviso di inattività. Puoi utilizzare [site_name], "
+"[user_name], [days_remaining] e [deletion_date] come segnaposto."
 
 #: includes/class-userspn-mailing.php:97
 msgid "Submit"
@@ -4435,7 +4434,7 @@ msgstr "Sistema operativo sconosciuto"
 
 #: includes/class-userspn-passkeys.php:251
 msgid "Unknown passkey."
-msgstr "Password sconosciuta."
+msgstr "Passkey sconosciuta."
 
 #: includes/class-userspn-functions-user.php:1306
 msgid "Update profile"
@@ -4579,7 +4578,7 @@ msgstr "Utenti con ruolo %s"
 
 #: includes/class-userspn-privacy.php:49
 msgid "UsersPN Data"
-msgstr "Dati utentePN"
+msgstr "Dati UsersPN"
 
 #: includes/class-userspn-privacy.php:30
 #: includes/class-userspn-privacy.php:151
@@ -4588,7 +4587,7 @@ msgstr "Cronologia degli accessi UsersPN"
 
 #: includes/class-userspn-privacy.php:228
 msgid "UsersPN OAuth Connections"
-msgstr "UtentiPN Connessioni OAuth"
+msgstr "Connessioni OAuth UsersPN"
 
 #: includes/class-userspn-privacy.php:38
 msgid "UsersPN OAuth Data"
@@ -4596,7 +4595,7 @@ msgstr "Dati OAuth UsersPN"
 
 #: includes/class-userspn-privacy.php:99
 msgid "UsersPN Profile"
-msgstr "Profilo UsersPN"
+msgstr "Perfil UsersPN"
 
 #: includes/class-userspn-privacy.php:26
 msgid "UsersPN Profile Data"
@@ -4604,11 +4603,11 @@ msgstr "Dati del profilo UsersPN"
 
 #: includes/class-userspn-privacy.php:192
 msgid "UsersPN Security"
-msgstr "Sicurezza degli utentiPN"
+msgstr "Sicurezza UsersPN"
 
 #: includes/class-userspn-privacy.php:34
 msgid "UsersPN Security Data"
-msgstr "Dati di sicurezza utentePN"
+msgstr "Dati di sicurezza UsersPN"
 
 #: includes/class-userspn-security.php:836
 #, php-format
@@ -5162,3 +5161,2052 @@ msgstr "Responsabile della formazione"
 
 msgid "Users Manager Settings"
 msgstr "Impostazioni del gestore utenti"
+
+msgid ""
+"Discovery index of registered PN Suite abilities (definitions and schemas "
+"only)."
+msgstr ""
+"Indice di rilevamento delle capacità registrate di PN Suite (solo "
+"definizioni e schemi)."
+
+msgid "PN Suite OpenAPI document"
+msgstr "Documento OpenAPI di PN Suite"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "Log in"
+msgstr "Accesso"
+
+msgid "Session expired. Please log in again."
+msgstr "Sessione scaduta. Effettua nuovamente l'accesso."
+
+msgid "Exact account username (user_login)."
+msgstr "Nome utente esatto dell'account (user_login)."
+
+msgid "Telegram bot"
+msgstr "Bot di Telegram"
+
+msgid "Too many failed attempts. Please log in again."
+msgstr "Troppi tentativi falliti. Effettua nuovamente l'accesso."
+
+msgid "e.g. Premium"
+msgstr "ad es. Premio"
+
+msgid ""
+"Date: %s\n"
+"\n"
+msgstr "Data: %s"
+
+msgid "Invitation revoked."
+msgstr "Invito revocato."
+
+msgid "Custom Redirect URL (optional fallback)"
+msgstr "URL di reindirizzamento personalizzato (fallback facoltativo)"
+
+msgid "Access until"
+msgstr "Accedi fino al"
+
+msgid "Maximum number of events to return."
+msgstr "Numero massimo di eventi da restituire."
+
+msgid "[%s] Confirm linking your account"
+msgstr "[%s] Conferma il collegamento del tuo account"
+
+msgid "Exact account email address."
+msgstr "Indirizzo email esatto dell'account."
+
+msgid "%1$s by %2$s"
+msgstr "%1$s di %2$s"
+
+msgid "User: %s\n"
+msgstr "Utente: %s"
+
+msgid ""
+"Page holding the [userspn_membership] shortcode. Used as the return address "
+"after checkout and the billing portal, and linked from restricted-content "
+"messages."
+msgstr ""
+"Pagina che contiene lo shortcode [userspn_membership]. Utilizzato come "
+"indirizzo di restituzione dopo il pagamento e nel portale di fatturazione e "
+"collegato da messaggi con contenuto limitato."
+
+msgid "Enable AI integrations"
+msgstr "Abilita le integrazioni AI"
+
+msgid "Create your first invitation"
+msgstr "Crea il tuo primo invito"
+
+msgid ""
+"Master switch for the whole PN suite. Switch it off and we will not send you"
+" anything on any channel, whatever the options below say."
+msgstr ""
+"Interruttore principale per l'intera suite PN. Spegnilo e non ti invieremo "
+"nulla su nessun canale, qualunque cosa dicano le opzioni seguenti."
+
+msgid ""
+"From Meta for Developers, under WhatsApp > API Setup. Digits only; it is an "
+"ID, not the phone number itself."
+msgstr ""
+"Da Meta for Developers, in WhatsApp > Configurazione API. Solo cifre; è un "
+"ID, non il numero di telefono stesso."
+
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr "Ruolo %1$s assegnato correttamente agli utenti %2$d."
+
+msgid "Payment past due — please update your payment method"
+msgstr "Pagamento scaduto: aggiorna il tuo metodo di pagamento"
+
+msgid "Licence renewed"
+msgstr "Licenza rinnovata"
+
+msgid "month"
+msgid_plural "months"
+msgstr[0] "mese"
+msgstr[1] "mesi"
+
+msgid ""
+"Your own notification preferences live in one central place: the "
+"Notifications tab of your profile popup, or your WordPress profile settings."
+" Both edit the same data."
+msgstr ""
+"Le tue preferenze di notifica risiedono in un unico posto centrale: la "
+"scheda Notifiche del popup del tuo profilo o le impostazioni del tuo profilo"
+" WordPress. Entrambi modificano gli stessi dati."
+
+msgid "Provide exactly one of user_id, email or login."
+msgstr "Fornire esattamente uno tra user_id, email o login."
+
+msgid "Custom message (optional)"
+msgstr "Messaggio personalizzato (facoltativo)"
+
+msgid "day"
+msgid_plural "days"
+msgstr[0] "giorno"
+msgstr[1] "giorni"
+
+msgid ""
+"We sent a confirmation link to your email address. Please use it to link "
+"this account."
+msgstr ""
+"Abbiamo inviato un link di conferma al tuo indirizzo email. Utilizzalo per "
+"collegare questo account."
+
+msgid ""
+"Let AI agents and automation tools discover and safely use UsersPN. "
+"Abilities and REST routes that touch user or security data always require an"
+" authenticated administrator (WordPress Application Passwords); only the "
+"ability index, the OpenAPI document and /llms.txt are public, and they "
+"contain definitions only, never user data. UsersPN sends no outgoing "
+"webhooks: identity and security events are never pushed to third parties."
+msgstr ""
+"Consenti agli agenti AI e agli strumenti di automazione di scoprire e "
+"utilizzare in modo sicuro UsersPN. Le funzionalità e i percorsi REST che "
+"toccano i dati dell'utente o di sicurezza richiedono sempre un "
+"amministratore autenticato (password dell'applicazione WordPress); solo "
+"l'indice delle capacità, il documento OpenAPI e /llms.txt sono pubblici e "
+"contengono solo definizioni, mai dati utente. UsersPN non invia webhook in "
+"uscita: gli eventi di identità e sicurezza non vengono mai inviati a terzi."
+
+msgid ""
+"Restricted content is replaced by the members-only message (UsersPN > Access"
+" & approvals) in the page, excerpts, feeds and the REST API. Titles remain "
+"visible in listings."
+msgstr ""
+"Il contenuto limitato viene sostituito dal messaggio riservato ai soli "
+"membri (UsersPN > Accesso e approvazioni) nella pagina, negli estratti, nei "
+"feed e nell'API REST. I titoli rimangono visibili negli elenchi."
+
+msgid "%1$s may use %2$s"
+msgstr "%1$s può utilizzare %2$s"
+
+msgid ""
+"A new user has registered and is awaiting approval.\n"
+"\n"
+"Username: %1$s\n"
+"Email: %2$s\n"
+"\n"
+"Review pending registrations: %3$s\n"
+msgstr ""
+"Un nuovo utente si è registrato ed è in attesa di approvazione.\n"
+"\n"
+"Nome utente: %1$s\n"
+"E-mail: %2$s\n"
+"\n"
+"Controlla le registrazioni in sospeso: %3$s"
+
+msgid "Step %1$d of %2$d"
+msgstr "Passo %1$d da %2$d"
+
+msgid "register"
+msgstr "registrazione"
+
+msgid ""
+"Update your payment method, download invoices or cancel in the secure Stripe"
+" portal."
+msgstr ""
+"Aggiorna il tuo metodo di pagamento, scarica le fatture o annulla nel "
+"portale sicuro Stripe."
+
+msgid "Follow-up reminder"
+msgstr "Promemoria di follow-up"
+
+msgid ""
+"Create the bot with @BotFather and paste its token. Stored encrypted and "
+"never shown again; leave the masked value untouched to keep the current "
+"token, clear the field and save to remove it."
+msgstr ""
+"Crea il bot con @BotFather e incolla il suo token. Memorizzato crittografato"
+" e mai più mostrato; lasciare intatto il valore mascherato per mantenere il "
+"token corrente, svuotare il campo e salvare per rimuoverlo."
+
+msgid "Connected. No message was sent."
+msgstr "Connesso. Nessun messaggio è stato inviato."
+
+msgid "Invitations"
+msgstr "Inviti"
+
+msgid "Registration Approval Status"
+msgstr "Stato di approvazione della registrazione"
+
+msgid "Active, cancels at the end of the paid period"
+msgstr "Attivo, si annulla alla fine del periodo pagato"
+
+msgid "Create invitation"
+msgstr "Crea invito"
+
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr "Vedi PN Suite Pro su padresenlanube.com"
+
+msgid "[%s] Possible fraudulent registration detected"
+msgstr "[%s] Rilevata possibile registrazione fraudolenta"
+
+msgid "Stripe rejected the request (%s)."
+msgstr "Stripe ha rifiutato la richiesta (%s)."
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Flow proceeds to password entry and authentication on submission."
+msgstr ""
+"Il flusso procede all'immissione della password e all'autenticazione al "
+"momento dell'invio."
+
+msgid ""
+"Your email is not verified with the provider. Please sign in with your "
+"password or another method."
+msgstr ""
+"La tua email non è stata verificata con il provider. Accedi con la tua "
+"password o con un altro metodo."
+
+msgid "Appointment booked"
+msgstr "Appuntamento prenotato"
+
+msgid "Edit plan"
+msgstr "Modifica piano"
+
+msgid ""
+"Registration rejected. The account stays blocked and can still be approved "
+"later."
+msgstr ""
+"Registrazione rifiutata. L'account rimane bloccato e può ancora essere "
+"approvato in seguito."
+
+msgid ""
+"Page invitation links point to, ideally the page with your registration "
+"form. The invite token is moved into a secure cookie and removed from the "
+"URL on arrival."
+msgstr ""
+"I link di invito alla pagina puntano, idealmente, alla pagina con il modulo "
+"di registrazione. Il token di invito viene spostato in un cookie sicuro e "
+"rimosso dall'URL all'arrivo."
+
+msgid "Phone number ID"
+msgstr "Identificativo del numero di telefono"
+
+msgid "Unknown channel."
+msgstr "Canale sconosciuto."
+
+msgid ""
+"Interval count multiplies the interval (e.g. monthly every 3 = quarterly). "
+"Stripe caps it per interval; values above the cap are reduced when saving."
+msgstr ""
+"Il conteggio degli intervalli moltiplica l'intervallo (ad esempio mensile "
+"ogni 3 = trimestrale). Stripe lo limita per intervallo; i valori superiori "
+"al limite vengono ridotti durante il salvataggio."
+
+msgid "Require user verification for passkeys"
+msgstr "Richiedi la verifica dell'utente per le passkey"
+
+msgid "Sequential Login Settings"
+msgstr "Impostazioni di accesso sequenziale"
+
+msgid ""
+"Your account registration was not approved. Please contact the site "
+"administrator if you think this is a mistake."
+msgstr ""
+"La registrazione del tuo account non è stata approvata. Contatta "
+"l'amministratore del sito se ritieni che si tratti di un errore."
+
+msgid ""
+"Administrator only. Look up a single WordPress user by user_id, email or "
+"login (provide exactly one) and return minimal account data: id, login, "
+"email, display name, roles, registration date, last login, registration "
+"method, whether two-factor authentication is enabled (and its method) and "
+"how many passkeys are registered. Use it to verify that an account exists "
+"and how it is secured before acting on it. Read-only, no side effects. "
+"Password hashes, 2FA secrets or backup codes, passkey credentials, session "
+"tokens and IP addresses are never returned."
+msgstr ""
+"Solo amministratore. Cerca un singolo utente WordPress tramite user_id, "
+"email o login (forniscine esattamente uno) e restituisci i dati minimi "
+"dell'account: ID, login, email, nome visualizzato, ruoli, data di "
+"registrazione, ultimo accesso, metodo di registrazione, se è abilitata "
+"l'autenticazione a due fattori (e il suo metodo) e quante passkey sono "
+"registrate. Usalo per verificare che un account esista e come sia protetto "
+"prima di agire su di esso. Di sola lettura, senza effetti collaterali. Gli "
+"hash delle password, i segreti 2FA o i codici di backup, le credenziali "
+"della passkey, i token di sessione e gli indirizzi IP non vengono mai "
+"restituiti."
+
+msgid "International format with country code, for example +34600123456."
+msgstr ""
+"Formato internazionale con prefisso internazionale, ad esempio +34600123456."
+
+msgid ""
+"You can replay this tutorial any time with the “Repeat tutorial” button in "
+"the settings footer."
+msgstr ""
+"Puoi riprodurre questo tutorial in qualsiasi momento con il pulsante "
+"\"Ripeti tutorial\" nel piè di pagina delle impostazioni."
+
+msgid "Enable SMS notifications for the suite"
+msgstr "Abilita le notifiche SMS per la suite"
+
+msgid "Only return events for this user ID (0 = events with no user)."
+msgstr ""
+"Restituisce solo eventi per questo ID utente (0 = eventi senza utente)."
+
+msgid "Require administrator approval for new registrations"
+msgstr ""
+"Richiedere l'approvazione dell'amministratore per le nuove registrazioni"
+
+msgid ""
+"You already have an active subscription. Use \"Manage billing\" to change or"
+" cancel it."
+msgstr ""
+"Hai già un abbonamento attivo. Utilizza \"Gestisci fatturazione\" per "
+"modificarla o annullarla."
+
+msgid "Test your login"
+msgstr "Metti alla prova il tuo accesso"
+
+msgid "Button text"
+msgstr "Testo del pulsante"
+
+msgid "[%s] New user registration awaiting approval"
+msgstr "[%s] Registrazione nuovo utente in attesa di approvazione"
+
+msgid "Stripe connection works."
+msgstr "La connessione Stripe funziona."
+
+msgid "Only return events at or after this ISO 8601 date-time (site time)."
+msgstr ""
+"Restituisce solo gli eventi corrispondenti o successivi a questa data-ora "
+"ISO 8601 (ora del sito)."
+
+msgid "The provider answered with HTTP %d."
+msgstr "Il provider ha risposto con HTTP %d."
+
+msgid "Pro active"
+msgstr "Pro attivo"
+
+msgid ""
+"When no role is selected, the content is also limited to logged-in users."
+msgstr ""
+"Quando non viene selezionato alcun ruolo, il contenuto è limitato anche agli"
+" utenti che hanno effettuato l'accesso."
+
+msgid "Test connection"
+msgstr "Testare la connessione"
+
+msgid ""
+"We could not open the billing portal. Please contact the site administrator."
+msgstr ""
+"Non è stato possibile aprire il portale di fatturazione. Si prega di "
+"contattare l'amministratore del sito."
+
+msgid "create an account"
+msgstr "creare un account"
+
+msgid "Offer this plan in the member portal"
+msgstr "Offri questo piano nel portale membri"
+
+msgid "Your email is not verified with the provider."
+msgstr "La tua email non è stata verificata con il provider."
+
+msgid "[%s] Your registration was not approved"
+msgstr "[%s] La tua registrazione non è stata approvata"
+
+msgid ""
+"Paid memberships are off. Add your Stripe secret key below to switch them "
+"on; until then the member portal shortcode renders nothing and checkout is "
+"disabled."
+msgstr ""
+"Gli abbonamenti a pagamento sono disattivati. Aggiungi la tua chiave segreta"
+" Stripe qui sotto per accenderli; fino ad allora lo shortcode del portale "
+"membri non visualizza nulla e il checkout è disabilitato."
+
+msgid "User %s deleted successfully."
+msgstr "Utente %s eliminato con successo."
+
+msgid "Plan deleted. Existing members keep their access until it expires."
+msgstr ""
+"Piano eliminato. I membri esistenti mantengono il loro accesso fino alla "
+"scadenza."
+
+msgid "Use 0 for no expiry."
+msgstr "Utilizzare 0 per nessuna scadenza."
+
+msgid ""
+"Email uses your account address. For Telegram, WhatsApp and SMS, add your "
+"destination and tick the consent box: without both, nothing is sent on that "
+"channel even if you switch events on below. Untick consent at any time to "
+"stop that channel."
+msgstr ""
+"L'e-mail utilizza l'indirizzo del tuo account. Per Telegram, WhatsApp e SMS,"
+" aggiungi la tua destinazione e spunta la casella di consenso: senza "
+"entrambi, non viene inviato nulla su quel canale anche se attivi gli eventi "
+"di seguito. Deseleziona il consenso in qualsiasi momento per interrompere "
+"quel canale."
+
+msgid "Bot username (optional)"
+msgstr "Nome utente del bot (facoltativo)"
+
+msgid ""
+"That does not look like a Stripe secret key (sk_… or rk_…) or webhook "
+"signing secret (whsec_…). Nothing was changed for that field."
+msgstr ""
+"Non sembra una chiave segreta Stripe (sk_… o rk_…) o un segreto di firma "
+"webhook (whsec_…). Nulla è stato cambiato per quel campo."
+
+msgid "Log in to subscribe"
+msgstr "Accedi per iscriverti"
+
+msgid "To delete this user directly, click the following link:\n"
+msgstr ""
+"Per eliminare direttamente questo utente, fare clic sul seguente "
+"collegamento:"
+
+msgid "Security alert"
+msgstr "Avviso di sicurezza"
+
+msgid "Enter a valid Telegram bot username, for example @MySiteBot."
+msgstr ""
+"Inserisci un nome utente valido per il bot di Telegram, ad esempio "
+"@MySiteBot."
+
+msgid "MailPN is not active; suite email falls back to WordPress (wp_mail)."
+msgstr ""
+"MailPN non è attivo; la posta elettronica della suite ricorre a WordPress "
+"(wp_mail)."
+
+msgid "MailPN"
+msgstr "MailPN"
+
+msgid "WhatsApp Cloud API"
+msgstr "API WhatsApp Cloud"
+
+msgid "Access starts"
+msgstr "Inizia l'accesso"
+
+msgid "Lifetime access."
+msgstr "Accesso a vita."
+
+msgid "You do not have permission to approve users."
+msgstr "Non hai l'autorizzazione per approvare gli utenti."
+
+msgid "Display user profile or login/registration forms."
+msgstr "Visualizza il profilo utente o i moduli di accesso/registrazione."
+
+msgid "You do not have permission to access this page."
+msgstr "Non hai il permesso per accedere a questa pagina."
+
+msgid "User Profile"
+msgstr "Profilo utente"
+
+msgid "Sequential Login"
+msgstr "Accesso sequenziale"
+
+msgid "Membership settings saved."
+msgstr "Impostazioni di iscrizione salvate."
+
+msgid "That role cannot be assigned by invitation."
+msgstr "Tale ruolo non può essere assegnato tramite invito."
+
+msgid ""
+"Open Telegram, message the site bot once, then paste the numeric chat ID it "
+"gives you (or a public @channel name)."
+msgstr ""
+"Apri Telegram, invia un messaggio al bot del sito una volta, quindi incolla "
+"l'ID numerico della chat che ti fornisce (o un nome @canale pubblico)."
+
+msgid "Default content"
+msgstr "Contenuto predefinito"
+
+msgid "New sign-in alert"
+msgstr "Nuovo avviso di accesso"
+
+msgid ""
+"Your account is awaiting administrator approval, so you cannot sign in yet. "
+"You will receive an email once it has been approved."
+msgstr ""
+"Il tuo account è in attesa dell'approvazione dell'amministratore, quindi non"
+" puoi ancora accedere. Riceverai un'e-mail una volta approvato."
+
+msgid ""
+"Generic OpenID Connect single sign-on (authorization code + PKCE) for "
+"Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 and similar"
+msgstr ""
+"Single Sign-On OpenID Connect generico (codice di autorizzazione + PKCE) per"
+" Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 e simili"
+
+msgid "Any logged-in user"
+msgstr "Qualsiasi utente registrato"
+
+msgid "Bot token"
+msgstr "Gettone bot"
+
+msgid "Memberships are currently unavailable."
+msgstr "Gli abbonamenti non sono al momento disponibili."
+
+msgid "Add plan"
+msgstr "Aggiungi piano"
+
+msgid "Delete this plan? Existing members keep access until it expires."
+msgstr ""
+"Eliminare questo piano? I membri esistenti mantengono l'accesso fino alla "
+"scadenza."
+
+msgid ""
+"Register the pn/user-lookup and pn/security-events abilities (WordPress "
+"Abilities API), the /wp-json/pn/v1/ REST routes and discovery index, and "
+"contribute to the shared PN Suite /llms.txt. Turning this off removes all of"
+" them. Administrator access is always required for user and security data."
+msgstr ""
+"Registra le capacità pn/user-lookup e pn/security-events (API WordPress "
+"Abilities), le rotte REST /wp-json/pn/v1/ e l'indice di rilevamento e "
+"contribuisci alla PN Suite condivisa /llms.txt. Disattivandolo verranno "
+"rimossi tutti. Per i dati utente e di sicurezza è sempre richiesto l'accesso"
+" come amministratore."
+
+msgid "<a href=\"%1$s\">Log in</a> or <a href=\"%2$s\">create an account</a>."
+msgstr "<a href=\"%1$s\">Accedi</a>o<a href=\"%2$s\">crea un account</a>."
+
+msgid ""
+"Roles with administrator capabilities cannot be sold. Create a dedicated "
+"role (e.g. \"Member\") and restrict content to it."
+msgstr ""
+"I ruoli con capacità di amministratore non possono essere venduti. Crea un "
+"ruolo dedicato (ad esempio \"Membro\") e limita il contenuto a esso."
+
+msgid "SMS (Twilio)"
+msgstr "SMS (Twilio)"
+
+msgid "Appointment cancelled"
+msgstr "Appuntamento annullato"
+
+msgid ""
+"Stripe rejected the secret key. Check the key and, for restricted keys, its "
+"permissions."
+msgstr ""
+"Stripe ha rifiutato la chiave segreta. Controllare la chiave e, per le "
+"chiavi limitate, le relative autorizzazioni."
+
+msgid ""
+"Off by default. When on, new accounts (UsersPN form, WordPress registration "
+"and social sign-up) stay pending and cannot sign in until approved under "
+"Registration approvals. Accounts created by an administrator and "
+"registrations with a valid invitation skip approval. The administrator and "
+"the new user are emailed."
+msgstr ""
+"Disattivato per impostazione predefinita. Quando questa opzione è attiva, i "
+"nuovi account (modulo UsersPN, registrazione WordPress e iscrizione social) "
+"rimangono in sospeso e non possono accedere finché non vengono approvati in "
+"Approvazioni della registrazione. Gli account creati da un amministratore e "
+"le registrazioni con un invito valido saltano l'approvazione. "
+"L'amministratore e il nuovo utente ricevono un'e-mail."
+
+msgid "Yearly"
+msgstr "Annuale"
+
+msgid ""
+"Invitation created. Copy the link below now: for security it cannot be shown"
+" again."
+msgstr ""
+"Invito creato. Copia adesso il link qui sotto: per sicurezza non potrà "
+"essere mostrato nuovamente."
+
+msgid "Suite Integrations"
+msgstr "Integrazioni della suite"
+
+msgid ""
+"Thanks for registering on %s. Your account is awaiting administrator "
+"approval and you will receive another email once it has been approved. Until"
+" then you cannot sign in.\n"
+msgstr ""
+"Grazie per esserti registrato su %s. Il tuo account è in attesa "
+"dell'approvazione dell'amministratore e riceverai un'altra email una volta "
+"approvato. Fino ad allora non potrai accedere."
+
+msgid "Login URL"
+msgstr "URL di accesso"
+
+msgid "Cookie scan alert"
+msgstr "Avviso di scansione dei cookie"
+
+msgid "Content access"
+msgstr "Accesso ai contenuti"
+
+msgid "Lesson reminder"
+msgstr "Promemoria della lezione"
+
+msgid "Log in to manage your membership."
+msgstr "Accedi per gestire la tua iscrizione."
+
+msgid "Stripe settings"
+msgstr "Impostazioni Stripe"
+
+msgid ""
+"Only return this event type, e.g. login_failed, login_success, "
+"user_registered, 2fa_enabled, passkey_registered, role_changed."
+msgstr ""
+"Restituisci solo questo tipo di evento, ad es. login_failed, login_success, "
+"user_registered, 2fa_enabled, passkey_registered, role_changed."
+
+msgid "Plugin"
+msgstr "plugin"
+
+msgid "Revoked"
+msgstr "Revocato"
+
+msgid "Repeat tutorial"
+msgstr "Ripeti il tutorial"
+
+msgid "Too many attempts. Please try again later."
+msgstr "Troppi tentativi. Per favore riprova più tardi."
+
+msgid "Access expires"
+msgstr "L'accesso scade"
+
+msgid "Not connected yet"
+msgstr "Non ancora connesso"
+
+msgid "That plan is not available right now."
+msgstr "Questo piano non è disponibile al momento."
+
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+"PN Suite Pro è attivo su questo sito, quindi non c'è nulla da aggiornare "
+"qui."
+
+msgid "Sender number or Messaging Service SID"
+msgstr "Numero del mittente o SID del servizio di messaggistica"
+
+msgid "UsersPN Memberships"
+msgstr "Abbonamenti UsersPN"
+
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+"Segnaposto dei prezzi: piani e prezzi saranno pubblicati su "
+"padresenlanube.com."
+
+msgid "Step 2 Button Text"
+msgstr "Passaggio 2 Testo del pulsante"
+
+msgid "List PN Suite abilities"
+msgstr "Elenca le capacità di PN Suite"
+
+msgid "Look up a user"
+msgstr "Cerca un utente"
+
+msgid "Subscription confirmed"
+msgstr "Abbonamento confermato"
+
+msgid ""
+"Membership data erased locally. Any Stripe subscription must be cancelled in"
+" Stripe separately."
+msgstr ""
+"Dati di iscrizione cancellati localmente. Qualsiasi abbonamento a Stripe "
+"deve essere annullato in Stripe separatamente."
+
+msgid "Invalid parameters."
+msgstr "Parametri non validi."
+
+msgid ""
+"Good news: your account on %1$s has been approved. You can now sign in here:"
+" %2$s\n"
+msgstr ""
+"Buone notizie: il tuo account su %1$s è stato approvato. Ora puoi accedere "
+"qui: %2$s"
+
+msgid "Quiz result"
+msgstr "Risultato del quiz"
+
+msgid ""
+"The WhatsApp phone number ID must contain digits only. You will find it in "
+"Meta for Developers, under WhatsApp > API Setup."
+msgstr ""
+"L'ID del numero di telefono WhatsApp deve contenere solo cifre. Lo troverai "
+"in Meta for Developers, sotto WhatsApp > Configurazione API."
+
+msgid "UsersPN Access & approvals"
+msgstr "Accesso e approvazioni UsersPN"
+
+msgid "Campaign activity summary"
+msgstr "Riepilogo dell'attività della campagna"
+
+msgid "[%s] You already have an account"
+msgstr "[%s] Hai già un account"
+
+msgid ""
+"Already a member, or want to join? <a href=\"%s\">See membership plans</a>."
+msgstr ""
+"Sei già membro o vuoi iscriverti?<a href=\"%s\">Vedi i piani di "
+"abbonamento</a>."
+
+msgid "Invitation link (shown once):"
+msgstr "Link di invito (mostrato una volta):"
+
+msgid "Enable WhatsApp notifications for the suite"
+msgstr "Abilita le notifiche WhatsApp per la suite"
+
+msgid "All off"
+msgstr "Tutto spento"
+
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+msgid "[%s] Your account has been approved"
+msgstr "[%s] Il tuo account è stato approvato"
+
+msgid "User verification required."
+msgstr "È richiesta la verifica dell'utente."
+
+msgid "Expired"
+msgstr "Scaduto"
+
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+msgid "Access until %s."
+msgstr "Accesso fino a %s."
+
+msgid "One-time payment"
+msgstr "Pagamento una tantum"
+
+msgid "What you receive, per plugin and channel"
+msgstr "Cosa ricevi, per plugin e canale"
+
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+"Il controllo di sicurezza non è riuscito. Ricarica la pagina e riprova."
+
+msgid "Newsletter and marketing emails"
+msgstr "Newsletter ed e-mail di marketing"
+
+msgid "Not configured"
+msgstr "Non configurato"
+
+msgid "Connection error"
+msgstr "Errore di connessione"
+
+msgid "Checkout success URL"
+msgstr "URL di successo del pagamento"
+
+msgid "Expires"
+msgstr "Scade"
+
+msgid "User approved. They have been emailed and can now sign in."
+msgstr ""
+"Approvato dall'utente. Hanno ricevuto un'e-mail e ora possono accedere."
+
+msgid ""
+"%s is switched on for some events, but you will not receive anything there "
+"until you add your destination and tick the consent box."
+msgstr ""
+"%s è attivato per alcuni eventi, ma non riceverai nulla finché non "
+"aggiungerai la tua destinazione e spunterai la casella di consenso."
+
+msgid "Pending registrations"
+msgstr "Iscrizioni in sospeso"
+
+msgid "Billing interval"
+msgstr "Intervallo di fatturazione"
+
+msgid ""
+"Content restriction itself is configured per post in the \"UsersPN content "
+"access\" meta box, or inline with the [userspn_restrict] shortcode and the "
+"\"Restricted content\" block."
+msgstr ""
+"La restrizione del contenuto stesso viene configurata per post nella meta "
+"box \"Accesso al contenuto UsersPN\" o in linea con lo shortcode "
+"[userspn_restrict] e il blocco \"Contenuto limitato\"."
+
+msgid ""
+"Suite integrations saved. Use “Test connection” to verify each channel; no "
+"message is sent by the test."
+msgstr ""
+"Integrazioni della suite salvate. Utilizzare \"Test connessione\" per "
+"verificare ciascun canale; nessun messaggio viene inviato dal test."
+
+msgid "Show Remember Me checkbox"
+msgstr "Mostra la casella di controllo Ricordami"
+
+msgid "Checkout cancelled. No charge was made."
+msgstr "Pagamento annullato. Non è stato effettuato alcun addebito."
+
+msgid "User deleted"
+msgstr "Utente eliminato"
+
+msgid "All time"
+msgstr "Tutto il tempo"
+
+msgid "Uses"
+msgstr "Usi"
+
+msgid "Membership plans"
+msgstr "Piani di abbonamento"
+
+msgid "You do not have permission to edit this item."
+msgstr "Non hai l'autorizzazione per modificare questo elemento."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers only, for example 123456789) or a "
+"public @channel name."
+msgstr ""
+"Inserisci un ID chat Telegram valido (solo numeri, ad esempio 123456789) o "
+"un nome @canale pubblico."
+
+msgid "Weekly"
+msgstr "Settimanale"
+
+msgid "Booking created"
+msgstr "Prenotazione creata"
+
+msgid "123456789:AA…"
+msgstr "123456789:AA…"
+
+msgid "The \"since\" value must be a valid date-time."
+msgstr "Il valore \"da\" deve essere una data-ora valida."
+
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For UsersPN it adds:"
+msgstr ""
+"PN Suite Pro è un componente aggiuntivo separato per l'intera suite PN, "
+"venduto e installato all'esterno di WordPress.org. Per UsersPN aggiunge:"
+
+msgid "Access token"
+msgstr "Token di accesso"
+
+msgid "Stripe secret key"
+msgstr "Chiave segreta Stripe"
+
+msgid "Lifetime"
+msgstr "A vita"
+
+msgid "Access & approvals"
+msgstr "Accesso e approvazioni"
+
+msgid "%d day of access per payment."
+msgid_plural "%d days of access per payment."
+msgstr[0] "%d giorno di accesso per pagamento."
+msgstr[1] "%d giorni di accesso per pagamento."
+
+msgid "Channels per plugin"
+msgstr "Canali per plugin"
+
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "settimana"
+msgstr[1] "settimane"
+
+msgid ""
+"Save first, then test each connection. Tests only read account information; "
+"they never send a message."
+msgstr ""
+"Salva prima, quindi testa ogni connessione. I test leggono solo le "
+"informazioni sull'account; non inviano mai un messaggio."
+
+msgid "Created"
+msgstr "Creato"
+
+msgid "No user information received from Facebook."
+msgstr "Nessuna informazione utente ricevuta da Facebook."
+
+msgid ""
+"A plan grants its role while the membership is active, which is what the "
+"\"UsersPN content access\" restriction and the [userspn_restrict] shortcode "
+"check. Editing a plan does not change existing subscriptions or the role "
+"already granted; new checkouts use the new values."
+msgstr ""
+"Un piano garantisce il proprio ruolo mentre l'abbonamento è attivo, che è "
+"ciò che controllano la restrizione \"Accesso al contenuto UsersPN\" e lo "
+"shortcode [userspn_restrict]. La modifica di un piano non modifica gli "
+"abbonamenti esistenti né il ruolo già concesso; i nuovi checkout utilizzano "
+"i nuovi valori."
+
+msgid "New client created"
+msgstr "Nuovo cliente creato"
+
+msgid "Last tested: %s"
+msgstr "Ultimo testato: %s"
+
+msgid "There is no billing account for your user yet."
+msgstr "Non esiste ancora un account di fatturazione per il tuo utente."
+
+msgid ""
+"From the Twilio Console dashboard. Both values are stored encrypted and "
+"never shown again; leave masked values untouched to keep them, clear a field"
+" and save to remove it."
+msgstr ""
+"Dal dashboard della console Twilio. Entrambi i valori vengono archiviati "
+"crittografati e mai più visualizzati; lasciare intatti i valori mascherati "
+"per mantenerli, cancellare un campo e salvare per rimuoverlo."
+
+msgid "No memberships yet."
+msgstr "Ancora nessun abbonamento."
+
+msgid "Twilio Auth Token"
+msgstr "Token di autenticazione Twilio"
+
+msgid ""
+"Leave everything unchecked to keep this content public. Administrators "
+"always have access."
+msgstr ""
+"Lascia tutto deselezionato per mantenere questo contenuto pubblico. Gli "
+"amministratori hanno sempre accesso."
+
+msgid ""
+"Your invitation has been applied. Create your account and it will be "
+"approved automatically with the invited role."
+msgstr ""
+"Il tuo invito è stato applicato. Crea il tuo account e verrà approvato "
+"automaticamente con il ruolo invitato."
+
+msgid "Error deleting the user."
+msgstr "Errore durante l'eliminazione dell'utente."
+
+msgid "Default title"
+msgstr "Titolo predefinito"
+
+msgid "Member portal URL"
+msgstr "URL del portale membri"
+
+msgid "Meta login is not properly configured."
+msgstr "Il Meta Login non è configurato correttamente."
+
+msgid "Task completed"
+msgstr "Attività completata"
+
+msgid "WhatsApp Business account ID (optional)"
+msgstr "ID account WhatsApp Business (facoltativo)"
+
+msgid ""
+"Shown to users so they know which bot to message first to get their chat ID."
+msgstr ""
+"Mostrato agli utenti in modo che sappiano a quale bot inviare il messaggio "
+"per primo per ottenere il proprio ID chat."
+
+msgid "Drip days"
+msgstr "Giorni di gocciolamento"
+
+msgid "Restricted content"
+msgstr "Contenuti limitati"
+
+msgid "Optional custom URL if not selecting a page above."
+msgstr "URL personalizzato facoltativo se non si seleziona una pagina sopra."
+
+msgid "Restricted content message"
+msgstr "Messaggio con contenuto limitato"
+
+msgid "Subscription period / lifetime"
+msgstr "Periodo di abbonamento/durata"
+
+msgid "Support"
+msgstr "Supporto"
+
+msgid ""
+"Administrator only. Return the most recent UsersPN security/audit events "
+"(logins, failed logins, registrations, 2FA and passkey changes, role and "
+"settings changes, session revocations), newest first. Optionally filter by "
+"event name, user_id or a \"since\" date-time, and cap the result with limit "
+"(default 20, max 100). Use it to check for suspicious sign-in activity or to"
+" confirm that an expected account event happened. Read-only, no side "
+"effects. Email addresses, IP addresses, user agents and the raw event "
+"payload are deliberately omitted."
+msgstr ""
+"Solo amministratore. Restituisce gli eventi di sicurezza/controllo UsersPN "
+"più recenti (accessi, accessi non riusciti, registrazioni, modifiche 2FA e "
+"passkey, modifiche a ruoli e impostazioni, revoche di sessioni), per primi i"
+" più recenti. Facoltativamente filtra per nome evento, user_id o data-ora "
+"\"dal\" e limita il risultato con un limite (predefinito 20, massimo 100). "
+"Utilizzalo per verificare la presenza di attività di accesso sospette o per "
+"confermare che si è verificato un evento previsto sull'account. Di sola "
+"lettura, senza effetti collaterali. Gli indirizzi email, gli indirizzi IP, "
+"gli user agent e il payload degli eventi non elaborati vengono "
+"deliberatamente omessi."
+
+msgid "Stripe customer ID"
+msgstr "ID cliente Stripe"
+
+msgid "Suite Pro"
+msgstr "Suite Pro"
+
+msgid ""
+"Only show the inner blocks to logged-in users or to selected roles. Everyone"
+" else sees the members-only message."
+msgstr ""
+"Mostra i blocchi interni solo agli utenti registrati o ai ruoli selezionati."
+" Tutti gli altri vedono il messaggio riservato ai soli membri."
+
+msgid ""
+"Require biometric or PIN verification (UV flag) for passkey sign-in. "
+"Recommended when passkeys are used as the only sign-in factor."
+msgstr ""
+"Richiedi la verifica biometrica o PIN (contrassegno UV) per l'accesso con "
+"passkey. Consigliato quando le passkey vengono utilizzate come unico fattore"
+" di accesso."
+
+msgid "In Stripe > Developers > Webhooks add an endpoint with this URL:"
+msgstr "In Stripe > Developers > Webhook aggiungi un endpoint con questo URL:"
+
+msgid "You do not have permission to change these settings."
+msgstr "Non hai l'autorizzazione per modificare queste impostazioni."
+
+msgid "Approve"
+msgstr "Approvare"
+
+msgid "Price"
+msgstr "Prezzo"
+
+msgid "This user is not flagged as suspicious."
+msgstr "Questo utente non è contrassegnato come sospetto."
+
+msgid "Course completed"
+msgstr "Corso completato"
+
+msgid ""
+"Enter the Twilio sender as an international number, for example "
+"+34600123456, or a Messaging Service SID (MG…)."
+msgstr ""
+"Inserisci il mittente Twilio come numero internazionale, ad esempio "
+"+34600123456, o un SID del servizio di messaggistica (MG…)."
+
+msgid "Enable Telegram notifications for the suite"
+msgstr "Abilita le notifiche di Telegram per la suite"
+
+msgid "Reject"
+msgstr "Rifiuta"
+
+msgid ""
+"Permanent token of the Meta app / system user with "
+"whatsapp_business_messaging permission. Stored encrypted and never shown "
+"again; leave the masked value untouched to keep it, clear the field and save"
+" to remove it."
+msgstr ""
+"Token permanente dell'app Meta/utente di sistema con autorizzazione "
+"whatsapp_business_messaging. Memorizzato crittografato e mai più mostrato; "
+"lasciare intatto il valore mascherato per mantenerlo, svuotare il campo e "
+"salvare per rimuoverlo."
+
+msgid "You do not have a membership yet."
+msgstr "Non hai ancora un abbonamento."
+
+msgid "Your current plan"
+msgstr "Il tuo piano attuale"
+
+msgid "Consent recorded"
+msgstr "Consenso registrato"
+
+msgid ""
+"Connect the notification channels shared by the whole PN suite. Users choose"
+" per plugin, event and channel in their profile Notifications tab; nothing "
+"is sent on Telegram, WhatsApp or SMS until the channel is connected here and"
+" the user has added a destination and given consent. API keys are stored "
+"encrypted, shown masked, and never included in settings exports."
+msgstr ""
+"Collega i canali di notifica condivisi da tutta la suite PN. Gli utenti "
+"scelgono per plugin, evento e canale nella scheda Notifiche del proprio "
+"profilo; non viene inviato nulla su Telegram, WhatsApp o SMS finché il "
+"canale non è collegato qui e l'utente non ha aggiunto una destinazione e "
+"dato il consenso. Le chiavi API vengono archiviate crittografate, "
+"visualizzate mascherate e mai incluse nelle esportazioni delle impostazioni."
+
+msgid "Where we can reach you"
+msgstr "Dove possiamo raggiungerti"
+
+msgid "Suite notification destinations and consent"
+msgstr "Destinazioni e consenso delle notifiche della suite"
+
+msgid ""
+"Membership revoked. The role was removed; cancel the subscription in Stripe "
+"too if it is still billing."
+msgstr ""
+"Iscrizione revocata. Il ruolo è stato rimosso; annulla anche l'abbonamento "
+"in Stripe se è ancora in fatturazione."
+
+msgid ""
+"Optional. Point this to the page holding your UsersPN registration form."
+msgstr ""
+"Facoltativo. Indirizzalo alla pagina contenente il modulo di registrazione "
+"UsersPN."
+
+msgid ""
+"A secret key is saved but the webhook signing secret is missing, so payments"
+" cannot activate memberships yet. Create the webhook endpoint in Stripe (URL"
+" below) and paste its signing secret."
+msgstr ""
+"Viene salvata una chiave segreta ma manca il segreto per la firma del "
+"webhook, quindi i pagamenti non possono ancora attivare le iscrizioni. Crea "
+"l'endpoint webhook in Stripe (URL sotto) e incolla il suo segreto di firma."
+
+msgid "Invoice created"
+msgstr "Fattura creata"
+
+msgid "Maximum uses"
+msgstr "Usi massimi"
+
+msgid "Two-step sequential login form with stacked email and password fields."
+msgstr ""
+"Modulo di accesso sequenziale in due passaggi con campi email e password in "
+"pila."
+
+msgid "Documentation"
+msgstr "Documentazione"
+
+msgid "year"
+msgid_plural "years"
+msgstr[0] "anno"
+msgstr[1] "anni"
+
+msgid "Notification preferences saved."
+msgstr "Preferenze di notifica salvate."
+
+msgid "Email is sent through MailPN."
+msgstr "L'e-mail viene inviata tramite MailPN."
+
+msgid "Invitation ID"
+msgstr "ID dell'invito"
+
+msgid "Review membership plans"
+msgstr "Esamina i piani di abbonamento"
+
+msgid ""
+"UsersPN free stays complete: every current feature keeps working without "
+"Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+"UsersPN free rimane completo: tutte le funzionalità attuali continuano a "
+"funzionare senza Pro, senza blocchi, limiti di tempo o quote."
+
+msgid "Restricted content — "
+msgstr "Contenuti riservati —"
+
+msgid "Course enrolment confirmed"
+msgstr "Iscrizione al corso confermata"
+
+msgid "Members"
+msgstr "Membri"
+
+msgid "Memberships"
+msgstr "Appartenenze"
+
+msgid "Stripe subscription ID"
+msgstr "ID abbonamento Stripe"
+
+msgid "Destination Page:"
+msgstr "Pagina di destinazione:"
+
+msgid "Test Stripe connection"
+msgstr "Testa la connessione Stripe"
+
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr "Ruolo %1$s rimosso con successo dagli utenti %2$d."
+
+msgid "Connected as %s. No message was sent."
+msgstr "Collegato come %s. Nessun messaggio è stato inviato."
+
+msgid ""
+"Three-letter ISO code for all plans, e.g. EUR or USD. Changing it does not "
+"convert existing plan prices."
+msgstr ""
+"Codice ISO a tre lettere per tutti i piani, ad es. EUR o USD. La modifica "
+"non comporta la conversione dei prezzi del piano esistente."
+
+msgid "Suite notification preferences"
+msgstr "Preferenze di notifica della suite"
+
+msgid "Plan saved."
+msgstr "Piano salvato."
+
+msgid ""
+"Shown instead of role-restricted content. HTML is allowed. Use {login_url} "
+"and {register_url} as link placeholders; if you use neither, login/register "
+"links are appended. Leave empty for the default message."
+msgstr ""
+"Visualizzato al posto del contenuto limitato ai ruoli. L'HTML è consentito. "
+"Utilizza{login_url}e{register_url}come segnaposto dei collegamenti; se non "
+"utilizzi nessuno dei due, verranno aggiunti i collegamenti di "
+"accesso/registrazione. Lascia vuoto il messaggio predefinito."
+
+msgid "Confirm account linking"
+msgstr "Conferma il collegamento dell'account"
+
+msgid "Set up registration"
+msgstr "Configura la registrazione"
+
+msgid ""
+"UsersPN: the PHP sodium extension is not available, so OAuth client secrets "
+"cannot be encrypted at rest. Please enable sodium on your server."
+msgstr ""
+"UsersPN: l'estensione PHP sodium non è disponibile, quindi i segreti client "
+"OAuth non possono essere crittografati quando sono inattivi. Abilita Sodium "
+"sul tuo server."
+
+msgid "Used up"
+msgstr "Esaurito"
+
+msgid "Subscribe"
+msgstr "Iscriviti"
+
+msgid ""
+"PN Suite abilities exposed over REST. Authenticate with a WordPress "
+"Application Password (Users → Profile → Application Passwords) belonging to "
+"a user with the capability each operation requires."
+msgstr ""
+"Funzionalità di PN Suite esposte su REST. Autenticarsi con una password "
+"dell'applicazione WordPress (Utenti → Profilo → Password dell'applicazione) "
+"appartenente a un utente con la funzionalità richiesta da ciascuna "
+"operazione."
+
+msgid "WhatsApp phone"
+msgstr "Telefono WhatsApp"
+
+msgid ""
+"Conditional CRM automations, agency reports and white-label branding across "
+"the suite"
+msgstr ""
+"Automazioni CRM condizionali, report di agenzie e branding white label in "
+"tutta la suite"
+
+msgid "Telegram chat ID"
+msgstr "ID chat di Telegram"
+
+msgid "Rejected registrations"
+msgstr "Iscrizioni rifiutate"
+
+msgid "Role granted"
+msgstr "Ruolo concesso"
+
+msgid "Step 1 Button Text"
+msgstr "Testo del pulsante passaggio 1"
+
+msgid "Manage billing"
+msgstr "Gestisci la fatturazione"
+
+msgid "Registration approvals"
+msgstr "Approvazioni della registrazione"
+
+msgid ""
+"Sorry, your registration on %s was not approved. Please contact the site "
+"administrator if you think this is a mistake.\n"
+msgstr ""
+"Siamo spiacenti, la tua registrazione su %s non è stata approvata. Contatta "
+"l'amministratore del sito se ritieni che si tratti di un errore."
+
+msgid "Stripe subscription"
+msgstr "Abbonamento a Stripe"
+
+msgid "Daily"
+msgstr "Giornaliero"
+
+msgid "Hide WooCommerce account icon"
+msgstr "Nascondi l'icona dell'account WooCommerce"
+
+msgid "You do not have permission to revoke invitations."
+msgstr "Non hai l'autorizzazione per revocare gli inviti."
+
+msgid ""
+"Whoever registers through the link receives the selected role and skips "
+"registration approval. The token is stored hashed, so the link is shown only"
+" once."
+msgstr ""
+"Chi si registra tramite il link riceve il ruolo selezionato e salta "
+"l'approvazione della registrazione. Il token viene archiviato con hash, "
+"quindi il collegamento viene mostrato solo una volta."
+
+msgid "Enter phone numbers in international format, for example +34600123456."
+msgstr ""
+"Inserisci i numeri di telefono in formato internazionale, ad esempio "
+"+34600123456."
+
+msgid "The WhatsApp business account ID must contain digits only."
+msgstr "L'ID dell'account aziendale di WhatsApp deve contenere solo cifre."
+
+msgid "UsersPN membership"
+msgstr "Abbonamento UsersPN"
+
+msgid "Compliance alert"
+msgstr "Avviso di conformità"
+
+msgid ""
+"Showing the 100 most recently registered members. Revoking removes access "
+"here; cancel the subscription in Stripe as well if it should stop billing "
+"(refunds in Stripe do not revoke access automatically)."
+msgstr ""
+"Mostra i 100 membri registrati più recentemente. La revoca rimuove l'accesso"
+" qui; annullare l'abbonamento anche in Stripe qualora dovesse interrompere "
+"la fatturazione (i rimborsi in Stripe non revocano automaticamente "
+"l'accesso)."
+
+msgid "Administrator access is required."
+msgstr "È richiesto l'accesso come amministratore."
+
+msgid "Registration approval"
+msgstr "Approvazione della registrazione"
+
+msgid ""
+"Days to wait after the first payment before the role (and therefore "
+"restricted content) is granted. 0 = immediate. Renewals are never delayed."
+msgstr ""
+"Giorni di attesa dopo il primo pagamento prima che il ruolo (e quindi il "
+"contenuto limitato) venga concesso. 0 = immediato. I rinnovi non vengono mai"
+" ritardati."
+
+msgid "This account is linked to a different identity."
+msgstr "Questo account è collegato a un'identità diversa."
+
+msgid "Certificate issued"
+msgstr "Certificato rilasciato"
+
+msgid ""
+"Enable these events: checkout.session.completed, invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. Then paste the"
+" endpoint signing secret here. Memberships activate only through this signed"
+" webhook, never from the browser return."
+msgstr ""
+"Abilita questi eventi: checkout.session.completed,invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. Quindi incolla"
+" qui il segreto di firma dell'endpoint. Gli abbonamenti si attivano solo "
+"tramite questo webhook firmato, mai dal ritorno del browser."
+
+msgid "Save settings"
+msgstr "Salva impostazioni"
+
+msgid "Configured, not tested yet"
+msgstr "Configurato, non ancora testato"
+
+msgid "Priority support"
+msgstr "Supporto prioritario"
+
+msgid "Invitation landing URL"
+msgstr "URL di destinazione dell'invito"
+
+msgid "If you do nothing, the user will be able to access the site normally."
+msgstr "Se non fai nulla, l'utente potrà accedere normalmente al sito."
+
+msgid "Webhook signing secret"
+msgstr "Segreto di firma del webhook"
+
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to register on %1$s with your email address, but you already have an account. You can sign in here:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you forgot your password, reset it here:\n"
+"\n"
+"%3$s\n"
+"\n"
+"If this was not you, ignore this email.\n"
+"\n"
+"%1$s"
+msgstr ""
+"Ciao,\n"
+"\n"
+"Qualcuno ha provato a registrarsi su %1$s con il tuo indirizzo email, ma tu hai già un account. Puoi accedere qui:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Se hai dimenticato la password, reimpostala qui:\n"
+"\n"
+"%3$s\n"
+"\n"
+"Se non eri tu, ignora questa email.\n"
+"\n"
+"%1$s"
+
+msgid "Customers Manager (CRM)"
+msgstr "Responsabile Clienti (CRM)"
+
+msgid "Recent security events"
+msgstr "Eventi recenti relativi alla sicurezza"
+
+msgid "Optional. Defaults to the member portal URL."
+msgstr "Facoltativo. Il valore predefinito è l'URL del portale membri."
+
+msgid ""
+"The user has been registered but flagged as suspicious.\n"
+"\n"
+msgstr "L'utente è stato registrato ma segnalato come sospetto."
+
+msgid "Meta login is not available."
+msgstr "L'accesso Meta non è disponibile."
+
+msgid ""
+"Days of access each payment buys. 0 = until the subscription period ends "
+"(recurring plans) or lifetime (one-time plans). Set it when access should "
+"differ from the billing period, e.g. pay monthly, access 45 days."
+msgstr ""
+"Giorni di accesso acquistati da ogni pagamento. 0 = fino al termine del "
+"periodo di abbonamento (piani ricorrenti) o della durata (piani una tantum)."
+" Impostalo quando l'accesso deve differire dal periodo di fatturazione, ad "
+"es. pagamento mensile, accesso 45 giorni."
+
+msgid "e.g. Spring cohort"
+msgstr "ad es. Coorte primaverile"
+
+msgid "Connected"
+msgstr "Connesso"
+
+msgid "Review security settings"
+msgstr "Esamina le impostazioni di sicurezza"
+
+msgid "We could not start the checkout. Please try again in a moment."
+msgstr ""
+"Non è stato possibile avviare il pagamento. Per favore riprova tra poco."
+
+msgid "Create invitation link"
+msgstr "Crea collegamento di invito"
+
+msgid ""
+"Optional. Point this to the page holding your UsersPN login form. Defaults "
+"to the WordPress login page, returning to the restricted content after sign-"
+"in."
+msgstr ""
+"Facoltativo. Puntalo sulla pagina contenente il modulo di accesso UsersPN. "
+"Impostazione predefinita della pagina di accesso di WordPress, con ritorno "
+"al contenuto limitato dopo l'accesso."
+
+msgid "I agree to receive PN suite notifications on Telegram at this chat ID."
+msgstr ""
+"Accetto di ricevere notifiche della suite PN su Telegram a questo ID chat."
+
+msgid "You do not have permission to do this."
+msgstr "Non hai il permesso per farlo."
+
+msgid "Confirm and sign in"
+msgstr "Conferma e accedi"
+
+msgid ""
+"The plan needs a name, a price above zero and a role that can be granted."
+msgstr ""
+"Il piano ha bisogno di un nome, di un prezzo superiore allo zero e di un "
+"ruolo da concedere."
+
+msgid ""
+"These are the same preferences as the Notifications tab in your profile "
+"popup: change them in either place and both stay in sync."
+msgstr ""
+"Queste sono le stesse preferenze della scheda Notifiche nel popup del tuo "
+"profilo: modificale in entrambe le posizioni ed entrambe rimarranno "
+"sincronizzate."
+
+msgid "AI integrations"
+msgstr "Integrazioni IA"
+
+msgid "Monthly"
+msgstr "Mensile"
+
+msgid "Invalid ID token."
+msgstr "Token ID non valido."
+
+msgid "PN Suite"
+msgstr "PN Suite"
+
+msgid "Expires after (days)"
+msgstr "Scade dopo (giorni)"
+
+msgid "Your access starts on %s."
+msgstr "Il tuo accesso inizia su %s."
+
+msgid "Access ended on %s."
+msgstr "L'accesso è terminato il %s."
+
+msgid "Drip delay (days)"
+msgstr "Ritardo gocciolamento (giorni)"
+
+msgid "Marketing messages. Off until you opt in."
+msgstr "Messaggi di marketing. Disattivato fino all'attivazione."
+
+msgid "Visible to the selected roles (administrators always)."
+msgstr "Visibile ai ruoli selezionati (sempre amministratori)."
+
+msgid "Automation alert"
+msgstr "Avviso di automazione"
+
+msgid "You do not have permission to reject users."
+msgstr "Non hai l'autorizzazione per rifiutare gli utenti."
+
+msgid "New lead received"
+msgstr "Nuovo lead ricevuto"
+
+msgid "Configure registration"
+msgstr "Configura la registrazione"
+
+msgid "No invitations yet."
+msgstr "Nessun invito ancora."
+
+msgid "Save plan"
+msgstr "Salva piano"
+
+msgid "Log in to manage your notification preferences."
+msgstr "Accedi per gestire le tue preferenze di notifica."
+
+msgid "You do not have permission to remove this item."
+msgstr "Non hai l'autorizzazione per rimuovere questo elemento."
+
+msgid "Licence expiring soon"
+msgstr "Licenza in scadenza a breve"
+
+msgid "Appointment reminder"
+msgstr "Promemoria appuntamento"
+
+msgid ""
+"Email is sent through WordPress (wp_mail). Install MailPN for templates and "
+"tracking."
+msgstr ""
+"L'e-mail viene inviata tramite WordPress (wp_mail). Installa MailPN per "
+"modelli e monitoraggio."
+
+msgid ""
+"Members manage payment methods, invoices and cancellation in the Stripe-"
+"hosted billing portal; enable it once in Stripe under Settings > Billing > "
+"Customer portal. Card data never reaches this site."
+msgstr ""
+"I membri gestiscono metodi di pagamento, fatture e cancellazioni nel portale"
+" di fatturazione ospitato da Stripe; abilitalo una volta in Stripe in "
+"Impostazioni > Fatturazione > Portale clienti. I dati della carta non "
+"raggiungono mai questo sito."
+
+msgid "I agree to receive PN suite notifications on WhatsApp at this number."
+msgstr "Accetto di ricevere notifiche PN suite su WhatsApp a questo numero."
+
+msgid "Sign-in and account security notices."
+msgstr "Avvisi di accesso e sicurezza dell'account."
+
+msgid "Stripe is not configured."
+msgstr "Stripe non è configurato."
+
+msgid "Add the credentials and save before testing. Nothing was sent."
+msgstr ""
+"Aggiungi le credenziali e salva prima del test. Non è stato inviato nulla."
+
+msgid ""
+"Choose the page to redirect users to after successful login. If an already "
+"logged-in user visits this form, they will be automatically redirected to "
+"this page."
+msgstr ""
+"Scegli la pagina a cui reindirizzare gli utenti dopo aver effettuato "
+"correttamente l'accesso. Se un utente già registrato visita questo modulo, "
+"verrà automaticamente reindirizzato a questa pagina."
+
+msgid ""
+"Add the %s credentials before switching the channel on. Nothing was saved."
+msgstr ""
+"Aggiungi le credenziali %s prima di accendere il canale. Niente è stato "
+"salvato."
+
+msgid "[%s] Your account is awaiting approval"
+msgstr "[%s] Il tuo account è in attesa di approvazione"
+
+msgid "Plan"
+msgstr "Piano"
+
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Per favore riprova."
+
+msgid ""
+"Payment received. Your membership activates as soon as Stripe confirms it, "
+"usually within a few seconds — refresh this page if it does not show yet."
+msgstr ""
+"Pagamento ricevuto. La tua iscrizione si attiva non appena Stripe la "
+"conferma, in genere entro pochi secondi: aggiorna questa pagina se non viene"
+" ancora visualizzata."
+
+msgid "Cancel editing"
+msgstr "Annulla la modifica"
+
+msgid "Confirm linking this sign-in method to your account?"
+msgstr "Confermi il collegamento di questo metodo di accesso al tuo account?"
+
+msgid ""
+"Transactional notices default to email on; everything else is off until you "
+"switch it on. Channels the site has not connected yet are shown disabled and"
+" keep your previous choice."
+msgstr ""
+"Per impostazione predefinita, gli avvisi transazionali vengono inviati "
+"tramite e-mail; tutto il resto è spento finché non lo accendi. I canali a "
+"cui il sito non si è ancora connesso vengono mostrati disabilitati e "
+"mantengono la scelta precedente."
+
+msgid "SMS phone"
+msgstr "Telefono SMS"
+
+msgid ""
+"Revoke this membership now? The role is removed immediately. This does not "
+"cancel billing in Stripe."
+msgstr ""
+"Revocare questa iscrizione adesso? Il ruolo viene immediatamente rimosso. "
+"Ciò non annulla la fatturazione in Stripe."
+
+msgid ""
+"This content is available to members only. <a href=\"%1$s\">Log in</a> or <a"
+" href=\"%2$s\">create an account</a> to continue reading."
+msgstr ""
+"Questo contenuto è disponibile solo per i membri.<a "
+"href=\"%1$s\">Accedi</a>o<a href=\"%2$s\">crea un account</a>per continuare "
+"a leggere."
+
+msgid "Currency"
+msgstr "Valuta"
+
+msgid "Access days"
+msgstr "Giorni di accesso"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Online courses, lessons, quizzes and certificates."
+msgstr "Corsi online, lezioni, quiz e certificati."
+
+msgid "reCAPTCHA score: %1$.2f (Threshold: %2$.2f)\n"
+msgstr "Punteggio reCAPTCHA: %1$.2f (Soglia: %2$.2f)"
+
+msgid "Visible to any logged-in user (administrators always)."
+msgstr "Visibile a qualsiasi utente registrato (sempre gli amministratori)."
+
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+"Una licenza per l'intera suite (1, 5 o siti illimitati), con aggiornamenti "
+"firmati da padresenlanube.com"
+
+msgid "You do not have permission to create invitations."
+msgstr "Non hai l'autorizzazione per creare inviti."
+
+msgid "Destination Page (after login)"
+msgstr "Pagina di destinazione (dopo il login)"
+
+msgid "Registration URL"
+msgstr "URL di registrazione"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Task assigned to you"
+msgstr "Compito assegnato a te"
+
+msgid "You do not have permission to duplicate this item."
+msgstr "Non hai l'autorizzazione per duplicare questo elemento."
+
+msgid "Course enrollment"
+msgstr "Iscrizione al corso"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "Account updates"
+msgstr "Aggiornamenti dell'account"
+
+msgid ""
+"Shown instead of the content. Leave empty to use the site-wide message from "
+"UsersPN > Access & approvals."
+msgstr ""
+"Mostrato al posto del contenuto. Lascia vuoto per utilizzare il messaggio a "
+"livello di sito da UsersPN > Accesso e approvazioni."
+
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to sign in with %1$s using your email address. If this was you, confirm linking that identity to your account:\n"
+"\n"
+"%2$s\n"
+"\n"
+"The link expires in 30 minutes. If this was not you, ignore this email; no changes were made.\n"
+"\n"
+"%3$s"
+msgstr ""
+"Ciao,\n"
+"\n"
+"Qualcuno ha tentato di accedere con %1$s utilizzando il tuo indirizzo email. Se eri tu, conferma il collegamento di tale identità al tuo account:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Il collegamento scade tra 30 minuti. Se non eri tu, ignora questa email; non sono state apportate modifiche.\n"
+"\n"
+"%3$s"
+
+msgid "Twilio Account SID"
+msgstr "SID dell'account Twilio"
+
+msgid "Configure the newsletter form"
+msgstr "Configura il modulo della newsletter"
+
+msgid "Access starts %d day after payment."
+msgid_plural "Access starts %d days after payment."
+msgstr[0] "L'accesso inizia %d giorno dopo il pagamento."
+msgstr[1] "L'accesso inizia %d giorni dopo il pagamento."
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid ""
+"From Stripe > Developers > API keys. Stored encrypted (enc:v1:) and never "
+"shown again; leave the masked value untouched to keep the current key, clear"
+" the field and save to switch memberships off. Use a test key (sk_test_…) "
+"while setting up."
+msgstr ""
+"Da Stripe > Sviluppatori > Chiavi API. Memorizzato crittografato (enc:v1:) e"
+" mai più mostrato; lasciare intatto il valore mascherato per mantenere la "
+"chiave corrente, svuotare il campo e salvare per disattivare le iscrizioni. "
+"Utilizzare una chiave di prova (sk_test_...) durante la configurazione."
+
+msgid "Lead assigned to you"
+msgstr "Lead assegnato a te"
+
+msgid ""
+"Registration approval is currently off, so new accounts can sign in "
+"immediately. Enable it under Settings if you want to review registrations "
+"first. Accounts already pending or rejected stay blocked until approved "
+"here."
+msgstr ""
+"L'approvazione della registrazione è attualmente disattivata, quindi i nuovi"
+" account possono accedere immediatamente. Abilitalo in Impostazioni se "
+"desideri prima rivedere le registrazioni. Gli account già in sospeso o "
+"rifiutati rimangono bloccati finché non vengono approvati qui."
+
+msgid "every"
+msgstr "ogni"
+
+msgid ""
+"International format with country code, for example +34600123456. It can be "
+"the same number as WhatsApp."
+msgstr ""
+"Formato internazionale con prefisso internazionale, ad esempio +34600123456."
+" Può essere lo stesso numero di WhatsApp."
+
+msgid "Suite product updates"
+msgstr "Aggiornamenti del prodotto Suite"
+
+msgid "UsersPN content access"
+msgstr "Accesso ai contenuti UsersPN"
+
+msgid ""
+"A possible fraudulent registration was detected on %s:\n"
+"\n"
+msgstr "È stata rilevata una possibile registrazione fraudolenta su %s:"
+
+msgid "Campaign sent report"
+msgstr "Report inviato dalla campagna"
+
+msgid "WordPress Application Password for an administrator account."
+msgstr "Password dell'applicazione WordPress per un account amministratore."
+
+msgid "WordPress user ID."
+msgstr "ID utente WordPress."
+
+msgid "Cancelled"
+msgstr "Annullato"
+
+msgid "Open your notification preferences"
+msgstr "Apri le tue preferenze di notifica"
+
+msgid "Could not verify your identity with the provider."
+msgstr "Impossibile verificare la tua identità con il fornitore."
+
+msgid ""
+"When the profile icon is shown in the navigation menu, hide the WooCommerce "
+"My Account icon/link in the header so only the Users Manager profile icon is"
+" visible."
+msgstr ""
+"Quando l'icona del profilo viene visualizzata nel menu di navigazione, "
+"nascondi l'icona/link del mio account WooCommerce nell'intestazione in modo "
+"che sia visibile solo l'icona del profilo Gestione utenti."
+
+msgid "Login, registration, social login, 2FA and passkeys."
+msgstr "Login, registrazione, social login, 2FA e passkey."
+
+msgid "MailPN is active and sends suite email."
+msgstr "MailPN è attivo e invia email della suite."
+
+msgid "Task due reminder"
+msgstr "Promemoria di scadenza dell'attività"
+
+msgid "Label"
+msgstr "Etichetta"
+
+msgid "%s — PN Suite API"
+msgstr "%s: API PN Suite"
+
+msgid ""
+"Which plugins may use each connected channel. Email is always available so "
+"transactional notices keep working; users still choose per event in their "
+"profile."
+msgstr ""
+"Quali plugin possono utilizzare ciascun canale connesso. L'e-mail è sempre "
+"disponibile, quindi gli avvisi sulle transazioni continuano a funzionare; "
+"gli utenti scelgono comunque per evento nel loro profilo."
+
+msgid "Checkout cancel URL"
+msgstr "URL di annullamento del pagamento"
+
+msgid "Sending..."
+msgstr "Invio..."
+
+msgid ""
+"Abilities provided by the PN Suite plugins (UsersPN, MailPN, PN Customers "
+"Manager, PN Tasks Manager, PN Cookies Manager, PN Learning Manager)."
+msgstr ""
+"Funzionalità fornite dai plugin PN Suite (UsersPN, MailPN, PN Customers "
+"Manager, PN Tasks Manager, PN Cookies Manager, PN Learning Manager)."
+
+msgid "None."
+msgstr "Nessuno."
+
+msgid "Sequential Login (Preview)"
+msgstr "Accesso sequenziale (Anteprima)"
+
+msgid "Consent report"
+msgstr "Rapporto di consenso"
+
+msgid "Email only"
+msgstr "Solo e-mail"
+
+msgid ""
+"Your account is awaiting administrator approval, so memberships are not "
+"available yet."
+msgstr ""
+"Il tuo account è in attesa dell'approvazione dell'amministratore, quindi gli"
+" abbonamenti non sono ancora disponibili."
+
+msgid "Show Forgot Password link"
+msgstr "Mostra il collegamento Password dimenticata"
+
+msgid "Save integrations"
+msgstr "Salva integrazioni"
+
+msgid ""
+"Your account is awaiting administrator approval. You will receive an email "
+"once it has been approved."
+msgstr ""
+"Il tuo account è in attesa dell'approvazione dell'amministratore. Riceverai "
+"un'e-mail una volta approvato."
+
+msgid "I agree to receive PN suite notifications by SMS at this number."
+msgstr ""
+"Accetto di ricevere le notifiche di PN suite tramite SMS a questo numero."
+
+msgid ""
+"Your account has been created and is awaiting administrator approval. You "
+"will receive an email once it has been approved."
+msgstr ""
+"Il tuo account è stato creato ed è in attesa dell'approvazione "
+"dell'amministratore. Riceverai un'e-mail una volta approvato."
+
+msgid "Access duration (days)"
+msgstr "Durata dell'accesso (giorni)"
+
+msgid "Step 1: Email Address -> Step 2: Password"
+msgstr "Passaggio 1: Indirizzo e-mail -> Passaggio 2: Password"
+
+msgid "(no title) #%d"
+msgstr "(senza titolo) #%d"
+
+msgid "Send test message"
+msgstr "Invia messaggio di prova"
+
+msgid "Test destination"
+msgstr "Destinazione di prova"
+
+msgid "Test message"
+msgstr "Messaggio di prova"
+
+msgid ""
+"Prefilled with your configured destination. Message the bot first, or "
+"Telegram will reject the test. The test destination is not saved."
+msgstr ""
+"Precompilato con la tua destinazione configurata. Scrivi prima al bot o "
+"Telegram rifiuterà la prova. La destinazione di prova non viene salvata."
+
+msgid ""
+"Prefilled with your configured destination. Uses the approved template "
+"configured in MailPN when there is one; otherwise free-form text, which Meta"
+" only delivers inside an open 24-hour window. The test destination is not "
+"saved."
+msgstr ""
+"Precompilato con la tua destinazione configurata. Usa il modello approvato "
+"configurato in MailPN se presente; altrimenti testo libero, che Meta "
+"consegna solo in una finestra aperta di 24 ore. La destinazione di prova non"
+" viene salvata."
+
+msgid ""
+"Save first, then test each connection. “Test connection” only reads account "
+"information; “Send test message” sends a real message to the test "
+"destination."
+msgstr ""
+"Salva prima, poi prova ogni connessione. «Prova connessione» legge solo le "
+"informazioni dell'account; «Invia messaggio di prova» invia un messaggio "
+"reale alla destinazione di prova."
+
+msgid ""
+"Suite integrations saved. Test the connection or send a test message to "
+"verify each channel."
+msgstr ""
+"Integrazioni della suite salvate. Prova la connessione o invia un messaggio "
+"di prova per verificare ogni canale."
+
+msgid ""
+"Add the credentials and save before sending a test message. Nothing was "
+"sent."
+msgstr ""
+"Aggiungi le credenziali e salva prima di inviare un messaggio di prova. Non "
+"è stato inviato nulla."
+
+msgid ""
+"Add a test destination first: your Telegram chat ID or WhatsApp phone, in "
+"your profile Notifications tab or in the test field here."
+msgstr ""
+"Aggiungi prima una destinazione di prova: il tuo ID chat Telegram o il tuo "
+"telefono WhatsApp, nella scheda Notifiche del profilo o nel campo di prova "
+"qui."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers, groups are negative) or @channel."
+msgstr ""
+"Inserisci un ID chat Telegram valido (numeri; i gruppi sono negativi) o "
+"@canale."
+
+msgid ""
+"Enter a valid WhatsApp phone in international format, for example "
+"+34600123456."
+msgstr ""
+"Inserisci un telefono WhatsApp valido in formato internazionale, ad esempio "
+"+34600123456."
+
+msgid "Wait a few seconds before sending another test message."
+msgstr "Attendi qualche secondo prima di inviare un altro messaggio di prova."
+
+msgid ""
+"Test message from %1$s. If you can read this, %2$s notifications are "
+"working."
+msgstr ""
+"Messaggio di prova da %1$s. Se puoi leggerlo, le notifiche %2$s funzionano."
+
+msgid "Test message sent to %1$s. Check your %2$s app."
+msgstr "Messaggio di prova inviato a %1$s. Controlla la tua app %2$s."
+
+msgid "Allowed roles"
+msgstr "Ruoli consentiti"
+
+msgid "Select roles…"
+msgstr "Seleziona ruoli…"
+
+msgid "Search roles…"
+msgstr "Cerca ruoli…"
+
+msgid ""
+"Search and select one or more roles. Leave it empty to allow any logged-in "
+"user."
+msgstr ""
+"Cerca e seleziona uno o più ruoli. Lascialo vuoto per consentire a qualsiasi"
+" utente connesso."
+
+msgid "No roles match your search."
+msgstr "Nessun ruolo corrisponde alla tua ricerca."
+
+msgid "No roles available."
+msgstr "Nessun ruolo disponibile."
+
+msgid "Clear all"
+msgstr "Cancella tutto"
+
+msgid "Remove %s"
+msgstr "Rimuovi %s"
+
+#: includes/class-userspn-forms.php
+msgid "Options"
+msgstr "Opzioni"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Option"
+msgstr "Opzione"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Order option"
+msgstr "Ordina opzione"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move up"
+msgstr "Sposta su"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move down"
+msgstr "Sposta giù"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Remove option"
+msgstr "Rimuovi opzione"
+
+#: includes/class-userspn-forms.php
+msgid "Add option"
+msgstr "Aggiungi opzione"
+
+#: includes/class-userspn-forms.php
+msgid "Paste list"
+msgstr "Incolla elenco"
+
+#: includes/class-userspn-forms.php
+msgid "Paste options"
+msgstr "Incolla opzioni"
+
+#: includes/class-userspn-forms.php
+msgid "Write or paste one option per line. If they come separated by commas in a single line, they will also be split."
+msgstr "Scrivi o incolla un'opzione per riga. Se arrivano separate da virgole in un'unica riga, verranno divise anche quelle."
+
+#: includes/class-userspn-forms.php
+msgid "Add to the current options"
+msgstr "Aggiungi alle opzioni attuali"
+
+#: includes/class-userspn-forms.php
+msgid "Replace the current options"
+msgstr "Sostituisci le opzioni attuali"
+
+#: includes/class-userspn-common.php
+msgid "Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options."
+msgstr "Le opzioni devono avere etichette univoche: due opzioni con la stessa etichetta salverebbero lo stesso valore. Rinomina o rimuovi le opzioni evidenziate."
+
+#: includes/class-userspn-common.php
+msgid "Please write or paste at least one option first."
+msgstr "Scrivi o incolla prima almeno un'opzione."

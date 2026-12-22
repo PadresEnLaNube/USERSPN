@@ -12,8 +12,8 @@
  * @wordpress-plugin
  * Plugin Name:       UsersPN – Login, Registration & 2FA
  * Plugin URI:        https://padresenlanube.com/plugins/userspn/
- * Description:       Login and registration for WordPress: social login, two-factor authentication, passkeys, custom forms and full session control.
- * Version:           1.1.93
+ * Description:       Login and registration for WordPress: social login (Google, Meta, X, GitHub, Apple), two-factor authentication, passkeys, sequential login, custom forms with field sections, role-based content restriction, paid memberships with Stripe, registration approval, invitation links, AI abilities and full session control.
+ * Version:           1.1.143
  * Requires at least: 5.9.0
  * Requires PHP:      7.2
  * Author:            Padres en la Nube
@@ -34,7 +34,7 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('USERSPN_VERSION', '1.1.93');
+define('USERSPN_VERSION', '1.1.143');
 define('USERSPN_DIR', plugin_dir_path(__FILE__));
 define('USERSPN_URL', plugin_dir_url(__FILE__));
 
@@ -44,7 +44,11 @@ define('USERSPN_URL', plugin_dir_url(__FILE__));
 define('USERSPN_KSES', [
 	// Basic text elements
 	'p' => ['id' => [], 'class' => []],
-	'span' => ['id' => [], 'class' => []],
+	// 'title' on span since 1.1.130: the field editor list reaches the
+	// settings screen through the wp_kses(..., USERSPN_KSES) pass of the
+	// 'html' field, and the drag handle of each field is a span whose
+	// tooltip lives in its title; without it the tooltip was stripped.
+	'span' => ['id' => [], 'class' => [], 'title' => []],
 	'small' => ['id' => [], 'class' => []],
 	'em' => [],
 	'strong' => [],

@@ -15,6 +15,50 @@ if (!defined('ABSPATH')) {
  */
 class USERSPN_Ajax {
   /**
+   * Whether a user meta key names plugin-internal or WordPress-core
+   * state that a request must never write directly: membership
+   * status/role (trusted by the memberships cron to grant roles),
+   * payment, approval, invitation, 2FA/passkey, social-link and
+   * reCAPTCHA state, the core capability keys and the session token
+   * store. Profile extra fields (userspn_user_*) and standard
+   * profile keys (first_name, last_name, ...) are NOT internal.
+   * Duplicated from USERSPN_Ajax_Nopriv::is_internal_meta_key() —
+   * keep both copies in sync.
+   *
+   * @since    1.1.139
+   */
+  private static function is_internal_meta_key($key) {
+    $key = (string) $key;
+    $prefixes = [
+      'userspn_membership_',
+      'userspn_stripe_',
+      'userspn_approval_',
+      'userspn_invitation_',
+      'userspn_2fa_',
+      'userspn_totp_',
+      'userspn_passkey_',
+      'userspn_social_',
+      'userspn_recaptcha_',
+      'userspn_pending_link_',
+      'session_tokens',
+    ];
+    foreach ($prefixes as $prefix) {
+      if (strpos($key, $prefix) === 0) {
+        return true;
+      }
+    }
+    $exact = [
+      'wp_capabilities',
+      'wp_user_level',
+      'userspn_approval_status',
+      'userspn_role',
+      'rich_editing',
+      'admin_color',
+    ];
+    return in_array($key, $exact, true);
+  }
+
+  /**
    * Load ajax functions.
    *
    * @since    1.0.0
@@ -56,6 +100,13 @@ class USERSPN_Ajax {
         $key = is_array($key) ? $key : [];
         return array(
           'id' => isset($key['id']) && is_scalar($key['id']) ? sanitize_key($key['id']) : '',
+          // userspn-symbol-field-save-20261222: the raw posted field
+          // name, kept only to find the value in $_POST (field ids
+          // with percent-encoded symbols are rewritten by
+          // sanitize_key(), so the sanitized id alone never matched
+          // the posted name and the field saved empty). The storage
+          // key stays the sanitized id, as always.
+          'raw_id' => isset($key['id']) && is_scalar($key['id']) ? (string) $key['id'] : '',
           'node' => isset($key['node']) && is_scalar($key['node']) ? sanitize_key($key['node']) : '',
           'type' => isset($key['type']) && is_scalar($key['type']) ? sanitize_key($key['type']) : '',
           // Validation hints only; every scalar is sanitized and the
@@ -76,8 +127,12 @@ class USERSPN_Ajax {
 
       if (!empty($userspn_ajax_keys)) {
         foreach ($userspn_ajax_keys as $userspn_key) {
-          if (strpos((string)$userspn_key['id'], '[]') !== false) {
-            $userspn_clear_key = str_replace('[]', '', $userspn_key['id']);
+          // userspn-symbol-field-save-20261222: prefer the raw posted
+          // name for every $_POST lookup in this loop (see raw_id in
+          // the intake map above).
+          $userspn_raw_id = isset($userspn_key['raw_id']) && $userspn_key['raw_id'] !== '' ? $userspn_key['raw_id'] : (string) $userspn_key['id'];
+          if (strpos((string)$userspn_raw_id, '[]') !== false) {
+            $userspn_clear_key = str_replace('[]', '', $userspn_raw_id);
             $userspn_key_value[$userspn_clear_key] = [];
 
             if (!empty($_POST[$userspn_clear_key])) {
@@ -91,14 +146,24 @@ class USERSPN_Ajax {
                 );
               }, $unslashed_array);
 
-              // filter empty entries
-              $sanitized_array = array_filter($sanitized_array, function($v) { return $v !== '' && $v !== null; });
-              // generic normalization: ints if all numeric, unique, reindex
-              $all_numeric = !empty($sanitized_array) && count(array_filter($sanitized_array, 'is_numeric')) === count($sanitized_array);
-              if ($all_numeric) {
-                $sanitized_array = array_map('intval', $sanitized_array);
+              // Positional (html_multi) arrays must keep empty and
+              // duplicate entries: each index is one row, and dropping
+              // a value here shifts every later row of that field
+              // against its sibling fields (e.g. a new child's surname
+              // landing on the previous child). Only select-multiple
+              // values are a set, so only they are filtered/deduped.
+              $is_select_multiple = in_array(strtolower((string) $userspn_key['node']), ['select'], true)
+                && $userspn_key['type'] === 'select-multiple';
+              if ($is_select_multiple) {
+                $sanitized_array = array_filter($sanitized_array, function($v) { return $v !== '' && $v !== null; });
+                $all_numeric = !empty($sanitized_array) && count(array_filter($sanitized_array, 'is_numeric')) === count($sanitized_array);
+                if ($all_numeric) {
+                  $sanitized_array = array_map('intval', $sanitized_array);
+                }
+                $sanitized_array = array_values(array_unique($sanitized_array));
+              } else {
+                $sanitized_array = array_values($sanitized_array);
               }
-              $sanitized_array = array_values(array_unique($sanitized_array));
               $userspn_key_value[$userspn_clear_key] = $sanitized_array;
             } else {
               // explicit empty array for multiple fields
@@ -106,9 +171,12 @@ class USERSPN_Ajax {
             }
           } else {
             $sanitized_key = sanitize_key($userspn_key['id']);
-            $userspn_key_id = !empty($_POST[$sanitized_key]) ?
+            // userspn-symbol-field-save-20261222: value lookup by the
+            // raw posted name first, sanitized key as fallback.
+            $userspn_posted_value = !empty($_POST[$userspn_raw_id]) ? wp_unslash($_POST[$userspn_raw_id]) : (!empty($_POST[$sanitized_key]) ? wp_unslash($_POST[$sanitized_key]) : '');
+            $userspn_key_id = !empty($userspn_posted_value) ?
               USERSPN_Forms::userspn_sanitizer(
-                wp_unslash($_POST[$sanitized_key]),
+                $userspn_posted_value,
                 $userspn_key['node'],
                 $userspn_key['type'],
                 $userspn_key['field_config']
@@ -288,7 +356,13 @@ class USERSPN_Ajax {
                     }
                   }
                 } else {
-                  update_user_meta($user_id, $key, $value);
+                  // Defense in depth (this case is admin-only): the
+                  // generic meta write never touches internal state
+                  // keys; memberships, approvals and 2FA have their
+                  // own dedicated cases.
+                  if (!self::is_internal_meta_key($key)) {
+                    update_user_meta($user_id, $key, $value);
+                  }
                 }
               }
             }
@@ -407,12 +481,73 @@ class USERSPN_Ajax {
           wp_send_json_error();
           exit;
           break;
+        case 'userspn_settings_section_load':
+          // userspn-lazy-settings-sections-20261222: the settings
+          // page renders only the header of each top-level Forms
+          // section plus the official Data loader; this action
+          // returns the section's fields (same render the page used
+          // to print eagerly) the first time the section is opened,
+          // and again when the save protection preloads every
+          // section that was never opened.
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          $userspn_section_id = isset($_POST['userspn_section_id']) ? sanitize_text_field(wp_unslash($_POST['userspn_section_id'])) : '';
+          $userspn_settings_obj = new USERSPN_Settings();
+          $userspn_all_options = $userspn_settings_obj->get_options();
+          $userspn_section_html = USERSPN_Forms::userspn_render_settings_section($userspn_all_options, $userspn_section_id);
+          if ($userspn_section_html === null) {
+            echo wp_json_encode(['error_key' => 'userspn_settings_section_not_found', 'error_content' => esc_html__('The requested settings section could not be found.', 'userspn')]);
+            exit();
+          }
+          echo wp_json_encode([
+            'error_key' => '',
+            'html' => $userspn_section_html,
+          ]);
+          exit;
+          break;
+        case 'userspn_user_register_fields_load':
+          // userspn-deferred-field-editor-20261222: the settings
+          // page renders only a placeholder of the extra fields
+          // editor since 1.1.134 (the full editor is ~290 KB of
+          // HTML and stalled the page on mobile); the editor markup
+          // is fetched the first time its subsection is expanded.
+          // Same output the settings page used to print eagerly.
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          echo do_shortcode('[userspn-user-register-fields]');
+          exit;
+          break;
+        case 'userspn_user_register_fields_viewer':
+          // userspn-viewer-save-first-20261222: fresh "Current form"
+          // preview. The client first saves the editor's current
+          // field/section configuration through the editor's own
+          // save actions (userspn_profile_section_save and
+          // userspn_input_editor_builder_save), then asks for this
+          // render, so the preview always matches the configuration
+          // stored at click time instead of the one from when the
+          // page was built.
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          $userspn_viewer_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : 'option';
+          $userspn_viewer_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : 'userspn_forum_form_fields';
+          $userspn_viewer_post_id = !empty($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+          echo USERSPN_Functions_User::userspn_user_register_fields_viewer_html($userspn_viewer_form_type, $userspn_viewer_meta, $userspn_viewer_post_id);
+          exit;
+          break;
         case 'userspn_input_editor_builder_add':
           if (!current_user_can('manage_options')) {
             echo wp_json_encode(['error_key' => 'userspn_permission_error']);
             exit;
           }
           $userspn_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : [];
+
+          $userspn_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : '';
 
           $userspn_array = [
             'id' => '',
@@ -421,6 +556,8 @@ class USERSPN_Ajax {
             'type' => 'text',
             'required' => false,
             'label' => '',
+            'form_type' => $userspn_form_type,
+            'section' => USERSPN_Functions_User::userspn_user_register_default_section_id(),
             'userspn_meta' => $userspn_meta,
           ];
 
@@ -445,9 +582,29 @@ class USERSPN_Ajax {
           $userspn_input_max = !empty($_POST['userspn_input_max']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_max'])) : 0;
           $userspn_input_label_min = !empty($_POST['userspn_input_label_min']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_label_min'])) : '';
           $userspn_input_label_max = !empty($_POST['userspn_input_label_max']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_label_max'])) : '';
-          $userspn_select_options = !empty($_POST['userspn_select_options']) ? sanitize_text_field(wp_unslash($_POST['userspn_select_options'])) : '';
+          // userspn-number-min-max-decimals-20261222: settings of the
+          // number subtype. Read with isset() instead of !empty()
+          // because "0" is a valid minimum/maximum and empty('0') is
+          // true in PHP. Anything not numeric is stored as "no limit".
+          $userspn_input_number_min = isset($_POST['userspn_input_number_min']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_number_min'])) : '';
+          $userspn_input_number_max = isset($_POST['userspn_input_number_max']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_number_max'])) : '';
+          $userspn_input_number_decimals = isset($_POST['userspn_input_number_decimals']) ? sanitize_text_field(wp_unslash($_POST['userspn_input_number_decimals'])) : 'true';
+          if (!is_numeric($userspn_input_number_min)) {
+            $userspn_input_number_min = '';
+          }
+          if (!is_numeric($userspn_input_number_max)) {
+            $userspn_input_number_max = '';
+          }
+          $userspn_input_number_decimals = ($userspn_input_number_decimals == 'true') ? true : false;
+          // The options are entered one per line in a textarea, so they
+          // must be sanitized with sanitize_textarea_field(): the plain
+          // sanitize_text_field() used before turned every line break
+          // into a space before the explode() below could split the
+          // lines, merging all options into a single one.
+          $userspn_select_options = !empty($_POST['userspn_select_options']) ? sanitize_textarea_field(wp_unslash($_POST['userspn_select_options'])) : '';
           $userspn_select_subtype = !empty($_POST['userspn_select_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_select_subtype'])) : '';
           $userspn_textarea_subtype = !empty($_POST['userspn_textarea_subtype']) ? sanitize_key(wp_unslash($_POST['userspn_textarea_subtype'])) : '';
+          $userspn_input_section = !empty($_POST['userspn_input_section']) ? sanitize_key(wp_unslash($_POST['userspn_input_section'])) : '';
           $userspn_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : '';
 
           $userspn_input_required = ($userspn_input_required == 'true') ? true : false;
@@ -474,11 +631,30 @@ class USERSPN_Ajax {
                   'userspn_label_min' => $userspn_input_label_min,
                   'userspn_label_max' => $userspn_input_label_max,
                 ];
+                // userspn-number-min-max-decimals-20261222: only number
+                // fields carry these keys. Forms renders them as the
+                // min/max/step attributes and USERSPN_Validation
+                // enforces them under the same 'min'/'max'/'decimals'
+                // keys. An empty minimum or maximum means "no limit",
+                // so the key is only stored when a value was entered.
+                if ($userspn_input_subtype == 'number') {
+                  if ($userspn_input_number_min !== '') {
+                    $userspn_meta_value['min'] = $userspn_input_number_min;
+                  }
+                  if ($userspn_input_number_max !== '') {
+                    $userspn_meta_value['max'] = $userspn_input_number_max;
+                  }
+                  $userspn_meta_value['decimals'] = $userspn_input_number_decimals;
+                }
                 break;
               case 'select':
                 $options = [];
                 if (!empty($userspn_select_options)) {
                   foreach (explode(PHP_EOL, $userspn_select_options) as $option) {
+                    $option = trim($option);
+                    if ($option === '') {
+                      continue;
+                    }
                     $options[sanitize_title($option)] = $option;
                   }
                 }
@@ -507,6 +683,13 @@ class USERSPN_Ajax {
                   'userspn_meta' => $userspn_meta,
                 ];
                 break;
+            }
+
+            // Profile field sections only apply to the global profile
+            // fields (form type "option"); other form types keep
+            // their stored field config untouched.
+            if ($userspn_form_type == 'option') {
+              $userspn_meta_value['section'] = USERSPN_Functions_User::userspn_user_register_normalize_section_id($userspn_input_section);
             }
 
             switch ($userspn_form_type) {
@@ -595,6 +778,128 @@ class USERSPN_Ajax {
             exit;
           }
           break;
+        case 'userspn_input_editor_builder_reorder':
+          // userspn-field-drag-order-20261222: persist the order in
+          // which the fields were dragged in the editor list. The
+          // fields live in the same storage the save/remove cases
+          // use (the userspn_user_register_fields option for the
+          // profile fields, a post meta for the other form types),
+          // always as a field_id => config array whose order is
+          // the display order in the settings list and on every
+          // profile surface, so reordering only rewrites the array
+          // in the posted order; no field config is touched.
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          $userspn_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : '';
+          $userspn_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : '';
+          $userspn_field_order = !empty($_POST['userspn_field_order']) && is_array($_POST['userspn_field_order']) ? array_filter(array_map(function ($userspn_field_id) {
+            return is_scalar($userspn_field_id) ? sanitize_text_field($userspn_field_id) : '';
+          }, wp_unslash($_POST['userspn_field_order']))) : [];
+
+          if (!empty($userspn_form_type) && !empty($userspn_field_order)) {
+            $userspn_stored_fields = ($userspn_form_type == 'option') ? get_option('userspn_user_register_fields') : get_post_meta($post_id, $userspn_meta, true);
+
+            if (is_array($userspn_stored_fields) && !empty($userspn_stored_fields)) {
+              $userspn_reordered_fields = [];
+              foreach ($userspn_field_order as $userspn_field_id) {
+                if (array_key_exists($userspn_field_id, $userspn_stored_fields)) {
+                  $userspn_reordered_fields[$userspn_field_id] = $userspn_stored_fields[$userspn_field_id];
+                }
+              }
+              // Fields missing from the posted order (for example
+              // one added in another tab, or a field whose editor
+              // is not part of this list) keep their relative order
+              // at the end instead of being lost.
+              foreach ($userspn_stored_fields as $userspn_field_id => $userspn_stored_field) {
+                if (!array_key_exists($userspn_field_id, $userspn_reordered_fields)) {
+                  $userspn_reordered_fields[$userspn_field_id] = $userspn_stored_field;
+                }
+              }
+
+              if ($userspn_form_type == 'option') {
+                update_option('userspn_user_register_fields', $userspn_reordered_fields);
+              } else {
+                update_post_meta($post_id, $userspn_meta, $userspn_reordered_fields);
+              }
+
+              echo 'userspn_input_editor_builder_reorder_success';
+              exit;
+            }
+          }
+
+          echo 'userspn_input_editor_builder_reorder_error';
+          exit;
+          break;
+        case 'userspn_profile_section_save':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          $userspn_section_id = !empty($_POST['userspn_section_id']) ? sanitize_key(wp_unslash($_POST['userspn_section_id'])) : '';
+          $userspn_section_name = !empty($_POST['userspn_section_name']) ? sanitize_text_field(wp_unslash($_POST['userspn_section_name'])) : '';
+          $userspn_section_order = !empty($_POST['userspn_section_order']) ? intval(wp_unslash($_POST['userspn_section_order'])) : 0;
+          $userspn_section_description = !empty($_POST['userspn_section_description']) ? sanitize_textarea_field(wp_unslash($_POST['userspn_section_description'])) : '';
+
+          if (empty($userspn_section_name) || $userspn_section_id === USERSPN_Functions_User::userspn_user_register_default_section_id()) {
+            echo wp_json_encode(['error_key' => 'empty']);
+            exit;
+          }
+
+          $userspn_sections = get_option('userspn_user_register_field_sections', []);
+          if (!is_array($userspn_sections)) {
+            $userspn_sections = [];
+          }
+
+          if (empty($userspn_section_id) || !isset($userspn_sections[$userspn_section_id])) {
+            // New section: build a unique id from its name.
+            $userspn_section_base = 'userspn_section_' . substr(str_replace('-', '_', sanitize_title($userspn_section_name)), 0, 30);
+            $userspn_section_id = $userspn_section_base;
+            $userspn_section_suffix = 2;
+            while (isset($userspn_sections[$userspn_section_id])) {
+              $userspn_section_id = $userspn_section_base . '_' . $userspn_section_suffix;
+              $userspn_section_suffix++;
+            }
+            if ($userspn_section_order === 0) {
+              $userspn_section_order = (count($userspn_sections) + 1) * 10;
+            }
+          }
+
+          $userspn_sections[$userspn_section_id] = [
+            'id' => $userspn_section_id,
+            'label' => $userspn_section_name,
+            'order' => $userspn_section_order,
+            'description' => $userspn_section_description,
+          ];
+          update_option('userspn_user_register_field_sections', $userspn_sections);
+
+          echo wp_json_encode(['error_key' => 0, 'section_id' => $userspn_section_id, 'label' => $userspn_section_name, 'order' => $userspn_section_order, 'description' => $userspn_section_description]);
+          exit;
+          break;
+        case 'userspn_profile_section_remove':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          $userspn_section_id = !empty($_POST['userspn_section_id']) ? sanitize_key(wp_unslash($_POST['userspn_section_id'])) : '';
+
+          if (!empty($userspn_section_id) && $userspn_section_id !== USERSPN_Functions_User::userspn_user_register_default_section_id()) {
+            $userspn_sections = get_option('userspn_user_register_field_sections', []);
+            if (is_array($userspn_sections) && isset($userspn_sections[$userspn_section_id])) {
+              unset($userspn_sections[$userspn_section_id]);
+              update_option('userspn_user_register_field_sections', $userspn_sections);
+            }
+            // Fields that pointed to the removed section fall back
+            // to the default section at read time, so no field or
+            // user data needs to be rewritten here.
+            echo 'userspn_profile_section_remove_success';
+            exit;
+          }
+
+          echo 'userspn_profile_section_remove_error';
+          exit;
+          break;
         case 'userspn_notifications':
           // Legacy endpoint kept for backwards compatibility, but only
           // for the two fields it ever owned. Suite preferences go
@@ -637,6 +942,22 @@ class USERSPN_Ajax {
           }
           $test_channel = !empty($_POST['pn_channel']) ? sanitize_key(wp_unslash($_POST['pn_channel'])) : '';
           echo wp_json_encode(USERSPN_Notifications::test_connection($test_channel));
+          exit;
+          break;
+        case 'userspn_suite_integrations_send_test':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['status' => 'error', 'message' => esc_html__('You do not have permission to do this.', 'userspn')]);
+            exit;
+          }
+          $send_nonce = !empty($_POST['pn_integrations_nonce']) ? sanitize_text_field(wp_unslash($_POST['pn_integrations_nonce'])) : '';
+          if (!wp_verify_nonce($send_nonce, 'userspn_suite_integrations')) {
+            echo wp_json_encode(['status' => 'error', 'message' => esc_html__('Security check failed. Reload the page and try again.', 'userspn')]);
+            exit;
+          }
+          $send_channel = !empty($_POST['pn_channel']) ? sanitize_key(wp_unslash($_POST['pn_channel'])) : '';
+          $send_destination = !empty($_POST['pn_test_destination']) && is_scalar($_POST['pn_test_destination'])
+            ? sanitize_text_field(wp_unslash($_POST['pn_test_destination'])) : '';
+          echo wp_json_encode(USERSPN_Notifications::send_test_message($send_channel, $send_destination));
           exit;
           break;
         case 'userspn_file_uploaded_share':
@@ -1588,17 +1909,24 @@ class USERSPN_Ajax {
             exit;
           }
 
+          // userspn-html-multi-selector-fix-20261220: include drafts/private so entries/pages are selectable
           $posts = get_posts([
             'post_type' => $post_type,
             'posts_per_page' => -1,
-            'post_status' => 'publish',
+            'post_status' => ['publish', 'draft', 'pending', 'private'],
             'orderby' => 'title',
             'order' => 'ASC',
+            'suppress_filters' => false,
           ]);
 
           $options = [];
           foreach ($posts as $p) {
-            $options[] = ['id' => $p->ID, 'title' => $p->post_title];
+            /* translators: %d: post ID. */
+            $title = $p->post_title !== '' ? html_entity_decode($p->post_title, ENT_QUOTES, 'UTF-8') : sprintf(__('(no title) #%d', 'userspn'), $p->ID);
+            if ($p->post_status !== 'publish') {
+              $title .= ' (' . $p->post_status . ')';
+            }
+            $options[] = ['id' => $p->ID, 'title' => $title];
           }
 
           echo wp_json_encode(['error_key' => '', 'options' => $options]);

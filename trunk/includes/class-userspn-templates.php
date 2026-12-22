@@ -31,10 +31,18 @@ class USERSPN_Templates {
 			return;
 		}
 
+		if (is_admin() && (!class_exists('USERSPN_Common') || !USERSPN_Common::userspn_is_own_admin_screen(isset($GLOBALS['hook_suffix']) && is_string($GLOBALS['hook_suffix']) ? $GLOBALS['hook_suffix'] : ''))) {
+			return;
+		}
 		require_once USERSPN_DIR . 'templates/userspn-footer.php';
 		require_once USERSPN_DIR . 'templates/userspn-popups.php';
 		
-		// Load bot analysis popup
-		require_once USERSPN_DIR . 'templates/userspn-bot-analysis-popup.php';
+		// Load bot analysis popup: its only opener is the Bot
+		// Analysis button field on the Settings screen, so print
+		// the (dead elsewhere) modal markup only there.
+		// pn-suite-dead-popups-gate
+		if (is_admin() && isset($_GET['page']) && 'userspn_options' === sanitize_key(wp_unslash($_GET['page']))) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only routing check.
+			require_once USERSPN_DIR . 'templates/userspn-bot-analysis-popup.php';
+		}
 	}
 }

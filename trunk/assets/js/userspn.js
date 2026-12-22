@@ -182,6 +182,11 @@
 
   window.userspn_form_update = function (){
     $('.userspn-field[data-userspn-parent-option]').closest('.userspn-input-wrapper').addClass('userspn-display-none');
+    // Conditioned sections (a section start carrying parent keys, e.g.
+    // the extra fields editor subsection under Extended registration,
+    // since 1.1.132): the section wrapper itself hides and shows with
+    // its parent, like a conditioned field's wrapper does.
+    $('.userspn-section-wrapper[data-userspn-parent-option]').addClass('userspn-display-none');
 
     $('.userspn-field[data-userspn-parent~="this"]').each(function(index_parent, element_parent) {
       var parent_this = $(this);
@@ -199,6 +204,18 @@
         }else{
           if (parent_this.val() == $(this).attr('data-userspn-parent-option')) {
             $(this).closest('.userspn-input-wrapper').removeClass('userspn-display-none');
+          }
+        }
+      });
+
+      $('.userspn-section-wrapper[data-userspn-parent~=' + parent_this.attr('id') + ']').each(function(index, element) {
+        if (parent_this.hasClass('userspn-checkbox')) {
+          if (parent_this.is(':checked') && $(this).attr('data-userspn-parent-option') == 'on') {
+            $(this).removeClass('userspn-display-none');
+          }
+        }else{
+          if (parent_this.val() == $(this).attr('data-userspn-parent-option')) {
+            $(this).removeClass('userspn-display-none');
           }
         }
       });
@@ -344,12 +361,19 @@
       });
     }
 
-    if($('.userspn-popup-open').length){
-      $(document).on('click', '.userspn-popup-open', function(e){
-        e.preventDefault();
-        USERSPN_Popups.open($('#' + $(this).attr('data-userspn-popup-id')));
-      });
-    }
+    // userspn-deferred-popup-open-20261222: this delegation used to
+    // be registered only when a .userspn-popup-open element already
+    // existed at init. Content injected later never got the handler:
+    // since 1.1.134 the extra fields editor loads on demand, so on
+    // the settings page no opener exists at init and the editor's
+    // "Remove field" and "Paste list" links (bare href="#") just
+    // scrolled the page up instead of opening their popups. A
+    // delegated binding costs nothing while no element matches, so
+    // register it unconditionally.
+    $(document).on('click', '.userspn-popup-open', function(e){
+      e.preventDefault();
+      USERSPN_Popups.open($('#' + $(this).attr('data-userspn-popup-id')));
+    });
 
     /* LOGIN BTN / REGISTER BTN */
     /* <a href="#" class="userspn-profile-popup-btn" data-userspn-action="login|register|edit|image|notifications|advanced" data-userspn-message="Your custom message"><?php esc_html_e('register', 'userspn'); ?> */

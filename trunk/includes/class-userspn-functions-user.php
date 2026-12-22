@@ -244,24 +244,38 @@ class USERSPN_Functions_User
 
     if (get_option('userspn_user_register_fields_dashboard') == 'on') {
       $userspn_user_register_fields = self::userspn_user_register_get_fields([]);
+      $userspn_field_groups = self::userspn_user_register_group_fields($userspn_user_register_fields);
+      $userspn_show_section_titles = self::userspn_user_register_show_section_titles($userspn_field_groups);
       ?>
       <?php if (!empty($userspn_user_register_fields)): ?>
         <h3><?php esc_html_e('User management - PN Extra profile fields', 'userspn'); ?></h3>
 
-        <?php foreach ($userspn_user_register_fields as $profile_field): ?>
-          <table class="form-table">
-            <tr>
-              <th>
-                <?php if (array_key_exists('label', $profile_field)): ?>
-                  <label
-                    for="<?php echo esc_attr($profile_field['id']); ?>"><?php echo esc_html($profile_field['label']); ?></label>
-                <?php endif ?>
-              </th>
-              <td>
-                <?php USERSPN_Forms::userspn_input_builder($profile_field, 'user', $user_id); ?>
-              </td>
-            </tr>
-          </table>
+        <?php $userspn_group_index = 0; ?>
+        <?php foreach ($userspn_field_groups as $userspn_field_group): ?>
+          <?php if ($userspn_show_section_titles): ?>
+            <?php self::userspn_profile_fields_section_start($userspn_field_group, $userspn_group_index === 0); ?>
+          <?php endif ?>
+
+          <?php foreach ($userspn_field_group['fields'] as $profile_field): ?>
+            <table class="form-table">
+              <tr>
+                <th>
+                  <?php if (array_key_exists('label', $profile_field)): ?>
+                    <label
+                      for="<?php echo esc_attr($profile_field['id']); ?>"><?php echo esc_html($profile_field['label']); ?></label>
+                  <?php endif ?>
+                </th>
+                <td>
+                  <?php USERSPN_Forms::userspn_input_builder($profile_field, 'user', $user_id); ?>
+                </td>
+              </tr>
+            </table>
+          <?php endforeach ?>
+
+          <?php if ($userspn_show_section_titles): ?>
+            <?php self::userspn_profile_fields_section_end(); ?>
+          <?php endif ?>
+          <?php $userspn_group_index++; ?>
         <?php endforeach ?>
 
         <?php foreach ($userspn_profile_fields_nonce as $nonce_field): ?>
@@ -289,55 +303,72 @@ class USERSPN_Functions_User
 
   public function userspn_link_magic($user_id, $base_url)
   {
-    // $this->userspn_link_magic($user_id, home_url()); 
     $user_info = get_userdata($user_id);
-    $user_login = $user_info->user_login;
-    $secret_token = get_user_meta($user_id, 'userspn_secret_token', true);
+    if (!$user_info) {
+      return $base_url;
+    }
 
-    $url = add_query_arg(
+    $secret_token = get_user_meta($user_id, 'userspn_secret_token', true);
+    if (empty($secret_token)) {
+      // Users created before UsersPN (or imported) may not have a token yet.
+      $secret_token = bin2hex(random_bytes(32));
+      update_user_meta($user_id, 'userspn_secret_token', $secret_token);
+    }
+
+    // Signed, expiring link. A WordPress nonce cannot be used here: it is
+    // bound to the administrator session that generated the link, so it
+    // never verifies in the private/logged-out window where auto-login
+    // links are meant to be opened.
+    $ttl = (int) apply_filters('userspn_auto_login_link_ttl', 7 * DAY_IN_SECONDS, $user_id);
+    $expires = time() + max(HOUR_IN_SECONDS, $ttl);
+    $token = hash_hmac('sha256', $user_id . '|' . $expires, $secret_token);
+
+    return add_query_arg(
       [
         'userspn_auto_login' => 1,
         'userspn_user_id' => $user_id,
-        'userspn_login_username' => $user_login,
-        'userspn_secret_token' => $secret_token,
-        'action' => 'userspn_nonce_action',
-        'user' => $user_id,
+        'userspn_expires' => $expires,
+        'userspn_token' => $token,
       ],
       $base_url,
     );
-
-    $action_user_url = wp_nonce_url($url, 'userspn_nonce_action', 'userspn_nonce');
-
-    return $action_user_url;
   }
 
   public function userspn_auto_login()
   {
-    // Solo procesar si tenemos los parámetros necesarios
     if (!isset($_GET['userspn_auto_login']) || get_option('userspn_auto_login') !== 'on') {
       return;
     }
 
-    // Verify nonce for CSRF protection
-    if (!isset($_GET['userspn_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['userspn_nonce'])), 'userspn_nonce_action')) {
-      return;
-    }
-
-    $login_username = !empty($_GET['userspn_login_username']) ? sanitize_text_field(wp_unslash($_GET['userspn_login_username'])) : '';
     $user_id = !empty($_GET['userspn_user_id']) ? absint(wp_unslash($_GET['userspn_user_id'])) : 0;
-    $secret_token = get_user_meta($user_id, 'userspn_secret_token', true);
-    $userspn_secret_token = !empty($_GET['userspn_secret_token']) ? sanitize_text_field(wp_unslash($_GET['userspn_secret_token'])) : '';
+    $user = $user_id ? get_userdata($user_id) : false;
+    $secret_token = $user_id ? get_user_meta($user_id, 'userspn_secret_token', true) : '';
 
-    // Validación de seguridad usando el token secreto
-    if (empty($secret_token) || !hash_equals($secret_token, $userspn_secret_token) || user_can($user_id, 'administrator')) {
+    if (!$user || empty($secret_token) || user_can($user_id, 'administrator')) {
       return;
     }
 
-    // Realizar el autologin
-    wp_set_current_user($user_id, $login_username);
-    wp_set_auth_cookie($user_id);
+    $valid = false;
+    if (!empty($_GET['userspn_token']) && !empty($_GET['userspn_expires'])) {
+      $expires = absint(wp_unslash($_GET['userspn_expires']));
+      $token = sanitize_text_field(wp_unslash($_GET['userspn_token']));
+      $expected = hash_hmac('sha256', $user_id . '|' . $expires, $secret_token);
+      $valid = $expires >= time() && hash_equals($expected, $token);
+    } elseif (!empty($_GET['userspn_secret_token']) && !empty($_GET['userspn_nonce'])) {
+      // Legacy links only work with a nonce valid for the current session;
+      // the raw long-lived secret alone is no longer enough.
+      $valid = wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['userspn_nonce'])), 'userspn_nonce_action')
+        && hash_equals($secret_token, sanitize_text_field(wp_unslash($_GET['userspn_secret_token'])));
+    }
 
-    // Redireccionar sin parámetros (use wp_safe_redirect to prevent open redirects)
+    if (!$valid) {
+      return;
+    }
+
+    wp_set_current_user($user_id, $user->user_login);
+    wp_set_auth_cookie($user_id);
+    do_action('wp_login', $user->user_login, $user);
+
     $request_uri = !empty($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])) : home_url();
     wp_safe_redirect(strtok($request_uri, '?'));
     exit;
@@ -638,6 +669,131 @@ class USERSPN_Functions_User
     return false;
   }
 
+  /**
+   * One row of the profile field sections manager shown in the
+   * settings field editor. With an empty section it renders the
+   * blank row used to create a new section.
+   */
+  public static function userspn_profile_section_row($userspn_section = [])
+  {
+    $userspn_section_id = !empty($userspn_section['id']) ? $userspn_section['id'] : '';
+    $userspn_section_label = !empty($userspn_section['label']) ? $userspn_section['label'] : '';
+    $userspn_section_order = isset($userspn_section['order']) ? intval($userspn_section['order']) : '';
+    $userspn_section_description = !empty($userspn_section['description']) ? $userspn_section['description'] : '';
+    ?>
+    <?php // Row order since 1.1.132 (Felix, from the phone): name, order,
+    // description and the save/remove icon buttons LAST, in their own
+    // right-aligned row under the description instead of sharing the
+    // name/order line. The editor script only reads the fields by class
+    // inside the row and clones this row for new sections, so the new
+    // order needs no script change. The row margin grows from
+    // userspn-mb-10 to userspn-mb-30 so section groups breathe; the
+    // blank "new section" row uses this same builder, so the spacing
+    // stays uniform across the list. ?>
+    <div class="userspn-profile-section-row userspn-mb-30" data-userspn-section-id="<?php echo esc_attr($userspn_section_id); ?>">
+      <div class="userspn-display-table userspn-width-100-percent">
+        <div
+          class="userspn-display-inline-table userspn-width-50-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-vertical-align-top">
+          <label class="userspn-display-block"><?php esc_html_e('Section name', 'userspn'); ?></label>
+          <input type="text" class="userspn-input userspn-profile-section-name userspn-width-100-percent"
+            value="<?php echo esc_attr($userspn_section_label); ?>"
+            placeholder="<?php esc_attr_e('Section name', 'userspn'); ?>">
+        </div>
+        <div
+          class="userspn-display-inline-table userspn-width-20-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-vertical-align-top">
+          <label class="userspn-display-block"><?php esc_html_e('Order', 'userspn'); ?></label>
+          <input type="number" class="userspn-input userspn-profile-section-order userspn-width-100-percent"
+            value="<?php echo esc_attr($userspn_section_order); ?>" placeholder="10">
+        </div>
+      </div>
+      <div class="userspn-mt-10">
+        <label class="userspn-display-block"><?php esc_html_e('Description', 'userspn'); ?></label>
+        <textarea class="userspn-input userspn-profile-section-description userspn-width-100-percent" rows="2"
+          placeholder="<?php esc_attr_e('Description', 'userspn'); ?>"><?php echo esc_textarea($userspn_section_description); ?></textarea>
+      </div>
+      <div class="userspn-mt-10 userspn-text-align-right">
+        <a href="#" class="userspn-profile-section-btn-save userspn-tooltip"
+          title="<?php esc_attr_e('Save section', 'userspn'); ?>"
+          aria-label="<?php esc_attr_e('Save section', 'userspn'); ?>"><i
+            class="material-icons-outlined userspn-cursor-pointer userspn-color-main-0" aria-hidden="true">save</i></a>
+        <?php if (!empty($userspn_section_id)): ?>
+          <a href="#" class="userspn-profile-section-btn-remove userspn-tooltip"
+            title="<?php esc_attr_e('Remove section', 'userspn'); ?>"
+            aria-label="<?php esc_attr_e('Remove section', 'userspn'); ?>"><i
+              class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">delete</i></a>
+        <?php endif ?>
+      </div>
+    </div>
+    <?php
+  }
+
+  // userspn-deferred-field-editor-20261222: placeholder for the
+  // settings page. The full editor below weighs ~290 KB of HTML
+  // (sections manager, one editor per field and the "Current form"
+  // viewer) and rendering it eagerly inside the settings page made
+  // the page heavy enough that on a phone the load stalled when
+  // expanding the "Extra fields in the user profile" subsection
+  // (Felix, 2026-12-22). The settings page renders only this
+  // placeholder; userspn-input-editor-builder.js fetches the real
+  // editor (shortcode userspn-user-register-fields) through the
+  // userspn_user_register_fields_load AJAX action the first time
+  // the subsection is opened, showing the official Data loader
+  // meanwhile. Every other use of the editor shortcode (post meta
+  // editors) keeps rendering eagerly, exactly as before.
+  public function userspn_user_register_fields_deferred($atts)
+  {
+    ob_start();
+    ?>
+    <div class="userspn-user-register-fields-deferred">
+      <?php USERSPN_Data::userspn_loader(); ?>
+    </div>
+    <?php
+    return ob_get_clean();
+  }
+
+  // userspn-viewer-save-first-20261222: the "Current form" viewer
+  // content, shared by the eager render inside the editor
+  // shortcode below and the userspn_user_register_fields_viewer
+  // AJAX action. Since 1.1.135 the viewer button first saves the
+  // editor's current configuration through the editor's own save
+  // actions and then re-renders this HTML from what was just
+  // stored, so the preview always shows every field exactly as
+  // configured at click time (before, it rendered from whatever
+  // was stored when the page or the deferred editor was built,
+  // and unsaved edits never appeared). Same fields source the
+  // shortcode itself uses: the stored option for the 'option'
+  // form type, the post meta for the post surfaces.
+  public static function userspn_user_register_fields_viewer_html($userspn_form_type = 'option', $userspn_meta = 'userspn_forum_form_fields', $post_id = 0)
+  {
+    $userspn_user_register_fields = ($userspn_form_type == 'option') ? get_option('userspn_user_register_fields') : get_post_meta($post_id, $userspn_meta, true);
+
+    ob_start();
+    if (!empty($userspn_user_register_fields)) {
+      $userspn_viewer_groups = self::userspn_user_register_group_fields($userspn_user_register_fields);
+      $userspn_viewer_show_titles = self::userspn_user_register_show_section_titles($userspn_viewer_groups);
+      $userspn_viewer_group_index = 0;
+      foreach ($userspn_viewer_groups as $userspn_viewer_group) {
+        if ($userspn_viewer_show_titles) {
+          self::userspn_profile_fields_section_start($userspn_viewer_group, $userspn_viewer_group_index === 0);
+        }
+        foreach ($userspn_viewer_group['fields'] as $userspn_user_register_field) {
+          USERSPN_Forms::userspn_input_wrapper_builder($userspn_user_register_field, 'user', 0, 0, 'full');
+        }
+        if ($userspn_viewer_show_titles) {
+          self::userspn_profile_fields_section_end();
+        }
+        $userspn_viewer_group_index++;
+      }
+    } else {
+      ?>
+      <p class="userspn-user-register-fields-empty">
+        <?php esc_html_e('You have not registered any field yet', 'userspn'); ?>
+      </p>
+      <?php
+    }
+    return ob_get_clean();
+  }
+
   public function userspn_user_register_fields($atts)
   {
     // echo do_shortcode('[userspn-user-register-fields]');
@@ -658,6 +814,20 @@ class USERSPN_Functions_User
       data-userspn-meta="<?php echo esc_attr($userspn_meta); ?>">
       <div
         class="userspn-display-inline-table <?php echo ($userspn_form_type == 'option') ? 'userspn-width-100-percent' : 'userspn-width-50-percent'; ?>  userspn-tablet-display-block userspn-tablet-width-100-percent">
+        <?php if ($userspn_form_type == 'option'): ?>
+          <div class="userspn-user-register-field-sections userspn-mb-50">
+            <h4><?php esc_html_e('Profile field sections', 'userspn'); ?></h4>
+            <p><?php esc_html_e('Group the extra profile fields into sections. Create a section here, then choose it in the "Section" selector of each field. Fields without a section are shown in the default "General" section.', 'userspn'); ?></p>
+
+            <div class="userspn-profile-sections-list">
+              <?php foreach (self::userspn_user_register_get_sections() as $userspn_profile_section): ?>
+                <?php self::userspn_profile_section_row($userspn_profile_section); ?>
+              <?php endforeach ?>
+              <?php self::userspn_profile_section_row([]); ?>
+            </div>
+          </div>
+        <?php endif ?>
+
         <div class="userspn-user-register-fields-edition userspn-mb-50">
           <?php if (!empty($userspn_user_register_fields)): ?>
             <?php foreach ($userspn_user_register_fields as $userspn_user_register_field): ?>
@@ -670,7 +840,7 @@ class USERSPN_Functions_User
           <div class="userspn-display-table userspn-width-100-percent">
             <div
               class="userspn-display-inline-table userspn-width-50-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-text-align-center">
-              <a href="#" class="userspn-popup"
+              <a href="#" class="userspn-popup-open userspn-user-register-fields-viewer-open"
                 data-userspn-popup-id="userspn-user-register-fields-viewer"><?php esc_html_e('Current form', 'userspn'); ?></a>
             </div>
             <div
@@ -682,16 +852,11 @@ class USERSPN_Functions_User
         </div>
       </div>
 
-      <div id="userspn-user-register-fields-viewer" class="userspn-user-register-fields userspn-display-none-soft">
-        <?php if (!empty($userspn_user_register_fields)): ?>
-          <?php foreach ($userspn_user_register_fields as $userspn_user_register_field): ?>
-            <?php USERSPN_Forms::userspn_input_wrapper_builder($userspn_user_register_field, 'user', 0, 0, 'full'); ?>
-          <?php endforeach ?>
-        <?php else: ?>
-          <p class="userspn-user-register-fields-empty">
-            <?php esc_html_e('You have not registered any field yet', 'userspn'); ?>
-          </p>
-        <?php endif ?>
+      <div id="userspn-user-register-fields-viewer" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
+        <div class="userspn-popup-content userspn-user-register-fields">
+          <?php // userspn-viewer-save-first-20261222: rendered through the shared helper the AJAX viewer action uses; the eager copy only remains as the no-JS/first-paint fallback, the button always re-renders it fresh after saving. ?>
+          <?php echo self::userspn_user_register_fields_viewer_html($userspn_form_type, $userspn_meta, $post_id); ?>
+        </div>
       </div>
     </div>
     <?php
@@ -700,7 +865,264 @@ class USERSPN_Functions_User
     return $userspn_return_string;
   }
 
-  public function userspn_user_register_get_fields($base_fields)
+  /**
+   * Profile field sections.
+   *
+   * The extra profile fields stored in the option
+   * userspn_user_register_fields can be grouped into sections.
+   * Sections are stored in the option
+   * userspn_user_register_field_sections as a keyed array:
+   *   section_id => ['id' => section_id, 'label' => 'Name', 'order' => 10,
+   *                  'description' => 'Optional text shown under the title']
+   * The description key exists since 1.1.128; sections stored before
+   * simply have no description and read back with an empty one.
+   * Every field config can carry a 'section' key with a section id.
+   * Fields without a valid section belong to the built-in default
+   * section (id "general"), so installations with fields defined
+   * before sections existed keep working untouched: normalization
+   * happens at read time and is fully idempotent, no stored field
+   * or user meta is rewritten by the upgrade.
+   */
+
+  public static function userspn_user_register_default_section_id()
+  {
+    return 'general';
+  }
+
+  public static function userspn_user_register_default_section()
+  {
+    return [
+      'id' => self::userspn_user_register_default_section_id(),
+      'label' => __('General', 'userspn'),
+      'order' => 0,
+      // The default section is built in code, so its description is
+      // never editable in the sections manager; it stays empty.
+      'description' => '',
+    ];
+  }
+
+  /**
+   * Sections defined by the admin, keyed by section id and sorted
+   * by their order (then by definition order). The default section
+   * is not part of this list.
+   */
+  public static function userspn_user_register_get_sections()
+  {
+    $userspn_sections = get_option('userspn_user_register_field_sections', []);
+    if (!is_array($userspn_sections)) {
+      $userspn_sections = [];
+    }
+
+    $userspn_normalized = [];
+    $userspn_sequence = 0;
+    foreach ($userspn_sections as $userspn_section_key => $userspn_section) {
+      if (!is_array($userspn_section)) {
+        continue;
+      }
+      $userspn_section_id = !empty($userspn_section['id']) ? sanitize_key($userspn_section['id']) : sanitize_key($userspn_section_key);
+      if (empty($userspn_section_id) || $userspn_section_id === self::userspn_user_register_default_section_id()) {
+        continue;
+      }
+      $userspn_normalized[$userspn_section_id] = [
+        'id' => $userspn_section_id,
+        'label' => !empty($userspn_section['label']) ? sanitize_text_field($userspn_section['label']) : $userspn_section_id,
+        'order' => isset($userspn_section['order']) ? intval($userspn_section['order']) : 10,
+        'description' => !empty($userspn_section['description']) ? sanitize_textarea_field($userspn_section['description']) : '',
+        '_sequence' => $userspn_sequence++,
+      ];
+    }
+
+    uasort($userspn_normalized, function ($a, $b) {
+      if ($a['order'] === $b['order']) {
+        return $a['_sequence'] < $b['_sequence'] ? -1 : 1;
+      }
+      return $a['order'] < $b['order'] ? -1 : 1;
+    });
+
+    foreach ($userspn_normalized as $userspn_section_id => $userspn_section) {
+      unset($userspn_normalized[$userspn_section_id]['_sequence']);
+    }
+
+    return $userspn_normalized;
+  }
+
+  /**
+   * Every section in display order: the default section first,
+   * then the admin defined sections. Keyed by section id.
+   */
+  public static function userspn_user_register_get_all_sections()
+  {
+    $userspn_all_sections = [self::userspn_user_register_default_section_id() => self::userspn_user_register_default_section()];
+    foreach (self::userspn_user_register_get_sections() as $userspn_section_id => $userspn_section) {
+      $userspn_all_sections[$userspn_section_id] = $userspn_section;
+    }
+    return $userspn_all_sections;
+  }
+
+  /**
+   * Resolve any value to a valid section id. Unknown, empty or
+   * removed sections fall back to the default section.
+   */
+  public static function userspn_user_register_normalize_section_id($userspn_section_id)
+  {
+    $userspn_section_id = is_string($userspn_section_id) ? sanitize_key($userspn_section_id) : '';
+    if (empty($userspn_section_id) || $userspn_section_id === self::userspn_user_register_default_section_id()) {
+      return self::userspn_user_register_default_section_id();
+    }
+    $userspn_sections = self::userspn_user_register_get_sections();
+    return isset($userspn_sections[$userspn_section_id]) ? $userspn_section_id : self::userspn_user_register_default_section_id();
+  }
+
+  /**
+   * Group a list of field configs by section. Returns a sequential
+   * list of groups in display order:
+   *   ['id' => section_id, 'label' => 'Name', 'order' => 10, 'fields' => [field, ...]]
+   * Groups without fields are omitted.
+   */
+  public static function userspn_user_register_group_fields($userspn_fields)
+  {
+    $userspn_groups = [];
+    foreach (self::userspn_user_register_get_all_sections() as $userspn_section_id => $userspn_section) {
+      $userspn_groups[$userspn_section_id] = $userspn_section + ['fields' => []];
+    }
+
+    if (is_array($userspn_fields)) {
+      foreach ($userspn_fields as $userspn_field) {
+        if (!is_array($userspn_field) || empty($userspn_field['id'])) {
+          continue;
+        }
+        $userspn_section_id = self::userspn_user_register_normalize_section_id(isset($userspn_field['section']) ? $userspn_field['section'] : '');
+        $userspn_groups[$userspn_section_id]['fields'][] = $userspn_field;
+      }
+    }
+
+    return array_values(array_filter($userspn_groups, function ($userspn_group) {
+      return !empty($userspn_group['fields']);
+    }));
+  }
+
+  /**
+   * Whether grouped fields should be rendered with section titles:
+   * only when there is more than one group, or the single group is
+   * not the default section. Installations that never defined a
+   * section keep the previous flat rendering.
+   */
+  public static function userspn_user_register_show_section_titles($userspn_groups)
+  {
+    if (!is_array($userspn_groups) || empty($userspn_groups)) {
+      return false;
+    }
+    if (count($userspn_groups) > 1) {
+      return true;
+    }
+    return $userspn_groups[0]['id'] !== self::userspn_user_register_default_section_id();
+  }
+
+  /**
+   * Opening markup of one collapsible profile field section group.
+   * Since 1.1.123 it uses the plugin's own toggle component — the
+   * one the settings pages and the field editor already use: a
+   * .userspn-toggle-wrapper holding an a.userspn-toggle header
+   * (section label plus the add/clear material icon) and a sibling
+   * .userspn-toggle-content body, driven by the delegated click
+   * handler for .userspn-toggle in userspn-forms.js, exactly like
+   * the 'section' start/end markers of USERSPN_Forms. (1.1.121
+   * shipped a bespoke button/chevron pattern with its own CSS and
+   * handler; it was replaced so only one toggle system exists.)
+   * A collapsed section only carries the userspn-display-none-soft
+   * class: collapsing is purely presentational, the fields stay in
+   * the DOM and stay enabled, so every form keeps submitting and
+   * saving all of them exactly as before — the same guarantee every
+   * other toggle of the plugin relies on. The first section starts
+   * open (icon 'clear', no hiding class) and the rest closed (icon
+   * 'add'), matching the initial state the official handler expects.
+   * The default "general" section is rendered through this helper
+   * too, like any other section. Used by every surface that renders
+   * the fields grouped by section: the profile edit form (profile
+   * popup and profile shortcode), the registration form, the
+   * wp-admin user profile and the settings form viewer.
+   */
+  public static function userspn_profile_fields_section_start($userspn_group, $userspn_expanded)
+  {
+    ?>
+    <div class="userspn-toggle-wrapper userspn-section-wrapper userspn-position-relative userspn-mb-10" data-userspn-section="<?php echo esc_attr($userspn_group['id']); ?>">
+
+      <a href="#" class="userspn-toggle userspn-width-100-percent userspn-text-decoration-none">
+        <div class="userspn-display-table userspn-width-100-percent userspn-mb-20">
+          <div class="userspn-display-inline-table userspn-width-90-percent">
+            <label class="userspn-cursor-pointer userspn-mb-20 userspn-color-main-0"><?php echo esc_html($userspn_group['label']); ?></label>
+            <?php if (!empty($userspn_group['description'])): ?>
+              <span class="userspn-display-block userspn-font-size-14"><?php echo esc_html($userspn_group['description']); ?></span>
+            <?php endif ?>
+          </div>
+          <div class="userspn-display-inline-table userspn-width-10-percent userspn-text-align-right">
+            <i class="material-icons-outlined userspn-cursor-pointer userspn-color-main-0"><?php echo $userspn_expanded ? 'clear' : 'add'; ?></i>
+          </div>
+        </div>
+      </a>
+
+      <div class="userspn-content userspn-pl-10 userspn-toggle-content userspn-mb-20<?php echo $userspn_expanded ? '' : ' userspn-display-none-soft'; ?>">
+    <?php
+  }
+
+  /**
+   * Closing markup for userspn_profile_fields_section_start().
+   */
+  public static function userspn_profile_fields_section_end()
+  {
+    ?>
+      </div>
+    </div>
+    <?php
+  }
+
+  /**
+   * Public API for the other PN suite plugins (for example the
+   * PN Customers Manager chatbot): the full extra profile field
+   * structure grouped by sections.
+   *
+   * Returns a sequential list of every section in display order,
+   * including sections that hold no fields yet. Each section is:
+   *   ['id' => string, 'label' => string, 'order' => int,
+   *    'description' => string (empty when the section has none),
+   *    'fields' => [field config, ...]]
+   * Each field config is the full field array also returned by
+   * userspn_user_register_get_fields(): 'id' is the user meta key,
+   * 'label' the field label, 'input' the input kind ('input',
+   * 'select' or 'textarea'), 'type' the input subtype when defined,
+   * 'required' whether the field is required, and 'section',
+   * 'section_label' and 'section_order' always describe the section
+   * the field belongs to.
+   *
+   * The result can be filtered with the
+   * 'userspn_register_field_sections' filter. There is also a
+   * global userspn_get_profile_field_sections() wrapper function.
+   */
+  public static function userspn_user_register_get_field_sections()
+  {
+    $userspn_sections = [];
+    foreach (self::userspn_user_register_get_all_sections() as $userspn_section_id => $userspn_section) {
+      $userspn_sections[$userspn_section_id] = $userspn_section + ['fields' => []];
+    }
+
+    foreach (self::userspn_user_register_get_fields([]) as $userspn_field) {
+      if (!is_array($userspn_field) || empty($userspn_field['id'])) {
+        continue;
+      }
+      $userspn_section_id = self::userspn_user_register_normalize_section_id(isset($userspn_field['section']) ? $userspn_field['section'] : '');
+      $userspn_sections[$userspn_section_id]['fields'][] = $userspn_field;
+    }
+
+    return apply_filters('userspn_register_field_sections', array_values($userspn_sections));
+  }
+
+  // Static since 1.1.115: this method never uses $this, and the
+  // static userspn_user_register_get_field_sections() API calls it
+  // with self::. Declared as an instance method it threw an Error
+  // on PHP 8 for every static caller (it broke the PN Customers
+  // Manager chatbot node popup). Existing instance calls
+  // ($obj->userspn_user_register_get_fields()) keep working.
+  public static function userspn_user_register_get_fields($base_fields)
   {
     $userspn_user_register_base_fields = [];
 
@@ -747,6 +1169,22 @@ class USERSPN_Functions_User
           $userspn_user_register_fields[$key] = $field;
         }
       }
+    }
+
+    // Profile field sections: normalize the section of every field,
+    // so consumers always find the 'section', 'section_label' and
+    // 'section_order' keys. Fields defined before sections existed
+    // (or pointing to a removed section) fall back to the default
+    // "General" section without rewriting any stored data.
+    $userspn_all_sections = self::userspn_user_register_get_all_sections();
+    foreach ($userspn_user_register_fields as $userspn_field_key => $userspn_field) {
+      if (!is_array($userspn_field)) {
+        continue;
+      }
+      $userspn_section_id = self::userspn_user_register_normalize_section_id(isset($userspn_field['section']) ? $userspn_field['section'] : '');
+      $userspn_user_register_fields[$userspn_field_key]['section'] = $userspn_section_id;
+      $userspn_user_register_fields[$userspn_field_key]['section_label'] = $userspn_all_sections[$userspn_section_id]['label'];
+      $userspn_user_register_fields[$userspn_field_key]['section_order'] = $userspn_all_sections[$userspn_section_id]['order'];
     }
 
     return $userspn_user_register_fields;
@@ -1280,8 +1718,20 @@ class USERSPN_Functions_User
       <?php endif ?>
 
       <?php if (!empty($userspn_fields)): ?>
-        <?php foreach ($userspn_fields as $userspn_user_register_field): ?>
-          <?php USERSPN_Forms::userspn_input_wrapper_builder($userspn_user_register_field, 'user', esc_html($user_id), 0, 'full'); ?>
+        <?php $userspn_field_groups = self::userspn_user_register_group_fields($userspn_fields); ?>
+        <?php $userspn_show_section_titles = self::userspn_user_register_show_section_titles($userspn_field_groups); ?>
+        <?php $userspn_group_index = 0; ?>
+        <?php foreach ($userspn_field_groups as $userspn_field_group): ?>
+          <?php if ($userspn_show_section_titles): ?>
+            <?php self::userspn_profile_fields_section_start($userspn_field_group, $userspn_group_index === 0); ?>
+          <?php endif ?>
+          <?php foreach ($userspn_field_group['fields'] as $userspn_user_register_field): ?>
+            <?php USERSPN_Forms::userspn_input_wrapper_builder($userspn_user_register_field, 'user', esc_html($user_id), 0, 'full'); ?>
+          <?php endforeach ?>
+          <?php if ($userspn_show_section_titles): ?>
+            <?php self::userspn_profile_fields_section_end(); ?>
+          <?php endif ?>
+          <?php $userspn_group_index++; ?>
         <?php endforeach ?>
       <?php endif ?>
 
@@ -1758,6 +2208,7 @@ class USERSPN_Functions_User
                 id="userspn-email-code-email"
                 class="userspn-input userspn-width-100-percent"
                 placeholder="<?php esc_attr_e('Enter your email', 'userspn'); ?>"
+                autocomplete="email"
                 required
               />
             </div>
@@ -2142,6 +2593,9 @@ class USERSPN_Functions_User
       'required' => 'true',
       'label' => __('Email', 'userspn'),
       'placeholder' => __('Email', 'userspn'),
+      // userspn-autocomplete-20261222: declare the field's role to
+      // browsers/password managers so autofill anchors here.
+      'autocomplete' => 'email',
     ];
 
     if ($extended === 'on') {
@@ -2154,6 +2608,9 @@ class USERSPN_Functions_User
         'label' => __('Password', 'userspn'),
         'placeholder' => __('Password', 'userspn'),
         'description' => __('Only letters, numbers and these symbols: !@#$%^&*()_+-=[]{}|;:,.<>?', 'userspn'),
+        // userspn-autocomplete-20261222: a registration password is a
+        // new password, never the current one.
+        'autocomplete' => 'new-password',
       ];
     }
 
@@ -2184,8 +2641,20 @@ class USERSPN_Functions_User
     ?>
     <?php if (!is_user_logged_in()): ?>
       <form id="userspn-user-register-fields" class="userspn-mt-30">
-        <?php foreach ($userspn_user_register_fields as $userspn_user_register_field): ?>
-          <?php USERSPN_Forms::userspn_input_wrapper_builder($userspn_user_register_field, 'user', 0, 0, 'full'); ?>
+        <?php $userspn_register_groups = self::userspn_user_register_group_fields($userspn_user_register_fields); ?>
+        <?php $userspn_register_show_titles = self::userspn_user_register_show_section_titles($userspn_register_groups); ?>
+        <?php $userspn_register_group_index = 0; ?>
+        <?php foreach ($userspn_register_groups as $userspn_register_group): ?>
+          <?php if ($userspn_register_show_titles): ?>
+            <?php self::userspn_profile_fields_section_start($userspn_register_group, $userspn_register_group_index === 0); ?>
+          <?php endif ?>
+          <?php foreach ($userspn_register_group['fields'] as $userspn_user_register_field): ?>
+            <?php USERSPN_Forms::userspn_input_wrapper_builder($userspn_user_register_field, 'user', 0, 0, 'full'); ?>
+          <?php endforeach ?>
+          <?php if ($userspn_register_show_titles): ?>
+            <?php self::userspn_profile_fields_section_end(); ?>
+          <?php endif ?>
+          <?php $userspn_register_group_index++; ?>
         <?php endforeach ?>
 
         <!-- Campo oculto para capturar URL de registro -->
@@ -2667,3 +3136,24 @@ class USERSPN_Functions_User
   }
 }
 
+
+if (!function_exists('userspn_get_profile_field_sections')) {
+  /**
+   * Public API for the other PN suite plugins: the extra profile
+   * fields grouped by sections. Wrapper of
+   * USERSPN_Functions_User::userspn_user_register_get_field_sections();
+   * see that method for the exact return structure.
+   *
+   * @return array List of sections, each with 'id', 'label', 'order'
+   *               and 'fields' (field configs with 'id' as the user
+   *               meta key, 'label', 'input', 'type', 'required' and
+   *               'section' keys).
+   */
+  function userspn_get_profile_field_sections()
+  {
+    if (!class_exists('USERSPN_Functions_User')) {
+      return [];
+    }
+    return USERSPN_Functions_User::userspn_user_register_get_field_sections();
+  }
+}

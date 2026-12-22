@@ -1,3 +1,4 @@
+#
 #, fuzzy
 msgid ""
 msgstr ""
@@ -8,13 +9,13 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
 "Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Domain: userspn\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.5.2; wp-5.7.1\n"
-"X-Domain: userspn"
 
 #. 1: Number of completed fields, 2: Total number of fields
 #: includes/class-userspn-functions-user.php:1237
@@ -53,7 +54,8 @@ msgstr ""
 msgid "1 year"
 msgstr ""
 
-#: includes/class-userspn-settings.php:1793 includes/class-userspn-ajax.php:852
+#: includes/class-userspn-settings.php:1793
+#: includes/class-userspn-ajax.php:852
 msgid "24h"
 msgstr ""
 
@@ -408,7 +410,8 @@ msgid "Alternative Main Background Color"
 msgstr ""
 
 #: includes/class-userspn-settings.php:1398
-msgid "Alternative main background color used throughout the plugin interface."
+msgid ""
+"Alternative main background color used throughout the plugin interface."
 msgstr ""
 
 #: includes/class-userspn-settings.php:1406
@@ -501,8 +504,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:781
 msgid ""
-"Apply a modern custom style to the login and password reset pages to replace "
-"the default WordPress appearance."
+"Apply a modern custom style to the login and password reset pages to replace"
+" the default WordPress appearance."
 msgstr ""
 
 #: includes/class-userspn-functions-user.php:2531
@@ -714,8 +717,8 @@ msgstr ""
 #: includes/class-userspn-settings.php:903
 msgid ""
 "Check this option if you already have a newsletter form loaded in the page. "
-"For example, if you are using the shortcode [userspn-newsletter] in the page "
-"footer, you should check this option."
+"For example, if you are using the shortcode [userspn-newsletter] in the page"
+" footer, you should check this option."
 msgstr ""
 
 #: includes/class-userspn-settings.php:98
@@ -1189,8 +1192,7 @@ msgstr ""
 
 #: includes/class-userspn-security.php:766
 #, php-format
-msgid ""
-"Email: %s\n"
+msgid "Email: %s\n"
 msgstr ""
 
 #: includes/class-userspn-functions-user.php:2356
@@ -1655,9 +1657,9 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:653
 msgid ""
-"Get your credentials from <a href=\"https://developer.apple."
-"com/account/resources/identifiers/list/serviceId\" target=\"_blank\">Apple "
-"Developer</a>."
+"Get your credentials from <a "
+"href=\"https://developer.apple.com/account/resources/identifiers/list/serviceId\""
+" target=\"_blank\">Apple Developer</a>."
 msgstr ""
 
 #: includes/class-userspn-settings.php:494
@@ -1668,20 +1670,22 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:600
 msgid ""
-"Get your credentials from <a href=\"https://github.com/settings/developers\" "
-"target=\"_blank\">GitHub Developer Settings</a>."
+"Get your credentials from <a href=\"https://github.com/settings/developers\""
+" target=\"_blank\">GitHub Developer Settings</a>."
 msgstr ""
 
 #: includes/class-userspn-settings.php:441
 msgid ""
-"Get your credentials from the <a href=\"https://console.cloud.google."
-"com/apis/credentials\" target=\"_blank\">Google Cloud Console</a>."
+"Get your credentials from the <a "
+"href=\"https://console.cloud.google.com/apis/credentials\" "
+"target=\"_blank\">Google Cloud Console</a>."
 msgstr ""
 
 #: includes/class-userspn-settings.php:547
 msgid ""
-"Get your credentials from the <a href=\"https://developer.x."
-"com/en/portal/dashboard\" target=\"_blank\">X Developer Portal</a>."
+"Get your credentials from the <a "
+"href=\"https://developer.x.com/en/portal/dashboard\" target=\"_blank\">X "
+"Developer Portal</a>."
 msgstr ""
 
 #: includes/class-userspn-settings.php:1187
@@ -1773,7 +1777,8 @@ msgstr ""
 #: includes/class-userspn-settings.php:1133
 msgid ""
 "Hello [user_name], your account at [site_name] will be deleted on "
-"[deletion_date] due to inactivity. Please log in to keep your account active."
+"[deletion_date] due to inactivity. Please log in to keep your account "
+"active."
 msgstr ""
 
 #: includes/class-userspn-settings.php:1501
@@ -2056,8 +2061,7 @@ msgstr ""
 
 #: includes/class-userspn-security.php:768
 #, php-format
-msgid ""
-"IP: %s\n"
+msgid "IP: %s\n"
 msgstr ""
 
 #: includes/class-userspn-privacy.php:71
@@ -2463,8 +2467,8 @@ msgid "Newsletter registrations in the last year"
 msgstr ""
 
 #: includes/class-userspn-settings.php:1432
-#: includes/class-userspn-settings.php:1434 includes/class-userspn-ajax.php:137
-#: includes/class-userspn-forms.php:721
+#: includes/class-userspn-settings.php:1434
+#: includes/class-userspn-ajax.php:137 includes/class-userspn-forms.php:721
 msgid "Newsletter Subscriber"
 msgstr ""
 
@@ -2580,8 +2584,8 @@ msgstr ""
 #: includes/class-userspn-functions-user.php:962
 #: templates/userspn-footer.php:93
 msgid ""
-"Notifications are inactive. Please install and activate Mailing Manager - PN "
-"to allow integrated notifications in your platform."
+"Notifications are inactive. Please install and activate Mailing Manager - PN"
+" to allow integrated notifications in your platform."
 msgstr ""
 
 #: includes/class-userspn-notifications.php:187
@@ -2655,8 +2659,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:32
 msgid ""
-"Opens your site in a new tab showing the profile popup as it appears to your "
-"visitors. Please save your settings before previewing."
+"Opens your site in a new tab showing the profile popup as it appears to your"
+" visitors. Please save your settings before previewing."
 msgstr ""
 
 #: includes/class-userspn-apple-oauth.php:197
@@ -2665,8 +2669,8 @@ msgstr ""
 
 #: includes/class-userspn-notifications.php:135
 msgid ""
-"Oppps! We are not able to verify your account. Please try to subscribe again "
-"or contact us."
+"Oppps! We are not able to verify your account. Please try to subscribe again"
+" or contact us."
 msgstr ""
 
 #: templates/userspn-footer.php:269
@@ -2753,8 +2757,8 @@ msgstr ""
 
 #: templates/userspn-footer.php:169
 msgid ""
-"Passkeys let you sign in using your fingerprint, face, or device PIN instead "
-"of a password."
+"Passkeys let you sign in using your fingerprint, face, or device PIN instead"
+" of a password."
 msgstr ""
 
 #: includes/class-userspn-settings.php:2170
@@ -2866,8 +2870,8 @@ msgstr ""
 
 #: includes/class-userspn-2fa-profile.php:51
 msgid ""
-"Please save these backup codes in a secure location. You will not be able to "
-"see them again."
+"Please save these backup codes in a secure location. You will not be able to"
+" see them again."
 msgstr ""
 
 #: includes/class-userspn-common.php:348
@@ -3253,8 +3257,7 @@ msgstr ""
 
 #: includes/class-userspn-security.php:767
 #, php-format
-msgid ""
-"Score reCAPTCHA: %.2f (Umbral: %.2f)\n"
+msgid "Score reCAPTCHA: %.2f (Umbral: %.2f)\n"
 msgstr ""
 
 #: includes/class-userspn-settings.php:1201
@@ -3292,11 +3295,13 @@ msgstr ""
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/class-userspn-ajax.php:34 includes/class-userspn-ajax-nopriv.php:33
+#: includes/class-userspn-ajax.php:34
+#: includes/class-userspn-ajax-nopriv.php:33
 msgid "Security check failed: Invalid nonce."
 msgstr ""
 
-#: includes/class-userspn-ajax.php:25 includes/class-userspn-ajax-nopriv.php:24
+#: includes/class-userspn-ajax.php:25
+#: includes/class-userspn-ajax-nopriv.php:24
 msgid "Security check failed: Nonce is required."
 msgstr ""
 
@@ -3406,8 +3411,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:1014
 msgid ""
-"Select the user roles that will be required to use two-factor authentication."
-" Hold Ctrl (Windows) or Cmd (Mac) to select multiple roles."
+"Select the user roles that will be required to use two-factor "
+"authentication. Hold Ctrl (Windows) or Cmd (Mac) to select multiple roles."
 msgstr ""
 
 #: includes/class-userspn-forms.php:102
@@ -3487,8 +3492,8 @@ msgstr ""
 #: includes/class-userspn-settings.php:841
 msgid ""
 "Set up the roles to get the admin bar. This option takes priority over the "
-"previous one. If a role appears in both fields, this \"Enabled roles\" field "
-"will be the one taken into account and the administration bar will be "
+"previous one. If a role appears in both fields, this \"Enabled roles\" field"
+" will be the one taken into account and the administration bar will be "
 "displayed."
 msgstr ""
 
@@ -3605,9 +3610,9 @@ msgstr ""
 
 #. Description of the plugin
 msgid ""
-"Streamline user management on your WordPress site with this powerful plugin. "
-"Enable custom registration forms, secure logins, custom login page styling, "
-"passkeys (WebAuthn), session management, audit logging, GDPR compliance, "
+"Streamline user management on your WordPress site with this powerful plugin."
+" Enable custom registration forms, secure logins, custom login page styling,"
+" passkeys (WebAuthn), session management, audit logging, GDPR compliance, "
 "REST API, and seamless profile management for your users."
 msgstr ""
 
@@ -3685,7 +3690,8 @@ msgid "Textarea"
 msgstr ""
 
 #: includes/class-userspn-notifications.php:117
-msgid "The activation link has expired. Please request a new activation email."
+msgid ""
+"The activation link has expired. Please request a new activation email."
 msgstr ""
 
 #: includes/class-userspn-common.php:340
@@ -3763,8 +3769,8 @@ msgstr ""
 msgid ""
 "This block displays the user profile content directly on the page. If the "
 "user is logged in, it shows the profile editing form with tabs for Profile, "
-"Image, Notifications, and Advanced options. If the user is not logged in, it "
-"shows login and registration forms."
+"Image, Notifications, and Advanced options. If the user is not logged in, it"
+" shows login and registration forms."
 msgstr ""
 
 #: includes/class-userspn-2fa.php:404
@@ -3840,8 +3846,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:405
 msgid ""
-"This option allows users to remove their account from the advanced option in "
-"the profile popup."
+"This option allows users to remove their account from the advanced option in"
+" the profile popup."
 msgstr ""
 
 #: includes/class-userspn-settings.php:296
@@ -3861,8 +3867,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:762
 msgid ""
-"This option changes your main login page logo link. By default https:"
-"//wordpress.org/."
+"This option changes your main login page logo link. By default "
+"https://wordpress.org/."
 msgstr ""
 
 #: includes/class-userspn-settings.php:395
@@ -3874,14 +3880,14 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:924
 msgid ""
-"This option set up the maximum numer of activating emails allowed to be sent "
-"from the platform."
+"This option set up the maximum numer of activating emails allowed to be sent"
+" from the platform."
 msgstr ""
 
 #: includes/class-userspn-settings.php:287
 msgid ""
-"This option shows a notifications tab in the profile popup that allows users "
-"to manage their notifications."
+"This option shows a notifications tab in the profile popup that allows users"
+" to manage their notifications."
 msgstr ""
 
 #: includes/class-userspn-settings.php:318
@@ -3894,21 +3900,21 @@ msgstr ""
 msgid ""
 "This option will allow administrators to login as any user on the platform "
 "with no administrator role. Please use this option with caution and "
-"responsibility, always with the consent of the users. It carries privacy and "
-"security risks."
+"responsibility, always with the consent of the users. It carries privacy and"
+" security risks."
 msgstr ""
 
 #: includes/class-userspn-functions-user.php:275
 msgid ""
-"This option will allow you to login the platform as the current user profile."
-" This won´t work for administrator profiles, but any other contact all "
-"across the website."
+"This option will allow you to login the platform as the current user "
+"profile. This won´t work for administrator profiles, but any other contact "
+"all across the website."
 msgstr ""
 
 #: includes/class-userspn-settings.php:801
 msgid ""
-"This option will modify also the dashboard main top left logo link using the "
-"link and text set above."
+"This option will modify also the dashboard main top left logo link using the"
+" link and text set above."
 msgstr ""
 
 #: includes/class-userspn-settings.php:791
@@ -3989,7 +3995,8 @@ msgstr ""
 msgid "Too many failed attempts. Please request a new code."
 msgstr ""
 
-#: includes/class-userspn-settings.php:1797 includes/class-userspn-ajax.php:856
+#: includes/class-userspn-settings.php:1797
+#: includes/class-userspn-ajax.php:856
 msgid "total"
 msgstr ""
 
@@ -4143,8 +4150,7 @@ msgstr ""
 
 #: includes/class-userspn-security.php:769
 #, php-format
-msgid ""
-"User Agent: %s\n"
+msgid "User Agent: %s\n"
 msgstr ""
 
 #: includes/class-userspn-functions-user.php:1326
@@ -4231,7 +4237,8 @@ msgstr ""
 msgid "UsersPN Data"
 msgstr ""
 
-#: includes/class-userspn-privacy.php:30 includes/class-userspn-privacy.php:151
+#: includes/class-userspn-privacy.php:30
+#: includes/class-userspn-privacy.php:151
 msgid "UsersPN Login History"
 msgstr ""
 
@@ -4274,8 +4281,7 @@ msgstr ""
 
 #: includes/class-userspn-security.php:765
 #, php-format
-msgid ""
-"Usuario: %s\n"
+msgid "Usuario: %s\n"
 msgstr ""
 
 #: includes/class-userspn-ajax.php:872
@@ -4354,7 +4360,8 @@ msgstr ""
 
 #: includes/class-userspn-common.php:343
 msgid ""
-"We have sent you an activation email. Please check your inbox or spam folder."
+"We have sent you an activation email. Please check your inbox or spam "
+"folder."
 msgstr ""
 
 #: includes/class-userspn-common.php:346
@@ -4372,8 +4379,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:201
 msgid ""
-"When enabled, clicking the profile icon will redirect non-logged-in users to "
-"a page instead of opening the popup. Create a page with the shortcodes "
+"When enabled, clicking the profile icon will redirect non-logged-in users to"
+" a page instead of opening the popup. Create a page with the shortcodes "
 "[userspn-login] and [userspn-user-register-form] for the login and "
 "registration forms."
 msgstr ""
@@ -4398,8 +4405,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:893
 msgid ""
-"When this option is active, the system shows a popup when a contact tries to "
-"exit page without completing the newsletter registration form."
+"When this option is active, the system shows a popup when a contact tries to"
+" exit page without completing the newsletter registration form."
 msgstr ""
 
 #: includes/class-userspn-settings.php:934
@@ -4506,8 +4513,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:144
 msgid ""
-"You can include the fields that will be asked in the profile popup. The base "
-"login or registration will include email and password. The fields that you "
+"You can include the fields that will be asked in the profile popup. The base"
+" login or registration will include email and password. The fields that you "
 "add here will be included below the two base email and password fields."
 msgstr ""
 
@@ -4706,12 +4713,639 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:703
 msgid ""
-"⚠️ Add BOTH URLs when configuring your Apple Service ID. The system will try "
-"the primary URL first and use the fallback if needed."
+"⚠️ Add BOTH URLs when configuring your Apple Service ID. The system will try"
+" the primary URL first and use the fallback if needed."
 msgstr ""
 
 #: includes/class-userspn-settings.php:629
 msgid ""
 "⚠️ Add BOTH URLs when creating your GitHub OAuth App. The system will try "
 "the primary URL first and use the fallback if needed."
+msgstr ""
+
+msgid "Telegram"
+msgstr ""
+
+msgid "WhatsApp"
+msgstr ""
+
+msgid "SMS"
+msgstr ""
+
+msgid "Customers Manager (CRM)"
+msgstr ""
+
+msgid "New lead received"
+msgstr ""
+
+msgid "Lead assigned to you"
+msgstr ""
+
+msgid "Follow-up reminder"
+msgstr ""
+
+msgid "Campaign activity summary"
+msgstr ""
+
+msgid "MailPN"
+msgstr ""
+
+msgid "Subscription confirmed"
+msgstr ""
+
+msgid "Automation alert"
+msgstr ""
+
+msgid "Campaign sent report"
+msgstr ""
+
+msgid "Newsletter and marketing emails"
+msgstr ""
+
+msgid "Marketing messages. Off until you opt in."
+msgstr ""
+
+msgid "Task assigned to you"
+msgstr ""
+
+msgid "Task due reminder"
+msgstr ""
+
+msgid "Appointment booked"
+msgstr ""
+
+msgid "Appointment reminder"
+msgstr ""
+
+msgid "Appointment cancelled"
+msgstr ""
+
+msgid "New customer created"
+msgstr ""
+
+msgid ""
+"These are the same preferences as the Notifications tab in your profile "
+"popup: change them in either place and both stay in sync."
+msgstr ""
+
+msgid ""
+"Your own notification preferences live in one central place: the "
+"Notifications tab of your profile popup, or your WordPress profile settings."
+" Both edit the same data."
+msgstr ""
+
+msgid "Open your notification preferences"
+msgstr ""
+
+msgid "Task completed"
+msgstr ""
+
+msgid "Compliance alert"
+msgstr ""
+
+msgid "Consent report"
+msgstr ""
+
+msgid "Course enrolment confirmed"
+msgstr ""
+
+msgid "Certificate issued"
+msgstr ""
+
+msgid "Quiz result"
+msgstr ""
+
+msgid "Lesson reminder"
+msgstr ""
+
+msgid "Security alert"
+msgstr ""
+
+msgid "Sign-in and account security notices."
+msgstr ""
+
+msgid "Account updates"
+msgstr ""
+
+msgid "New sign-in alert"
+msgstr ""
+
+msgid "Suite Pro"
+msgstr ""
+
+msgid "Licence expiring soon"
+msgstr ""
+
+msgid "Licence renewed"
+msgstr ""
+
+msgid "Suite product updates"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connection error"
+msgstr ""
+
+msgid "Configured, not tested yet"
+msgstr ""
+
+msgid "Not configured"
+msgstr ""
+
+msgid "You do not have permission to do this."
+msgstr ""
+
+msgid "Email is sent through MailPN."
+msgstr ""
+
+msgid ""
+"Email is sent through WordPress (wp_mail). Install MailPN for templates and "
+"tracking."
+msgstr ""
+
+msgid "Unknown channel."
+msgstr ""
+
+msgid "Add the credentials and save before testing. Nothing was sent."
+msgstr ""
+
+msgid "Connected as %s. No message was sent."
+msgstr ""
+
+msgid "Connected. No message was sent."
+msgstr ""
+
+msgid "The provider answered with HTTP %d."
+msgstr ""
+
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers only, for example 123456789) or a "
+"public @channel name."
+msgstr ""
+
+msgid "Enter phone numbers in international format, for example +34600123456."
+msgstr ""
+
+msgid ""
+"%s is switched on for some events, but you will not receive anything there "
+"until you add your destination and tick the consent box."
+msgstr ""
+
+msgid "Notification preferences saved."
+msgstr ""
+
+msgid "Enter a valid Telegram bot username, for example @MySiteBot."
+msgstr ""
+
+msgid ""
+"The WhatsApp phone number ID must contain digits only. You will find it in "
+"Meta for Developers, under WhatsApp > API Setup."
+msgstr ""
+
+msgid "The WhatsApp business account ID must contain digits only."
+msgstr ""
+
+msgid ""
+"Enter the Twilio sender as an international number, for example "
+"+34600123456, or a Messaging Service SID (MG…)."
+msgstr ""
+
+msgid ""
+"Add the %s credentials before switching the channel on. Nothing was saved."
+msgstr ""
+
+msgid ""
+"Suite integrations saved. Use “Test connection” to verify each channel; no "
+"message is sent by the test."
+msgstr ""
+
+msgid "Log in to manage your notification preferences."
+msgstr ""
+
+msgid ""
+"Master switch for the whole PN suite. Switch it off and we will not send you"
+" anything on any channel, whatever the options below say."
+msgstr ""
+
+msgid "Where we can reach you"
+msgstr ""
+
+msgid ""
+"Email uses your account address. For Telegram, WhatsApp and SMS, add your "
+"destination and tick the consent box: without both, nothing is sent on that "
+"channel even if you switch events on below. Untick consent at any time to "
+"stop that channel."
+msgstr ""
+
+msgid "Telegram chat ID"
+msgstr ""
+
+msgid ""
+"Open Telegram, message the site bot once, then paste the numeric chat ID it "
+"gives you (or a public @channel name)."
+msgstr ""
+
+msgid "I agree to receive PN suite notifications on Telegram at this chat ID."
+msgstr ""
+
+msgid "WhatsApp phone"
+msgstr ""
+
+msgid "International format with country code, for example +34600123456."
+msgstr ""
+
+msgid "I agree to receive PN suite notifications on WhatsApp at this number."
+msgstr ""
+
+msgid "SMS phone"
+msgstr ""
+
+msgid ""
+"International format with country code, for example +34600123456. It can be "
+"the same number as WhatsApp."
+msgstr ""
+
+msgid "I agree to receive PN suite notifications by SMS at this number."
+msgstr ""
+
+msgid "What you receive, per plugin and channel"
+msgstr ""
+
+msgid ""
+"Transactional notices default to email on; everything else is off until you "
+"switch it on. Channels the site has not connected yet are shown disabled and"
+" keep your previous choice."
+msgstr ""
+
+msgid "Email only"
+msgstr ""
+
+msgid "All off"
+msgstr ""
+
+msgid "%1$s by %2$s"
+msgstr ""
+
+msgid "Not connected yet"
+msgstr ""
+
+msgid "Last tested: %s"
+msgstr ""
+
+msgid "Suite Integrations"
+msgstr ""
+
+msgid ""
+"Connect the notification channels shared by the whole PN suite. Users choose"
+" per plugin, event and channel in their profile Notifications tab; nothing "
+"is sent on Telegram, WhatsApp or SMS until the channel is connected here and"
+" the user has added a destination and given consent. API keys are stored "
+"encrypted, shown masked, and never included in settings exports."
+msgstr ""
+
+msgid "MailPN is active and sends suite email."
+msgstr ""
+
+msgid "MailPN is not active; suite email falls back to WordPress (wp_mail)."
+msgstr ""
+
+msgid "Test connection"
+msgstr ""
+
+msgid "Telegram bot"
+msgstr ""
+
+msgid "Enable Telegram notifications for the suite"
+msgstr ""
+
+msgid "Bot token"
+msgstr ""
+
+msgid "123456789:AA…"
+msgstr ""
+
+msgid ""
+"Create the bot with @BotFather and paste its token. Stored encrypted and "
+"never shown again; leave the masked value untouched to keep the current "
+"token, clear the field and save to remove it."
+msgstr ""
+
+msgid "Bot username (optional)"
+msgstr ""
+
+msgid ""
+"Shown to users so they know which bot to message first to get their chat ID."
+msgstr ""
+
+msgid "WhatsApp Cloud API"
+msgstr ""
+
+msgid "Enable WhatsApp notifications for the suite"
+msgstr ""
+
+msgid "Access token"
+msgstr ""
+
+msgid ""
+"Permanent token of the Meta app / system user with "
+"whatsapp_business_messaging permission. Stored encrypted and never shown "
+"again; leave the masked value untouched to keep it, clear the field and save"
+" to remove it."
+msgstr ""
+
+msgid "Phone number ID"
+msgstr ""
+
+msgid ""
+"From Meta for Developers, under WhatsApp > API Setup. Digits only; it is an "
+"ID, not the phone number itself."
+msgstr ""
+
+msgid "WhatsApp Business account ID (optional)"
+msgstr ""
+
+msgid "SMS (Twilio)"
+msgstr ""
+
+msgid "Enable SMS notifications for the suite"
+msgstr ""
+
+msgid "Twilio Account SID"
+msgstr ""
+
+msgid "Twilio Auth Token"
+msgstr ""
+
+msgid ""
+"From the Twilio Console dashboard. Both values are stored encrypted and "
+"never shown again; leave masked values untouched to keep them, clear a field"
+" and save to remove it."
+msgstr ""
+
+msgid "Sender number or Messaging Service SID"
+msgstr ""
+
+msgid "Channels per plugin"
+msgstr ""
+
+msgid ""
+"Which plugins may use each connected channel. Email is always available so "
+"transactional notices keep working; users still choose per event in their "
+"profile."
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "%1$s may use %2$s"
+msgstr ""
+
+msgid "Save integrations"
+msgstr ""
+
+msgid ""
+"Save first, then test each connection. Tests only read account information; "
+"they never send a message."
+msgstr ""
+
+msgid "Suite notification preferences"
+msgstr ""
+
+msgid "Suite notification destinations and consent"
+msgstr ""
+
+msgid "day"
+msgid_plural "days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "month"
+msgid_plural "months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "year"
+msgid_plural "years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d day of access per payment."
+msgid_plural "%d days of access per payment."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Access starts %d day after payment."
+msgid_plural "Access starts %d days after payment."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send test message"
+msgstr ""
+
+msgid "Test destination"
+msgstr ""
+
+msgid "Test message"
+msgstr ""
+
+msgid ""
+"Prefilled with your configured destination. Message the bot first, or "
+"Telegram will reject the test. The test destination is not saved."
+msgstr ""
+
+msgid ""
+"Prefilled with your configured destination. Uses the approved template "
+"configured in MailPN when there is one; otherwise free-form text, which Meta"
+" only delivers inside an open 24-hour window. The test destination is not "
+"saved."
+msgstr ""
+
+msgid ""
+"Save first, then test each connection. “Test connection” only reads account "
+"information; “Send test message” sends a real message to the test "
+"destination."
+msgstr ""
+
+msgid ""
+"Suite integrations saved. Test the connection or send a test message to "
+"verify each channel."
+msgstr ""
+
+msgid ""
+"Add the credentials and save before sending a test message. Nothing was "
+"sent."
+msgstr ""
+
+msgid ""
+"Add a test destination first: your Telegram chat ID or WhatsApp phone, in "
+"your profile Notifications tab or in the test field here."
+msgstr ""
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers, groups are negative) or @channel."
+msgstr ""
+
+msgid ""
+"Enter a valid WhatsApp phone in international format, for example "
+"+34600123456."
+msgstr ""
+
+msgid "Wait a few seconds before sending another test message."
+msgstr ""
+
+msgid ""
+"Test message from %1$s. If you can read this, %2$s notifications are "
+"working."
+msgstr ""
+
+msgid "Test message sent to %1$s. Check your %2$s app."
+msgstr ""
+
+msgid "Allowed roles"
+msgstr ""
+
+msgid "Select roles…"
+msgstr ""
+
+msgid "Search roles…"
+msgstr ""
+
+msgid ""
+"Search and select one or more roles. Leave it empty to allow any logged-in "
+"user."
+msgstr ""
+
+msgid "No roles match your search."
+msgstr ""
+
+msgid "No roles available."
+msgstr ""
+
+msgid "Clear all"
+msgstr ""
+
+msgid "Remove %s"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:815
+#: includes/class-userspn-forms.php:210
+msgid "General"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:727
+msgid "Profile field sections"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:728
+msgid ""
+"Group the extra profile fields into sections. Create a section here, then "
+"choose it in the \"Section\" selector of each field. Fields without a "
+"section are shown in the default \"General\" section."
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:681
+msgid "Section name"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:688
+msgid "Order"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:694
+msgid "Save section"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:697
+#: includes/class-userspn-common.php:769
+msgid "Remove section"
+msgstr ""
+
+#: includes/class-userspn-forms.php:208
+msgid "Section"
+msgstr ""
+
+#: includes/class-userspn-common.php:767
+msgid "The section has been saved successfully."
+msgstr ""
+
+#: includes/class-userspn-common.php:768
+msgid "The section has been removed."
+msgstr ""
+
+#: includes/class-userspn-common.php:770
+msgid "Please provide a section name."
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Options"
+msgstr ""
+
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
+msgid "Option"
+msgstr ""
+
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
+msgid "Order option"
+msgstr ""
+
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
+msgid "Move up"
+msgstr ""
+
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
+msgid "Move down"
+msgstr ""
+
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
+msgid "Remove option"
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Add option"
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Paste list"
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Paste options"
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid ""
+"Write or paste one option per line. If they come separated by commas in a "
+"single line, they will also be split."
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Add to the current options"
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Replace the current options"
+msgstr ""
+
+#: includes/class-userspn-common.php
+msgid ""
+"Options must have unique labels: two options with the same label would save "
+"the same value. Please rename or remove the highlighted options."
+msgstr ""
+
+#: includes/class-userspn-common.php
+msgid "Please write or paste at least one option first."
+msgstr ""
+
+#: includes/class-userspn-functions-user.php
+msgid "Profile fields section %s"
 msgstr ""

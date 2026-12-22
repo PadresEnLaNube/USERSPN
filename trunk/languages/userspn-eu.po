@@ -639,7 +639,7 @@ msgstr ""
 #: includes/class-userspn-tutorial.php:235
 #: includes/class-userspn-tutorial.php:275
 msgid "Back"
-msgstr "atzera"
+msgstr "Atzera"
 
 #: includes/class-userspn-functions-user.php:1787
 #: includes/class-userspn-functions-user.php:1819
@@ -841,7 +841,7 @@ msgstr "Kodeak arbelean kopiatu dira."
 
 #: includes/class-userspn-common.php:307
 msgid "Completed"
-msgstr "Amaitu"
+msgstr "Amaituta"
 
 #: includes/class-userspn-tutorial.php:199
 msgid ""
@@ -1001,7 +1001,7 @@ msgstr "CRM WhatsApp eta Instagram txatarekin AI bidez bultzatuta."
 
 #: templates/userspn-footer.php:132
 msgid "current"
-msgstr "korronte"
+msgstr "egungoa"
 
 #: includes/class-userspn-settings.php:296
 #: includes/class-userspn-functions-attachment.php:93
@@ -1010,7 +1010,7 @@ msgstr "Uneko fitxategiaren gehienezko tamaina onartzen da:"
 
 #: includes/class-userspn-functions-user.php:661
 msgid "Current form"
-msgstr "Egungo forma"
+msgstr "Egungo formularioa"
 
 #: includes/class-userspn-privacy.php:127
 msgid "Current Login"
@@ -1668,7 +1668,7 @@ msgstr "Facebook-en saioa bertan behera utzi da."
 
 #: includes/class-userspn-settings.php:2156
 msgid "Failed"
-msgstr "Huts egin du"
+msgstr "Huts eginda"
 
 #: includes/class-userspn-apple-oauth.php:246
 msgid "Failed to decode ID token."
@@ -2296,7 +2296,7 @@ msgstr "Amaitu saioa"
 #: includes/class-userspn-functions-user.php:1101
 #: templates/userspn-footer.php:255
 msgid "Login"
-msgstr "Sarbidea"
+msgstr "Saioa hasi"
 
 #: includes/class-userspn-functions-user.php:280
 msgid "Login as"
@@ -2481,7 +2481,7 @@ msgstr "Meta aplikazioaren IDa"
 
 #: includes/class-userspn-settings.php:503
 msgid "Meta App Secret"
-msgstr "Meta App Secret"
+msgstr "Meta aplikazioaren sekretua"
 
 #: includes/class-userspn-settings.php:179
 msgid "Meta key"
@@ -2827,7 +2827,7 @@ msgstr "Letrak, zenbakiak eta ikur hauek bakarrik: !@#$%^&*()_+-=[]{}|;:,.<>?"
 #: includes/class-userspn-settings.php:2304
 #: includes/class-userspn-settings.php:2410
 msgid "Open"
-msgstr "Ireki"
+msgstr "Irekita"
 
 #: includes/class-userspn-settings.php:32
 msgid ""
@@ -4437,7 +4437,7 @@ msgstr "Kargatu zure fitxategi pribatua"
 
 #: includes/class-userspn-forms.php:114
 msgid "Url"
-msgstr "url"
+msgstr "URL"
 
 #: includes/class-userspn-2fa-login.php:210
 msgid "Use backup code"
@@ -5137,3 +5137,2051 @@ msgstr "Prestakuntza arduraduna"
 
 msgid "Users Manager Settings"
 msgstr "Erabiltzaile-kudeatzailearen ezarpenak"
+
+msgid ""
+"Discovery index of registered PN Suite abilities (definitions and schemas "
+"only)."
+msgstr ""
+"Erregistratutako PN Suite gaitasunen aurkikuntza-indizea (definizioak eta "
+"eskemak soilik)."
+
+msgid "PN Suite OpenAPI document"
+msgstr "PN Suite OpenAPI dokumentua"
+
+msgid "Never"
+msgstr "Inoiz ez"
+
+msgid "Log in"
+msgstr "Sarbidea"
+
+msgid "Session expired. Please log in again."
+msgstr "Saioa iraungi da. Hasi saioa berriro."
+
+msgid "Exact account username (user_login)."
+msgstr "Kontuaren erabiltzaile-izen zehatza (user_login)."
+
+msgid "Telegram bot"
+msgstr "Telegram bot-a"
+
+msgid "Too many failed attempts. Please log in again."
+msgstr "Porrot egindako saiakera gehiegi. Hasi saioa berriro."
+
+msgid "e.g. Premium"
+msgstr "adib. Premium"
+
+msgid ""
+"Date: %s\n"
+"\n"
+msgstr "Data:%s"
+
+msgid "Invitation revoked."
+msgstr "Gonbidapena ezeztatu da."
+
+msgid "Custom Redirect URL (optional fallback)"
+msgstr "Birbideratze URL pertsonalizatua (aukerakoa)"
+
+msgid "Access until"
+msgstr "Sarbidea arte"
+
+msgid "Maximum number of events to return."
+msgstr "Itzuli beharreko ekitaldien gehienezko kopurua."
+
+msgid "[%s] Confirm linking your account"
+msgstr "[%s] Berretsi zure kontua lotzen duzula"
+
+msgid "Exact account email address."
+msgstr "Kontuaren helbide elektroniko zehatza."
+
+msgid "%1$s by %2$s"
+msgstr "%1$sby%2$s"
+
+msgid "User: %s\n"
+msgstr "Erabiltzailea:%s"
+
+msgid ""
+"Page holding the [userspn_membership] shortcode. Used as the return address "
+"after checkout and the billing portal, and linked from restricted-content "
+"messages."
+msgstr ""
+"[userspn_membership]kode laburra daukan orrialdea. Ordainketa egin ondoren "
+"eta fakturazio atari gisa itzultzeko helbide gisa erabiltzen da, eta eduki "
+"mugatuko mezuetatik estekatuta."
+
+msgid "Enable AI integrations"
+msgstr "Gaitu AI integrazioak"
+
+msgid "Create your first invitation"
+msgstr "Sortu zure lehen gonbidapena"
+
+msgid ""
+"Master switch for the whole PN suite. Switch it off and we will not send you"
+" anything on any channel, whatever the options below say."
+msgstr ""
+"Etengailu nagusia PN suite osorako. Itzali ezazu eta ez dizugu ezer bidaliko"
+" inongo kanaletan, beheko aukerek esaten dutena edozein dela ere."
+
+msgid ""
+"From Meta for Developers, under WhatsApp > API Setup. Digits only; it is an "
+"ID, not the phone number itself."
+msgstr ""
+"Garatzaileentzako Meta-tik, WhatsApp > API konfigurazioa atalean. Zifrak "
+"soilik; NAN bat da, ez telefono zenbakia bera."
+
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr "%1$srola behar bezala esleitu zaio%2$derabiltzaileari."
+
+msgid "Payment past due — please update your payment method"
+msgstr "Ordainketa epemugatuta dago: eguneratu ordainketa-metodoa"
+
+msgid "Licence renewed"
+msgstr "Lizentzia berritua"
+
+msgid "month"
+msgid_plural "months"
+msgstr[0] "hilabete"
+msgstr[1] "hilabeteak"
+
+msgid ""
+"Your own notification preferences live in one central place: the "
+"Notifications tab of your profile popup, or your WordPress profile settings."
+" Both edit the same data."
+msgstr ""
+"Zure jakinarazpen-hobespenak leku zentral batean bizi dira: zure profileko "
+"popup-eko Jakinarazpenak fitxan edo zure WordPress profilaren ezarpenak. "
+"Biek datu berdinak editatzen dituzte."
+
+msgid "Provide exactly one of user_id, email or login."
+msgstr "Eman user_id, posta elektronikoa edo saioa hasteko bat zehazki."
+
+msgid "Custom message (optional)"
+msgstr "Mezu pertsonalizatua (aukerakoa)"
+
+msgid "day"
+msgid_plural "days"
+msgstr[0] "egun"
+msgstr[1] "egunak"
+
+msgid ""
+"We sent a confirmation link to your email address. Please use it to link "
+"this account."
+msgstr ""
+"Berrespen-esteka bat bidali dugu zure helbide elektronikora. Mesedez, "
+"erabili kontu hau lotzeko."
+
+msgid ""
+"Let AI agents and automation tools discover and safely use UsersPN. "
+"Abilities and REST routes that touch user or security data always require an"
+" authenticated administrator (WordPress Application Passwords); only the "
+"ability index, the OpenAPI document and /llms.txt are public, and they "
+"contain definitions only, never user data. UsersPN sends no outgoing "
+"webhooks: identity and security events are never pushed to third parties."
+msgstr ""
+"Utzi AI agenteei eta automatizazio tresnei UsersPN deskubritu eta modu "
+"seguruan erabiltzen. Erabiltzaile edo segurtasun-datuak ukitzen dituzten "
+"gaitasunek eta REST bideek beti behar dute autentifikatutako "
+"administratzaile bat (WordPress aplikazioen pasahitzak); gaitasun-indizea, "
+"OpenAPI dokumentua eta /llms.txt soilik dira publikoak, eta definizioak "
+"soilik dituzte, inoiz ez erabiltzailearen datuak. UsersPN-k ez du irteerako "
+"webhookik bidaltzen: identitate- eta segurtasun-gertaerak ez zaizkie inoiz "
+"hirugarrenei bidaltzen."
+
+msgid ""
+"Restricted content is replaced by the members-only message (UsersPN > Access"
+" & approvals) in the page, excerpts, feeds and the REST API. Titles remain "
+"visible in listings."
+msgstr ""
+"Murriztutako edukia kideentzako soilik diren mezuak ordezkatzen du (UsersPN "
+"> Sarbidea eta onarpenak) orrialdean, zatiak, jarioak eta REST APIan. "
+"Izenburuak ikusgai geratzen dira zerrendetan."
+
+msgid "%1$s may use %2$s"
+msgstr "%1$s%2$serabil dezake"
+
+msgid ""
+"A new user has registered and is awaiting approval.\n"
+"\n"
+"Username: %1$s\n"
+"Email: %2$s\n"
+"\n"
+"Review pending registrations: %3$s\n"
+msgstr ""
+"Erabiltzaile berri bat erregistratu da eta onarpenaren zain dago.\n"
+"\n"
+"Erabiltzaile izena: %1$s\n"
+"Helbide elektronikoa: %2$s\n"
+"\n"
+"Berrikusi zain dauden erregistroak: %3$s"
+
+msgid "Step %1$d of %2$d"
+msgstr "%1$d urratsa %2$d-tik"
+
+msgid "register"
+msgstr "izen ematea"
+
+msgid ""
+"Update your payment method, download invoices or cancel in the secure Stripe"
+" portal."
+msgstr ""
+"Eguneratu ordainketa-metodoa, deskargatu fakturak edo bertan behera utzi "
+"Stripe atari seguruan."
+
+msgid "Follow-up reminder"
+msgstr "Jarraipen abisua"
+
+msgid ""
+"Create the bot with @BotFather and paste its token. Stored encrypted and "
+"never shown again; leave the masked value untouched to keep the current "
+"token, clear the field and save to remove it."
+msgstr ""
+"Sortu bot-a @BotFather-rekin eta itsatsi bere tokena. Zifratuta gordetzen da"
+" eta ez da berriro erakutsi; utzi maskaratutako balioa ukitu gabe uneko "
+"tokena mantentzeko, garbitu eremua eta gorde kentzeko."
+
+msgid "Connected. No message was sent."
+msgstr "Konektatuta. Ez da mezurik bidali."
+
+msgid "Invitations"
+msgstr "Gonbidapenak"
+
+msgid "Registration Approval Status"
+msgstr "Erregistroa onartzeko egoera"
+
+msgid "Active, cancels at the end of the paid period"
+msgstr "Aktiboa, ordaindutako epea amaitzean bertan behera uzten du"
+
+msgid "Create invitation"
+msgstr "Sortu gonbidapena"
+
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr "Ikusi PN Suite Pro padresenlanube.com helbidean"
+
+msgid "[%s] Possible fraudulent registration detected"
+msgstr "[%s] Iruzurrezko erregistro posiblea detektatu da"
+
+msgid "Stripe rejected the request (%s)."
+msgstr "Stripe-k eskaera baztertu du (%s)."
+
+msgid "Save"
+msgstr "Gorde"
+
+msgid "Flow proceeds to password entry and authentication on submission."
+msgstr ""
+"Flow-ek pasahitza sartzearekin eta autentifikazioarekin jarraitzen du "
+"bidaltzean."
+
+msgid ""
+"Your email is not verified with the provider. Please sign in with your "
+"password or another method."
+msgstr ""
+"Zure helbide elektronikoa ez dago hornitzailearekin egiaztatuta. Hasi saioa "
+"zure pasahitzarekin edo beste metodo batekin."
+
+msgid "Appointment booked"
+msgstr "Hitzordua erreserbatuta"
+
+msgid "Edit plan"
+msgstr "Editatu plana"
+
+msgid ""
+"Registration rejected. The account stays blocked and can still be approved "
+"later."
+msgstr ""
+"Izen-ematea baztertua. Kontua blokeatuta geratzen da eta gero onar daiteke "
+"oraindik."
+
+msgid ""
+"Page invitation links point to, ideally the page with your registration "
+"form. The invite token is moved into a secure cookie and removed from the "
+"URL on arrival."
+msgstr ""
+"Orrirako gonbidapenen estekek zure izena emateko formularioa duen orrira "
+"seinalatzen dute. Gonbidapen-tokena cookie seguru batera eramaten da eta "
+"iristean URLtik kentzen da."
+
+msgid "Phone number ID"
+msgstr "Telefono zenbakia ID"
+
+msgid "Unknown channel."
+msgstr "Kanal ezezaguna."
+
+msgid ""
+"Interval count multiplies the interval (e.g. monthly every 3 = quarterly). "
+"Stripe caps it per interval; values above the cap are reduced when saving."
+msgstr ""
+"Tarte kopuruak tartea biderkatzen du (adibidez, hilero 3 behin = "
+"hiruhileko). Marra txapelak tarte bakoitzeko; topearen gaineko balioak "
+"murrizten dira gordetzean."
+
+msgid "Require user verification for passkeys"
+msgstr "Eskatu erabiltzaileen egiaztapena pasahitzetarako"
+
+msgid "Sequential Login Settings"
+msgstr "Saioa hasteko ezarpen sekuentzialak"
+
+msgid ""
+"Your account registration was not approved. Please contact the site "
+"administrator if you think this is a mistake."
+msgstr ""
+"Zure kontuaren erregistroa ez da onartu. Mesedez, jarri harremanetan guneko "
+"administratzailearekin hau akats bat dela uste baduzu."
+
+msgid ""
+"Administrator only. Look up a single WordPress user by user_id, email or "
+"login (provide exactly one) and return minimal account data: id, login, "
+"email, display name, roles, registration date, last login, registration "
+"method, whether two-factor authentication is enabled (and its method) and "
+"how many passkeys are registered. Use it to verify that an account exists "
+"and how it is secured before acting on it. Read-only, no side effects. "
+"Password hashes, 2FA secrets or backup codes, passkey credentials, session "
+"tokens and IP addresses are never returned."
+msgstr ""
+"Administratzailea bakarrik. Bilatu WordPress erabiltzaile bakar bat user_id,"
+" posta elektronikoa edo saioa hasteko (eman zehatz-mehatz bat) eta itzuli "
+"kontuaren datu minimoak: id, saioa, posta elektronikoa, bistaratzeko izena, "
+"rolak, erregistro-data, azken saioa, erregistratzeko metodoa, bi faktoreko "
+"autentifikazioa gaituta dagoen (eta bere metodoa) eta zenbat pasahitz "
+"erregistratu diren. Erabili kontu bat badagoela eta nola babestuta dagoen "
+"egiaztatzeko, horretan jardun aurretik. Irakurtzeko soilik, bigarren mailako"
+" efekturik gabe. Pasahitzen hashak, 2FA sekretuak edo segurtasun-kodeak, "
+"pasahitz-kredentzialak, saio-tokenak eta IP helbideak ez dira inoiz "
+"itzultzen."
+
+msgid "International format with country code, for example +34600123456."
+msgstr "Nazioarteko formatua herrialde-kodearekin, adibidez +34600123456."
+
+msgid ""
+"You can replay this tutorial any time with the “Repeat tutorial” button in "
+"the settings footer."
+msgstr ""
+"Tutorial hau edonoiz erreproduzi dezakezu ezarpenen oineko \"Errepikatu "
+"tutoriala\" botoiarekin."
+
+msgid "Enable SMS notifications for the suite"
+msgstr "Gaitu SMS jakinarazpenak suiterako"
+
+msgid "Only return events for this user ID (0 = events with no user)."
+msgstr ""
+"Erabiltzaile ID honentzako gertaerak soilik itzuli (0 = erabiltzailerik "
+"gabeko gertaerak)."
+
+msgid "Require administrator approval for new registrations"
+msgstr "Eskatu administratzailearen onespena erregistro berrietarako"
+
+msgid ""
+"You already have an active subscription. Use \"Manage billing\" to change or"
+" cancel it."
+msgstr ""
+"Dagoeneko harpidetza aktiboa duzu. Erabili \"Kudeatu fakturazioa\" hura "
+"aldatzeko edo bertan behera uzteko."
+
+msgid "Test your login"
+msgstr "Probatu zure saioa hasteko"
+
+msgid "Button text"
+msgstr "Botoiaren testua"
+
+msgid "[%s] New user registration awaiting approval"
+msgstr "[%s] Erabiltzaile berriaren erregistroa onarpenaren zain"
+
+msgid "Stripe connection works."
+msgstr "Stripe konexioa funtzionatzen du."
+
+msgid "Only return events at or after this ISO 8601 date-time (site time)."
+msgstr ""
+"ISO 8601 data-ordu honetako edo ondorengo gertaerak soilik itzuli (gunearen "
+"ordua)."
+
+msgid "The provider answered with HTTP %d."
+msgstr "Hornitzaileak HTTP%derantzun du."
+
+msgid "Pro active"
+msgstr "Pro aktiboa"
+
+msgid ""
+"When no role is selected, the content is also limited to logged-in users."
+msgstr ""
+"Rol hautatzen ez denean, edukia saioa hasitako erabiltzaileetara ere "
+"mugatzen da."
+
+msgid "Test connection"
+msgstr "Probatu konexioa"
+
+msgid ""
+"We could not open the billing portal. Please contact the site administrator."
+msgstr ""
+"Ezin izan dugu fakturazio ataria ireki. Mesedez, jarri harremanetan guneko "
+"administratzailearekin."
+
+msgid "create an account"
+msgstr "kontu bat sortu"
+
+msgid "Offer this plan in the member portal"
+msgstr "Eskain ezazu plan hau kideen atarian"
+
+msgid "Your email is not verified with the provider."
+msgstr "Zure helbide elektronikoa ez dago hornitzailearekin egiaztatuta."
+
+msgid "[%s] Your registration was not approved"
+msgstr "[%s] Zure erregistroa ez da onartu"
+
+msgid ""
+"Paid memberships are off. Add your Stripe secret key below to switch them "
+"on; until then the member portal shortcode renders nothing and checkout is "
+"disabled."
+msgstr ""
+"Ordainpeko kidetzak desaktibatuta daude. Gehitu zure Stripe gako sekretua "
+"behean haiek aktibatzeko; ordura arte kideen atariko kode laburrak ez du "
+"ezer errendatzen eta checkout desgaituta dago."
+
+msgid "User %s deleted successfully."
+msgstr "%serabiltzailea behar bezala ezabatu da."
+
+msgid "Plan deleted. Existing members keep their access until it expires."
+msgstr ""
+"Plana ezabatu da. Lehendik dauden kideek sarbidea iraungi arte mantentzen "
+"dute."
+
+msgid "Use 0 for no expiry."
+msgstr "Erabili 0 iraungitzerik ez izateko."
+
+msgid ""
+"Email uses your account address. For Telegram, WhatsApp and SMS, add your "
+"destination and tick the consent box: without both, nothing is sent on that "
+"channel even if you switch events on below. Untick consent at any time to "
+"stop that channel."
+msgstr ""
+"Posta elektronikoak zure kontuaren helbidea erabiltzen du. Telegram, "
+"WhatsApp eta SMSetarako, gehitu zure helmuga eta markatu baimen-laukia: biak"
+" gabe, ez da ezer bidaltzen kanal horretara behean ekitaldiak aktibatu "
+"arren. Kanal hori geldiarazteko, desmarkatu baimena edozein unetan."
+
+msgid "Bot username (optional)"
+msgstr "Bot erabiltzaile-izena (aukerakoa)"
+
+msgid ""
+"That does not look like a Stripe secret key (sk_… or rk_…) or webhook "
+"signing secret (whsec_…). Nothing was changed for that field."
+msgstr ""
+"Horrek ez du Stripe gako sekretua (sk_… edo rk_…) edo webhook sinatzeko "
+"sekretua (whsec_…). Eremu horretarako ez zen ezer aldatu."
+
+msgid "Log in to subscribe"
+msgstr "Hasi saioa harpidetzeko"
+
+msgid "To delete this user directly, click the following link:\n"
+msgstr "Erabiltzaile hau zuzenean ezabatzeko, egin klik esteka honetan:"
+
+msgid "Security alert"
+msgstr "Segurtasun alerta"
+
+msgid "Enter a valid Telegram bot username, for example @MySiteBot."
+msgstr "Sartu baliozko Telegram bot erabiltzaile-izena, adibidez @MySiteBot."
+
+msgid "MailPN is not active; suite email falls back to WordPress (wp_mail)."
+msgstr ""
+"MailPN ez dago aktibo; suite posta elektronikoa WordPress-era erortzen da "
+"(wp_mail)."
+
+msgid "MailPN"
+msgstr "MailPN"
+
+msgid "WhatsApp Cloud API"
+msgstr "WhatsApp Cloud APIa"
+
+msgid "Access starts"
+msgstr "Sarbidea hasten da"
+
+msgid "Lifetime access."
+msgstr "Bizi osorako sarbidea."
+
+msgid "You do not have permission to approve users."
+msgstr "Ez duzu erabiltzaileak onartzeko baimenik."
+
+msgid "Display user profile or login/registration forms."
+msgstr ""
+"Erabiltzaile profila edo saioa hasteko/erregistratzeko inprimakiak "
+"bistaratu."
+
+msgid "You do not have permission to access this page."
+msgstr "Ez duzu orri honetara sartzeko baimenik."
+
+msgid "User Profile"
+msgstr "Erabiltzaile profila"
+
+msgid "Sequential Login"
+msgstr "Saioa hasteko sekuentziala"
+
+msgid "Membership settings saved."
+msgstr "Kidetzaren ezarpenak gorde dira."
+
+msgid "That role cannot be assigned by invitation."
+msgstr "Rol hori ezin da gonbidapen bidez esleitu."
+
+msgid ""
+"Open Telegram, message the site bot once, then paste the numeric chat ID it "
+"gives you (or a public @channel name)."
+msgstr ""
+"Ireki Telegram, bidali guneko bot-ari behin eta itsatsi ematen dizun "
+"zenbakizko txataren IDa (edo @kanalaren izen publikoa)."
+
+msgid "Default content"
+msgstr "Lehenetsitako edukia"
+
+msgid "New sign-in alert"
+msgstr "Saioa hasteko alerta berria"
+
+msgid ""
+"Your account is awaiting administrator approval, so you cannot sign in yet. "
+"You will receive an email once it has been approved."
+msgstr ""
+"Zure kontua administratzailearen onespenaren zain dago, beraz, ezin duzu "
+"oraindik saioa hasi. Mezu elektroniko bat jasoko duzu onartutakoan."
+
+msgid ""
+"Generic OpenID Connect single sign-on (authorization code + PKCE) for "
+"Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 and similar"
+msgstr ""
+"OpenID Connect saio-hasiera bakarra (baimen-kodea + PKCE) Microsoft Entra "
+"ID, Google Workspace, Okta, Keycloak, Auth0 eta antzekoetarako."
+
+msgid "Any logged-in user"
+msgstr "Saioa hasitako edozein erabiltzaile"
+
+msgid "Bot token"
+msgstr "Bot tokena"
+
+msgid "Memberships are currently unavailable."
+msgstr "Une honetan, kidetzak ez daude erabilgarri."
+
+msgid "Add plan"
+msgstr "Gehitu plana"
+
+msgid "Delete this plan? Existing members keep access until it expires."
+msgstr ""
+"Plan hau ezabatu nahi duzu? Lehendik dauden kideek sarbidea mantentzen dute "
+"iraungi arte."
+
+msgid ""
+"Register the pn/user-lookup and pn/security-events abilities (WordPress "
+"Abilities API), the /wp-json/pn/v1/ REST routes and discovery index, and "
+"contribute to the shared PN Suite /llms.txt. Turning this off removes all of"
+" them. Administrator access is always required for user and security data."
+msgstr ""
+"Erregistratu pn/user-lookup eta pn/security-events gaitasunak (WordPress "
+"Abilities API), /wp-json/pn/v1/ REST ibilbideak eta aurkikuntza indizea, eta"
+" lagundu PN Suite partekatuan /llms.txt. Hau desaktibatzen baduzu, horiek "
+"guztiak kentzen dira. Administratzailearen sarbidea behar da beti "
+"erabiltzaile eta segurtasun datuetarako."
+
+msgid "<a href=\"%1$s\">Log in</a> or <a href=\"%2$s\">create an account</a>."
+msgstr "<a href=\"%1$s\">Hasi saioa</a>edo<a href=\"%2$s\">sortu kontu bat</a>."
+
+msgid ""
+"Roles with administrator capabilities cannot be sold. Create a dedicated "
+"role (e.g. \"Member\") and restrict content to it."
+msgstr ""
+"Administratzaile gaitasunak dituzten rolak ezin dira saldu. Sortu eginkizun "
+"dedikatu bat (adibidez, \"Kidea\") eta mugatu edukia."
+
+msgid "SMS (Twilio)"
+msgstr "SMS (Twilio)"
+
+msgid "Appointment cancelled"
+msgstr "Hitzordua bertan behera utzi da"
+
+msgid ""
+"Stripe rejected the secret key. Check the key and, for restricted keys, its "
+"permissions."
+msgstr ""
+"Stripe-k gako sekretua baztertu zuen. Egiaztatu gakoa eta, mugatutako "
+"gakoetarako, haren baimenak."
+
+msgid ""
+"Off by default. When on, new accounts (UsersPN form, WordPress registration "
+"and social sign-up) stay pending and cannot sign in until approved under "
+"Registration approvals. Accounts created by an administrator and "
+"registrations with a valid invitation skip approval. The administrator and "
+"the new user are emailed."
+msgstr ""
+"Desaktibatuta lehenespenez. Aktibatuta dagoenean, kontu berriak (UsersPN "
+"inprimakia, WordPress erregistroa eta erregistro soziala) zain geratzen dira"
+" eta ezin dira hasi saioa Erregistroaren onarpenen arabera onartu arte. "
+"Administratzaile batek sortutako kontuak eta baliozko gonbidapen bat duten "
+"erregistro-onarpena saltatzen dute. Administratzaileari eta erabiltzaile "
+"berriari posta elektronikoz bidaliko zaie."
+
+msgid "Yearly"
+msgstr "Urtekoa"
+
+msgid ""
+"Invitation created. Copy the link below now: for security it cannot be shown"
+" again."
+msgstr ""
+"Gonbidapena sortu da. Kopiatu beheko esteka orain: segurtasunagatik ezin da "
+"berriro erakutsi."
+
+msgid "Suite Integrations"
+msgstr "Suite Integrazioak"
+
+msgid ""
+"Thanks for registering on %s. Your account is awaiting administrator "
+"approval and you will receive another email once it has been approved. Until"
+" then you cannot sign in.\n"
+msgstr ""
+"Eskerrik asko%sn erregistratzeagatik. Zure kontua administratzailearen "
+"onespenaren zain dago eta beste mezu elektroniko bat jasoko duzu "
+"onartutakoan. Ordura arte ezin duzu saioa hasi."
+
+msgid "Login URL"
+msgstr "Saioa hasteko URLa"
+
+msgid "Cookie scan alert"
+msgstr "Cookieak eskaneatzeko alerta"
+
+msgid "Content access"
+msgstr "Edukirako sarbidea"
+
+msgid "Lesson reminder"
+msgstr "Ikasgaiaren oroigarria"
+
+msgid "Log in to manage your membership."
+msgstr "Hasi saioa zure kidetza kudeatzeko."
+
+msgid "Stripe settings"
+msgstr "Marra-ezarpenak"
+
+msgid ""
+"Only return this event type, e.g. login_failed, login_success, "
+"user_registered, 2fa_enabled, passkey_registered, role_changed."
+msgstr ""
+"Gertaera mota hau bakarrik itzuli, adibidez. login_failed, login_success, "
+"user_registered, 2fa_enabled, passkey_registered, role_changed."
+
+msgid "Plugin"
+msgstr "plugina"
+
+msgid "Revoked"
+msgstr "Ezeztatua"
+
+msgid "Repeat tutorial"
+msgstr "Errepikatu tutoriala"
+
+msgid "Too many attempts. Please try again later."
+msgstr "Saiakera gehiegi. Mesedez, saiatu berriro geroago."
+
+msgid "Access expires"
+msgstr "Sarbidea iraungitzen da"
+
+msgid "Not connected yet"
+msgstr "Oraindik ez dago konektatuta"
+
+msgid "That plan is not available right now."
+msgstr "Plan hori ez dago eskuragarri une honetan."
+
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+"PN Suite Pro aktibo dago gune honetan, beraz, ez dago ezer berritzerik "
+"hemen."
+
+msgid "Sender number or Messaging Service SID"
+msgstr "Bidaltzailearen zenbakia edo Mezularitza Zerbitzuaren SID"
+
+msgid "UsersPN Memberships"
+msgstr "UsersPN Kidetzak"
+
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+"Prezioen leku-marka: planak eta prezioak padresenlanube.com helbidean "
+"argitaratuko dira."
+
+msgid "Step 2 Button Text"
+msgstr "2. urratsa Botoiaren testua"
+
+msgid "List PN Suite abilities"
+msgstr "Zerrendatu PN Suite gaitasunak"
+
+msgid "Look up a user"
+msgstr "Bilatu erabiltzaile bat"
+
+msgid "Subscription confirmed"
+msgstr "Harpidetza berretsi da"
+
+msgid ""
+"Membership data erased locally. Any Stripe subscription must be cancelled in"
+" Stripe separately."
+msgstr ""
+"Kideen datuak lokalean ezabatu dira. Stripeko edozein harpidetza Stripe-n "
+"bertan behera utzi behar da."
+
+msgid "Invalid parameters."
+msgstr "Parametro baliogabeak."
+
+msgid ""
+"Good news: your account on %1$s has been approved. You can now sign in here:"
+" %2$s\n"
+msgstr ""
+"Berri onak: %1$s-ko zure kontua onartu da. Hemen saioa hasi dezakezu: %2$s"
+
+msgid "Quiz result"
+msgstr "Galdetegiaren emaitza"
+
+msgid ""
+"The WhatsApp phone number ID must contain digits only. You will find it in "
+"Meta for Developers, under WhatsApp > API Setup."
+msgstr ""
+"WhatsApp telefono-zenbakiaren IDak digituak soilik izan behar ditu. "
+"Garatzaileentzako Metan aurkituko duzu, WhatsApp > API konfigurazioa "
+"atalean."
+
+msgid "UsersPN Access & approvals"
+msgstr "UsersPN Sarbidea eta onarpenak"
+
+msgid "Campaign activity summary"
+msgstr "Kanpainaren jardueren laburpena"
+
+msgid "[%s] You already have an account"
+msgstr "[%s] Dagoeneko kontu bat duzu"
+
+msgid ""
+"Already a member, or want to join? <a href=\"%s\">See membership plans</a>."
+msgstr ""
+"Dagoeneko kide zara edo sartu nahi duzu?<a href=\"%s\">Ikusi bazkidetza-"
+"planak</a>."
+
+msgid "Invitation link (shown once):"
+msgstr "Gonbidapen-esteka (behin erakusten da):"
+
+msgid "Enable WhatsApp notifications for the suite"
+msgstr "Gaitu WhatsApp jakinarazpenak suiterako"
+
+msgid "All off"
+msgstr "Dena itzalita"
+
+msgid "Settings saved."
+msgstr "Ezarpenak gorde dira."
+
+msgid "[%s] Your account has been approved"
+msgstr "[%s] Zure kontua onartu da"
+
+msgid "User verification required."
+msgstr "Erabiltzailearen egiaztapena behar da."
+
+msgid "Expired"
+msgstr "Iraungi egin da"
+
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+msgid "Access until %s."
+msgstr "Sarbidea%sarte."
+
+msgid "One-time payment"
+msgstr "Ordainketa bakarra"
+
+msgid "What you receive, per plugin and channel"
+msgstr "Jasotzen duzuna, plugin eta kanal bakoitzeko"
+
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+"Segurtasun-egiaztapenak huts egin du. Kargatu berriro orria eta saiatu "
+"berriro."
+
+msgid "Newsletter and marketing emails"
+msgstr "Buletina eta marketin mezu elektronikoak"
+
+msgid "Not configured"
+msgstr "Ez dago konfiguratuta"
+
+msgid "Connection error"
+msgstr "Konexio-errorea"
+
+msgid "Checkout success URL"
+msgstr "Checkout arrakasta URLa"
+
+msgid "Expires"
+msgstr "Iraungitzen da"
+
+msgid "User approved. They have been emailed and can now sign in."
+msgstr ""
+"Erabiltzaileak onartu du. Posta elektronikoz bidali zaie eta orain saioa "
+"hasi dezakete."
+
+msgid ""
+"%s is switched on for some events, but you will not receive anything there "
+"until you add your destination and tick the consent box."
+msgstr ""
+"%saktibatuta dago ekitaldi batzuetan, baina ez duzu ezer jasoko bertan "
+"helmuga gehitu eta baimen-laukia markatu arte."
+
+msgid "Pending registrations"
+msgstr "Izen-emateen zain"
+
+msgid "Billing interval"
+msgstr "Fakturazio tartea"
+
+msgid ""
+"Content restriction itself is configured per post in the \"UsersPN content "
+"access\" meta box, or inline with the [userspn_restrict] shortcode and the "
+"\"Restricted content\" block."
+msgstr ""
+"Edukien murrizketa bera mezu bakoitzean konfiguratzen da \"UsersPN edukiera "
+"sarbidea\" meta-koadroan, edo[userspn_restrict]kode laburrarekin eta \"Eduki"
+" mugatua\" blokearekin batera."
+
+msgid ""
+"Suite integrations saved. Use “Test connection” to verify each channel; no "
+"message is sent by the test."
+msgstr ""
+"Suiteen integrazioak gorde dira. Erabili \"Probatu konexioa\" kanal bakoitza"
+" egiaztatzeko; probak ez du mezurik bidaltzen."
+
+msgid "Show Remember Me checkbox"
+msgstr "Erakutsi Gogoratu nazazu kontrol-laukia"
+
+msgid "Checkout cancelled. No charge was made."
+msgstr "Ordainketa bertan behera utzi da. Ez zen kargurik egin."
+
+msgid "User deleted"
+msgstr "Erabiltzailea ezabatu da"
+
+msgid "All time"
+msgstr "Denbora guztia"
+
+msgid "Uses"
+msgstr "Erabilerak"
+
+msgid "Membership plans"
+msgstr "Bazkide-planak"
+
+msgid "You do not have permission to edit this item."
+msgstr "Ez duzu elementu hau editatzeko baimenik."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers only, for example 123456789) or a "
+"public @channel name."
+msgstr ""
+"Sartu baliozko Telegram txat ID bat (zenbakiak soilik, adibidez 123456789) "
+"edo @kanalaren izen publiko bat."
+
+msgid "Weekly"
+msgstr "Asterokoa"
+
+msgid "Booking created"
+msgstr "Erreserba sortu da"
+
+msgid "123456789:AA…"
+msgstr "123456789:AA..."
+
+msgid "The \"since\" value must be a valid date-time."
+msgstr "\"Since\" balioak baliozko data-ordua izan behar du."
+
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For UsersPN it adds:"
+msgstr ""
+"PN Suite Pro PN suite osorako gehigarri bat da, WordPress.org-etik kanpo "
+"saldu eta instalatuta. UsersPNrentzat hau gehitzen du:"
+
+msgid "Access token"
+msgstr "Sarbide-tokena"
+
+msgid "Stripe secret key"
+msgstr "Stripe gako sekretua"
+
+msgid "Lifetime"
+msgstr "Bizitza osoan"
+
+msgid "Access & approvals"
+msgstr "Sarbidea eta onarpenak"
+
+msgid "%d day of access per payment."
+msgid_plural "%d days of access per payment."
+msgstr[0] "Ordainketa bakoitzeko %d eguneko sarbidea."
+msgstr[1] "Ordainketa bakoitzeko %d eguneko sarbidea."
+
+msgid "Channels per plugin"
+msgstr "Plugin bakoitzeko kanalak"
+
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "aste"
+msgstr[1] "asteak"
+
+msgid ""
+"Save first, then test each connection. Tests only read account information; "
+"they never send a message."
+msgstr ""
+"Gorde lehenik, eta gero probatu konexio bakoitza. Testek kontuaren "
+"informazioa soilik irakurtzen dute; ez dute inoiz mezurik bidaltzen."
+
+msgid "Created"
+msgstr "Sortu"
+
+msgid "No user information received from Facebook."
+msgstr "Ez da erabiltzailearen informaziorik jaso Facebooketik."
+
+msgid ""
+"A plan grants its role while the membership is active, which is what the "
+"\"UsersPN content access\" restriction and the [userspn_restrict] shortcode "
+"check. Editing a plan does not change existing subscriptions or the role "
+"already granted; new checkouts use the new values."
+msgstr ""
+"Plan batek bere eginkizuna ematen du kidetza aktibo dagoen bitartean, hau "
+"da, \"UsersPN edukia atzitzeko\" murrizketa eta[userspn_restrict]shortcode "
+"egiaztatzea. Plan bat editatzeak ez du aldatzen lehendik dauden harpidetzak "
+"edo jada emandako rola; ordainketa berriek balio berriak erabiltzen dituzte."
+
+msgid "New client created"
+msgstr "Bezero berria sortu da"
+
+msgid "Last tested: %s"
+msgstr "Azken proba:%s"
+
+msgid "There is no billing account for your user yet."
+msgstr "Oraindik ez dago fakturazio konturik zure erabiltzailearentzat."
+
+msgid ""
+"From the Twilio Console dashboard. Both values are stored encrypted and "
+"never shown again; leave masked values untouched to keep them, clear a field"
+" and save to remove it."
+msgstr ""
+"Twilio Consoleko paneletik. Bi balioak zifratuta gordetzen dira eta ez dira "
+"berriro erakusten; utzi maskaratutako balioak ukitu gabe horiek mantentzeko,"
+" garbitu eremu bat eta gorde kentzeko."
+
+msgid "No memberships yet."
+msgstr "Oraindik ez dago kidetasunik."
+
+msgid "Twilio Auth Token"
+msgstr "Twilio Auth Tokena"
+
+msgid ""
+"Leave everything unchecked to keep this content public. Administrators "
+"always have access."
+msgstr ""
+"Utzi dena markatu gabe eduki hau publiko mantentzeko. Administratzaileek "
+"beti dute sarbidea."
+
+msgid ""
+"Your invitation has been applied. Create your account and it will be "
+"approved automatically with the invited role."
+msgstr ""
+"Zure gonbidapena aplikatu da. Sortu zure kontua eta automatikoki onartuko da"
+" gonbidatutako rolarekin."
+
+msgid "Error deleting the user."
+msgstr "Errore bat gertatu da erabiltzailea ezabatzean."
+
+msgid "Default title"
+msgstr "Izenburu lehenetsia"
+
+msgid "Member portal URL"
+msgstr "Kideen atariaren URLa"
+
+msgid "Meta login is not properly configured."
+msgstr "Meta saioa ez dago behar bezala konfiguratuta."
+
+msgid "Task completed"
+msgstr "Ataza amaitu da"
+
+msgid "WhatsApp Business account ID (optional)"
+msgstr "WhatsApp Business kontuaren IDa (aukerakoa)"
+
+msgid ""
+"Shown to users so they know which bot to message first to get their chat ID."
+msgstr ""
+"Erabiltzaileei erakusten zaie, zein bot bidali behar duten lehen txataren "
+"IDa lortzeko jakin dezaten."
+
+msgid "Drip days"
+msgstr "Tantaka egunak"
+
+msgid "Restricted content"
+msgstr "Eduki mugatua"
+
+msgid "Optional custom URL if not selecting a page above."
+msgstr "Aukerako URL pertsonalizatua goiko orrialde bat hautatzen ez baduzu."
+
+msgid "Restricted content message"
+msgstr "Eduki mugatuko mezua"
+
+msgid "Subscription period / lifetime"
+msgstr "Harpidetza epea/bizitza"
+
+msgid "Support"
+msgstr "Laguntza"
+
+msgid ""
+"Administrator only. Return the most recent UsersPN security/audit events "
+"(logins, failed logins, registrations, 2FA and passkey changes, role and "
+"settings changes, session revocations), newest first. Optionally filter by "
+"event name, user_id or a \"since\" date-time, and cap the result with limit "
+"(default 20, max 100). Use it to check for suspicious sign-in activity or to"
+" confirm that an expected account event happened. Read-only, no side "
+"effects. Email addresses, IP addresses, user agents and the raw event "
+"payload are deliberately omitted."
+msgstr ""
+"Administratzailea bakarrik. Itzul ezazu UsersPNren segurtasun-/ikuskaritza-"
+"gertaerarik berrienak (saio-hasierak, saio-hasiera hutsak, erregistroak, 2FA"
+" eta pasahitz-gakoen aldaketak, rol eta ezarpenen aldaketak, saioaren "
+"baliogabetzeak), berrienak lehenik. Aukeran, iragazi gertaeraren izenaren, "
+"user_id edo data-orduaren arabera, eta mugatu emaitza mugarekin (lehenetsia "
+"20, gehienez 100). Erabili saioa hasteko jarduera susmagarririk dagoen "
+"egiaztatzeko edo esperotako kontuaren gertaera bat gertatu dela "
+"baieztatzeko. Irakurtzeko soilik, bigarren mailako efekturik gabe. Helbide "
+"elektronikoak, IP helbideak, erabiltzaile-agenteak eta gertaeren karga "
+"gordina nahita baztertzen dira."
+
+msgid "Stripe customer ID"
+msgstr "Stripe bezeroaren IDa"
+
+msgid "Suite Pro"
+msgstr "Suite Pro"
+
+msgid ""
+"Only show the inner blocks to logged-in users or to selected roles. Everyone"
+" else sees the members-only message."
+msgstr ""
+"Erakutsi barruko blokeak saioa hasitako erabiltzaileei edo hautatutako rolei"
+" soilik. Beste guztiek ikusten dute kideentzako soilik mezua."
+
+msgid ""
+"Require biometric or PIN verification (UV flag) for passkey sign-in. "
+"Recommended when passkeys are used as the only sign-in factor."
+msgstr ""
+"Eskatu biometria edo PIN egiaztapena (UV bandera) pasahitza saioa hasteko. "
+"Pasahitza saioa hasteko faktore bakar gisa erabiltzen direnean gomendatzen "
+"da."
+
+msgid "In Stripe > Developers > Webhooks add an endpoint with this URL:"
+msgstr ""
+"Stripe > Garatzaileak > Webhook-ek gehitu amaierako puntu bat URL honekin:"
+
+msgid "You do not have permission to change these settings."
+msgstr "Ez duzu ezarpen hauek aldatzeko baimenik."
+
+msgid "Approve"
+msgstr "Onartu"
+
+msgid "Price"
+msgstr "Prezioa"
+
+msgid "This user is not flagged as suspicious."
+msgstr "Erabiltzaile hau ez dago susmagarri gisa markatu."
+
+msgid "Course completed"
+msgstr "Ikastaroa amaituta"
+
+msgid ""
+"Enter the Twilio sender as an international number, for example "
+"+34600123456, or a Messaging Service SID (MG…)."
+msgstr ""
+"Sartu Twilio igorlea nazioarteko zenbaki gisa, adibidez +34600123456, edo "
+"Mezularitza Zerbitzuaren SID (MG...)."
+
+msgid "Enable Telegram notifications for the suite"
+msgstr "Gaitu Telegramen jakinarazpenak suiterako"
+
+msgid "Reject"
+msgstr "Baztertu"
+
+msgid ""
+"Permanent token of the Meta app / system user with "
+"whatsapp_business_messaging permission. Stored encrypted and never shown "
+"again; leave the masked value untouched to keep it, clear the field and save"
+" to remove it."
+msgstr ""
+"Meta aplikazioaren / sistemaren erabiltzailearen token iraunkorra "
+"whatsapp_business_messaging baimenarekin. Zifratuta gordetzen da eta ez da "
+"berriro erakutsi; utzi maskaratutako balioa ukitu gabe hura mantentzeko, "
+"garbitu eremua eta gorde kentzeko."
+
+msgid "You do not have a membership yet."
+msgstr "Oraindik ez duzu kidetasunik."
+
+msgid "Your current plan"
+msgstr "Zure egungo plana"
+
+msgid "Consent recorded"
+msgstr "Adostasuna grabatuta"
+
+msgid ""
+"Connect the notification channels shared by the whole PN suite. Users choose"
+" per plugin, event and channel in their profile Notifications tab; nothing "
+"is sent on Telegram, WhatsApp or SMS until the channel is connected here and"
+" the user has added a destination and given consent. API keys are stored "
+"encrypted, shown masked, and never included in settings exports."
+msgstr ""
+"Konektatu PN suite osoak partekatzen dituen jakinarazpen-kanalak. "
+"Erabiltzaileek plugin, gertaera eta kanal bakoitzeko aukeratzen dute beren "
+"profileko Jakinarazpenak fitxan; Telegram, WhatsApp edo SMS bidez ez da ezer"
+" bidaltzen kanala hemen konektatu eta erabiltzaileak helmuga bat gehitu eta "
+"baimena eman arte. API gakoak enkriptatuta gordetzen dira, maskaratuta "
+"erakusten dira eta ez dira inoiz sartzen ezarpenen esportazioetan."
+
+msgid "Where we can reach you"
+msgstr "Zuregana hel gaitezkeen"
+
+msgid "Suite notification destinations and consent"
+msgstr "Suite jakinarazpen-helmugak eta baimena"
+
+msgid ""
+"Membership revoked. The role was removed; cancel the subscription in Stripe "
+"too if it is still billing."
+msgstr ""
+"Bazkidetasuna baliogabetua. Rola kendu zuten; Stripe-n harpidetza ere bertan"
+" behera utzi fakturatzen ari bada."
+
+msgid ""
+"Optional. Point this to the page holding your UsersPN registration form."
+msgstr ""
+"Aukerakoa. Seinalatu hau zure UsersPN erregistratzeko formularioa duen "
+"orrialdera."
+
+msgid ""
+"A secret key is saved but the webhook signing secret is missing, so payments"
+" cannot activate memberships yet. Create the webhook endpoint in Stripe (URL"
+" below) and paste its signing secret."
+msgstr ""
+"Gako sekretu bat gorde da, baina webhook sinatzeko sekretua falta da, beraz,"
+" ordainketek ezin dute oraindik kidetzak aktibatu. Sortu webhook amaierako "
+"puntua Stripe-n (beheko URLa) eta itsatsi bere sinadura sekretua."
+
+msgid "Invoice created"
+msgstr "Sortu da faktura"
+
+msgid "Maximum uses"
+msgstr "Gehienezko erabilerak"
+
+msgid "Two-step sequential login form with stacked email and password fields."
+msgstr ""
+"Bi urratseko saioa hasteko inprimakia posta elektroniko eta pasahitz eremu "
+"pilatuta."
+
+msgid "Documentation"
+msgstr "Dokumentazioa"
+
+msgid "year"
+msgid_plural "years"
+msgstr[0] "urte"
+msgstr[1] "urteak"
+
+msgid "Notification preferences saved."
+msgstr "Jakinarazpen-hobespenak gorde dira."
+
+msgid "Email is sent through MailPN."
+msgstr "Posta elektronikoa MailPN bidez bidaltzen da."
+
+msgid "Invitation ID"
+msgstr "Gonbidapen ID"
+
+msgid "Review membership plans"
+msgstr "Berrikusi bazkidetza-planak"
+
+msgid ""
+"UsersPN free stays complete: every current feature keeps working without "
+"Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+"UsersPN doako egonaldiak osatuta: uneko funtzio guztiek Pro gabe "
+"funtzionatzen jarraitzen dute, ezer blokeatuta, denbora mugatuta edo kuota "
+"mugatuta gabe."
+
+msgid "Restricted content — "
+msgstr "Eduki mugatua —"
+
+msgid "Course enrolment confirmed"
+msgstr "Ikastaroaren matrikula baieztatu da"
+
+msgid "Members"
+msgstr "Kideak"
+
+msgid "Memberships"
+msgstr "Kidetzak"
+
+msgid "Stripe subscription ID"
+msgstr "Stripe harpidetzaren IDa"
+
+msgid "Destination Page:"
+msgstr "Helmuga orria:"
+
+msgid "Test Stripe connection"
+msgstr "Test Stripe konexioa"
+
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr "%1$srola behar bezala kendu da%2$derabiltzaileari."
+
+msgid "Connected as %s. No message was sent."
+msgstr "%sgisa konektatuta. Ez da mezurik bidali."
+
+msgid ""
+"Three-letter ISO code for all plans, e.g. EUR or USD. Changing it does not "
+"convert existing plan prices."
+msgstr ""
+"Plan guztietarako hiru letrako ISO kodea, adibidez. EUR edo USD. Aldatzeak "
+"ez ditu lehendik dauden planen prezioak bihurtzen."
+
+msgid "Suite notification preferences"
+msgstr "Suite jakinarazpen-hobespenak"
+
+msgid "Plan saved."
+msgstr "Plana gorde da."
+
+msgid ""
+"Shown instead of role-restricted content. HTML is allowed. Use {login_url} "
+"and {register_url} as link placeholders; if you use neither, login/register "
+"links are appended. Leave empty for the default message."
+msgstr ""
+"Rol mugatutako edukiaren ordez erakusten da. HTML onartzen da. "
+"Erabili{login_url}eta{register_url}estekaren leku-marka gisa; ez baduzu "
+"erabiltzen, saioa hasteko/erregistratzeko estekak eransten dira. Utzi hutsik"
+" mezu lehenetsirako."
+
+msgid "Confirm account linking"
+msgstr "Berretsi kontua estekatzea"
+
+msgid "Set up registration"
+msgstr "Konfiguratu erregistroa"
+
+msgid ""
+"UsersPN: the PHP sodium extension is not available, so OAuth client secrets "
+"cannot be encrypted at rest. Please enable sodium on your server."
+msgstr ""
+"UsersPN: PHP sodium luzapena ez dago erabilgarri, beraz, OAuth bezeroen "
+"sekretuak ezin dira enkriptatu atsedenean. Mesedez, gaitu sodioa zure "
+"zerbitzarian."
+
+msgid "Used up"
+msgstr "Agortuta"
+
+msgid "Subscribe"
+msgstr "Harpidetu"
+
+msgid ""
+"PN Suite abilities exposed over REST. Authenticate with a WordPress "
+"Application Password (Users → Profile → Application Passwords) belonging to "
+"a user with the capability each operation requires."
+msgstr ""
+"PN Suite-ren gaitasunak REST-en gainean ikusgai. Autentifikatu WordPress "
+"aplikazioaren pasahitz batekin (Erabiltzaileak → Profila → Aplikazioen "
+"pasahitzak) eragiketa bakoitzak behar duen gaitasuna duen erabiltzaile "
+"batena."
+
+msgid "WhatsApp phone"
+msgstr "WhatsApp telefonoa"
+
+msgid ""
+"Conditional CRM automations, agency reports and white-label branding across "
+"the suite"
+msgstr ""
+"Baldintzapeko CRM automatizazioak, agentzien txostenak eta marka zuriko "
+"marka suite osoan"
+
+msgid "Telegram chat ID"
+msgstr "Telegram txataren IDa"
+
+msgid "Rejected registrations"
+msgstr "Inskripzioak baztertuak"
+
+msgid "Role granted"
+msgstr "Emandako rola"
+
+msgid "Step 1 Button Text"
+msgstr "1. urratsa Botoiaren testua"
+
+msgid "Manage billing"
+msgstr "Kudeatu fakturazioa"
+
+msgid "Registration approvals"
+msgstr "Erregistratzeko onarpenak"
+
+msgid ""
+"Sorry, your registration on %s was not approved. Please contact the site "
+"administrator if you think this is a mistake.\n"
+msgstr ""
+"Barkatu, ez da onartu%s-n zure erregistroa. Mesedez, jarri harremanetan "
+"guneko administratzailearekin hau akats bat dela uste baduzu."
+
+msgid "Stripe subscription"
+msgstr "Stripe harpidetza"
+
+msgid "Daily"
+msgstr "egunero"
+
+msgid "Hide WooCommerce account icon"
+msgstr "Ezkutatu WooCommerce kontuaren ikonoa"
+
+msgid "You do not have permission to revoke invitations."
+msgstr "Ez duzu gonbidapenak baliogabetzeko baimenik."
+
+msgid ""
+"Whoever registers through the link receives the selected role and skips "
+"registration approval. The token is stored hashed, so the link is shown only"
+" once."
+msgstr ""
+"Estekaren bidez erregistratzen denak hautatutako rola jasotzen du eta "
+"erregistroaren onarpena saltatzen du. Tokena hashean gordetzen da, beraz, "
+"esteka behin bakarrik erakusten da."
+
+msgid "Enter phone numbers in international format, for example +34600123456."
+msgstr ""
+"Sartu telefono-zenbakiak nazioarteko formatuan, adibidez +34600123456."
+
+msgid "The WhatsApp business account ID must contain digits only."
+msgstr "WhatsApp enpresa-kontuaren IDak digituak soilik izan behar ditu."
+
+msgid "UsersPN membership"
+msgstr "UsersPN-ko kidetasuna"
+
+msgid "Compliance alert"
+msgstr "Betetze alerta"
+
+msgid ""
+"Showing the 100 most recently registered members. Revoking removes access "
+"here; cancel the subscription in Stripe as well if it should stop billing "
+"(refunds in Stripe do not revoke access automatically)."
+msgstr ""
+"Erregistratutako azken 100 kideak erakusten. Baliogabetzeak hemen sarbidea "
+"kentzen du; Stripe-n harpidetza ere bertan behera utzi fakturazioari utzi "
+"behar badio (Stripe-n itzultzeak ez du sarbidea automatikoki kentzen)."
+
+msgid "Administrator access is required."
+msgstr "Administratzailearen sarbidea behar da."
+
+msgid "Registration approval"
+msgstr "Izena emateko onarpena"
+
+msgid ""
+"Days to wait after the first payment before the role (and therefore "
+"restricted content) is granted. 0 = immediate. Renewals are never delayed."
+msgstr ""
+"Lehenengo ordainketaren ondoren itxaron beharreko egunak rola (eta, beraz, "
+"eduki mugatua) eman aurretik. 0 = berehalakoa. Berritzeak ez dira inoiz "
+"atzeratzen."
+
+msgid "This account is linked to a different identity."
+msgstr "Kontu hau beste identitate bati dago lotuta."
+
+msgid "Certificate issued"
+msgstr "Emandako ziurtagiria"
+
+msgid ""
+"Enable these events: checkout.session.completed, invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. Then paste the"
+" endpoint signing secret here. Memberships activate only through this signed"
+" webhook, never from the browser return."
+msgstr ""
+"Gaitu gertaera hauek: checkout.session.completed, invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. Ondoren, "
+"itsatsi hemen amaierako puntua sinatzeko sekretua. Kidetzak sinatutako "
+"webhook honen bidez soilik aktibatzen dira, inoiz ez arakatzailearen "
+"bueltatik."
+
+msgid "Save settings"
+msgstr "Gorde ezarpenak"
+
+msgid "Configured, not tested yet"
+msgstr "Konfiguratuta, oraindik probatu gabe"
+
+msgid "Priority support"
+msgstr "Lehentasunezko laguntza"
+
+msgid "Invitation landing URL"
+msgstr "Gonbidapenerako URLa"
+
+msgid "If you do nothing, the user will be able to access the site normally."
+msgstr ""
+"Ez baduzu ezer egiten, erabiltzailea gunera normalean sartu ahal izango da."
+
+msgid "Webhook signing secret"
+msgstr "Webhook sinatzeko sekretua"
+
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to register on %1$s with your email address, but you already have an account. You can sign in here:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you forgot your password, reset it here:\n"
+"\n"
+"%3$s\n"
+"\n"
+"If this was not you, ignore this email.\n"
+"\n"
+"%1$s"
+msgstr ""
+"Kaixo,\n"
+"\n"
+"Norbait %1$s-en erregistratzen saiatu da zure helbide elektronikoarekin, baina dagoeneko kontu bat duzu. Hemen saioa hasi dezakezu:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Pasahitza ahaztu baduzu, berrezarri hemen:\n"
+"\n"
+"%3$s\n"
+"\n"
+"Hau ez bazara, ez ikusi mezu elektroniko honi.\n"
+"\n"
+"%1$s"
+
+msgid "Customers Manager (CRM)"
+msgstr "Bezeroen kudeatzailea (CRM)"
+
+msgid "Recent security events"
+msgstr "Azken segurtasun-gertaerak"
+
+msgid "Optional. Defaults to the member portal URL."
+msgstr "Aukerakoa. Kideen atariaren URL lehenetsia."
+
+msgid ""
+"The user has been registered but flagged as suspicious.\n"
+"\n"
+msgstr "Erabiltzailea erregistratu da baina susmagarri gisa markatu da."
+
+msgid "Meta login is not available."
+msgstr "Meta saioa ez dago erabilgarri."
+
+msgid ""
+"Days of access each payment buys. 0 = until the subscription period ends "
+"(recurring plans) or lifetime (one-time plans). Set it when access should "
+"differ from the billing period, e.g. pay monthly, access 45 days."
+msgstr ""
+"Ordainketa bakoitzak erosten dituen sarbide egunak. 0 = harpidetza-aldia "
+"amaitu arte (plan errepikakorrak) edo bizitza osorako (aldi bakarreko "
+"planak). Ezarri ezazu sarbidea fakturazio-alditik desberdina izan behar "
+"denean, adibidez. ordaindu hilero, sartu 45 egun."
+
+msgid "e.g. Spring cohort"
+msgstr "adib. Udaberriko kohortea"
+
+msgid "Connected"
+msgstr "Konektatuta"
+
+msgid "Review security settings"
+msgstr "Berrikusi segurtasun-ezarpenak"
+
+msgid "We could not start the checkout. Please try again in a moment."
+msgstr "Ezin izan dugu ordainagiria hasi. Mesedez, saiatu berriro une batean."
+
+msgid "Create invitation link"
+msgstr "Sortu gonbidapen-esteka"
+
+msgid ""
+"Optional. Point this to the page holding your UsersPN login form. Defaults "
+"to the WordPress login page, returning to the restricted content after sign-"
+"in."
+msgstr ""
+"Aukerakoa. Seinalatu hau zure UsersPN saioa hasteko formularioa duen "
+"orrialdera. WordPress-en saio-hasiera orrira lehenetsita dago, saioa hasi "
+"ondoren mugatutako edukira itzuliz."
+
+msgid "I agree to receive PN suite notifications on Telegram at this chat ID."
+msgstr ""
+"Onartzen dut PN suiteren jakinarazpenak Telegramen jasotzea txat ID honetan."
+
+msgid "You do not have permission to do this."
+msgstr "Ez duzu hori egiteko baimenik."
+
+msgid "Confirm and sign in"
+msgstr "Berretsi eta hasi saioa"
+
+msgid ""
+"The plan needs a name, a price above zero and a role that can be granted."
+msgstr ""
+"Planak izena, zerotik gorako prezioa eta eman daitekeen rola behar ditu."
+
+msgid ""
+"These are the same preferences as the Notifications tab in your profile "
+"popup: change them in either place and both stay in sync."
+msgstr ""
+"Hauek zure profileko popup-eko Jakinarazpenak fitxaren hobespen berberak "
+"dira: aldatu leku batean zein bestean eta biak sinkronizatuta egon."
+
+msgid "AI integrations"
+msgstr "AI integrazioak"
+
+msgid "Monthly"
+msgstr "Hilerokoa"
+
+msgid "Invalid ID token."
+msgstr "Nortasun-token baliogabea."
+
+msgid "PN Suite"
+msgstr "PN Suite"
+
+msgid "Expires after (days)"
+msgstr "(egunak) igaro ondoren iraungiko da"
+
+msgid "Your access starts on %s."
+msgstr "Zure sarbidea%s-n hasten da."
+
+msgid "Access ended on %s."
+msgstr "Sarbidea%s-n amaitu zen."
+
+msgid "Drip delay (days)"
+msgstr "Tantaka atzerapena (egunak)"
+
+msgid "Marketing messages. Off until you opt in."
+msgstr "Marketing mezuak. Desaktibatu aukeratzen duzun arte."
+
+msgid "Visible to the selected roles (administrators always)."
+msgstr "Hautatutako rolentzat ikusgai (administratzaileak beti)."
+
+msgid "Automation alert"
+msgstr "Automatizazio alerta"
+
+msgid "You do not have permission to reject users."
+msgstr "Ez duzu erabiltzaileak baztertzeko baimenik."
+
+msgid "New lead received"
+msgstr "Bezero potentzial berria jaso da"
+
+msgid "Configure registration"
+msgstr "Konfiguratu erregistroa"
+
+msgid "No invitations yet."
+msgstr "Oraindik ez dago gonbidapenik."
+
+msgid "Save plan"
+msgstr "Gorde plana"
+
+msgid "Log in to manage your notification preferences."
+msgstr "Hasi saioa zure jakinarazpen-hobespenak kudeatzeko."
+
+msgid "You do not have permission to remove this item."
+msgstr "Ez duzu elementu hau kentzeko baimenik."
+
+msgid "Licence expiring soon"
+msgstr "Laster iraungiko da lizentzia"
+
+msgid "Appointment reminder"
+msgstr "Hitzorduaren abisua"
+
+msgid ""
+"Email is sent through WordPress (wp_mail). Install MailPN for templates and "
+"tracking."
+msgstr ""
+"Posta elektronikoa WordPress bidez bidaltzen da (wp_mail). Instalatu MailPN "
+"txantiloiak eta jarraipena egiteko."
+
+msgid ""
+"Members manage payment methods, invoices and cancellation in the Stripe-"
+"hosted billing portal; enable it once in Stripe under Settings > Billing > "
+"Customer portal. Card data never reaches this site."
+msgstr ""
+"Kideek ordainketa-metodoak, fakturak eta baliogabetzea kudeatzen dute "
+"Stripe-k ostatatutako fakturazio atarian; gaitu behin Stripe-n Ezarpenak > "
+"Fakturazioa > Bezeroaren atarian. Txartelaren datuak ez dira inoiz gune "
+"honetara iristen."
+
+msgid "I agree to receive PN suite notifications on WhatsApp at this number."
+msgstr ""
+"Onartzen dut PN suiteren jakinarazpenak WhatsApp-en jasotzea zenbaki "
+"honetan."
+
+msgid "Sign-in and account security notices."
+msgstr "Saioa hasteko eta kontuaren segurtasun-oharrak."
+
+msgid "Stripe is not configured."
+msgstr "Stripe ez dago konfiguratuta."
+
+msgid "Add the credentials and save before testing. Nothing was sent."
+msgstr "Gehitu kredentzialak eta gorde probatu aurretik. Ez zen ezer bidali."
+
+msgid ""
+"Choose the page to redirect users to after successful login. If an already "
+"logged-in user visits this form, they will be automatically redirected to "
+"this page."
+msgstr ""
+"Aukeratu erabiltzaileak birbideratzeko orria saioa arrakastatsua izan "
+"ondoren. Dagoeneko saioa hasita dagoen erabiltzaile batek formulario hau "
+"bisitatzen badu, automatikoki orrialde honetara birbideratuko da."
+
+msgid ""
+"Add the %s credentials before switching the channel on. Nothing was saved."
+msgstr "Gehitu%skredentzialak kanala piztu aurretik. Ez zen ezer salbatu."
+
+msgid "[%s] Your account is awaiting approval"
+msgstr "[%s] Zure kontua onarpenaren zain dago"
+
+msgid "Plan"
+msgstr "Plana"
+
+msgid "Something went wrong. Please try again."
+msgstr "Zerbait gaizki joan da. Mesedez, saiatu berriro."
+
+msgid ""
+"Payment received. Your membership activates as soon as Stripe confirms it, "
+"usually within a few seconds — refresh this page if it does not show yet."
+msgstr ""
+"Jasotako ordainketa. Zure kidetza Stripe-k baieztatu bezain laster "
+"aktibatzen da, normalean segundo gutxiren buruan; freskatu orri hau oraindik"
+" agertzen ez bada."
+
+msgid "Cancel editing"
+msgstr "Utzi edizioa"
+
+msgid "Confirm linking this sign-in method to your account?"
+msgstr ""
+"Saioa hasteko metodo hau zure kontuarekin lotzen duzula berretsi nahi duzu?"
+
+msgid ""
+"Transactional notices default to email on; everything else is off until you "
+"switch it on. Channels the site has not connected yet are shown disabled and"
+" keep your previous choice."
+msgstr ""
+"Transakzio-oharrak posta elektronikoa aktibatzen dute lehenetsita; beste "
+"guztia itzalita dago piztu arte. Guneak oraindik konektatu ez dituen kanalak"
+" desgaituta agertzen dira eta mantendu aurreko aukera."
+
+msgid "SMS phone"
+msgstr "SMS telefonoa"
+
+msgid ""
+"Revoke this membership now? The role is removed immediately. This does not "
+"cancel billing in Stripe."
+msgstr ""
+"Kidetza kendu nahi duzu orain? Rola berehala kentzen da. Horrek ez du bertan"
+" behera uzten Stripe-n fakturazioa."
+
+msgid ""
+"This content is available to members only. <a href=\"%1$s\">Log in</a> or <a"
+" href=\"%2$s\">create an account</a> to continue reading."
+msgstr ""
+"Eduki hau kideentzat soilik dago eskuragarri.<a href=\"%1$s\">Hasi "
+"saioa</a>edo<a href=\"%2$s\">sortu</a>kontu bat irakurtzen jarraitzeko."
+
+msgid "Currency"
+msgstr "Moneta"
+
+msgid "Access days"
+msgstr "Sarbide egunak"
+
+msgid "Telegram"
+msgstr "Telegrama"
+
+msgid "Online courses, lessons, quizzes and certificates."
+msgstr "Lineako ikastaroak, ikasgaiak, galdetegiak eta ziurtagiriak."
+
+msgid "reCAPTCHA score: %1$.2f (Threshold: %2$.2f)\n"
+msgstr "reCAPTCHA puntuazioa: %1$.2f (Atalasea: %2$.2f)"
+
+msgid "Visible to any logged-in user (administrators always)."
+msgstr ""
+"Saioa hasitako edozein erabiltzailerentzat ikusgai (administratzaileak "
+"beti)."
+
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+"Suite osorako lizentzia bat (gune 1, 5 edo mugagabea), padresenlanube.com-en"
+" sinatutako eguneratzeekin"
+
+msgid "You do not have permission to create invitations."
+msgstr "Ez duzu gonbidapenak sortzeko baimenik."
+
+msgid "Destination Page (after login)"
+msgstr "Helmuga orria (saioa hasi ondoren)"
+
+msgid "Registration URL"
+msgstr "Erregistroaren URLa"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Task assigned to you"
+msgstr "Esleitu zaizun zeregina"
+
+msgid "You do not have permission to duplicate this item."
+msgstr "Ez duzu elementu hau bikoizteko baimenik."
+
+msgid "Course enrollment"
+msgstr "Ikastaroen matrikula"
+
+msgid "SMS"
+msgstr "SMSak"
+
+msgid "Account updates"
+msgstr "Kontuaren eguneraketak"
+
+msgid ""
+"Shown instead of the content. Leave empty to use the site-wide message from "
+"UsersPN > Access & approvals."
+msgstr ""
+"Edukiaren ordez erakusten da. Utzi hutsik Webgune osorako mezua erabiltzeko "
+"UsersPN > Sarbidea eta onarpenak."
+
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to sign in with %1$s using your email address. If this was you, confirm linking that identity to your account:\n"
+"\n"
+"%2$s\n"
+"\n"
+"The link expires in 30 minutes. If this was not you, ignore this email; no changes were made.\n"
+"\n"
+"%3$s"
+msgstr ""
+"Kaixo,\n"
+"\n"
+"Norbait %1$s-rekin saioa hasten saiatu da zure helbide elektronikoa erabiliz. Hau zu bazara, berretsi identitate hori zure kontuarekin lotzen duzula:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Esteka 30 minutu barru iraungiko da. Hau ez bazara, ez ikusi mezu elektroniko honi; ez zen aldaketarik egin.\n"
+"\n"
+"%3$s"
+
+msgid "Twilio Account SID"
+msgstr "Twilio kontuaren SID"
+
+msgid "Configure the newsletter form"
+msgstr "Konfiguratu buletin inprimakia"
+
+msgid "Access starts %d day after payment."
+msgid_plural "Access starts %d days after payment."
+msgstr[0] "Sarbidea ordainketatik %d egunera hasten da."
+msgstr[1] "Sarbidea ordainketatik %d egunera hasten da."
+
+msgid "Edit"
+msgstr "Editatu"
+
+msgid ""
+"From Stripe > Developers > API keys. Stored encrypted (enc:v1:) and never "
+"shown again; leave the masked value untouched to keep the current key, clear"
+" the field and save to switch memberships off. Use a test key (sk_test_…) "
+"while setting up."
+msgstr ""
+"Stripe> Garatzaileak> API gakoak. Enkriptatutako gordeta (enc:v1:) eta ez da"
+" berriro erakutsi; utzi maskaratutako balioa ukitu gabe uneko gakoa "
+"mantentzeko, garbitu eremua eta gorde kidetzak desaktibatzeko. Erabili "
+"proba-gako bat (sk_test_…) konfiguratzen duzun bitartean."
+
+msgid "Lead assigned to you"
+msgstr "Zuri esleitutako bezero potentziala"
+
+msgid ""
+"Registration approval is currently off, so new accounts can sign in "
+"immediately. Enable it under Settings if you want to review registrations "
+"first. Accounts already pending or rejected stay blocked until approved "
+"here."
+msgstr ""
+"Erregistroaren onarpena desaktibatuta dago, beraz, kontu berriek berehala "
+"hasi dezakete saioa. Gaitu Ezarpenak atalean erregistroak berrikusi nahi "
+"badituzu lehenik. Zain dauden edo baztertutako kontuak blokeatuta geratzen "
+"dira hemen onartu arte."
+
+msgid "every"
+msgstr "bakoitzean"
+
+msgid ""
+"International format with country code, for example +34600123456. It can be "
+"the same number as WhatsApp."
+msgstr ""
+"Nazioarteko formatua herrialde-kodearekin, adibidez +34600123456. WhatsApp-"
+"en zenbaki bera izan daiteke."
+
+msgid "Suite product updates"
+msgstr "Suite produktuen eguneraketak"
+
+msgid "UsersPN content access"
+msgstr "UsersPN edukien sarbidea"
+
+msgid ""
+"A possible fraudulent registration was detected on %s:\n"
+"\n"
+msgstr "Baliteke iruzurrezko erregistro bat detektatu zen%s-n:"
+
+msgid "Campaign sent report"
+msgstr "Kanpainak txostena bidali du"
+
+msgid "WordPress Application Password for an administrator account."
+msgstr "WordPress aplikazioaren pasahitza administratzaile-kontu baterako."
+
+msgid "WordPress user ID."
+msgstr "WordPress erabiltzailearen IDa."
+
+msgid "Cancelled"
+msgstr "Bertan behera utzita"
+
+msgid "Open your notification preferences"
+msgstr "Ireki jakinarazpen-hobespenak"
+
+msgid "Could not verify your identity with the provider."
+msgstr "Ezin izan da zure identitatea egiaztatu hornitzailearekin."
+
+msgid ""
+"When the profile icon is shown in the navigation menu, hide the WooCommerce "
+"My Account icon/link in the header so only the Users Manager profile icon is"
+" visible."
+msgstr ""
+"Profilaren ikonoa nabigazio menuan agertzen denean, ezkutatu WooCommerce "
+"Nire kontua ikonoa/esteka goiburuan, Erabiltzaileen kudeatzailearen "
+"profilaren ikonoa soilik ikusgai egon dadin."
+
+msgid "Login, registration, social login, 2FA and passkeys."
+msgstr "Saioa hasi, erregistratzea, saio-hasiera soziala, 2FA eta pasahitza."
+
+msgid "MailPN is active and sends suite email."
+msgstr "MailPN aktibo dago eta posta elektronikoa bidaltzen du."
+
+msgid "Task due reminder"
+msgstr "Zereginaren abisua"
+
+msgid "Label"
+msgstr "Etiketa"
+
+msgid "%s — PN Suite API"
+msgstr "%s— PN Suite APIa"
+
+msgid ""
+"Which plugins may use each connected channel. Email is always available so "
+"transactional notices keep working; users still choose per event in their "
+"profile."
+msgstr ""
+"Zein plugin-ek erabil dezaketen konektatutako kanal bakoitza. Posta "
+"elektronikoa beti dago eskuragarri, transakzio-oharrak funtzionatzen "
+"jarraitzeko; erabiltzaileek oraindik aukeratzen dute beren profileko "
+"gertaera bakoitzeko."
+
+msgid "Checkout cancel URL"
+msgstr "Checkout bertan behera uzteko URLa"
+
+msgid "Sending..."
+msgstr "Bidaltzen..."
+
+msgid ""
+"Abilities provided by the PN Suite plugins (UsersPN, MailPN, PN Customers "
+"Manager, PN Tasks Manager, PN Cookies Manager, PN Learning Manager)."
+msgstr ""
+"PN Suite pluginek emandako gaitasunak (UsersPN, MailPN, PN Bezeroen "
+"Kudeatzailea, PN Zereginen Kudeatzailea, PN Cookieen Kudeatzailea, PN "
+"Ikasketa Kudeatzailea)."
+
+msgid "None."
+msgstr "Bat ere ez."
+
+msgid "Sequential Login (Preview)"
+msgstr "Saio-hasiera sekuentziala (aurrebista)"
+
+msgid "Consent report"
+msgstr "Adostasun txostena"
+
+msgid "Email only"
+msgstr "Posta elektronikoa soilik"
+
+msgid ""
+"Your account is awaiting administrator approval, so memberships are not "
+"available yet."
+msgstr ""
+"Zure kontua administratzailearen onespenaren zain dago, beraz, kidetzak "
+"oraindik ez daude erabilgarri."
+
+msgid "Show Forgot Password link"
+msgstr "Erakutsi Ahaztutako pasahitza esteka"
+
+msgid "Save integrations"
+msgstr "Gorde integrazioak"
+
+msgid ""
+"Your account is awaiting administrator approval. You will receive an email "
+"once it has been approved."
+msgstr ""
+"Zure kontua administratzailearen onespenaren zain dago. Mezu elektroniko bat"
+" jasoko duzu onartutakoan."
+
+msgid "I agree to receive PN suite notifications by SMS at this number."
+msgstr ""
+"Onartzen dut zenbaki honetan PN suiteren jakinarazpenak SMS bidez jasotzea."
+
+msgid ""
+"Your account has been created and is awaiting administrator approval. You "
+"will receive an email once it has been approved."
+msgstr ""
+"Zure kontua sortu da eta administratzailearen onespenaren zain dago. Mezu "
+"elektroniko bat jasoko duzu onartutakoan."
+
+msgid "Access duration (days)"
+msgstr "Sarbidearen iraupena (egunak)"
+
+msgid "Step 1: Email Address -> Step 2: Password"
+msgstr "1. urratsa: Helbide elektronikoa -> 2. urratsa: Pasahitza"
+
+msgid "(no title) #%d"
+msgstr "(izenbururik gabe) #%d"
+
+msgid "Send test message"
+msgstr "Bidali proba-mezua"
+
+msgid "Test destination"
+msgstr "Proba-helmuga"
+
+msgid "Test message"
+msgstr "Proba-mezua"
+
+msgid ""
+"Prefilled with your configured destination. Message the bot first, or "
+"Telegram will reject the test. The test destination is not saved."
+msgstr ""
+"Konfiguratutako helmugarekin beteta. Idatzi lehenik botari, bestela "
+"Telegramek proba baztertuko du. Proba-helmuga ez da gordetzen."
+
+msgid ""
+"Prefilled with your configured destination. Uses the approved template "
+"configured in MailPN when there is one; otherwise free-form text, which Meta"
+" only delivers inside an open 24-hour window. The test destination is not "
+"saved."
+msgstr ""
+"Konfiguratutako helmugarekin beteta. MailPN-en konfiguratutako txantiloi "
+"onartua erabiltzen du, badago; bestela testu librea, Metak 24 orduko leiho "
+"ireki baten barruan bakarrik entregatzen duena. Proba-helmuga ez da "
+"gordetzen."
+
+msgid ""
+"Save first, then test each connection. “Test connection” only reads account "
+"information; “Send test message” sends a real message to the test "
+"destination."
+msgstr ""
+"Gorde lehenik, gero probatu konexio bakoitza. «Probatu konexioa» kontuaren "
+"informazioa bakarrik irakurtzen du; «Bidali proba-mezua» benetako mezu bat "
+"bidaltzen du proba-helmugara."
+
+msgid ""
+"Suite integrations saved. Test the connection or send a test message to "
+"verify each channel."
+msgstr ""
+"Suitearen integrazioak gordeta. Probatu konexioa edo bidali proba-mezu bat "
+"kanal bakoitza egiaztatzeko."
+
+msgid ""
+"Add the credentials and save before sending a test message. Nothing was "
+"sent."
+msgstr ""
+"Gehitu kredentzialak eta gorde proba-mezu bat bidali aurretik. Ez da ezer "
+"bidali."
+
+msgid ""
+"Add a test destination first: your Telegram chat ID or WhatsApp phone, in "
+"your profile Notifications tab or in the test field here."
+msgstr ""
+"Gehitu lehenik proba-helmuga bat: zure Telegram txat IDa edo WhatsApp "
+"telefonoa, profileko Jakinarazpenak fitxan edo hemengo proba-eremuan."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers, groups are negative) or @channel."
+msgstr ""
+"Sartu baliozko Telegram txat ID bat (zenbakiak; taldeak negatiboak dira) edo"
+" @kanala."
+
+msgid ""
+"Enter a valid WhatsApp phone in international format, for example "
+"+34600123456."
+msgstr ""
+"Sartu baliozko WhatsApp telefono bat nazioarteko formatuan, adibidez "
+"+34600123456."
+
+msgid "Wait a few seconds before sending another test message."
+msgstr "Itxaron segundo batzuk beste proba-mezu bat bidali aurretik."
+
+msgid ""
+"Test message from %1$s. If you can read this, %2$s notifications are "
+"working."
+msgstr ""
+"%1$s-(e)tik proba-mezua. Hau irakur badezakezu, %2$s jakinarazpenak lanean "
+"ari dira."
+
+msgid "Test message sent to %1$s. Check your %2$s app."
+msgstr "Proba-mezua %1$s-(e)ra bidalita. Begiratu zure %2$s aplikazioa."
+
+msgid "Allowed roles"
+msgstr "Baimendutako rolak"
+
+msgid "Select roles…"
+msgstr "Hautatu rolak…"
+
+msgid "Search roles…"
+msgstr "Bilatu rolak…"
+
+msgid ""
+"Search and select one or more roles. Leave it empty to allow any logged-in "
+"user."
+msgstr ""
+"Bilatu eta hautatu rol bat edo gehiago. Utzi hutsik saioa hasita duen "
+"edozein erabiltzaileri baimena emateko."
+
+msgid "No roles match your search."
+msgstr "Ez dago zure bilaketarekin bat datorren rolik."
+
+msgid "No roles available."
+msgstr "Ez dago rol erabilgarririk."
+
+msgid "Clear all"
+msgstr "Garbitu dena"
+
+msgid "Remove %s"
+msgstr "Kendu %s"
+
+#: includes/class-userspn-forms.php
+msgid "Options"
+msgstr "Aukerak"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Option"
+msgstr "Aukera"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Order option"
+msgstr "Ordenatu aukera"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move up"
+msgstr "Igo"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move down"
+msgstr "Jaitsi"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Remove option"
+msgstr "Ezabatu aukera"
+
+#: includes/class-userspn-forms.php
+msgid "Add option"
+msgstr "Gehitu aukera"
+
+#: includes/class-userspn-forms.php
+msgid "Paste list"
+msgstr "Itsatsi zerrenda"
+
+#: includes/class-userspn-forms.php
+msgid "Paste options"
+msgstr "Itsatsi aukerak"
+
+#: includes/class-userspn-forms.php
+msgid "Write or paste one option per line. If they come separated by commas in a single line, they will also be split."
+msgstr "Idatzi edo itsatsi aukera bat lerro bakoitzeko. Lerro bakarrean komaz bereizita badatoz, banandu egingo dira ere bai."
+
+#: includes/class-userspn-forms.php
+msgid "Add to the current options"
+msgstr "Gehitu uneko aukerei"
+
+#: includes/class-userspn-forms.php
+msgid "Replace the current options"
+msgstr "Ordeztu uneko aukerak"
+
+#: includes/class-userspn-common.php
+msgid "Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options."
+msgstr "Aukerek etiketa bakarrak izan behar dituzte: etiketa bera duten bi aukerek balio bera gordeko lukete. Aldatu izena edo ezabatu markatutako aukerak."
+
+#: includes/class-userspn-common.php
+msgid "Please write or paste at least one option first."
+msgstr "Idatzi edo itsatsi gutxienez aukera bat lehenik."

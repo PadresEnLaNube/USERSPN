@@ -276,7 +276,7 @@ class USERSPN_2FA_Profile {
                             <!-- Backup Codes Section -->
                             <div class="userspn-2fa-backup-section userspn-mb-15">
                                 <button type="button" id="userspn-2fa-show-backup-codes" class="userspn-btn userspn-btn-secondary userspn-width-100-percent userspn-mb-10">
-                                    <i class="material-icons-outlined userspn-vertical-align-middle">vpn_key</i>
+                                    
                                     <?php echo esc_html__('Regenerate Backup Codes', 'userspn'); ?>
                                 </button>
                                 <small class="userspn-display-block userspn-text-muted">
@@ -289,7 +289,7 @@ class USERSPN_2FA_Profile {
                                     </p>
                                     <div id="userspn-2fa-backup-codes-list" class="userspn-mb-10"></div>
                                     <button type="button" id="userspn-2fa-copy-backup-codes" class="userspn-btn userspn-btn-mini userspn-btn-primary">
-                                        <i class="material-icons-outlined userspn-vertical-align-middle userspn-font-size-16">content_copy</i>
+                                        
                                         <?php echo esc_html__('Copy codes', 'userspn'); ?>
                                     </button>
                                 </div>
@@ -299,7 +299,7 @@ class USERSPN_2FA_Profile {
                             <?php if (!$is_2fa_required): ?>
                                 <div class="userspn-2fa-disable-section">
                                     <button type="button" id="userspn-2fa-disable-btn" class="userspn-btn userspn-btn-danger userspn-width-100-percent">
-                                        <i class="material-icons-outlined userspn-vertical-align-middle">block</i>
+                                        
                                         <?php echo esc_html__('Disable Two-Factor Authentication', 'userspn'); ?>
                                     </button>
 

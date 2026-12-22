@@ -9,16 +9,21 @@
         return;
       }
 
-      // Move the popup and overlay to body to escape any stacking context
-      // (e.g. WordPress block navigation uses z-index that traps child elements)
-      if (!popupElement.parent().is('body')) {
-        $('body').append(popupElement);
-      }
+      // Resolve and place the overlay at body level FIRST, then the popup:
+      // the popup must land after the overlay in the DOM so it paints above
+      // it even if their z-index values ever tie.
       // Use only the first global overlay (ignore any nested/duplicate overlays)
       var $overlay = $('body > .userspn-popup-overlay').first();
       if (!$overlay.length) {
         $overlay = $('.userspn-popup-overlay').first();
         $('body').append($overlay);
+      }
+
+      // Move the popup to body (after the overlay) to escape any stacking
+      // context (e.g. WordPress block navigation uses z-index that traps
+      // child elements)
+      if (!popupElement.parent().is('body')) {
+        $('body').append(popupElement);
       }
 
       if (typeof options.beforeShow === 'function') {

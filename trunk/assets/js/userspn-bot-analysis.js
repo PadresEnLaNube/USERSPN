@@ -1,29 +1,15 @@
 (function($) {
     'use strict';
 
-    // Global function to open bot analysis popup
+    // Global function to open bot analysis popup (via USERSPN_Popups;
+    // closing is handled globally by userspn-popups.js: close button,
+    // shared overlay click and ESC)
     window.userspn_open_bot_analysis_popup = function() {
-        console.log('Opening bot analysis popup...');
-        console.log('Chart.js available:', typeof Chart !== 'undefined');
-        
-        $('#userspn-bot-analysis-popup').removeClass('userspn-display-none-soft').addClass('userspn-display-block');
-        $('body > .userspn-popup-overlay').first().removeClass('userspn-display-none-soft').addClass('userspn-display-block');
+        USERSPN_Popups.open('userspn-bot-analysis-popup');
         loadBotAnalysisResults();
     };
 
     $(document).ready(function() {
-        // Close popup handlers
-        $(document).on('click', '.userspn-popup-close-wrapper', function() {
-            $('#userspn-bot-analysis-popup').removeClass('userspn-display-block').addClass('userspn-display-none-soft');
-            $('body > .userspn-popup-overlay').first().removeClass('userspn-display-block').addClass('userspn-display-none-soft');
-        });
-        
-        // Close popup when clicking overlay
-        $(document).on('click', '.userspn-popup-overlay', function() {
-            $('#userspn-bot-analysis-popup').removeClass('userspn-display-block').addClass('userspn-display-none-soft');
-            $('body > .userspn-popup-overlay').first().removeClass('userspn-display-block').addClass('userspn-display-none-soft');
-        });
-
         // Start analysis button
         $(document).on('click', '#userspn-start-bot-analysis', function() {
             var $btn = $(this);
@@ -321,16 +307,11 @@
                 return;
             }
             
-            // Load Chart.js dynamically
-            var script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js';
-            script.onload = function() {
-                resolve();
-            };
-            script.onerror = function() {
-                reject('Failed to load Chart.js');
-            };
-            document.head.appendChild(script);
+            // Chart.js is bundled with the plugin and enqueued as a
+            // dependency of this script (chart-js handle); it is never
+            // loaded from a CDN. If it is still missing, fail so the
+            // caller can show the charts-unavailable message.
+            reject('Chart.js not available');
         });
     }
     
@@ -350,7 +331,7 @@
         
         // Retry button handler
         $(document).on('click', '#userspn-retry-charts', function() {
-            $(this).text('Loading...').prop('disabled', true);
+            $(this).html('<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>').prop('disabled', true);
             loadChartJS().then(function() {
                 location.reload(); // Reload to recreate charts
             }).catch(function() {

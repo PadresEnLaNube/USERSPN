@@ -699,6 +699,244 @@ class USERSPN_Notifications {
     return ['status' => 'error', 'message' => $message];
   }
 
+
+  /** Destination prefilled for an admin test message (never saved). */
+  public static function default_test_destination($channel) {
+    $channel = sanitize_key((string) $channel);
+    $destination = self::destination(get_current_user_id(), $channel);
+    if ($destination !== '' || $channel !== 'telegram') {
+      return $destination;
+    }
+    // Fallback: the default chat configured for MailPN notifications.
+    $raw = get_option('pn_suite_integrations', []);
+    if (is_array($raw)) {
+      foreach (['default_chat_id', 'telegram_chat_id', 'telegram_default_chat_id'] as $key) {
+        if (!empty($raw['telegram'][$key]) && is_scalar($raw['telegram'][$key])) {
+          return self::normalize_telegram_chat_id((string) $raw['telegram'][$key]);
+        }
+        if (!empty($raw[$key]) && is_scalar($raw[$key])) {
+          return self::normalize_telegram_chat_id((string) $raw[$key]);
+        }
+      }
+    }
+    return '';
+  }
+
+  private static function masked_destination($destination) {
+    $destination = (string) $destination;
+    $length = strlen($destination);
+    if ($length <= 4) {
+      return $destination;
+    }
+    return str_repeat('•', min(6, $length - 4)) . substr($destination, -4);
+  }
+
+  /** Approved WhatsApp template configured for MailPN, if any. */
+  private static function whatsapp_template_config() {
+    $raw = get_option('pn_suite_integrations', []);
+    $get = function ($key, $aliases = []) use ($raw) {
+      if (is_array($raw) && isset($raw['whatsapp'][$key]) && is_scalar($raw['whatsapp'][$key])) {
+        return (string) $raw['whatsapp'][$key];
+      }
+      foreach ($aliases as $alias) {
+        if (is_array($raw) && isset($raw[$alias]) && is_scalar($raw[$alias])) {
+          return (string) $raw[$alias];
+        }
+      }
+      return '';
+    };
+    $language = $get('template_language', ['whatsapp_template_language']);
+    $version = $get('api_version', ['whatsapp_api_version']);
+    return [
+      'template_name' => sanitize_text_field($get('template_name', ['whatsapp_template_name', 'whatsapp_template'])),
+      'template_language' => preg_match('/^[a-z]{2,3}(_[A-Z]{2})?$/', $language) ? $language : 'en_US',
+      'template_parameters' => $get('template_parameters', ['whatsapp_template_parameters']) ?: '{title},{body}',
+      'api_version' => preg_match('/^v\d+\.\d+$/', $version) ? $version : 'v21.0',
+    ];
+  }
+
+  /**
+   * Send a real test message to $destination (or the current admin's
+   * configured destination when empty) on Telegram or WhatsApp.
+   * Administrators only; the AJAX handler also verifies the nonce.
+   * Returns ['status' => ..., 'message' => ...].
+   */
+  /**
+   * Decode HTML entities (&amp;, &euro;, &nbsp;, ...) before text
+   * leaves WordPress: Telegram, WhatsApp and SMS are plain text and
+   * would show the entity literally ("Reset &amp; Grow").
+   * Guard: pn-external-channels-entity-decode-20261220.
+   */
+  private static function decode_entities($text) {
+    return html_entity_decode((string) $text, ENT_QUOTES, 'UTF-8');
+  }
+
+  public static function send_test_message($channel, $destination = '') {
+    $channel = sanitize_key((string) $channel);
+    if (!current_user_can('manage_options')) {
+      return ['status' => 'error', 'message' => __('You do not have permission to do this.', 'userspn')];
+    }
+    if (!in_array($channel, ['telegram', 'whatsapp'], true)) {
+      return ['status' => 'error', 'message' => __('Unknown channel.', 'userspn')];
+    }
+    if (!self::channel_configured($channel)) {
+      return ['status' => 'not_configured', 'message' => __('Add the credentials and save before sending a test message. Nothing was sent.', 'userspn')];
+    }
+    $destination = trim((string) $destination);
+    if ($destination === '') {
+      $destination = self::default_test_destination($channel);
+    }
+    if ($destination === '') {
+      return ['status' => 'error', 'message' => __('Add a test destination first: your Telegram chat ID or WhatsApp phone, in your profile Notifications tab or in the test field here.', 'userspn')];
+    }
+    $normalized = $channel === 'telegram'
+      ? self::normalize_telegram_chat_id($destination)
+      : self::normalize_phone($destination);
+    if ($normalized === '') {
+      return ['status' => 'error', 'message' => $channel === 'telegram'
+        ? __('Enter a valid Telegram chat ID (numbers, groups are negative) or @channel.', 'userspn')
+        : __('Enter a valid WhatsApp phone in international format, for example +34600123456.', 'userspn')];
+    }
+    $destination = $normalized;
+
+    // One test per admin and channel every 20 seconds.
+    $rate_key = 'userspn_int_test_' . $channel . '_' . get_current_user_id();
+    if (get_transient($rate_key)) {
+      return ['status' => 'error', 'message' => __('Wait a few seconds before sending another test message.', 'userspn')];
+    }
+    set_transient($rate_key, 1, 20);
+
+    $site_name = self::decode_entities(get_bloginfo('name'));
+    $channel_label = self::channels()[$channel];
+    /* translators: 1: site name, 2: channel name (Telegram or WhatsApp). */
+    $text = sprintf(__('Test message from %1$s. If you can read this, %2$s notifications are working.', 'userspn'), $site_name, $channel_label);
+    $config = self::integrations_config();
+    $secret = self::secret_value(self::secret_option_keys()[$channel][0]);
+
+    if ($channel === 'telegram') {
+      $response = wp_remote_post(
+        'https://api.telegram.org/bot' . $secret . '/sendMessage',
+        [
+          'timeout' => 15,
+          'headers' => ['Content-Type' => 'application/json'],
+          'body' => wp_json_encode([
+            'chat_id' => $destination,
+            'text' => $text,
+            'disable_web_page_preview' => true,
+          ]),
+        ]
+      );
+    } else {
+      $template = self::whatsapp_template_config();
+      $to = preg_replace('/\D+/', '', $destination);
+      if ($template['template_name'] !== '') {
+        $user = wp_get_current_user();
+        $values = [
+          '{title}' => __('Test message', 'userspn'),
+          '{body}' => $text,
+          '{url}' => home_url('/'),
+          '{site_name}' => $site_name,
+          '{user_name}' => $user ? self::decode_entities($user->display_name) : '',
+        ];
+        $parameters = [];
+        foreach (explode(',', $template['template_parameters']) as $placeholder) {
+          $placeholder = trim($placeholder);
+          if ($placeholder === '') {
+            continue;
+          }
+          $value = isset($values[$placeholder]) ? $values[$placeholder] : $placeholder;
+          $value = trim(preg_replace('/\s+/', ' ', (string) $value));
+          $parameters[] = ['type' => 'text', 'text' => $value === '' ? '-' : $value];
+        }
+        $payload = [
+          'messaging_product' => 'whatsapp',
+          'to' => $to,
+          'type' => 'template',
+          'template' => [
+            'name' => $template['template_name'],
+            'language' => ['code' => $template['template_language']],
+          ],
+        ];
+        if ($parameters) {
+          $payload['template']['components'] = [['type' => 'body', 'parameters' => $parameters]];
+        }
+      } else {
+        // Free-form text: Meta only delivers it inside an open
+        // 24-hour customer window.
+        $payload = [
+          'messaging_product' => 'whatsapp',
+          'to' => $to,
+          'type' => 'text',
+          'text' => ['body' => $text],
+        ];
+      }
+      $response = wp_remote_post(
+        'https://graph.facebook.com/' . $template['api_version'] . '/'
+          . rawurlencode($config['channels']['whatsapp']['phone_number_id']) . '/messages',
+        [
+          'timeout' => 15,
+          'headers' => [
+            'Content-Type' => 'application/json',
+            'Authorization' => 'Bearer ' . $secret,
+          ],
+          'body' => wp_json_encode($payload),
+        ]
+      );
+    }
+
+    $audit = function ($ok) use ($channel, $destination) {
+      if (class_exists('USERSPN_Security') && method_exists('USERSPN_Security', 'log_audit_event')) {
+        USERSPN_Security::log_audit_event(
+          'suite_integration_test_message',
+          'Suite integration test message ' . ($ok ? 'sent' : 'failed'),
+          ['channel' => $channel, 'destination_hash' => hash('sha256', $destination)],
+          get_current_user_id()
+        );
+      }
+    };
+
+    if (is_wp_error($response)) {
+      $message = str_replace($secret, '***', $response->get_error_message());
+      self::store_channel_status($channel, 'error', $message);
+      $audit(false);
+      return ['status' => 'error', 'message' => $message];
+    }
+
+    $code = (int) wp_remote_retrieve_response_code($response);
+    $body = json_decode((string) wp_remote_retrieve_body($response), true);
+    $ok = $channel === 'telegram'
+      ? ($code === 200 && !empty($body['ok']))
+      : ($code >= 200 && $code < 300 && !empty($body['messages'][0]['id']));
+    if ($ok) {
+      self::store_channel_status($channel, 'connected', self::masked_destination($destination));
+      $audit(true);
+      return [
+        'status' => 'connected',
+        /* translators: 1: masked destination, 2: channel name. */
+        'message' => sprintf(__('Test message sent to %1$s. Check your %2$s app.', 'userspn'), self::masked_destination($destination), $channel_label),
+      ];
+    }
+
+    $provider_message = '';
+    if (is_array($body)) {
+      if (!empty($body['description'])) {
+        $provider_message = (string) $body['description'];
+      } elseif (!empty($body['error']['message'])) {
+        $provider_message = (string) $body['error']['message'];
+      } elseif (!empty($body['message'])) {
+        $provider_message = (string) $body['message'];
+      }
+    }
+    $provider_message = str_replace($secret, '***', $provider_message);
+    $message = $provider_message !== ''
+      ? sanitize_text_field($provider_message)
+      /* translators: %d: HTTP status code returned by the provider. */
+      : sprintf(__('The provider answered with HTTP %d.', 'userspn'), $code);
+    self::store_channel_status($channel, 'error', $message);
+    $audit(false);
+    return ['status' => 'error', 'message' => $message];
+  }
+
   // =====================================================================
   // Saving (AJAX handlers live in USERSPN_Ajax; nonce + capability are
   // re-checked here so the methods are safe to call from anywhere).
@@ -795,6 +1033,31 @@ class USERSPN_Notifications {
         continue;
       }
       $prefs[$plugin][$event][$channel] = !empty($submitted[$plugin][$event][$channel]);
+    }
+
+    // Per-plugin master switches: every rendered plugin sends a
+    // pn_plugin_present marker. When its switch comes back off, every
+    // preference of that plugin is forced off, whatever the individual
+    // toggles say. When it comes back on, the individual toggles
+    // submitted above are respected as they are (nothing is invented
+    // for a section the user never opened).
+    $plugins_present = isset($_POST['pn_plugin_present']) && is_array($_POST['pn_plugin_present'])
+      ? array_map('sanitize_text_field', wp_unslash($_POST['pn_plugin_present'])) : [];
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- master switches are allowlisted against the catalog below.
+    $plugins_enabled = isset($_POST['pn_plugin_enabled']) && is_array($_POST['pn_plugin_enabled']) ? wp_unslash($_POST['pn_plugin_enabled']) : [];
+    foreach ($plugins_present as $plugin_key) {
+      $plugin_key = sanitize_key($plugin_key);
+      if (!isset($catalog[$plugin_key]['events'])) {
+        continue;
+      }
+      if (!empty($plugins_enabled[$plugin_key])) {
+        continue;
+      }
+      foreach ($catalog[$plugin_key]['events'] as $event_key => $event_item) {
+        foreach ((array) $event_item['channels'] as $event_channel) {
+          $prefs[$plugin_key][$event_key][$event_channel] = false;
+        }
+      }
     }
 
     update_user_meta($user_id, self::PREFS_META, $prefs);
@@ -989,7 +1252,7 @@ class USERSPN_Notifications {
         ],
       ], get_current_user_id());
     }
-    return ['success' => true, 'message' => __('Suite integrations saved. Use “Test connection” to verify each channel; no message is sent by the test.', 'userspn')];
+    return ['success' => true, 'message' => __('Suite integrations saved. Test the connection or send a test message to verify each channel.', 'userspn')];
   }
 
   // =====================================================================
@@ -1109,16 +1372,34 @@ class USERSPN_Notifications {
       </div>
 
       <h4><?php esc_html_e('What you receive, per plugin and channel', 'userspn'); ?></h4>
-      <p><small><?php esc_html_e('Transactional notices default to email on; everything else is off until you switch it on. Channels the site has not connected yet are shown disabled and keep your previous choice.', 'userspn'); ?></small></p>
+      <p><small><?php esc_html_e('Transactional notices default to email on; everything else is off until you switch it on. Channels the site has not connected yet are shown disabled and keep your previous choice.', 'userspn'); ?> <?php esc_html_e('Each plugin starts collapsed: open it to see its events, or use its switch to turn all of its notifications on or off at once.', 'userspn'); ?></small></p>
 
       <?php foreach ($catalog as $plugin => $plugin_data): ?>
-        <div class="userspn-pn-notif-plugin" data-plugin="<?php echo esc_attr($plugin); ?>">
+        <?php
+        $plugin_body_id = $instance . '-plugin-' . sanitize_key($plugin);
+        $plugin_any_on = false;
+        foreach ($plugin_data['events'] as $event_key => $event_item) {
+          foreach ((array) $event_item['channels'] as $event_channel) {
+            if (self::effective_preference($user_id, $plugin, $event_key, $event_channel, $catalog)) {
+              $plugin_any_on = true;
+              break 2;
+            }
+          }
+        }
+        ?>
+        <div class="userspn-pn-notif-plugin userspn-pn-notif-collapsed<?php echo $plugin_any_on ? '' : ' userspn-pn-notif-plugin-off'; ?>" data-plugin="<?php echo esc_attr($plugin); ?>">
+          <input type="hidden" name="pn_plugin_present[]" value="<?php echo esc_attr($plugin); ?>">
           <div class="userspn-pn-notif-plugin-head">
-            <strong><?php echo esc_html($plugin_data['label']); ?></strong>
-            <span>
-              <button type="button" class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-pn-notif-bulk" data-bulk="email"><?php esc_html_e('Email only', 'userspn'); ?></button>
-              <button type="button" class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-pn-notif-bulk" data-bulk="off"><?php esc_html_e('All off', 'userspn'); ?></button>
-            </span>
+            <button type="button" class="userspn-pn-notif-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr($plugin_body_id); ?>" aria-label="<?php echo esc_attr(sprintf(/* translators: %s: plugin name. */ __('Notification settings for %s', 'userspn'), $plugin_data['label'])); ?>">
+              <span class="userspn-pn-notif-chevron" aria-hidden="true"></span>
+              <strong><?php echo esc_html($plugin_data['label']); ?></strong>
+            </button>
+            <?php echo self::switch_html('pn_plugin_enabled[' . $plugin . ']', $plugin_any_on, false, sprintf(/* translators: %s: plugin name. */ __('%s notifications', 'userspn'), $plugin_data['label'])); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr/checked above. ?>
+          </div>
+          <div class="userspn-pn-notif-plugin-body" id="<?php echo esc_attr($plugin_body_id); ?>" hidden>
+          <div class="userspn-pn-notif-plugin-tools">
+            <button type="button" class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-pn-notif-bulk" data-bulk="email"><?php esc_html_e('Email only', 'userspn'); ?></button>
+            <button type="button" class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-pn-notif-bulk" data-bulk="off"><?php esc_html_e('All off', 'userspn'); ?></button>
           </div>
           <div class="userspn-pn-notif-table-wrap">
             <table class="userspn-pn-notif-table">
@@ -1165,6 +1446,7 @@ class USERSPN_Notifications {
               </tbody>
             </table>
           </div>
+          </div>
         </div>
       <?php endforeach; ?>
 
@@ -1192,7 +1474,7 @@ class USERSPN_Notifications {
       return;
     }
     wp_enqueue_script('userspn-notifications', USERSPN_URL . 'assets/js/userspn-notifications.js', ['jquery'], USERSPN_VERSION, true);
-    wp_enqueue_style('userspn', USERSPN_URL . 'assets/css/userspn.css', [], USERSPN_VERSION);
+    wp_enqueue_style('userspn', USERSPN_URL . 'assets/css/userspn.css', [], ( defined( 'USERSPN_DIR' ) && file_exists( USERSPN_DIR . 'assets/css/userspn.css' ) ? filemtime( USERSPN_DIR . 'assets/css/userspn.css' ) : ( USERSPN_VERSION ) ));
     ?>
     <h2 id="userspn-notification-preferences"><?php esc_html_e('Suite notification preferences', 'userspn'); ?></h2>
     <p><?php esc_html_e('These are the same preferences as the Notifications tab in your profile popup: change them in either place and both stay in sync.', 'userspn'); ?></p>
@@ -1246,15 +1528,25 @@ class USERSPN_Notifications {
     $catalog = self::catalog();
     $channels = self::channels();
     ?>
-    <section id="userspn-suite-integrations" class="userspn-suite-integrations" style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:20px 24px;margin:0 0 30px;">
-      <h2 style="margin:0 0 8px;"><?php esc_html_e('Suite Integrations', 'userspn'); ?></h2>
+    <?php // pn-suite-integrations-settings-section-20261220: a settings section, saved by the settings Save button ?>
+    <div id="userspn-suite-integrations" class="userspn-toggle-wrapper userspn-section-wrapper userspn-position-relative userspn-suite-integrations"
+      data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>"
+      data-ajax-nonce="<?php echo esc_attr(wp_create_nonce('userspn-nonce')); ?>">
+      <a href="#" class="userspn-toggle userspn-width-100-percent userspn-text-decoration-none">
+        <div class="userspn-display-table userspn-width-100-percent userspn-mb-20">
+          <div class="userspn-display-inline-table userspn-width-90-percent">
+            <label class="userspn-cursor-pointer userspn-mb-20 userspn-color-main-0"><?php esc_html_e('Suite Integrations', 'userspn'); ?></label>
+          </div>
+          <div class="userspn-display-inline-table userspn-width-10-percent userspn-text-align-right">
+            <i class="material-icons-outlined userspn-cursor-pointer userspn-color-main-0">add</i>
+          </div>
+        </div>
+      </a>
+      <div class="userspn-content userspn-pl-10 userspn-toggle-content userspn-mb-20 userspn-display-none-soft">
       <p><?php esc_html_e('Your own notification preferences live in one central place: the Notifications tab of your profile popup, or your WordPress profile settings. Both edit the same data.', 'userspn'); ?>
         <a href="<?php echo esc_url(admin_url('profile.php#userspn-notification-preferences')); ?>"><?php esc_html_e('Open your notification preferences', 'userspn'); ?></a></p>
       <p><?php esc_html_e('Connect the notification channels shared by the whole PN suite. Users choose per plugin, event and channel in their profile Notifications tab; nothing is sent on Telegram, WhatsApp or SMS until the channel is connected here and the user has added a destination and given consent. API keys are stored encrypted, shown masked, and never included in settings exports.', 'userspn'); ?></p>
 
-      <form class="userspn-suite-integrations-form" method="post"
-        data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>"
-        data-ajax-nonce="<?php echo esc_attr(wp_create_nonce('userspn-nonce')); ?>">
         <?php wp_nonce_field('userspn_suite_integrations', 'pn_integrations_nonce'); ?>
 
         <h3><?php esc_html_e('Email', 'userspn'); ?></h3>
@@ -1291,6 +1583,14 @@ class USERSPN_Notifications {
           <button type="button" class="button userspn-pn-int-test" data-channel="telegram"><?php esc_html_e('Test connection', 'userspn'); ?></button>
           <span class="userspn-pn-int-test-result" data-channel="telegram" role="status" aria-live="polite"></span>
         </p>
+        <p>
+          <label for="pn_int_telegram_test_destination"><strong><?php esc_html_e('Test destination', 'userspn'); ?> — <?php esc_html_e('Telegram chat ID', 'userspn'); ?></strong></label><br>
+          <input type="text" id="pn_int_telegram_test_destination" class="regular-text userspn-pn-int-test-destination" data-channel="telegram" autocomplete="off"
+            value="<?php echo esc_attr(self::default_test_destination('telegram')); ?>" placeholder="123456789">
+          <br><small><?php esc_html_e('Prefilled with your configured destination. Message the bot first, or Telegram will reject the test. The test destination is not saved.', 'userspn'); ?></small><br>
+          <button type="button" class="button userspn-pn-int-send-test" data-channel="telegram"><?php esc_html_e('Send test message', 'userspn'); ?></button>
+          <span class="userspn-pn-int-send-test-result" data-channel="telegram" role="status" aria-live="polite"></span>
+        </p>
 
         <h3><?php esc_html_e('WhatsApp Cloud API', 'userspn'); ?></h3>
         <p><?php echo self::status_badge('whatsapp'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in status_badge(). ?></p>
@@ -1320,6 +1620,14 @@ class USERSPN_Notifications {
         <p>
           <button type="button" class="button userspn-pn-int-test" data-channel="whatsapp"><?php esc_html_e('Test connection', 'userspn'); ?></button>
           <span class="userspn-pn-int-test-result" data-channel="whatsapp" role="status" aria-live="polite"></span>
+        </p>
+        <p>
+          <label for="pn_int_whatsapp_test_destination"><strong><?php esc_html_e('Test destination', 'userspn'); ?> — <?php esc_html_e('WhatsApp phone', 'userspn'); ?></strong></label><br>
+          <input type="tel" id="pn_int_whatsapp_test_destination" class="regular-text userspn-pn-int-test-destination" data-channel="whatsapp" autocomplete="off"
+            value="<?php echo esc_attr(self::default_test_destination('whatsapp')); ?>" placeholder="+34600123456">
+          <br><small><?php esc_html_e('Prefilled with your configured destination. Uses the approved template configured in MailPN when there is one; otherwise free-form text, which Meta only delivers inside an open 24-hour window. The test destination is not saved.', 'userspn'); ?></small><br>
+          <button type="button" class="button userspn-pn-int-send-test" data-channel="whatsapp"><?php esc_html_e('Send test message', 'userspn'); ?></button>
+          <span class="userspn-pn-int-send-test-result" data-channel="whatsapp" role="status" aria-live="polite"></span>
         </p>
 
         <h3><?php esc_html_e('SMS (Twilio)', 'userspn'); ?></h3>
@@ -1384,12 +1692,9 @@ class USERSPN_Notifications {
         </div>
 
         <p class="userspn-pn-int-feedback" role="status" aria-live="polite"></p>
-        <p>
-          <input type="submit" class="button button-primary" value="<?php esc_attr_e('Save integrations', 'userspn'); ?>">
-          <small><?php esc_html_e('Save first, then test each connection. Tests only read account information; they never send a message.', 'userspn'); ?></small>
-        </p>
-      </form>
-    </section>
+        <p><small><?php esc_html_e('Save first, then test each connection. “Test connection” only reads account information; “Send test message” sends a real message to the test destination.', 'userspn'); ?></small></p>
+      </div>
+    </div>
     <?php
   }
 }

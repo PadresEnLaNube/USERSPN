@@ -49,7 +49,7 @@
 
 /* Dashboard popup specific styles */
 .userspn-dashboard .userspn-popup {
-    z-index: 10000 !important;
+    z-index: 2147483640 !important;
 }
 
 .userspn-dashboard .userspn-popup-content {
@@ -425,3 +425,109 @@ body.folded .userspn-settings-footer{left:36px}
 .wrap :is(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid #2271b1; outline-offset: 2px;
 }
+
+/* pn-suite-selector-overflow-fix: selectors/forms never exceed their container (mobile) */
+[class*="-input-wrapper"],[class*="-selector"],[class*="-selector__control"],[class*="-selector__menu"]{box-sizing:border-box;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,select[class*="-field"]{box-sizing:border-box;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+[class*="-selector__value-container"]{box-sizing:border-box;min-width:0;max-width:100%}
+[class*="-selector__single-value"],[class*="-selector__placeholder"],[class*="-selector__multi-value__label"]{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__input"]{box-sizing:border-box;min-width:0!important;max-width:100%}
+[class*="-selector__menu"]{left:0;right:auto;width:100%;overflow-x:hidden}
+[class*="-selector__option"]{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__search"] input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+@media (max-width:782px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
+
+/* pn-suite-compact-settings-footer: icon-only footer actions + compact Save, one line */
+.userspn-settings-footer{height:auto!important;min-height:52px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.userspn-settings-footer-inner,.userspn-settings-footer-content{display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:8px;width:100%;box-sizing:border-box;padding:6px 12px}
+.userspn-settings-footer-left{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;flex-wrap:nowrap!important}
+.userspn-settings-footer-right{display:flex;align-items:center;gap:6px;flex-wrap:nowrap!important;margin-left:auto;flex:0 0 auto}
+.userspn-settings-footer-version{white-space:nowrap}
+.userspn-settings-footer .userspn-settings-footer-icon-btn,.userspn-settings-footer-left a.userspn-settings-footer-icon-btn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;gap:0!important;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:0 0 auto;text-decoration:none}
+.userspn-settings-footer .userspn-settings-footer-icon-btn .material-icons-outlined,.userspn-settings-footer .userspn-settings-footer-icon-btn .material-symbols-outlined{font-size:20px;line-height:1}
+.userspn-settings-footer .userspn-settings-footer-icon-btn>span:not(.material-icons-outlined):not(.material-symbols-outlined):not([class*="badge"]){display:none!important}
+.userspn-settings-footer [class*="rp-badge"]{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:10px;line-height:16px;text-align:center}
+.userspn-settings-footer [id$="-save"],.userspn-settings-footer [id$="-save-settings"]{height:38px;padding:0 14px!important;white-space:nowrap;flex:0 0 auto;margin:0}
+.userspn-tooltip-box,.hostpn-tooltip-box{z-index:2147483643!important}
+@media (max-width:782px){
+.userspn-settings-footer-inner,.userspn-settings-footer-content{padding:6px 8px;gap:6px}
+.userspn-settings-footer-plugin-name{display:none!important}
+.userspn-settings-footer-version{font-size:11px}
+.userspn-settings-footer-right{gap:5px}
+}
+
+/* pn-suite-settings-style-mailpn-reference */
+body.wp-admin .userspn-options-fields{box-sizing:border-box;padding-left:20px;padding-right:20px}
+body.wp-admin .userspn-section-wrapper{margin:0 0 6px}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle{display:block;padding:14px 2px;text-decoration:none}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle label{color:var(--userspn-color-main);font-size:17px;font-weight:600;line-height:1.35;letter-spacing:0;background:transparent}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle i.material-icons-outlined,body.wp-admin .userspn-section-wrapper>.userspn-toggle i.material-symbols-outlined{color:var(--userspn-color-main);font-size:24px!important;width:24px;height:24px;line-height:24px;vertical-align:middle}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle-content{border-left:2px solid var(--userspn-color-main);padding-left:18px}
+body.wp-admin .userspn-input-wrapper .userspn-p-10{padding:10px}
+@media (max-width:782px){
+ body.wp-admin .userspn-options-fields{padding-left:10px;padding-right:10px}
+ body.wp-admin .userspn-section-wrapper{margin:0 0 4px;padding-left:0;padding-right:0}
+ body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:16px 0}
+ body.wp-admin .userspn-section-wrapper>.userspn-toggle label{font-size:17px}
+ body.wp-admin .userspn-section-wrapper>.userspn-toggle-content{padding-left:14px}
+ body.wp-admin .userspn-input-wrapper .userspn-p-10{padding:10px}
+}
+/* /pn-suite-settings-style-mailpn-reference */
+
+/* pn-suite-settings-density-20261220: borderless icons, half section spacing, wider content, slim footer */
+.userspn-settings-footer{min-height:44px!important;padding-bottom:env(safe-area-inset-bottom,0px)}
+.userspn-settings-footer-inner,.userspn-settings-footer-content{padding:4px 10px!important;gap:6px}
+.userspn-settings-footer .userspn-settings-footer-icon-btn,.userspn-settings-footer-left a.userspn-settings-footer-icon-btn{border:none!important;box-shadow:none!important;background:transparent!important;width:32px!important;height:32px!important;min-width:32px!important}
+.userspn-settings-footer [id$="-save"],.userspn-settings-footer [id$="-save-settings"]{height:34px!important;padding:0 12px!important;line-height:1}
+body.wp-admin .userspn-options-fields{padding-left:10px!important;padding-right:10px!important}
+body.wp-admin .userspn-section-wrapper{margin:0 0 3px!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:7px 2px!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle-content{padding-left:12px}
+@media (max-width:782px){
+.userspn-settings-footer-inner,.userspn-settings-footer-content{padding:3px 6px!important;gap:4px}
+body.wp-admin .userspn-options-fields{padding-left:4px!important;padding-right:4px!important}
+body.wp-admin .userspn-section-wrapper{margin:0 0 2px!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:8px 0!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle-content{padding-left:10px}
+}
+
+/* pn-suite-settings-density-v2-20261220: compact buttons and sections */
+body.wp-admin .userspn-options-fields .userspn-btn,body.wp-admin .userspn-options-fields .userspn-btn-mini,body.wp-admin .userspn-options-fields .userspn-btn-small{min-height:36px!important;height:auto!important;padding:6px 16px!important;line-height:1.25!important}
+body.wp-admin .userspn-options-fields .userspn-btn-mini{padding:4px 14px!important}
+.userspn-settings-footer{min-height:40px!important}
+.userspn-settings-footer-inner,.userspn-settings-footer-content{padding:2px 8px!important}
+.userspn-settings-footer [id$="-save"],.userspn-settings-footer [id$="-save-settings"]{height:32px!important;min-height:32px!important;padding:0 12px!important}
+body.wp-admin .userspn-section-wrapper{margin:0!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:4px 2px!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle label{line-height:1.2!important}
+body.wp-admin .userspn-input-wrapper .userspn-p-10{padding:4px!important}
+@media (max-width:782px){
+body.wp-admin .userspn-options-fields .userspn-btn,body.wp-admin .userspn-options-fields .userspn-btn-mini,body.wp-admin .userspn-options-fields .userspn-btn-small{min-height:36px!important;padding:5px 14px!important}
+body.wp-admin .userspn-section-wrapper{margin:0!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:3px 0!important}
+body.wp-admin .userspn-section-wrapper>.userspn-toggle label{font-size:16px!important;line-height:1.2!important}
+body.wp-admin .userspn-input-wrapper .userspn-p-10{padding:3px!important}
+.userspn-settings-footer-inner,.userspn-settings-footer-content{padding:2px 6px!important}
+}
+/* pn-suite-footer-icons-no-underline-20261220: settings footer icons never show the link
+   underline (it leaked onto the Material icon ligature, e.g. the
+   dashboard icon). */
+.userspn-settings-footer a, .userspn-settings-footer a:hover, .userspn-settings-footer a:focus,
+.userspn-settings-footer-icon-btn, .userspn-settings-footer-icon-btn:hover, .userspn-settings-footer-icon-btn:focus,
+.userspn-settings-footer-labelled-btn, .userspn-settings-footer-labelled-btn:hover,
+.userspn-settings-footer-labeled-btn, .userspn-settings-footer-labeled-btn:hover { text-decoration: none !important; }
+.userspn-settings-footer .material-icons-outlined { text-decoration: none !important; }
+
+/* pn-suite-settings-spacing-20261222: MailPN's Forms builder prints the
+   mailpn-mb-10 utility (margin-bottom:10px) on every field wrapper,
+   which is the air between its settings rows; this plugin's builder
+   prints no such class, so its settings rows sat 10px tighter. Same
+   margin here, scoped to the settings fields in wp-admin; the submit
+   wrapper is excluded so the homogeneous settings footer is untouched. */
+body.wp-admin .userspn-options-fields .userspn-input-wrapper:not([class*="_submit"]){margin-bottom:10px}
+
+/* pn-suite-settings-spacing-20261222: every other suite settings form
+   carries the -p-30 utility (padding:30px); the UsersPN form does not,
+   so its fields touched the form edges. Same inset here. */
+body.wp-admin .userspn-options-fields .userspn-form{padding:30px}

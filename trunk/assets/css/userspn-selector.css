@@ -1,6 +1,14 @@
+/* userspn-selector-width-fix-20261221: the selector never exceeds its
+   container. Same containment pattern as the PN Customers Manager
+   selector: every box is border-box with max-width:100% and min-width:0,
+   selected values wrap inside the control, and a single long label is
+   cut with an ellipsis instead of pushing the field wider. */
 .userspn-selector {
     position: relative;
     width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__control {
@@ -13,6 +21,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__control--is-open {
@@ -27,6 +38,9 @@
     align-items: center;
     gap: 4px;
     padding: 2px;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__multi-value {
@@ -38,11 +52,19 @@
     align-items: center;
     padding: 2px 6px;
     margin: 2px;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__multi-value__label {
     color: #222;
     font-size: 14px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .userspn-selector__multi-value__remove {
@@ -50,6 +72,7 @@
     cursor: pointer;
     margin-left: 4px;
     padding: 0 2px;
+    flex: none;
 }
 
 .userspn-selector__multi-value__remove:hover {
@@ -61,7 +84,9 @@
     outline: none;
     padding: 4px;
     flex: 1;
-    min-width: 60px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .userspn-selector__menu {
@@ -75,13 +100,22 @@
     margin-top: 4px;
     max-height: 300px;
     overflow-y: auto;
+    overflow-x: hidden;
     z-index: 1000;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__option {
     padding: 8px 12px;
     cursor: pointer;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .userspn-selector__option:hover {
@@ -102,6 +136,9 @@
 .userspn-selector__search {
     padding: 8px;
     border-bottom: 1px solid #dddddd;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__search input {
@@ -109,6 +146,9 @@
     padding: 6px;
     border: 1px solid #dddddd;
     border-radius: 4px;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .userspn-selector__placeholder {
@@ -117,6 +157,11 @@
     font-size: 15px;
     font-style: italic;
     user-select: none;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .userspn-selector__indicator {
@@ -147,8 +192,19 @@
     padding: 4px 8px;
     background: transparent;
     border: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     vertical-align: middle;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.userspn-selector__single-value__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .userspn-selector__single-value__remove {
@@ -158,6 +214,7 @@
     padding: 0 2px;
     font-size: 16px;
     transition: color 0.2s;
+    flex: none;
 }
 
 .userspn-selector__single-value__remove:hover {
@@ -167,3 +224,14 @@
 .userspn-icon-close{
     font-size:10px!important;
 }
+/* pn-suite-selector-overflow-fix: selectors/forms never exceed their container (mobile) */
+[class*="-input-wrapper"],[class*="-selector"],[class*="-selector__control"],[class*="-selector__menu"]{box-sizing:border-box;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,select[class*="-field"]{box-sizing:border-box;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+[class*="-selector__value-container"]{box-sizing:border-box;min-width:0;max-width:100%}
+[class*="-selector__single-value"],[class*="-selector__placeholder"],[class*="-selector__multi-value__label"]{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__input"]{box-sizing:border-box;min-width:0!important;max-width:100%}
+[class*="-selector__menu"]{left:0;right:auto;width:100%;overflow-x:hidden}
+[class*="-selector__option"]{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__search"] input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+@media (max-width:782px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}

@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Users manager - PN\n"
@@ -7,13 +8,13 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: userspn\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.7.2; wp-6.8.1\n"
-"X-Domain: userspn"
 
 #. 1: Number of completed fields, 2: Total number of fields
 #: includes/class-userspn-functions-user.php:849
@@ -179,8 +180,8 @@ msgid ""
 "better if you open this link in a private window or other browser."
 msgstr ""
 "Ahogy bejelentkezik egy új fiókkal, elveszíti hozzáférését a sajátjához, "
-"ezért jobb, ha ezt a hivatkozást privát ablakban vagy más böngészőben nyitja "
-"meg."
+"ezért jobb, ha ezt a hivatkozást privát ablakban vagy más böngészőben nyitja"
+" meg."
 
 #: includes/class-userspn-forms.php:331
 msgid "Atleast 8 Character"
@@ -230,12 +231,12 @@ msgstr ""
 #: includes/class-userspn-settings.php:411
 msgid ""
 "Check this option if you already have a newsletter form loaded in the page. "
-"For example, if you are using the shortcode [userspn-newsletter] in the page "
-"footer, you should check this option."
+"For example, if you are using the shortcode [userspn-newsletter] in the page"
+" footer, you should check this option."
 msgstr ""
 "Jelöld be ezt az opciót, ha már van betöltve egy hírlevél űrlap az oldalon. "
-"Például, ha a [userspn-newsletter] rövidkódot használod az oldal láblécében, "
-"akkor ezt az opciót kell bejelölnöd."
+"Például, ha a [userspn-newsletter] rövidkódot használod az oldal láblécében,"
+" akkor ezt az opciót kell bejelölnöd."
 
 #: includes/class-userspn-settings.php:53
 msgid "Choose the navigation menu where you want to add the profile icon."
@@ -445,8 +446,7 @@ msgstr "Email"
 
 #: includes/class-userspn-security.php:649
 #, php-format
-msgid ""
-"Email: %s\n"
+msgid "Email: %s\n"
 msgstr "E-mail cím: %s"
 
 #: includes/class-userspn-functions-user.php:1378
@@ -630,8 +630,8 @@ msgstr "Kép"
 #: includes/class-userspn-functions-user.php:1418
 msgid "Include \"on\" for checked of leave the cell empty for unchecked"
 msgstr ""
-"Bejelölt esetén a „be” jelölést kell használni, bejelölt esetén pedig üresen "
-"kell hagyni a cellát."
+"Bejelölt esetén a „be” jelölést kell használni, bejelölt esetén pedig üresen"
+" kell hagyni a cellát."
 
 #: includes/class-userspn-functions-user.php:1113
 msgid "Include your password to confirm deletion"
@@ -667,8 +667,7 @@ msgstr "Érvénytelen kiválasztási formátum."
 
 #: includes/class-userspn-security.php:651
 #, php-format
-msgid ""
-"IP: %s\n"
+msgid "IP: %s\n"
 msgstr "IP-cím: %s"
 
 #: includes/class-userspn-ajax.php:246
@@ -843,14 +842,14 @@ msgstr "Értesítések"
 #: includes/class-userspn-functions-user.php:520
 #: includes/class-userspn-functions-user.php:619
 #| msgid ""
-#| "Notifications are inactive. Please install and activate Mailing Manager - "
-#| "PN Plugin to allow integrated notifications in your platform."
+#| "Notifications are inactive. Please install and activate Mailing Manager - PN"
+#| " Plugin to allow integrated notifications in your platform."
 msgid ""
-"Notifications are inactive. Please install and activate Mailing Manager - PN "
-"to allow integrated notifications in your platform."
+"Notifications are inactive. Please install and activate Mailing Manager - PN"
+" to allow integrated notifications in your platform."
 msgstr ""
-"Az értesítések inaktívak. Kérjük, telepítse és aktiválja a Mailing Manager - "
-"PN alkalmazást, hogy integrált értesítések jelenjenek meg a platformján."
+"Az értesítések inaktívak. Kérjük, telepítse és aktiválja a Mailing Manager -"
+" PN alkalmazást, hogy integrált értesítések jelenjenek meg a platformján."
 
 #: includes/class-userspn-notifications.php:192
 msgid "Notifications language"
@@ -892,8 +891,8 @@ msgstr "Soronként egy lehetőség"
 
 #: includes/class-userspn-notifications.php:140
 msgid ""
-"Oppps! We are not able to verify your account. Please try to subscribe again "
-"or contact us."
+"Oppps! We are not able to verify your account. Please try to subscribe again"
+" or contact us."
 msgstr ""
 "Oppps! Nem tudjuk ellenőrizni fiókját. Kérjük, próbáljon újra előfizetni, "
 "vagy lépjen kapcsolatba velünk."
@@ -995,8 +994,8 @@ msgid ""
 "Please include EXACTLY one of the values shown in the example row separated "
 "by the symbol |."
 msgstr ""
-"Kérjük, PONTOSAN egy értéket adjon meg a példa sorban látható értékek közül, "
-"a | szimbólummal elválasztva."
+"Kérjük, PONTOSAN egy értéket adjon meg a példa sorban látható értékek közül,"
+" a | szimbólummal elválasztva."
 
 #: includes/class-userspn-common.php:244
 msgid "Please provide at least field name and type."
@@ -1015,7 +1014,8 @@ msgid "Please select valid options."
 msgstr "Kérjük, válasszon érvényes opciókat."
 
 #: includes/class-userspn-common.php:234
-#| msgid "Please, include your account password to complete the operation."
+#| msgid ""
+#| "Please, include your account password to complete the operation."
 msgid "Please, include your account password to complete the operation"
 msgstr "Kérjük, adja meg fiókjának jelszavát a művelet befejezéséhez"
 
@@ -1095,7 +1095,8 @@ msgstr "reCAPTCHA-ellenőrzés sikertelen: Érvénytelen token."
 
 #: includes/class-userspn-security.php:28
 msgid "reCAPTCHA verification failed: Missing credentials or token."
-msgstr "reCAPTCHA-ellenőrzés sikertelen: Hiányzó hitelesítő adatok vagy token."
+msgstr ""
+"reCAPTCHA-ellenőrzés sikertelen: Hiányzó hitelesítő adatok vagy token."
 
 #: includes/class-userspn-security.php:40
 msgid "reCAPTCHA verification failed: Unable to connect to Google."
@@ -1201,8 +1202,7 @@ msgstr "Sikeresen mentve"
 
 #: includes/class-userspn-security.php:650
 #, php-format
-msgid ""
-"Score reCAPTCHA: %.2f (Umbral: %.2f)\n"
+msgid "Score reCAPTCHA: %.2f (Umbral: %.2f)\n"
 msgstr "reCAPTCHA pontszám: %.2f (Umbral: %.2f)"
 
 #: includes/class-userspn-settings.php:508
@@ -1230,11 +1230,13 @@ msgstr "Másodlagos menü"
 msgid "Security check failed. Please try again."
 msgstr "A biztonsági ellenőrzés sikertelen. Kérjük, próbálja újra."
 
-#: includes/class-userspn-ajax-nopriv.php:33 includes/class-userspn-ajax.php:34
+#: includes/class-userspn-ajax-nopriv.php:33
+#: includes/class-userspn-ajax.php:34
 msgid "Security check failed: Invalid nonce."
 msgstr "Biztonsági ellenőrzés sikertelen: Érvénytelen nonce."
 
-#: includes/class-userspn-ajax-nopriv.php:24 includes/class-userspn-ajax.php:25
+#: includes/class-userspn-ajax-nopriv.php:24
+#: includes/class-userspn-ajax.php:25
 msgid "Security check failed: Nonce is required."
 msgstr "Biztonsági ellenőrzés sikertelen: Nonce megadása kötelező."
 
@@ -1328,14 +1330,14 @@ msgid ""
 msgstr ""
 "Állítsa be a szerepköröket az irányítópulthoz való hozzáféréshez. Ez az "
 "opció elsőbbséget élvez az előzővel szemben. Ha mindkét mezőben megjelenik "
-"egy szerep, akkor ezt az „Engedélyezett szerepkörök” mezőt veszik figyelembe,"
-" és biztosítják a hozzáférést."
+"egy szerep, akkor ezt az „Engedélyezett szerepkörök” mezőt veszik "
+"figyelembe, és biztosítják a hozzáférést."
 
 #: includes/class-userspn-settings.php:349
 msgid ""
 "Set up the roles to get the admin bar. This option takes priority over the "
-"previous one. If a role appears in both fields, this \"Enabled roles\" field "
-"will be the one taken into account and the administration bar will be "
+"previous one. If a role appears in both fields, this \"Enabled roles\" field"
+" will be the one taken into account and the administration bar will be "
 "displayed."
 msgstr ""
 "Állítsa be a szerepköröket az adminisztrációs sáv eléréséhez. Ez az opció "
@@ -1387,8 +1389,8 @@ msgstr "Felvétel leállítása"
 
 #. Description of the plugin
 msgid ""
-"Streamline user management on your WordPress site with this powerful plugin. "
-"Enable custom registration forms, secure logins, and seamless profile "
+"Streamline user management on your WordPress site with this powerful plugin."
+" Enable custom registration forms, secure logins, and seamless profile "
 "management for your users."
 msgstr ""
 "Egyszerűsítse a felhasználók kezelését WordPress webhelyén ezzel a hatékony "
@@ -1446,7 +1448,8 @@ msgid "Textarea"
 msgstr "Textarea"
 
 #: includes/class-userspn-notifications.php:122
-msgid "The activation link has expired. Please request a new activation email."
+msgid ""
+"The activation link has expired. Please request a new activation email."
 msgstr "Az aktiváló link lejárt. Kérjük, kérjen új aktiváló e-mailt."
 
 #: includes/class-userspn-common.php:242
@@ -1494,8 +1497,8 @@ msgstr ""
 msgid ""
 "This block displays the user profile content directly on the page. If the "
 "user is logged in, it shows the profile editing form with tabs for Profile, "
-"Image, Notifications, and Advanced options. If the user is not logged in, it "
-"shows login and registration forms."
+"Image, Notifications, and Advanced options. If the user is not logged in, it"
+" shows login and registration forms."
 msgstr ""
 "Ez a blokk közvetlenül az oldalon jeleníti meg a felhasználói profil "
 "tartalmát. Ha a felhasználó be van jelentkezve, akkor a profil szerkesztési "
@@ -1515,8 +1518,8 @@ msgid ""
 "allways allowed."
 msgstr ""
 "Ez a beállítás csak bizonyos szerepkörök számára teszi lehetővé a fájlok "
-"rendszerbe való feltöltését. Ha ez az opció üres, és a „Felhasználói fájlok” "
-"mező be van kapcsolva, minden szerepkör képes lesz fájlokat feltölteni a "
+"rendszerbe való feltöltését. Ha ez az opció üres, és a „Felhasználói fájlok”"
+" mező be van kapcsolva, minden szerepkör képes lesz fájlokat feltölteni a "
 "rendszerre. Az adminisztrátorok mindig engedélyezettek lesznek."
 
 #: includes/class-userspn-settings.php:151
@@ -1554,8 +1557,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:230
 msgid ""
-"This option allows users to remove their account from the advanced option in "
-"the profile popup."
+"This option allows users to remove their account from the advanced option in"
+" the profile popup."
 msgstr ""
 "Ez az opció lehetővé teszi a felhasználók számára, hogy eltávolítsák "
 "fiókjukat a profil felugró ablak speciális beállításából."
@@ -1569,7 +1572,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:43
 msgid ""
-"This option allows you to add the profile icon to a selected navigation menu."
+"This option allows you to add the profile icon to a selected navigation "
+"menu."
 msgstr ""
 "Ez az opció lehetővé teszi a profil ikon hozzáadását egy kiválasztott "
 "navigációs menühöz."
@@ -1588,8 +1592,8 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:280
 msgid ""
-"This option changes your main login page logo link. By default https:"
-"//wordpress.org/."
+"This option changes your main login page logo link. By default "
+"https://wordpress.org/."
 msgstr ""
 "Ez a lehetőség megváltoztatja a fő bejelentkezési oldal logójának "
 "hivatkozását. Alapértelmezés szerint https://wordpress.org/."
@@ -1606,16 +1610,16 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:432
 msgid ""
-"This option set up the maximum numer of activating emails allowed to be sent "
-"from the platform."
+"This option set up the maximum numer of activating emails allowed to be sent"
+" from the platform."
 msgstr ""
 "Ez az opció beállítja a platformról küldhető aktiváló e-mailek maximális "
 "számát."
 
 #: includes/class-userspn-settings.php:170
 msgid ""
-"This option shows a notifications tab in the profile popup that allows users "
-"to manage their notifications."
+"This option shows a notifications tab in the profile popup that allows users"
+" to manage their notifications."
 msgstr ""
 "Ez az opció egy értesítések lapot jelenít meg a profil előugró ablakában, "
 "amely lehetővé teszi a felhasználók számára az értesítések kezelését."
@@ -1624,20 +1628,20 @@ msgstr ""
 msgid ""
 "This option will allow administrators to login as any user on the platform "
 "with no administrator role. Please use this option with caution and "
-"responsibility, always with the consent of the users. It carries privacy and "
-"security risks."
+"responsibility, always with the consent of the users. It carries privacy and"
+" security risks."
 msgstr ""
 "Ez a beállítás lehetővé teszi a rendszergazdák számára, hogy bármely "
 "felhasználóként bejelentkezzenek a platformra, rendszergazdai szerepkör "
 "nélkül. Kérjük, óvatosan és felelősséggel használja ezt a lehetőséget, "
-"mindig a felhasználók beleegyezésével. Magánéleti és biztonsági kockázatokat "
-"hordoz magában."
+"mindig a felhasználók beleegyezésével. Magánéleti és biztonsági kockázatokat"
+" hordoz magában."
 
 #: includes/class-userspn-functions-user.php:172
 msgid ""
-"This option will allow you to login the platform as the current user profile."
-" This won´t work for administrator profiles, but any other contact all "
-"across the website."
+"This option will allow you to login the platform as the current user "
+"profile. This won´t work for administrator profiles, but any other contact "
+"all across the website."
 msgstr ""
 "Ez az opció lehetővé teszi, hogy az aktuális felhasználói profilként "
 "jelentkezzen be a platformra. Ez nem működik rendszergazdai profiloknál, de "
@@ -1645,11 +1649,11 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:309
 msgid ""
-"This option will modify also the dashboard main top left logo link using the "
-"link and text set above."
+"This option will modify also the dashboard main top left logo link using the"
+" link and text set above."
 msgstr ""
-"Ez az opció módosítja az irányítópult fő bal felső logójának hivatkozását is "
-"a fenti hivatkozás és szöveg segítségével."
+"Ez az opció módosítja az irányítópult fő bal felső logójának hivatkozását is"
+" a fenti hivatkozás és szöveg segítségével."
 
 #: includes/class-userspn-settings.php:299
 msgid ""
@@ -1689,8 +1693,8 @@ msgid ""
 "activity."
 msgstr ""
 "Ez az eszköz elemzi a meglévő felhasználókat, hogy azonosítsa a potenciális "
-"botokat különféle minták és viselkedések alapján, mint például gyanús e-mail "
-"minták, botszerű felhasználónevek, üres profilok, ugyanazon IP-címről "
+"botokat különféle minták és viselkedések alapján, mint például gyanús e-mail"
+" minták, botszerű felhasználónevek, üres profilok, ugyanazon IP-címről "
 "történő többszöri regisztrációk és az aktivitás hiánya."
 
 #: templates/userspn-bot-analysis-popup.php:25
@@ -1749,8 +1753,7 @@ msgstr "Használja a WordPress jelszó-helyreállító rendszert"
 
 #: includes/class-userspn-security.php:652
 #, php-format
-msgid ""
-"User Agent: %s\n"
+msgid "User Agent: %s\n"
 msgstr "Felhasználói ügynök: %s"
 
 #: includes/class-userspn-functions-user.php:931
@@ -1813,10 +1816,8 @@ msgstr "Usuario no enctrado. (Használat nem megengedett.)"
 
 #: includes/class-userspn-security.php:648
 #, php-format
-msgid ""
-"Usuario: %s\n"
-msgstr ""
-"Felhasználó: %s\n"
+msgid "Usuario: %s\n"
+msgstr "Felhasználó: %s\n"
 
 #: includes/class-userspn-settings.php:656
 msgid "Usuarios nuevos (7 días)"
@@ -1840,7 +1841,8 @@ msgstr "Figyelmeztetés:"
 
 #: includes/class-userspn-common.php:245
 msgid ""
-"We have sent you an activation email. Please check your inbox or spam folder."
+"We have sent you an activation email. Please check your inbox or spam "
+"folder."
 msgstr ""
 "Elküldtünk Önnek egy aktiváló e-mailt. Kérjük, ellenőrizze a beérkező "
 "levelei vagy a spam mappáját."
@@ -1862,16 +1864,16 @@ msgid ""
 "via a link sent to their email address as they register in the platform."
 msgstr ""
 "Amikor ez az opció aktív, a rendszer arra kéri a kapcsolattartókat, hogy a "
-"platformon történő regisztráció során egy linken keresztül erősítsék meg e-"
-"mail címüket."
+"platformon történő regisztráció során egy linken keresztül erősítsék meg "
+"e-mail címüket."
 
 #: includes/class-userspn-settings.php:401
 msgid ""
-"When this option is active, the system shows a popup when a contact tries to "
-"exit page without completing the newsletter registration form."
+"When this option is active, the system shows a popup when a contact tries to"
+" exit page without completing the newsletter registration form."
 msgstr ""
-"Amikor ez az opció aktív, a rendszer egy felugró ablakot jelenít meg, amikor "
-"egy kapcsolattartó megpróbál kilépni az oldalról a hírlevél regisztrációs "
+"Amikor ez az opció aktív, a rendszer egy felugró ablakot jelenít meg, amikor"
+" egy kapcsolattartó megpróbál kilépni az oldalról a hírlevél regisztrációs "
 "űrlap kitöltése nélkül."
 
 #: includes/class-userspn-ajax.php:201
@@ -1879,8 +1881,8 @@ msgid ""
 "will be removed completely from the system. This action cannot be undone. "
 "Are you sure?"
 msgstr ""
-"teljesen eltávolítjuk a rendszerből. Ez a művelet nem vonható vissza. Biztos "
-"vagy benne?"
+"teljesen eltávolítjuk a rendszerből. Ez a művelet nem vonható vissza. Biztos"
+" vagy benne?"
 
 #: includes/class-userspn-forms.php:888
 msgid "Yes"
@@ -1891,8 +1893,8 @@ msgid ""
 "You are already registered and logged in the system. So you cannot create a "
 "new user. Please close your session to register a new account."
 msgstr ""
-"Ön már regisztrált és bejelentkezett a rendszerbe. Tehát nem hozhat létre új "
-"felhasználót. Új fiók regisztrálásához zárja be a munkamenetet."
+"Ön már regisztrált és bejelentkezett a rendszerbe. Tehát nem hozhat létre új"
+" felhasználót. Új fiók regisztrálásához zárja be a munkamenetet."
 
 #: includes/class-userspn-mailing.php:146
 msgid "You are already subscribed to the newsletter"
@@ -1911,13 +1913,13 @@ msgstr ""
 
 #: includes/class-userspn-settings.php:87
 msgid ""
-"You can include the fields that will be asked in the profile popup. The base "
-"login or registration will include email and password. The fields that you "
+"You can include the fields that will be asked in the profile popup. The base"
+" login or registration will include email and password. The fields that you "
 "add here will be included below the two base email and password fields."
 msgstr ""
 "A profil felugró ablakában megadhatja a kérni kívánt mezőket. Az alap "
-"bejelentkezés vagy regisztráció tartalmazza az e-mail címet és a jelszót. Az "
-"itt hozzáadott mezők a két alap e-mail- és jelszómező alatt jelennek meg."
+"bejelentkezés vagy regisztráció tartalmazza az e-mail címet és a jelszót. Az"
+" itt hozzáadott mezők a két alap e-mail- és jelszómező alatt jelennek meg."
 
 #: includes/class-userspn-settings.php:338
 msgid "You can remove the front-end admin bar by contacts role."
@@ -1999,3 +2001,174 @@ msgstr "your@email.com"
 #: includes/class-userspn-settings.php:688
 msgid "Últimos accesos"
 msgstr "Legújabb kiegészítők"
+
+msgid "Send test message"
+msgstr "Tesztüzenet küldése"
+
+msgid "Test destination"
+msgstr "Tesztcél"
+
+msgid "Test message"
+msgstr "Tesztüzenet"
+
+msgid ""
+"Prefilled with your configured destination. Message the bot first, or "
+"Telegram will reject the test. The test destination is not saved."
+msgstr ""
+"A beállított célcímmel előre kitöltve. Először írj a botnak, különben a "
+"Telegram elutasítja a tesztet. A tesztcél nem mentődik el."
+
+msgid ""
+"Prefilled with your configured destination. Uses the approved template "
+"configured in MailPN when there is one; otherwise free-form text, which Meta"
+" only delivers inside an open 24-hour window. The test destination is not "
+"saved."
+msgstr ""
+"A beállított célcímmel előre kitöltve. A MailPN-ben beállított jóváhagyott "
+"sablont használja, ha van; különben szabad szöveget, amelyet a Meta csak "
+"nyitott 24 órás ablakban kézbesít. A tesztcél nem mentődik el."
+
+msgid ""
+"Save first, then test each connection. “Test connection” only reads account "
+"information; “Send test message” sends a real message to the test "
+"destination."
+msgstr ""
+"Először ments, majd teszteld az egyes kapcsolatokat. A „Kapcsolat "
+"tesztelése” csak fiókinformációt olvas; a „Tesztüzenet küldése” valódi "
+"üzenetet küld a tesztcélra."
+
+msgid ""
+"Suite integrations saved. Test the connection or send a test message to "
+"verify each channel."
+msgstr ""
+"A csomag integrációi mentve. Teszteld a kapcsolatot, vagy küldj "
+"tesztüzenetet az egyes csatornák ellenőrzéséhez."
+
+msgid ""
+"Add the credentials and save before sending a test message. Nothing was "
+"sent."
+msgstr ""
+"Add hozzá a hitelesítő adatokat, és ments a tesztüzenet küldése előtt. Semmi"
+" sem lett elküldve."
+
+msgid ""
+"Add a test destination first: your Telegram chat ID or WhatsApp phone, in "
+"your profile Notifications tab or in the test field here."
+msgstr ""
+"Először adj meg egy tesztcélt: a Telegram chat-azonosítódat vagy a WhatsApp "
+"telefonszámodat, a profil Értesítések lapján vagy az itteni tesztmezőben."
+
+msgid ""
+"Enter a valid Telegram chat ID (numbers, groups are negative) or @channel."
+msgstr ""
+"Adj meg érvényes Telegram chat-azonosítót (számok; a csoportok negatívak) "
+"vagy @csatornát."
+
+msgid ""
+"Enter a valid WhatsApp phone in international format, for example "
+"+34600123456."
+msgstr ""
+"Adj meg érvényes WhatsApp telefonszámot nemzetközi formátumban, például "
+"+34600123456."
+
+msgid "Wait a few seconds before sending another test message."
+msgstr "Várj néhány másodpercet egy újabb tesztüzenet küldése előtt."
+
+msgid ""
+"Test message from %1$s. If you can read this, %2$s notifications are "
+"working."
+msgstr ""
+"Tesztüzenet innen: %1$s. Ha ezt el tudod olvasni, a(z) %2$s értesítések "
+"működnek."
+
+msgid "Test message sent to %1$s. Check your %2$s app."
+msgstr "Tesztüzenet elküldve ide: %1$s. Nézd meg a(z) %2$s alkalmazásodat."
+
+msgid "Allowed roles"
+msgstr "Engedélyezett szerepkörök"
+
+msgid "Select roles…"
+msgstr "Válassz szerepköröket…"
+
+msgid "Search roles…"
+msgstr "Szerepkörök keresése…"
+
+msgid ""
+"Search and select one or more roles. Leave it empty to allow any logged-in "
+"user."
+msgstr ""
+"Keress és válassz ki egy vagy több szerepkört. Hagyd üresen, ha bármely "
+"bejelentkezett felhasználónak engedélyezed."
+
+msgid "No roles match your search."
+msgstr "Egy szerepkör sem felel meg a keresésednek."
+
+msgid "No roles available."
+msgstr "Nincs elérhető szerepkör."
+
+msgid "Clear all"
+msgstr "Összes törlése"
+
+msgid "Remove %s"
+msgstr "%s eltávolítása"
+
+#: includes/class-userspn-forms.php
+msgid "Options"
+msgstr "Opciók"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Option"
+msgstr "Opció"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Order option"
+msgstr "Opció rendezése"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move up"
+msgstr "Feljebb"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Move down"
+msgstr "Lejjebb"
+
+#: includes/class-userspn-forms.php
+#: includes/class-userspn-common.php
+msgid "Remove option"
+msgstr "Opció eltávolítása"
+
+#: includes/class-userspn-forms.php
+msgid "Add option"
+msgstr "Opció hozzáadása"
+
+#: includes/class-userspn-forms.php
+msgid "Paste list"
+msgstr "Lista beillesztése"
+
+#: includes/class-userspn-forms.php
+msgid "Paste options"
+msgstr "Opciók beillesztése"
+
+#: includes/class-userspn-forms.php
+msgid "Write or paste one option per line. If they come separated by commas in a single line, they will also be split."
+msgstr "Írj vagy illessz be soronként egy opciót. Ha egyetlen sorban, vesszővel elválasztva érkeznek, azok is szét lesznek választva."
+
+#: includes/class-userspn-forms.php
+msgid "Add to the current options"
+msgstr "Hozzáadás a jelenlegi opciókhoz"
+
+#: includes/class-userspn-forms.php
+msgid "Replace the current options"
+msgstr "A jelenlegi opciók cseréje"
+
+#: includes/class-userspn-common.php
+msgid "Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options."
+msgstr "Az opcióknak egyedi címkékkel kell rendelkezniük: két azonos címkéjű opció ugyanazt az értéket mentené. Nevezd át vagy távolítsd el a kiemelt opciókat."
+
+#: includes/class-userspn-common.php
+msgid "Please write or paste at least one option first."
+msgstr "Először írj vagy illessz be legalább egy opciót."

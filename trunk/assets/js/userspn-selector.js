@@ -277,7 +277,12 @@
                     $select.find(`option[value="${value}"]`).prop('selected', true);
                 });
             } else {
-                $select.val(this.selectedValues[0]);
+                // userspn-select-empty-option-20261222: with no value
+                // selected, set the empty string explicitly (it selects
+                // the empty option the field builder renders) instead of
+                // undefined, which left the select with selectedIndex -1
+                // and an ambiguous state.
+                $select.val(this.selectedValues.length ? this.selectedValues[0] : '');
             }
 
             $select.trigger('change');

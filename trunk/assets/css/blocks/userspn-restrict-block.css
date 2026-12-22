@@ -1,0 +1,112 @@
+/* Restricted content block: role multi-select in the inspector.
+   Base look comes from userspn-selector.css (the plugin selector);
+   these rules only adapt it to the block editor sidebar. */
+.userspn-restrict-role-select {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.userspn-restrict-role-select__control {
+  box-sizing: border-box;
+  min-height: 40px;
+}
+.userspn-restrict-role-select .userspn-selector__value-container {
+  min-width: 0;
+}
+.userspn-restrict-role-select .userspn-selector__placeholder {
+  font-size: 13px;
+  padding: 4px 2px;
+}
+.userspn-restrict-role-select .userspn-selector__multi-value {
+  max-width: 100%;
+  margin: 1px;
+  padding: 1px 4px 1px 8px;
+}
+.userspn-restrict-role-select .userspn-selector__multi-value__label {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.userspn-restrict-role-select__remove {
+  background: none;
+  border: 0;
+  font-size: 14px;
+  line-height: 1;
+  min-width: 20px;
+  min-height: 20px;
+}
+.userspn-restrict-role-select__toggle {
+  background: none;
+  border: 0;
+  margin-left: auto;
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.userspn-restrict-role-select__caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+}
+.userspn-restrict-role-select__menu {
+  box-sizing: border-box;
+  z-index: 1000;
+}
+.userspn-restrict-role-select .userspn-selector__search input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 13px;
+}
+.userspn-restrict-role-select__options {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.userspn-restrict-role-select__option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+.userspn-restrict-role-select__check {
+  flex: 0 0 14px;
+  text-align: center;
+}
+.userspn-restrict-role-select__empty {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #646970;
+}
+.userspn-restrict-role-select__footer {
+  border-top: 1px solid #dddddd;
+  padding: 6px 8px;
+  text-align: right;
+}
+.userspn-restrict-role-select__clear {
+  background: none;
+  border: 0;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 13px;
+  color: #2271b1;
+  cursor: pointer;
+}
+.userspn-restrict-role-select__clear:hover {
+  color: #135e96;
+  text-decoration: underline;
+}
+.userspn-restrict-role-select button:focus-visible,
+.userspn-restrict-role-select input:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 1px;
+}

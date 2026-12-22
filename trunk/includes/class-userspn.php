@@ -101,6 +101,18 @@ class USERSPN
 			USERSPN_Activator::userspn_create_passkeys_table();
 			update_option('userspn_db_version', '1.1.61');
 		}
+		if (version_compare($current_db_version, '1.1.114', '<')) {
+			// Profile field sections (1.1.114): create the sections
+			// option when it does not exist yet. Existing field
+			// definitions and user data are not touched: fields
+			// without a section are read as part of the default
+			// "General" section, so this upgrade is idempotent and
+			// cannot lose data.
+			if (false === get_option('userspn_user_register_field_sections', false)) {
+				add_option('userspn_user_register_field_sections', [], '', 'no');
+			}
+			update_option('userspn_db_version', '1.1.114');
+		}
 	}
 
 	/**
@@ -353,7 +365,11 @@ class USERSPN
 	{
 		$plugin_i18n = new USERSPN_i18n();
 
-		$this->loader->userspn_add_action('after_setup_theme', $plugin_i18n, 'userspn_load_plugin_textdomain');
+		// Load the text domain directly: this class is constructed
+		// on 'init', after 'after_setup_theme' has already fired,
+		// so a callback hooked there would never run and the
+		// bundled translations would never be registered.
+		$plugin_i18n->userspn_load_plugin_textdomain();
 
 		if (class_exists('Polylang')) {
 			$this->loader->userspn_add_filter('pll_get_post_types', $plugin_i18n, 'userspn_pll_get_post_types', 10, 2);
@@ -492,6 +508,7 @@ class USERSPN
 	{
 		$plugin_public = new USERSPN_Public($this->userspn_get_plugin_name(), $this->userspn_get_version());
 		$this->loader->userspn_add_action('wp_enqueue_scripts', $plugin_public, 'userspn_enqueue_styles');
+		$this->loader->userspn_add_action('init', $plugin_public, 'userspn_register_profile_icon_settings');
 		$this->loader->userspn_add_action('wp_enqueue_scripts', $plugin_public, 'userspn_enqueue_scripts');
 
 		// Enqueue email code login scripts if enabled
@@ -658,6 +675,7 @@ class USERSPN
 		$plugin_user = new USERSPN_Functions_User();
 		$this->loader->userspn_add_shortcode('userspn-profile', $plugin_user, 'userspn_profile');
 		$this->loader->userspn_add_shortcode('userspn-user-register-fields', $plugin_user, 'userspn_user_register_fields');
+		$this->loader->userspn_add_shortcode('userspn-user-register-fields-deferred', $plugin_user, 'userspn_user_register_fields_deferred');
 		$this->loader->userspn_add_shortcode('userspn-user-register-form', $plugin_user, 'userspn_user_register_form');
 		$this->loader->userspn_add_shortcode('userspn-login', $plugin_user, 'userspn_login');
 		$this->loader->userspn_add_shortcode('userspn-sequential-login', $plugin_user, 'userspn_sequential_login');

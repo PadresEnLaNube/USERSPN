@@ -97,7 +97,7 @@
                   <div class="userspn-p-10 userspn-mt-30">
                     <h4 style="margin:0 0 15px;"><?php esc_html_e('Active Sessions', 'userspn'); ?></h4>
                     <div id="userspn-sessions-list" style="min-height:60px;">
-                      <p style="color:#787c82;"><?php esc_html_e('Loading sessions...', 'userspn'); ?></p>
+                      <?php USERSPN_Data::userspn_loader(); ?>
                     </div>
                     <div style="margin-top:15px;">
                       <button type="button" class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-revoke-all-sessions-btn"><?php esc_html_e('Close all other sessions', 'userspn'); ?></button>
@@ -157,7 +157,7 @@
                     <h4 style="margin:0 0 15px;"><?php esc_html_e('Passkeys', 'userspn'); ?></h4>
                     <p style="font-size:13px;color:#787c82;margin-bottom:15px;"><?php esc_html_e('Passkeys let you sign in using your fingerprint, face, or device PIN instead of a password.', 'userspn'); ?></p>
                     <div id="userspn-passkeys-list" style="min-height:40px;">
-                      <p style="color:#787c82;"><?php esc_html_e('Loading...', 'userspn'); ?></p>
+                      <?php USERSPN_Data::userspn_loader(); ?>
                     </div>
                     <div style="margin-top:15px;">
                       <button type="button" class="userspn-btn userspn-btn-mini userspn-passkey-register-btn"><?php esc_html_e('Add Passkey', 'userspn'); ?></button>
@@ -259,7 +259,7 @@
                       <hr style="flex:1;border:none;border-top:1px solid #e0e0e0;">
                     </div>
                     <button type="button" class="userspn-btn userspn-btn-mini userspn-btn-transparent userspn-passkey-login-btn" style="width:100%;">
-                      <span class="dashicons dashicons-admin-network" style="font-size:16px;width:16px;height:16px;vertical-align:middle;margin-right:4px;"></span>
+                      
                       <?php esc_html_e('Sign in with Passkey', 'userspn'); ?>
                     </button>
                   </div>

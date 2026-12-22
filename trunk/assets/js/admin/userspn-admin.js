@@ -124,21 +124,39 @@
 
     $pageSelect.prop('disabled', true);
 
-    $.post(userspn_ajax.url, {
+    // userspn-html-multi-selector-fix-20261220: localized object exposes ajax_url/userspn_ajax_nonce
+    var ajaxUrl = (typeof userspn_ajax !== 'undefined' && (userspn_ajax.ajax_url || userspn_ajax.url)) || (typeof ajaxurl !== 'undefined' ? ajaxurl : '');
+    var ajaxNonce = (typeof userspn_ajax !== 'undefined' && (userspn_ajax.userspn_ajax_nonce || userspn_ajax.nonce)) || '';
+    var previousValue = $pageSelect.val();
+
+    $.post(ajaxUrl, {
       action: 'userspn_ajax',
       userspn_ajax_type: 'userspn_get_posts_by_type',
-      userspn_ajax_nonce: userspn_ajax.nonce,
+      userspn_ajax_nonce: ajaxNonce,
       post_type: postType
-    }, function(response) {
-      var data = typeof response === 'string' ? JSON.parse(response) : response;
+    }).done(function(response) {
+      var data = response;
+      if (typeof response === 'string') {
+        try { data = JSON.parse(response); } catch (e) { data = null; }
+      }
 
-      if (data.error_key === '') {
+      if (data && data.error_key === '' && Array.isArray(data.options)) {
         $pageSelect.empty();
+        $pageSelect.append($('<option>', { value: '', text: '' }));
         $.each(data.options, function(i, item) {
           $pageSelect.append($('<option>', { value: item.id, text: item.title }));
         });
+        if (previousValue && $pageSelect.find('option[value="' + previousValue + '"]').length) {
+          $pageSelect.val(previousValue);
+        }
+        // Refresh the custom selector display from the native select.
+        var selector = $pageSelect.data('userspn-selector');
+        if (selector && typeof selector.updateDisplay === 'function') {
+          selector.updateDisplay();
+        }
+        $pageSelect.trigger('change');
       }
-
+    }).always(function() {
       $pageSelect.prop('disabled', false);
     });
   });

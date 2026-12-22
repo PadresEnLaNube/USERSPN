@@ -57,7 +57,7 @@ if (!defined('ABSPATH')) {
 class USERSPN_Memberships {
 
 	const OPTION_SECRET_KEY = 'userspn_stripe_secret_key';
-	const OPTION_WEBHOOK_SECRET = '[REDACTED]';
+	const OPTION_WEBHOOK_SECRET = 'userspn_stripe_webhook_secret';
 	const OPTION_CURRENCY = 'userspn_membership_currency';
 	const OPTION_PLANS = 'userspn_membership_plans';
 	const OPTION_PORTAL_URL = 'userspn_membership_portal_url';
@@ -523,6 +523,13 @@ class USERSPN_Memberships {
 	private function apply_role($user_id, $role) {
 		$user = get_userdata((int) $user_id);
 		if (!$user || $role === '' || user_can($user_id, 'manage_options')) {
+			return;
+		}
+		// The role comes from user meta (META_ROLE), which must never
+		// be able to name a privileged role: only roles without
+		// manage_options — the same allowlist enforced when a plan is
+		// created — may ever be granted from stored state.
+		if (!$this->is_grantable_role($role)) {
 			return;
 		}
 		$already = in_array($role, (array) $user->roles, true);
@@ -1038,7 +1045,9 @@ class USERSPN_Memberships {
 		}
 		if ($membership['expires_at'] > 0) {
 			$label = in_array($membership['status'], ['active', 'canceling', 'past_due'], true)
+				/* translators: %s: date until which the membership access is active. */
 				? __('Access until %s.', 'userspn')
+				/* translators: %s: date on which the membership access ended. */
 				: __('Access ended on %s.', 'userspn');
 			echo '<p>' . sprintf(
 				/* translators: %s: expiry date */

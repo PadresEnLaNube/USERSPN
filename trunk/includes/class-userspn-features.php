@@ -342,6 +342,9 @@ class USERSPN_Features {
 			wp_localize_script('userspn-restrict-block', 'userspnRestrictBlock', [
 				'roles' => $this->role_options(),
 			]);
+			if (function_exists('wp_set_script_translations')) {
+				wp_set_script_translations('userspn-restrict-block', 'userspn', USERSPN_DIR . 'languages');
+			}
 			register_block_type('userspn/restrict', [
 				'editor_script' => 'userspn-restrict-block',
 				'render_callback' => [$this, 'render_restrict_block'],
@@ -356,9 +359,30 @@ class USERSPN_Features {
 	}
 
 	public function enqueue_block_editor_assets() {
-		if (wp_script_is('userspn-restrict-block', 'registered')) {
-			wp_enqueue_script('userspn-restrict-block');
+		if (!wp_script_is('userspn-restrict-block', 'registered')) {
+			return;
 		}
+		// Plugin selector styles for the role multi-select in the inspector
+		// (same handle the common bundle uses, so it is never loaded twice),
+		// plus the small block-editor adaptation. Editor only: the front end
+		// renders no selector markup for this block.
+		wp_enqueue_style(
+			'userspn-selector',
+			USERSPN_URL . 'assets/css/userspn-selector.css',
+			[],
+			defined('USERSPN_DIR') && file_exists(USERSPN_DIR . 'assets/css/userspn-selector.css')
+				? filemtime(USERSPN_DIR . 'assets/css/userspn-selector.css')
+				: (defined('USERSPN_VERSION') ? USERSPN_VERSION : '1.1.103')
+		);
+		wp_enqueue_style(
+			'userspn-restrict-block',
+			USERSPN_URL . 'assets/css/blocks/userspn-restrict-block.css',
+			['userspn-selector'],
+			defined('USERSPN_DIR') && file_exists(USERSPN_DIR . 'assets/css/blocks/userspn-restrict-block.css')
+				? filemtime(USERSPN_DIR . 'assets/css/blocks/userspn-restrict-block.css')
+				: (defined('USERSPN_VERSION') ? USERSPN_VERSION : '1.1.103')
+		);
+		wp_enqueue_script('userspn-restrict-block');
 	}
 
 	/** Roles offered in the meta box / block / invitations (no administrator). */

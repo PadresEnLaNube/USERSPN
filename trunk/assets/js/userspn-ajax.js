@@ -82,6 +82,10 @@
           window['userspn_window_vars']['form_field_' + element.name].push($(element).val());
 
           data[element.name] = window['userspn_window_vars']['form_field_' + element.name];
+        }else if (element.name.slice(-2) === '[]') {
+          // pn-suite-integrations-settings-section-20261220: repeated fields (integrations matrix)
+          if (!Array.isArray(data[element.name])) { data[element.name] = []; }
+          data[element.name].push($(element).val());
         }else{
           if ($(this).is(':checkbox')) {
             if ($(this).is(':checked')) {
@@ -98,11 +102,15 @@
           }
         }
 
-        data.ajax_keys.push({
-          id: element.name,
-          node: element.nodeName,
-          type: element.type,
-        });
+        // Integrations fields are saved server-side from $_POST;
+        // keep their secrets out of the generic key/value payload.
+        if (element.name.indexOf('pn_int_') !== 0 && element.name !== 'pn_integrations_nonce') {
+          data.ajax_keys.push({
+            id: element.name,
+            node: element.nodeName,
+            type: element.type,
+          });
+        }
       });
 
       $.post(ajax_url, data, function(response) {
@@ -145,8 +153,6 @@
       var userspn_btn = $(this);
       var userspn_ul = userspn_btn.closest('.userspn-toggle-content').find('.userspn-input-editor-builder-ul');
       userspn_btn.addClass('userspn-link-disabled');
-      userspn_btn.find('.userspn-btn-label').hide();
-      userspn_btn.find('.userspn-waiting').fadeIn('fast');
 
       var ajax_url = userspn_ajax.ajax_url;
       var data = {
@@ -154,13 +160,12 @@
         userspn_ajax_type: 'userspn_input_editor_builder_add',
         userspn_ajax_nonce: userspn_ajax.userspn_ajax_nonce,
         userspn_meta: userspn_btn.attr('data-userspn-meta'),
+        userspn_form_type: userspn_btn.closest('.userspn-user-register-fields-wrapper').attr('data-userspn-form-type'),
       };
 
       $.post(ajax_url, data, function(response) {
         $('.userspn-user-register-fields-edition').append(response);
         userspn_btn.removeClass('userspn-link-disabled');
-        userspn_btn.find('.userspn-waiting').hide();
-        userspn_btn.find('.userspn-btn-label').fadeIn('fast');
 
         $('.userspn-select').each(function(index) {
           if ($(this).attr('multiple') == 'true') {

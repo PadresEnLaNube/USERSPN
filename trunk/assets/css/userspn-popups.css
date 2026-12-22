@@ -5,7 +5,13 @@
     transform: translate(-50%, -50%);
     width: 100%;
     max-width: 750px;
-    z-index: 9999999999;
+    /* Popup layer ladder, all inside the valid 32-bit z-index range and
+       with no ties between layers that can coexist: overlay 2147483639,
+       popup 2147483640, tooltip 2147483643, tutorial 2147483644-2147483646
+       and the main message 2147483647 (always on top, even over an open
+       popup, so save confirmations stay visible on full-screen mobile
+       popups). Larger values would be clamped by browsers and tie. */
+    z-index: 2147483640;
     display: none;
     max-height: 90vh; /* Maximum height of 90% of the viewport */
     border-radius: 10px;
@@ -45,7 +51,7 @@
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.7);
-    z-index: 9999999998;
+    z-index: 2147483639;
 }
 .userspn-popup-close-wrapper {
     position: absolute;
@@ -111,7 +117,7 @@
     top: 50% !important;
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
-    z-index: 9999999999 !important;
+    z-index: 2147483640 !important;
 }
 
 /* Ensure the popup is visible at all resolutions */
@@ -123,7 +129,7 @@
         transform: translate(-50%, -50%) !important;
         width: 90% !important;
         max-width: 600px !important;
-        z-index: 9999999999 !important;
+        z-index: 2147483640 !important;
     }
 }
 
@@ -193,3 +199,13 @@
   #userspn-profile-popup { height: 100dvh !important; max-height: 100dvh !important; }
   #userspn-profile-popup .userspn-popup-content { min-height: 100dvh; box-sizing: border-box; }
 }
+
+/* pn-suite-popup-zindex-20261220: suite popups above cookies button/banner (999900-999930).
+   Rescaled 2026-12-22 (userspn-popup-layer-ladder): every layer moved to the top of the
+   valid 32-bit range with no ties, so the main message and tooltips also stay above an
+   open popup (popup is 2147483640, overlay 2147483639). */
+.userspn-tooltip-box,.hostpn-tooltip-box{z-index:2147483643!important}
+.userspn-tutorial-overlay{z-index:2147483644!important}
+.userspn-tutorial-spotlight{z-index:2147483645!important}
+.userspn-tutorial-box{z-index:2147483646!important}
+.userspn-main-message{z-index:2147483647!important}

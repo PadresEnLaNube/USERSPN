@@ -84,7 +84,7 @@
         resetQRCode: function() {
             $('#userspn-2fa-qr-code').html(
                 '<button type="button" id="userspn-2fa-generate-qr" class="userspn-btn userspn-btn-primary">' +
-                userspn_2fa_vars.strings.loading +
+                '<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>' +
                 '</button>'
             );
             $('#userspn-2fa-secret-display').addClass('userspn-display-none');
@@ -100,7 +100,7 @@
 
             var $btn = $('#userspn-2fa-generate-qr');
             var originalText = $btn.text();
-            $btn.prop('disabled', true).text(userspn_2fa_vars.strings.loading);
+            $btn.prop('disabled', true).html('<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>');
 
             $.ajax({
                 url: userspn_2fa_vars.ajax_url,
@@ -151,7 +151,7 @@
 
             var $btn = $('#userspn-2fa-enable-app');
             var originalText = $btn.text();
-            $btn.prop('disabled', true).text(userspn_2fa_vars.strings.loading);
+            $btn.prop('disabled', true).html('<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>');
 
             $.ajax({
                 url: userspn_2fa_vars.ajax_url,
@@ -192,7 +192,7 @@
 
             var $btn = $('#userspn-2fa-enable-email');
             var originalText = $btn.text();
-            $btn.prop('disabled', true).text(userspn_2fa_vars.strings.loading);
+            $btn.prop('disabled', true).html('<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>');
 
             $.ajax({
                 url: userspn_2fa_vars.ajax_url,
@@ -262,7 +262,7 @@
 
             var $btn = $('#userspn-2fa-disable-confirm-btn');
             var originalText = $btn.text();
-            $btn.prop('disabled', true).text(userspn_2fa_vars.strings.loading);
+            $btn.prop('disabled', true).html('<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>');
 
             $.ajax({
                 url: userspn_2fa_vars.ajax_url,
@@ -306,7 +306,7 @@
 
             var $btn = $('#userspn-2fa-show-backup-codes');
             var originalText = $btn.html();
-            $btn.prop('disabled', true).html('<i class="material-icons-outlined userspn-vertical-align-middle">autorenew</i> ' + userspn_2fa_vars.strings.loading);
+            $btn.prop('disabled', true).html('<span class="userspn-loader-circle-waiting" style="display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:4px"><span></span><span></span><span></span><span></span></span>');
 
             $.ajax({
                 url: userspn_2fa_vars.ajax_url,
@@ -360,7 +360,7 @@
             });
             html += '</div>';
             html += '<button type="button" class="userspn-btn userspn-btn-mini userspn-btn-primary userspn-mt-10" onclick="USERSPN_2FA.copyBackupCodesFromAlert(this);">';
-            html += '<i class="material-icons-outlined userspn-vertical-align-middle userspn-font-size-16">content_copy</i> ';
+            html += ' ';
             html += userspn_2fa_vars.strings.copy_codes;
             html += '</button>';
             html += '</div>';
