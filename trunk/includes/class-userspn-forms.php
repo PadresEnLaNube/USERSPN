@@ -278,13 +278,13 @@ class USERSPN_Forms {
         <div class="userspn-content userspn-toggle-content userspn-mb-20 userspn-pl-20 userspn-display-none-soft">
           <ul id="<?php echo esc_attr($input_array['id']); ?>" class="userspn-input-editor-builder-ul userspn-list-style-none">
             <li>
-              <label class="userspn-display-block"><?php esc_html_e('Input name', 'userspn'); ?></label>
+              <label class="userspn-display-block" for="userspn-input-name"><?php esc_html_e('Input name', 'userspn'); ?></label>
               <input type="text" name="userspn-input-name" id="userspn-input-name" class="userspn-input userspn-input-name userspn-input userspn-width-100-percent" value="<?php echo !empty($input_array['label']) ? esc_html($input_array['label']) : esc_html(__('New field', 'userspn')); ?>" placeholder="<?php esc_html_e('Input name', 'userspn'); ?>" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
             </li>
 
             <li>
               <label class="userspn-display-block"><?php esc_html_e('Input type', 'userspn'); ?></label>
-              <select class="userspn-select userspn-input-type userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
+              <select aria-label="<?php esc_attr_e( 'Input type', 'userspn' ); ?>" class="userspn-select userspn-input-type userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
                 <option value="" disabled=""><?php esc_html_e('Select type', 'userspn'); ?></option>
                 <?php foreach (['input' => esc_html(__('Input', 'userspn')), 'select' => esc_html(__('Select', 'userspn')), 'textarea' => esc_html(__('Textarea', 'userspn')), ] as $global_key => $global_value): ?>
                   <option value="<?php echo esc_attr($global_key); ?>" <?php echo ($input_array['input'] == $global_key) ? 'selected=""' : ''; ?>><?php echo esc_html($global_value); ?></option>
@@ -295,7 +295,7 @@ class USERSPN_Forms {
             <li class="userspn-input-subtype">
               <label class="userspn-display-block"><?php esc_html_e('Input subtype', 'userspn'); ?></label>
 
-              <select class="userspn-select userspn-input-subtype userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
+              <select aria-label="<?php esc_attr_e( 'Input subtype', 'userspn' ); ?>" class="userspn-select userspn-input-subtype userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
                 <option value="" disabled=""><?php esc_html_e('Select subtype', 'userspn'); ?></option>
                 <?php foreach (['text' => esc_html(__('Text', 'userspn')), 'number' => esc_html(__('Number', 'userspn')), 'date' => esc_html(__('Date', 'userspn')),  'time' => esc_html(__('Time', 'userspn')),'url' => esc_html(__('Url', 'userspn')),  'email' => esc_html(__('Email', 'userspn')), 'password' => esc_html(__('Password', 'userspn')), ] as $global_key => $global_value): ?>
                   <option value="<?php echo esc_attr($global_key); ?>" <?php echo (!empty($input_array['type']) && $input_array['type'] == $global_key) ? 'selected=""' : ''; ?>><?php echo esc_attr($global_value); ?></option>
@@ -316,17 +316,17 @@ class USERSPN_Forms {
             <li class="userspn-input-number-settings userspn-display-none-soft">
               <div class="userspn-mb-10">
                 <label class="userspn-display-block"><?php esc_html_e('Minimum', 'userspn'); ?></label>
-                <input type="number" step="any" class="userspn-input userspn-input-number-min userspn-width-100-percent" value="<?php echo isset($input_array['min']) ? esc_attr($input_array['min']) : ''; ?>" placeholder="<?php esc_attr_e('No minimum', 'userspn'); ?>">
+                <input type="number" step="any" class="userspn-input userspn-input-number-min userspn-width-100-percent" aria-label="<?php esc_attr_e( 'Minimum', 'userspn' ); ?>" value="<?php echo isset($input_array['min']) ? esc_attr($input_array['min']) : ''; ?>" placeholder="<?php esc_attr_e('No minimum', 'userspn'); ?>">
               </div>
 
               <div class="userspn-mb-10">
                 <label class="userspn-display-block"><?php esc_html_e('Maximum', 'userspn'); ?></label>
-                <input type="number" step="any" class="userspn-input userspn-input-number-max userspn-width-100-percent" value="<?php echo isset($input_array['max']) ? esc_attr($input_array['max']) : ''; ?>" placeholder="<?php esc_attr_e('No maximum', 'userspn'); ?>">
+                <input type="number" step="any" class="userspn-input userspn-input-number-max userspn-width-100-percent" aria-label="<?php esc_attr_e( 'Maximum', 'userspn' ); ?>" value="<?php echo isset($input_array['max']) ? esc_attr($input_array['max']) : ''; ?>" placeholder="<?php esc_attr_e('No maximum', 'userspn'); ?>">
               </div>
 
               <div>
                 <label class="userspn-display-block"><?php esc_html_e('Allow decimals', 'userspn'); ?></label>
-                <select class="userspn-select userspn-input-number-decimals search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent">
+                <select aria-label="<?php esc_attr_e( 'Allow decimals', 'userspn' ); ?>" class="userspn-select userspn-input-number-decimals search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent">
                   <option value="false" <?php echo !$userspn_number_decimals ? 'selected=""' : ''; ?>><?php esc_html_e('No', 'userspn'); ?></option>
                   <option value="true" <?php echo $userspn_number_decimals ? 'selected=""' : ''; ?>><?php esc_html_e('Yes', 'userspn'); ?></option>
                 </select>
@@ -336,7 +336,7 @@ class USERSPN_Forms {
             <li class="userspn-select-subtype userspn-display-none-soft">
               <label class="userspn-display-block"><?php esc_html_e('Selector subtype', 'userspn'); ?></label>
 
-              <select class="userspn-select userspn-select-subtype userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
+              <select aria-label="<?php esc_attr_e( 'Selector subtype', 'userspn' ); ?>" class="userspn-select userspn-select-subtype userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
                 <option value="" disabled=""><?php esc_html_e('Select multiple', 'userspn'); ?></option>
                 <?php foreach (['false' => esc_html(__('Simple selector', 'userspn')), 'true' => esc_html(__('Multiple selector', 'userspn')), ] as $global_key => $global_value): ?>
                   <option value="<?php echo esc_attr($global_key); ?>" <?php echo ((!empty($input_array['multiple']) && $input_array['multiple']) == $global_key) ? 'selected=""' : ''; ?>><?php echo esc_html($global_value); ?></option>
@@ -366,7 +366,7 @@ class USERSPN_Forms {
                   <?php foreach ($userspn_builder_options as $userspn_builder_option): ?>
                     <div class="userspn-select-option-row">
                       <i class="material-icons-outlined userspn-cursor-move userspn-select-option-sorting userspn-tooltip" title="<?php esc_html_e('Order option', 'userspn'); ?>">drag_handle</i>
-                      <input type="text" class="userspn-input userspn-select-option-label" value="<?php echo esc_attr($userspn_builder_option); ?>" placeholder="<?php esc_html_e('Option', 'userspn'); ?>">
+                      <input type="text" class="userspn-input userspn-select-option-label" aria-label="<?php esc_attr_e( 'Option', 'userspn' ); ?>" value="<?php echo esc_attr($userspn_builder_option); ?>" placeholder="<?php esc_html_e('Option', 'userspn'); ?>">
                       <a href="#" class="userspn-select-option-move-up userspn-tooltip" title="<?php esc_html_e('Move up', 'userspn'); ?>" aria-label="<?php esc_attr_e('Move up', 'userspn'); ?>"><i class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">arrow_upward</i></a>
                       <a href="#" class="userspn-select-option-move-down userspn-tooltip" title="<?php esc_html_e('Move down', 'userspn'); ?>" aria-label="<?php esc_attr_e('Move down', 'userspn'); ?>"><i class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">arrow_downward</i></a>
                       <a href="#" class="userspn-select-option-remove userspn-tooltip" title="<?php esc_html_e('Remove option', 'userspn'); ?>" aria-label="<?php esc_attr_e('Remove option', 'userspn'); ?>"><i class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">remove</i></a>
@@ -384,13 +384,13 @@ class USERSPN_Forms {
                 <textarea class="userspn-select-options userspn-display-none-soft" name="userspn-select-options" aria-hidden="true" tabindex="-1"><?php echo !empty($input_array['options']) ? implode(PHP_EOL, array_map('esc_html', $input_array['options'])) : ''; ?></textarea>
 
                 <?php // userspn-paste-popup-official-structure-20261222: full official popup structure (outer .userspn-popup + inner .userspn-popup-content), the same markup as every other popup of the plugin. Without the official classes the dialog did not get the popup z-index (2147483640) and stayed under the global popup overlay (2147483639), dimmed and unreachable; without .userspn-popup-content it also missed the card styling. The official close (x) button is rendered as static markup, like the template popups do: USERSPN_Popups.open() only injects it when the popup contains no .userspn-popup-close element, and the "Cancel" link below carries that class, so the injection was skipped and the dialog had no x. ?>
-                <div id="userspn-select-options-paste-popup-<?php echo esc_attr($input_array['id']); ?>" class="userspn-popup userspn-select-options-paste-popup userspn-display-none-soft">
+                <div id="userspn-select-options-paste-popup-<?php echo esc_attr($input_array['id']); ?>" class="userspn-popup userspn-select-options-paste-popup userspn-display-none-soft" role="dialog" aria-modal="true" aria-labelledby="userspn-select-options-paste-popup-<?php echo esc_attr($input_array['id']); ?>-title">
                   <button type="button" class="userspn-popup-close-wrapper" aria-label="Close"><i class="material-icons-outlined" aria-hidden="true">close</i></button>
                   <div class="userspn-popup-content userspn-p-30">
-                    <h3><?php esc_html_e('Paste options', 'userspn'); ?></h3>
+                    <h3 id="userspn-select-options-paste-popup-<?php echo esc_attr($input_array['id']); ?>-title"><?php esc_html_e('Paste options', 'userspn'); ?></h3>
                     <p><?php esc_html_e('Write or paste one option per line. If they come separated by commas in a single line, they will also be split.', 'userspn'); ?></p>
 
-                    <textarea class="userspn-input userspn-select-options-paste-text userspn-width-100-percent" rows="6" placeholder="<?php esc_html_e('One option per line', 'userspn'); ?>"></textarea>
+                    <textarea class="userspn-input userspn-select-options-paste-text userspn-width-100-percent" rows="6" aria-label="<?php esc_attr_e( 'Paste options', 'userspn' ); ?>" placeholder="<?php esc_html_e('One option per line', 'userspn'); ?>"></textarea>
 
                     <div class="userspn-display-table userspn-width-100-percent userspn-mb-300">
                       <div class="userspn-display-inline-table userspn-width-20-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-text-align-center">
@@ -411,13 +411,13 @@ class USERSPN_Forms {
             </li>
 
             <li>
-              <label class="userspn-display-block"><?php esc_html_e('Input classes', 'userspn'); ?></label>
+              <label class="userspn-display-block" for="userspn-input-class"><?php esc_html_e('Input classes', 'userspn'); ?></label>
               <input type="text" name="userspn-input-class" id="userspn-input-class" class="userspn-input-class userspn-field userspn-input userspn-width-100-percent" value="<?php echo esc_attr($input_array['class']); ?>" placeholder="<?php esc_html_e('Classes separated by spaces', 'userspn'); ?>">
             </li>
 
             <li>
               <label class="userspn-display-block"><?php esc_html_e('Input required', 'userspn'); ?></label>
-              <select class="userspn-input-required userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
+              <select aria-label="<?php esc_attr_e( 'Input required', 'userspn' ); ?>" class="userspn-input-required userspn-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent" <?php echo ($input_array['form_type'] == 'option' && in_array($input_array['id'], ['first_name', 'last_name']) ? 'disabled=""' : '') ?>>
                 <option value="" disabled=""><?php esc_html_e('Select requirement', 'userspn'); ?></option>
                 <option value="false" <?php echo $input_array['required'] == 'false' ? 'selected=""' : ''; ?>><?php esc_html_e('Not required', 'userspn'); ?></option>
                 <option value="true" <?php echo $input_array['required'] == 'true' ? 'selected=""' : ''; ?>><?php esc_html_e('Required', 'userspn'); ?></option>
@@ -428,7 +428,7 @@ class USERSPN_Forms {
               <?php $userspn_field_section = USERSPN_Functions_User::userspn_user_register_normalize_section_id($input_array['section'] ?? ''); ?>
               <li class="userspn-input-section">
                 <label class="userspn-display-block"><?php esc_html_e('Section', 'userspn'); ?></label>
-                <select class="userspn-select userspn-input-section-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent">
+                <select aria-label="<?php esc_attr_e( 'Section', 'userspn' ); ?>" class="userspn-select userspn-input-section-select search-disabled userspn-cursor-pointer userspn-vertical-align-top userspn-width-100-percent">
                   <option value="<?php echo esc_attr(USERSPN_Functions_User::userspn_user_register_default_section_id()); ?>" <?php echo ($userspn_field_section === USERSPN_Functions_User::userspn_user_register_default_section_id()) ? 'selected=""' : ''; ?>><?php esc_html_e('General', 'userspn'); ?></option>
                   <?php foreach (USERSPN_Functions_User::userspn_user_register_get_sections() as $userspn_section_option): ?>
                     <option value="<?php echo esc_attr($userspn_section_option['id']); ?>" <?php echo ($userspn_field_section === $userspn_section_option['id']) ? 'selected=""' : ''; ?>><?php echo esc_html($userspn_section_option['label']); ?></option>
@@ -445,10 +445,10 @@ class USERSPN_Forms {
                   <a href="#" class="userspn-popup-open userspn-input-editor-builder-btn-remove-open userspn-text-decoration-none" data-userspn-popup-id="userspn-input-editor-builder-btn-remove-popup-<?php echo esc_attr($input_array['id']); ?>"><?php esc_html_e('Remove field', 'userspn'); ?></a>
 
                   <?php // userspn-paste-popup-official-structure-20261222: same official popup structure as the paste dialog above (.userspn-popup + .userspn-popup-content); this confirmation dialog shared the same defect, including the missing official close (x) button, rendered here as static markup for the same reason as above. ?>
-                  <div id="userspn-input-editor-builder-btn-remove-popup-<?php echo esc_attr($input_array['id']); ?>" data-userspn-input-id="<?php echo esc_attr($input_array['id']); ?>" data-userspn-input-type="<?php echo array_key_exists('form_type', $input_array) ? esc_attr($input_array['form_type']) : ''; ?>" data-userspn-meta="<?php echo array_key_exists('meta', $input_array) ? esc_attr($input_array['meta']) : ''; ?>" class="userspn-popup userspn-input-editor-builder-btn-remove-popup userspn-display-none-soft">
+                  <div id="userspn-input-editor-builder-btn-remove-popup-<?php echo esc_attr($input_array['id']); ?>" data-userspn-input-id="<?php echo esc_attr($input_array['id']); ?>" data-userspn-input-type="<?php echo array_key_exists('form_type', $input_array) ? esc_attr($input_array['form_type']) : ''; ?>" data-userspn-meta="<?php echo array_key_exists('meta', $input_array) ? esc_attr($input_array['meta']) : ''; ?>" class="userspn-popup userspn-input-editor-builder-btn-remove-popup userspn-display-none-soft" role="dialog" aria-modal="true" aria-labelledby="userspn-input-editor-builder-btn-remove-popup-<?php echo esc_attr($input_array['id']); ?>-title">
                     <button type="button" class="userspn-popup-close-wrapper" aria-label="Close"><i class="material-icons-outlined" aria-hidden="true">close</i></button>
                     <div class="userspn-popup-content userspn-p-30">
-                      <h3><?php esc_html_e('Remove field', 'userspn'); ?></h3>
+                      <h3 id="userspn-input-editor-builder-btn-remove-popup-<?php echo esc_attr($input_array['id']); ?>-title"><?php esc_html_e('Remove field', 'userspn'); ?></h3>
                       <p><?php esc_html_e('The field will be removed. This action cannot be undone.', 'userspn'); ?></p>
 
                       <div class="userspn-display-table userspn-width-100-percent userspn-mb-300">
@@ -474,6 +474,98 @@ class USERSPN_Forms {
     <?php
   }
 
+  private static function userspn_upload_icon_for($userspn_attachment_id) {
+    $userspn_mime = (string) get_post_mime_type($userspn_attachment_id);
+    if (strpos($userspn_mime, 'video/') === 0) {
+      return 'movie';
+    }
+    if (strpos($userspn_mime, 'audio/') === 0) {
+      return 'audiotrack';
+    }
+    if (strpos($userspn_mime, 'image/') === 0) {
+      return 'image';
+    }
+    if ($userspn_mime === 'application/pdf') {
+      return 'picture_as_pdf';
+    }
+    return 'insert_drive_file';
+  }
+
+  private static function userspn_upload_item_html($userspn_attachment_id, $userspn_type) {
+    $userspn_attachment_id = (int) $userspn_attachment_id;
+    if (!$userspn_attachment_id) {
+      return '';
+    }
+    $userspn_name = get_the_title($userspn_attachment_id);
+    $userspn_file = get_attached_file($userspn_attachment_id);
+    if ($userspn_name === '' && $userspn_file) {
+      $userspn_name = basename($userspn_file);
+    }
+    if ($userspn_name === '') {
+      $userspn_name = basename((string) wp_get_attachment_url($userspn_attachment_id));
+    }
+    $userspn_size = '';
+    if ($userspn_file && file_exists($userspn_file)) {
+      $userspn_size = size_format(filesize($userspn_file));
+    }
+    /* translators: %s: File name. */
+    $userspn_remove_label = sprintf(__('Remove %s', 'userspn'), $userspn_name);
+    ob_start();
+    ?>
+      <div class="userspn-upload-item" data-userspn-upload-id="<?php echo esc_attr($userspn_attachment_id); ?>">
+        <span class="userspn-upload-item-icon">
+          <?php if ($userspn_type === 'image'): ?>
+            <?php echo wp_get_attachment_image($userspn_attachment_id, 'thumbnail', false, ['class' => 'userspn-upload-item-thumb', 'alt' => '']); ?>
+          <?php else: ?>
+            <i class="material-icons-outlined" aria-hidden="true"><?php echo esc_html(self::userspn_upload_icon_for($userspn_attachment_id)); ?></i>
+          <?php endif ?>
+        </span>
+        <span class="userspn-upload-item-meta">
+          <span class="userspn-upload-item-name"><?php echo esc_html($userspn_name); ?></span>
+          <?php if ($userspn_size !== ''): ?>
+            <span class="userspn-upload-item-size"><?php echo esc_html($userspn_size); ?></span>
+          <?php endif ?>
+        </span>
+        <button type="button" class="userspn-upload-remove userspn-tooltip" data-userspn-upload-remove title="<?php echo esc_attr($userspn_remove_label); ?>" aria-label="<?php echo esc_attr($userspn_remove_label); ?>"><i class="material-icons-outlined" aria-hidden="true">close</i></button>
+      </div>
+    <?php
+    return ob_get_clean();
+  }
+
+  private static function userspn_upload_field($userspn_input, $userspn_value, $userspn_type, $userspn_parent_block, $disabled = 0) {
+    $userspn_blocks = ['image' => 'images', 'video' => 'videos', 'audio' => 'audios', 'file' => 'files'];
+    $userspn_block = $userspn_blocks[$userspn_type];
+    $userspn_multiple = !empty($userspn_input['multiple']);
+    $userspn_labels = [
+      'image' => [__('Upload an image', 'userspn'), __('Upload images', 'userspn'), __('Edit image', 'userspn'), __('Edit images', 'userspn'), 'image'],
+      'video' => [__('Upload a video', 'userspn'), __('Upload videos', 'userspn'), __('Edit video', 'userspn'), __('Edit videos', 'userspn'), 'movie'],
+      'audio' => [__('Upload an audio file', 'userspn'), __('Upload audio files', 'userspn'), __('Edit audio', 'userspn'), __('Edit audios', 'userspn'), 'audiotrack'],
+      'file' => [__('Upload a file', 'userspn'), __('Upload files', 'userspn'), __('Edit file', 'userspn'), __('Edit files', 'userspn'), 'upload_file'],
+    ];
+    list($userspn_add_label, $userspn_add_label_multiple, $userspn_edit_label, $userspn_edit_label_multiple, $userspn_zone_icon) = $userspn_labels[$userspn_type];
+    $userspn_add_text = $userspn_multiple ? $userspn_add_label_multiple : $userspn_add_label;
+    $userspn_edit_text = $userspn_multiple ? $userspn_edit_label_multiple : $userspn_edit_label;
+    $userspn_has_value = !empty($userspn_value);
+    ?>
+      <div class="userspn-field userspn-<?php echo esc_attr($userspn_block); ?>-block userspn-upload<?php echo $disabled ? ' userspn-upload-disabled' : ''; ?>" data-userspn-upload-type="<?php echo esc_attr($userspn_type); ?>" data-userspn-upload-multiple="<?php echo $userspn_multiple ? 'true' : 'false'; ?>" <?php echo wp_kses_post($userspn_parent_block); ?><?php echo $userspn_type === 'image' ? ' data-userspn-multiple="' . ($userspn_multiple ? 'true' : 'false') . '"' : ''; ?>>
+        <div class="userspn-upload-list userspn-<?php echo esc_attr($userspn_block); ?>">
+          <?php if ($userspn_has_value): ?>
+            <?php foreach (explode(',', $userspn_value) as $userspn_attachment_id): ?>
+              <?php echo self::userspn_upload_item_html($userspn_attachment_id, $userspn_type); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Item markup is built internally by the upload item renderer from escaped values. ?>
+            <?php endforeach ?>
+          <?php endif ?>
+        </div>
+        <div class="userspn-upload-zone userspn-<?php echo esc_attr($userspn_type); ?>-btn" role="button" tabindex="0" aria-label="<?php echo esc_attr($userspn_has_value ? $userspn_edit_text : $userspn_add_text); ?>" data-userspn-upload-add="<?php echo esc_attr($userspn_add_text); ?>" data-userspn-upload-edit="<?php echo esc_attr($userspn_edit_text); ?>">
+          <i class="material-icons-outlined userspn-upload-zone-icon" aria-hidden="true"><?php echo esc_html($userspn_zone_icon); ?></i>
+          <span class="userspn-upload-zone-label"><?php echo esc_html($userspn_has_value ? $userspn_edit_text : $userspn_add_text); ?></span>
+          <span class="userspn-upload-zone-hint"><?php echo esc_html($userspn_multiple ? __('Click to choose or drag and drop the files here', 'userspn') : __('Click to choose or drag and drop the file here', 'userspn')); ?></span>
+        </div>
+        <?php if (class_exists('USERSPN_Data')) { USERSPN_Data::userspn_loader(); } ?>
+        <input aria-label="<?php echo esc_attr((!empty($userspn_input['label']) ? wp_strip_all_tags((string) $userspn_input['label']) : (!empty($userspn_input['placeholder']) ? (string) $userspn_input['placeholder'] : (string) ($userspn_input['id'] ?? '')))); ?>" id="<?php echo esc_attr($userspn_input['id']); ?>" name="<?php echo esc_attr($userspn_input['id']); ?>" class="userspn-display-none userspn-<?php echo esc_attr($userspn_type); ?>-input userspn-upload-value" type="text" value="<?php echo esc_attr($userspn_value); ?>"/>
+      </div>
+    <?php
+  }
+
   public static function userspn_input_builder($userspn_input, $userspn_type, $userspn_id = 0, $disabled = 0, $userspn_meta_array = 0, $userspn_array_index = 0) {
     // Get the current value using the new function
     $userspn_value = self::userspn_get_field_value($userspn_input['id'], $userspn_type, $userspn_id, $userspn_meta_array, $userspn_array_index, $userspn_input);
@@ -484,6 +576,42 @@ class USERSPN_Forms {
       case 'input':        
         switch ($userspn_input['type']) {
           case 'file':
+            if (!empty($userspn_input['upload'])) {
+              $userspn_upload_accept = !empty($userspn_input['accept']) ? $userspn_input['accept'] : '';
+              $userspn_upload_icon = 'cloud_upload';
+              $userspn_upload_label = __('Upload a file', 'userspn');
+              if (strpos($userspn_upload_accept, 'video') !== false) {
+                $userspn_upload_icon = 'movie';
+                $userspn_upload_label = __('Upload a video', 'userspn');
+              } elseif (strpos($userspn_upload_accept, 'audio') !== false) {
+                $userspn_upload_icon = 'audiotrack';
+                $userspn_upload_label = __('Upload an audio file', 'userspn');
+              } elseif (strpos($userspn_upload_accept, 'image') !== false) {
+                $userspn_upload_icon = 'image';
+                $userspn_upload_label = __('Upload an image', 'userspn');
+              }
+              $userspn_upload_is_disabled = ((array_key_exists('disabled', $userspn_input) && $userspn_input['disabled'] == 'true') || $disabled);
+              ?>
+                <div class="userspn-upload userspn-upload-raw<?php echo $userspn_upload_is_disabled ? ' userspn-upload-disabled' : ''; ?>" data-userspn-upload-type="raw">
+                  <div class="userspn-upload-list userspn-upload-raw-list"></div>
+                  <div class="userspn-upload-zone userspn-upload-raw-zone" role="button" tabindex="0" aria-label="<?php echo esc_attr($userspn_upload_label); ?>" data-userspn-upload-add="<?php echo esc_attr($userspn_upload_label); ?>" data-userspn-upload-edit="<?php esc_attr_e('Replace file', 'userspn'); ?>">
+                    <i class="material-icons-outlined userspn-upload-zone-icon" aria-hidden="true"><?php echo esc_html($userspn_upload_icon); ?></i>
+                    <span class="userspn-upload-zone-label"><?php echo esc_html($userspn_upload_label); ?></span>
+                    <span class="userspn-upload-zone-hint"><?php esc_html_e('Click to choose or drag and drop the file here', 'userspn'); ?><?php echo $userspn_upload_accept !== '' ? ' (' . esc_html($userspn_upload_accept) . ')' : ''; ?></span>
+                  </div>
+                  <?php if (class_exists('USERSPN_Data')) { USERSPN_Data::userspn_loader(); } ?>
+                  <input <?php echo !empty($userspn_input['label']) ? 'aria-label="' . esc_attr(wp_strip_all_tags($userspn_input['label'])) . '"' : ''; ?>
+                    id="<?php echo esc_attr($userspn_input['id']); ?>"
+                    name="<?php echo esc_attr($userspn_input['id']); ?>"
+                    class="userspn-field userspn-upload-native <?php echo array_key_exists('class', $userspn_input) ? esc_attr($userspn_input['class']) : ''; ?>"
+                    type="file"
+                    <?php echo (!empty($userspn_input['accept']) ? 'accept="' . esc_attr($userspn_input['accept']) . '"' : ''); ?>
+                    <?php echo ((array_key_exists('required', $userspn_input) && $userspn_input['required'] == true) ? 'required' : ''); ?>
+                    <?php echo ($userspn_upload_is_disabled ? 'disabled' : ''); ?>
+                  />
+                </div>
+              <?php
+            } else {
             ?>
               <?php if (empty($userspn_value)): ?>
                 <p class="userspn-m-10"><?php esc_html_e('No file found', 'userspn'); ?></p>
@@ -493,6 +621,7 @@ class USERSPN_Forms {
                 </p>
               <?php endif ?>
             <?php
+            }
             break;
           case 'checkbox':
             ?>
@@ -561,7 +690,7 @@ class USERSPN_Forms {
                 <div class="userspn-input-stars userspn-text-align-center userspn-pt-20">
                   <?php foreach (range(1, $userspn_stars) as $index => $star): ?>
                     <i class="material-icons-outlined userspn-input-star">
-                      <?php echo ($index < intval($userspn_value)) ? 'star' : 'star_outlined'; ?>
+                      <?php echo ($index < intval($userspn_value)) ? 'star' : 'star_border'; ?>
                     </i>
                   <?php endforeach ?>
                 </div>
@@ -730,88 +859,16 @@ class USERSPN_Forms {
         <?php
         break;
       case 'image':
-        ?>
-          <div class="userspn-field userspn-images-block" <?php echo wp_kses_post($userspn_parent_block); ?> data-userspn-multiple="<?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? 'true' : 'false'; ?>">
-            <?php if (!empty($userspn_value)): ?>
-              <div class="userspn-images">
-                <?php foreach (explode(',', $userspn_value) as $userspn_image): ?>
-                  <?php echo wp_get_attachment_image($userspn_image, 'medium'); ?>
-                <?php endforeach ?>
-              </div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-btn-mini userspn-image-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Edit images', 'userspn')) : esc_html(__('Edit image', 'userspn')); ?></a></div>
-            <?php else: ?>
-              <div class="userspn-images"></div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-btn-mini userspn-image-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Add images', 'userspn')) : esc_html(__('Add image', 'userspn')); ?></a></div>
-            <?php endif ?>
-
-            <input id="<?php echo esc_attr($userspn_input['id']); ?>" name="<?php echo esc_attr($userspn_input['id']); ?>" class="userspn-display-none userspn-image-input" type="text" value="<?php echo esc_attr($userspn_value); ?>"/>
-          </div>
-        <?php
+        self::userspn_upload_field($userspn_input, $userspn_value, 'image', $userspn_parent_block, $disabled);
         break;
       case 'video':
-        ?>
-        <div class="userspn-field userspn-videos-block" <?php echo wp_kses_post($userspn_parent_block); ?>>
-            <?php if (!empty($userspn_value)): ?>
-              <div class="userspn-videos">
-                <?php foreach (explode(',', $userspn_value) as $userspn_video): ?>
-                  <div class="userspn-video userspn-tooltip" title="<?php echo esc_html(get_the_title($userspn_video)); ?>"><i class="dashicons dashicons-media-video"></i></div>
-                <?php endforeach ?>
-              </div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-video-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Edit videos', 'userspn')) : esc_html(__('Edit video', 'userspn')); ?></a></div>
-            <?php else: ?>
-              <div class="userspn-videos"></div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-video-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Add videos', 'userspn')) : esc_html(__('Add video', 'userspn')); ?></a></div>
-            <?php endif ?>
-
-            <input id="<?php echo esc_attr($userspn_input['id']); ?>" name="<?php echo esc_attr($userspn_input['id']); ?>" class="userspn-display-none userspn-video-input" type="text" value="<?php echo esc_attr($userspn_value); ?>"/>
-          </div>
-        <?php
+        self::userspn_upload_field($userspn_input, $userspn_value, 'video', $userspn_parent_block, $disabled);
         break;
       case 'audio':
-        ?>
-          <div class="userspn-field userspn-audios-block" <?php echo wp_kses_post($userspn_parent_block); ?>>
-            <?php if (!empty($userspn_value)): ?>
-              <div class="userspn-audios">
-                <?php foreach (explode(',', $userspn_value) as $userspn_audio): ?>
-                  <div class="userspn-audio userspn-tooltip" title="<?php echo esc_html(get_the_title($userspn_audio)); ?>"><i class="dashicons dashicons-media-audio"></i></div>
-                <?php endforeach ?>
-              </div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-btn-mini userspn-audio-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Edit audios', 'userspn')) : esc_html(__('Edit audio', 'userspn')); ?></a></div>
-            <?php else: ?>
-              <div class="userspn-audios"></div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-btn-mini userspn-audio-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Add audios', 'userspn')) : esc_html(__('Add audio', 'userspn')); ?></a></div>
-            <?php endif ?>
-
-            <input id="<?php echo esc_attr($userspn_input['id']); ?>" name="<?php echo esc_attr($userspn_input['id']); ?>" class="userspn-display-none userspn-audio-input" type="text" value="<?php echo esc_attr($userspn_value); ?>"/>
-          </div>
-        <?php
+        self::userspn_upload_field($userspn_input, $userspn_value, 'audio', $userspn_parent_block, $disabled);
         break;
       case 'file':
-        ?>
-          <div class="userspn-field userspn-files-block" <?php echo wp_kses_post($userspn_parent_block); ?>>
-            <?php if (!empty($userspn_value)): ?>
-              <div class="userspn-files userspn-text-align-center">
-                <?php foreach (explode(',', $userspn_value) as $userspn_file): ?>
-                  <embed src="<?php echo esc_url(wp_get_attachment_url($userspn_file)); ?>" type="application/pdf" class="userspn-embed-file"/>
-                <?php endforeach ?>
-              </div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-btn-mini userspn-file-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Edit files', 'userspn')) : esc_html(__('Edit file', 'userspn')); ?></a></div>
-            <?php else: ?>
-              <div class="userspn-files"></div>
-
-              <div class="userspn-text-align-center userspn-position-relative"><a href="#" class="userspn-btn userspn-btn-mini userspn-btn-mini userspn-file-btn"><?php echo (array_key_exists('multiple', $userspn_input) && $userspn_input['multiple']) ? esc_html(__('Add files', 'userspn')) : esc_html(__('Add file', 'userspn')); ?></a></div>
-            <?php endif ?>
-
-            <input id="<?php echo esc_attr($userspn_input['id']); ?>" name="<?php echo esc_attr($userspn_input['id']); ?>" class="userspn-display-none userspn-file-input userspn-btn-mini" type="text" value="<?php echo esc_attr($userspn_value); ?>"/>
-          </div>
-        <?php
+        self::userspn_upload_field($userspn_input, $userspn_value, 'file', $userspn_parent_block, $disabled);
         break;
       case 'editor':
         ?>
@@ -838,7 +895,7 @@ class USERSPN_Forms {
                   <div class="userspn-display-inline-table userspn-width-90-percent">
                     <?php foreach ($userspn_input['html_multi_fields'] as $index => $html_multi_field): ?>
                       <?php if (isset($html_multi_field['label']) && !empty($html_multi_field['label'])): ?>
-                        <label><?php echo esc_html($html_multi_field['label']); ?></label>
+                        <label for="<?php echo esc_attr($html_multi_field['id']); ?>"><?php echo esc_html($html_multi_field['label']); ?></label>
                       <?php endif; ?>
 
                       <?php self::userspn_input_builder($html_multi_field, $userspn_type, $userspn_id, false, true, $length_index); ?>
@@ -1169,7 +1226,7 @@ class USERSPN_Forms {
           <?php $userspn_section_hidden_class = self::userspn_input_parent_condition_met($input_array, $type) ? '' : ' userspn-display-none'; ?>
           <?php // userspn-lazy-settings-sections-20261222: in deferred mode the wrapper carries the attributes the settings-lazy script keys on (section id, plus autoload on the first top-level section). Empty string in every other render, so non-settings markup stays byte-identical. ?>
           <?php $userspn_section_lazy_block = (self::$userspn_deferred_sections && self::$userspn_deferred_current !== '') ? ' data-userspn-section-lazy="' . esc_attr(self::$userspn_deferred_current) . '"' . (self::$userspn_deferred_autoload ? ' data-userspn-section-autoload="1"' : '') : ''; ?>
-          <div class="userspn-toggle-wrapper userspn-section-wrapper userspn-position-relative<?php echo esc_attr($userspn_section_hidden_class); ?> <?php echo array_key_exists('class', $input_array) ? esc_attr($input_array['class']) : ''; ?>" id="<?php echo array_key_exists('id', $input_array) ? esc_attr($input_array['id']) : ''; ?>" <?php echo wp_kses_post($userspn_section_parent_block); ?><?php echo $userspn_section_lazy_block; ?>>
+          <div class="userspn-toggle-wrapper userspn-section-wrapper userspn-position-relative<?php echo esc_attr($userspn_section_hidden_class); ?> <?php echo array_key_exists('class', $input_array) ? esc_attr($input_array['class']) : ''; ?>" id="<?php echo array_key_exists('id', $input_array) ? esc_attr($input_array['id']) : ''; ?>" <?php echo wp_kses_post($userspn_section_parent_block); ?><?php echo $userspn_section_lazy_block; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built only from esc_attr() values and fixed attribute names. ?>>
 
             <a href="#" class="userspn-toggle userspn-width-100-percent userspn-text-decoration-none">
               <div class="userspn-display-table userspn-width-100-percent userspn-mb-20">

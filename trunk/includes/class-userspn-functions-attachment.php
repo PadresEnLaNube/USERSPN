@@ -102,7 +102,7 @@ class USERSPN_Functions_Attachment {
 
           <form action="" method="post">
             <div class="userspn-mb-20">
-              <input type="file" id="userspn-user-file-private" class="userspn-cursor-pointer"/>
+              <input type="file" id="userspn-user-file-private" class="userspn-cursor-pointer" aria-label="<?php esc_attr_e( 'Upload your private file', 'userspn' ); ?>"/>
             </div>
 
             <div>

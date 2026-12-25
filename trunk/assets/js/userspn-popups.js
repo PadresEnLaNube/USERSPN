@@ -1,6 +1,9 @@
 (function($) {
   'use strict';
 
+  var userspnReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var userspnFocusableSelector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   window.USERSPN_Popups = {
     open: function(popup, options = {}) {
       var popupElement = typeof popup === 'string' ? $('#' + popup) : popup;
@@ -8,6 +11,9 @@
       if (!popupElement.length) {
         return;
       }
+
+      // Remember the element that had focus so it can be restored on close
+      popupElement.data('userspnReturnFocus', document.activeElement);
 
       // Resolve and place the overlay at body level FIRST, then the popup:
       // the popup must land after the overlay in the DOM so it paints above
@@ -31,11 +37,23 @@
       }
 
       // Show overlay
-      $overlay.removeClass('userspn-display-none-soft').fadeIn('fast');
-
-      // Show the popup
-      popupElement.addClass('userspn-popup-active').fadeIn('fast');
+      if (userspnReducedMotion) {
+        $overlay.removeClass('userspn-display-none-soft').show();
+        popupElement.addClass('userspn-popup-active').show();
+      } else {
+        $overlay.removeClass('userspn-display-none-soft').fadeIn('fast');
+        popupElement.addClass('userspn-popup-active').fadeIn('fast');
+      }
       document.body.classList.add('userspn-popup-open');
+
+      // Move focus inside the dialog
+      var focusables = popupElement.find(userspnFocusableSelector).filter(':visible');
+      if (focusables.length) {
+        focusables.first().focus();
+      } else {
+        var content = popupElement.find('.userspn-popup-content').first();
+        content.attr('tabindex', '-1').focus();
+      }
 
       // Add close button if not present
       if (!popupElement.find('.userspn-popup-close').length) {
@@ -56,13 +74,28 @@
     },
 
     close: function() {
-      // Hide all popups
-      $('.userspn-popup').fadeOut('fast');
-
-      // Hide overlay (only the global body-level overlay)
-      $('body > .userspn-popup-overlay').first().fadeOut('fast', function() {
-        $(this).addClass('userspn-display-none-soft');
+      // Capture the element to return focus to before hiding
+      var returnFocus = null;
+      $('.userspn-popup').each(function() {
+        var stored = $(this).data('userspnReturnFocus');
+        if (stored) {
+          returnFocus = stored;
+          $(this).removeData('userspnReturnFocus');
+        }
       });
+
+      // Hide all popups
+      if (userspnReducedMotion) {
+        $('.userspn-popup').hide();
+        $('body > .userspn-popup-overlay').first().hide().addClass('userspn-display-none-soft');
+      } else {
+        $('.userspn-popup').fadeOut('fast');
+
+        // Hide overlay (only the global body-level overlay)
+        $('body > .userspn-popup-overlay').first().fadeOut('fast', function() {
+          $(this).addClass('userspn-display-none-soft');
+        });
+      }
 
       // Call afterClose callback if exists
       $('.userspn-popup').each(function() {
@@ -74,6 +107,11 @@
       });
 
       document.body.classList.remove('userspn-popup-open');
+
+      // Return focus to the element that opened the popup
+      if (returnFocus && document.contains(returnFocus)) {
+        returnFocus.focus();
+      }
     }
   };
 
@@ -96,6 +134,35 @@
     $(document).on('keyup', function(e) {
       if (e.keyCode === 27) { // ESC key
         USERSPN_Popups.close();
+      }
+    });
+
+    // Focus trap: keep Tab navigation inside the topmost open popup
+    $(document).on('keydown', function(e) {
+      if (e.key !== 'Tab') {
+        return;
+      }
+      var openPopups = $('.userspn-popup').filter(':visible');
+      if (!openPopups.length) {
+        return;
+      }
+      var popupElement = openPopups.last();
+      var focusables = popupElement.find(userspnFocusableSelector).filter(':visible');
+      if (!focusables.length) {
+        e.preventDefault();
+        return;
+      }
+      var first = focusables.first()[0];
+      var last = focusables.last()[0];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!popupElement[0].contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
       }
     });
 

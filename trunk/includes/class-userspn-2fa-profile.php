@@ -222,7 +222,7 @@ class USERSPN_2FA_Profile {
                                 </div>
 
                                 <div class="userspn-2fa-verify-section">
-                                    <label class="userspn-display-block userspn-mb-5">
+                                    <label class="userspn-display-block userspn-mb-5" for="userspn-2fa-verify-code-app">
                                         <?php echo esc_html__('Enter the verification code from your app:', 'userspn'); ?>
                                     </label>
                                     <input
@@ -304,7 +304,7 @@ class USERSPN_2FA_Profile {
                                     </button>
 
                                     <div id="userspn-2fa-disable-confirm" class="userspn-display-none userspn-mt-15">
-                                        <label class="userspn-display-block userspn-mb-5">
+                                        <label class="userspn-display-block userspn-mb-5" for="userspn-2fa-disable-password">
                                             <?php echo esc_html__('Enter your password to confirm:', 'userspn'); ?>
                                         </label>
                                         <input

@@ -158,17 +158,29 @@ class USERSPN_Mailing {
     return $userspn_return_string;
   }
 
-  public function userspn_newsletter_activation_btn($user_id){
-    ob_start();
-
+  /**
+   * Activation URL for a user (userspn-activation-mailpn-tag-20261224).
+   *
+   * Single source of the nonce-signed activation link: the fallback
+   * button below and the [ENLACE_DE_ACTIVACION] merge tag that
+   * activation templates in MailPN can carry both come from here, so
+   * a published template sends exactly the link the fallback sends.
+   */
+  public function userspn_newsletter_activation_url($user_id){
     $url = add_query_arg([
         'userspn_action' => 'userspn_newsletter_activation',
         'user' => $user_id,
       ],
       home_url()
     );
+
+    return wp_nonce_url(html_entity_decode($url), 'userspn_newsletter_activation', 'userspn_newsletter_activation_nonce');
+  }
+
+  public function userspn_newsletter_activation_btn($user_id){
+    ob_start();
     ?>
-      <a href="<?php echo esc_url(wp_nonce_url(html_entity_decode($url), 'userspn_newsletter_activation', 'userspn_newsletter_activation_nonce')); ?>"><?php esc_html_e('Activate your account', 'userspn'); ?></a>
+      <a href="<?php echo esc_url($this->userspn_newsletter_activation_url($user_id)); ?>"><?php esc_html_e('Activate your account', 'userspn'); ?></a>
     <?php
     $userspn_return_string = ob_get_contents(); 
     ob_end_clean(); 
@@ -199,8 +211,30 @@ class USERSPN_Mailing {
             $activation_emails = $plugin_mailing->userspn_get_email_activation($user_id);
             if (class_exists('MAILPN')) {
                 if (!empty($activation_emails)) {
-                    foreach ($activation_emails as $email_id) {
-                        do_shortcode('[mailpn-sender mailpn_type="email_verify_code" mailpn_user_to="' . $user_id . '" mailpn_subject="' . get_the_title($email_id) . '" mailpn_id="' . $email_id . '"]');
+                    // userspn-activation-mailpn-tag-20261224: MailPN
+                    // templates personalise through its
+                    // mailpn_content_filters map ([user-name] and
+                    // friends). While THIS user's activation email is
+                    // composed, add the activation merge tag with this
+                    // user's real activation URL as its value, so a
+                    // template can put [ENLACE_DE_ACTIVACION] in its
+                    // button href. The filter only lives around these
+                    // sends and is always removed afterwards, so the
+                    // per-user link can never leak into another email.
+                    $userspn_activation_url = $plugin_mailing->userspn_newsletter_activation_url($user_id);
+                    $userspn_activation_tag_filter = function ($content_filters) use ($userspn_activation_url) {
+                        if (is_array($content_filters)) {
+                            $content_filters['[ENLACE_DE_ACTIVACION]'] = esc_url($userspn_activation_url);
+                        }
+                        return $content_filters;
+                    };
+                    add_filter('mailpn_content_filters', $userspn_activation_tag_filter, 10, 1);
+                    try {
+                        foreach ($activation_emails as $email_id) {
+                            do_shortcode('[mailpn-sender mailpn_type="email_verify_code" mailpn_user_to="' . $user_id . '" mailpn_subject="' . get_the_title($email_id) . '" mailpn_id="' . $email_id . '"]');
+                        }
+                    } finally {
+                        remove_filter('mailpn_content_filters', $userspn_activation_tag_filter, 10);
                     }
                 } else {
                     do_shortcode('[mailpn-sender mailpn_type="email_verify_code" mailpn_user_to="' . $user_id . '" mailpn_subject="✅' . __('Activate your subscription', 'userspn') . '"]' . __('You have just subscribed to our newsletter.', 'userspn') . '<br><br>' . __('Please confirm your email address clicking in the link.', 'userspn') . '<br>' . $plugin_mailing->userspn_newsletter_activation_btn($user_id) . '[/mailpn-sender]');

@@ -11,14 +11,14 @@ if (!defined('ABSPATH')) {
 }
 ?>
 
-<div id="userspn-bot-analysis-popup" class="userspn-popup userspn-popup-size-large userspn-display-none-soft">
-    <button class="userspn-popup-close-wrapper">
+<div id="userspn-bot-analysis-popup" class="userspn-popup userspn-popup-size-large userspn-display-none-soft" role="dialog" aria-modal="true" aria-labelledby="userspn-bot-analysis-popup-title">
+    <button class="userspn-popup-close-wrapper" aria-label="<?php esc_attr_e( 'Close', 'userspn' ); ?>">
         <i class="material-icons-outlined">close</i>
     </button>
     
     <div class="userspn-popup-content">
         <div class="userspn-p-30">
-            <h2 class="userspn-mb-30"><?php esc_html_e('Bot Analysis Tool', 'userspn'); ?></h2>
+            <h2 id="userspn-bot-analysis-popup-title" class="userspn-mb-30"><?php esc_html_e('Bot Analysis Tool', 'userspn'); ?></h2>
             <div class="userspn-bot-analysis-results">
                 <div class="userspn-no-results">
                     <h3><?php esc_html_e('Bot Analysis Tool', 'userspn'); ?></h3>

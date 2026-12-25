@@ -1264,6 +1264,24 @@ class USERSPN_Settings
       'placeholder' => __('Enter your reCAPTCHA Secret Key', 'userspn'),
       'description' => __('Get your Secret Key from Google reCAPTCHA console.', 'userspn'),
     ];
+    // userspn-recaptcha-settings-test-20261224: if what is stored as
+    // the Secret Key cannot be a real Google key (too short, or the
+    // masked value itself, as happened in PN on 2026-12-24), say so
+    // right under the field instead of letting every registration
+    // fail silently.
+    if (class_exists('USERSPN_Security')) {
+      $userspn_recaptcha_secret_status = USERSPN_Security::recaptcha_secret_status();
+      if ($userspn_recaptcha_secret_status['state'] === 'suspicious') {
+        $userspn_options['userspn_recaptcha_secret_warning'] = [
+          'id' => 'userspn_recaptcha_secret_warning',
+          'input' => 'html',
+          'parent' => 'userspn_recaptcha_enabled',
+          'parent_option' => 'on',
+          'html_content' => '<p><i class="material-icons-outlined">warning</i> <strong>' . esc_html__('The saved Secret Key does not look like a real Google key.', 'userspn') . '</strong> ' . esc_html($userspn_recaptcha_secret_status['reason']) . ' ' . esc_html__('Google will reject registrations until the real Secret Key from the Google reCAPTCHA console is pasted into the field above and saved.', 'userspn') . '</p>',
+          'label' => __('Secret Key warning', 'userspn'),
+        ];
+      }
+    }
     $userspn_options['userspn_recaptcha_threshold'] = [
       'id' => 'userspn_recaptcha_threshold',
       'class' => 'userspn-input userspn-width-100-percent',
@@ -1287,6 +1305,54 @@ class USERSPN_Settings
       'parent_option' => 'on',
       'label' => __('Block Suspicious Scores', 'userspn'),
       'description' => __('When enabled, registrations with reCAPTCHA scores below the threshold will be blocked. When disabled, they will be logged but allowed.', 'userspn'),
+    ];
+    // userspn-recaptcha-settings-test-20261224: recent-block status
+    // line and the end-to-end test, right where the keys are set.
+    $userspn_recaptcha_block_stats = class_exists('USERSPN_Security') ? USERSPN_Security::get_recaptcha_block_stats(7) : ['count' => 0, 'last' => null];
+    if ($userspn_recaptcha_block_stats['count'] > 0 && !empty($userspn_recaptcha_block_stats['last'])) {
+      $userspn_recaptcha_last_block = $userspn_recaptcha_block_stats['last'];
+      $userspn_recaptcha_last_reason = !empty($userspn_recaptcha_last_block['google_error_codes'])
+        ? implode(' ', USERSPN_Security::describe_recaptcha_error_codes($userspn_recaptcha_last_block['google_error_codes']))
+        : $userspn_recaptcha_last_block['message'];
+      $userspn_recaptcha_status_text = sprintf(
+        // translators: %1$d is the number of blocked registrations, %2$s the date and time of the most recent one, %3$s its reason.
+        __('reCAPTCHA has blocked %1$d registration(s) in the last 7 days. Most recent: %2$s — %3$s', 'userspn'),
+        $userspn_recaptcha_block_stats['count'],
+        $userspn_recaptcha_last_block['created_at'],
+        $userspn_recaptcha_last_reason
+      );
+    } else {
+      $userspn_recaptcha_status_text = __('reCAPTCHA has not blocked any registration in the last 7 days.', 'userspn');
+    }
+    $userspn_options['userspn_recaptcha_block_status'] = [
+      'id' => 'userspn_recaptcha_block_status',
+      'input' => 'html',
+      'parent' => 'userspn_recaptcha_enabled',
+      'parent_option' => 'on',
+      'html_content' => '<p>' . esc_html($userspn_recaptcha_status_text) . '</p>',
+      'label' => __('Recent blocks', 'userspn'),
+      'description' => __('Counted from this plugin\'s security log. If real users are being blocked by a misconfigured key, the most recent block and Google\'s reason appear here.', 'userspn'),
+    ];
+    $userspn_options['userspn_recaptcha_test_button'] = [
+      'id' => 'userspn_recaptcha_test_button',
+      'class' => 'userspn-btn userspn-btn-primary',
+      'input' => 'input',
+      'type' => 'button',
+      'parent' => 'userspn_recaptcha_enabled',
+      'parent_option' => 'on',
+      'label' => __('Test reCAPTCHA', 'userspn'),
+      'value' => __('Test reCAPTCHA', 'userspn'),
+      'onclick' => 'userspn_test_recaptcha()',
+      'description' => __('Runs a real end-to-end check with the saved keys: your browser asks Google for a fresh token and this site verifies it with the saved Secret Key. If you just changed the keys, save the settings first. No user account is created.', 'userspn'),
+    ];
+    $userspn_options['userspn_recaptcha_test_result'] = [
+      'id' => 'userspn_recaptcha_test_result',
+      'input' => 'html',
+      'parent' => 'userspn_recaptcha_enabled',
+      'parent_option' => 'on',
+      // Same markup USERSPN_Data::userspn_loader() prints, built as a
+      // string because the Forms 'html' field takes content, not calls.
+      'html_content' => '<div id="userspn-recaptcha-test-loader" class="userspn-waiting userspn-display-inline userspn-display-none"><div class="userspn-loader-circle-waiting"><div></div><div></div><div></div><div></div></div></div><div id="userspn-recaptcha-test-result"></div>',
     ];
     if (function_exists('akismet_http_post')) {
       $userspn_options['userspn_akismet_enabled'] = [
@@ -1552,6 +1618,9 @@ class USERSPN_Settings
       'section' => 'end',
     ];
 
+    // Seasonal decorations (shared component): master switch and per-period modes.
+    $userspn_options = array_merge($userspn_options, USERSPN_Seasonal::settings_fields());
+
     $userspn_options['userspn_system_section_end'] = [
       'id' => 'userspn_system_section_end',
       'section' => 'end',
@@ -1765,18 +1834,19 @@ class USERSPN_Settings
             <span class="material-icons-outlined">school</span>
           </button>
           <button type="button" id="userspn-settings-recommended" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn pn-cm-rp-btn userspn-tooltip" title="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>" aria-label="<?php esc_attr_e('Recommended plugins', 'userspn'); ?>">
-            
+            <span class="material-icons-outlined">extension</span>
             <?php if ($pn_rp_badge > 0) : ?>
               <span class="pn-cm-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
             <?php endif; ?>
           </button>
-          <input type="file" id="userspn-settings-import-file" class="userspn-settings-hidden-input" accept=".json">
+          <input type="file" id="userspn-settings-import-file" class="userspn-settings-hidden-input" accept=".json" aria-label="<?php esc_attr_e( 'Import settings file', 'userspn' ); ?>">
           <button type="button" id="userspn-settings-import" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Import settings', 'userspn'); ?>" aria-label="<?php esc_attr_e('Import settings', 'userspn'); ?>">
             <span class="material-icons-outlined">file_upload</span>
           </button>
           <button type="button" id="userspn-settings-export" class="userspn-settings-footer-icon-btn userspn-settings-footer-labelled-btn userspn-tooltip" title="<?php esc_attr_e('Export settings', 'userspn'); ?>" aria-label="<?php esc_attr_e('Export settings', 'userspn'); ?>">
             <span class="material-icons-outlined">file_download</span>
           </button>
+          <?php USERSPN_Data::userspn_loader(); ?>
           <button type="button" id="userspn-settings-save" class="userspn-btn userspn-btn-mini">
             <?php esc_html_e('Save', 'userspn'); ?>
           </button>
@@ -1785,9 +1855,9 @@ class USERSPN_Settings
     </div>
 
     <!-- Recommended plugins popup -->
-    <div id="userspn-recommended-plugins" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
+    <div id="userspn-recommended-plugins" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft" role="dialog" aria-modal="true" aria-labelledby="userspn-recommended-plugins-title">
       <div class="userspn-popup-content userspn-p-30">
-        <h3 style="margin:0 0 8px;"><?php esc_html_e('Recommended Plugins', 'userspn'); ?></h3>
+        <h3 id="userspn-recommended-plugins-title" style="margin:0 0 8px;"><?php esc_html_e('Recommended Plugins', 'userspn'); ?></h3>
         <p style="color:#787c82;margin:0 0 20px;"><?php esc_html_e('Enhance your workflow with these companion plugins.', 'userspn'); ?></p>
         <div class="pn-cm-rp-list">
           <?php foreach ($pn_family as $pn_slug => $pn_pl) :
@@ -1871,7 +1941,7 @@ class USERSPN_Settings
           $functions_attachment = null;
         }
       ?>
-      <div id="userspn-profile-popup" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
+      <div id="userspn-profile-popup" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft" role="dialog" aria-modal="true">
         <div class="userspn-popup-content">
           <div class="userspn-profile-wrapper" data-user-id="<?php echo esc_attr($user_id); ?>">
             <div class="userspn-tabs-wrapper">
@@ -2087,27 +2157,27 @@ class USERSPN_Settings
       </div>
 
       <!-- Hidden popups -->
-      <div id="userspn-popup-userspn-users-week" class="userspn-popup userspn-popup-size-large userspn-display-none-soft" data-popup-type="users">
+      <div id="userspn-popup-userspn-users-week" class="userspn-popup userspn-popup-size-large userspn-display-none-soft" data-popup-type="users" role="dialog" aria-modal="true" aria-labelledby="userspn-popup-userspn-users-week-title">
         <div class="userspn-popup-content">
           <div class="userspn-p-30">
-            <h2><?php echo esc_html($period_popup_titles['users'][$period]); ?></h2>
+            <h2 id="userspn-popup-userspn-users-week-title"><?php echo esc_html($period_popup_titles['users'][$period]); ?></h2>
             <div class="userspn-popup-body"><?php echo wp_kses_post( $users_last_week['html'] ); ?></div>
           </div>
         </div>
       </div>
       <div id="userspn-popup-userspn-newsletter-week"
-        class="userspn-popup userspn-popup-size-large userspn-display-none-soft" data-popup-type="newsletter">
+        class="userspn-popup userspn-popup-size-large userspn-display-none-soft" data-popup-type="newsletter" role="dialog" aria-modal="true" aria-labelledby="userspn-popup-userspn-newsletter-week-title">
         <div class="userspn-popup-content">
           <div class="userspn-p-30">
-            <h2><?php echo esc_html($period_popup_titles['newsletter'][$period]); ?></h2>
+            <h2 id="userspn-popup-userspn-newsletter-week-title"><?php echo esc_html($period_popup_titles['newsletter'][$period]); ?></h2>
             <div class="userspn-popup-body"><?php echo wp_kses_post( $newsletter_last_week['html'] ); ?></div>
           </div>
         </div>
       </div>
-      <div id="userspn-popup-userspn-last-logins" class="userspn-popup userspn-popup-size-large userspn-display-none-soft" data-popup-type="logins">
+      <div id="userspn-popup-userspn-last-logins" class="userspn-popup userspn-popup-size-large userspn-display-none-soft" data-popup-type="logins" role="dialog" aria-modal="true">
         <div class="userspn-popup-content">
           <div class="userspn-p-30">
-            <h2><?php echo esc_html($period_popup_titles['logins'][$period]); ?></h2>
+            <h2 id="userspn-popup-userspn-last-logins-title"><?php echo esc_html($period_popup_titles['logins'][$period]); ?></h2>
             <div class="userspn-popup-body"><?php echo wp_kses_post( $last_logins['html'] ); ?></div>
           </div>
         </div>
@@ -2479,7 +2549,7 @@ class USERSPN_Settings
 
       <!-- Toolbar -->
       <div class="userspn-sl-toolbar">
-        <select id="userspn-sl-filter-event" class="userspn-sl-filter">
+        <select id="userspn-sl-filter-event" class="userspn-sl-filter" aria-label="<?php esc_attr_e( 'Filter by event', 'userspn' ); ?>">
           <option value=""><?php esc_html_e('All events', 'userspn'); ?></option>
           <?php
           $unique_events = [];
@@ -2493,14 +2563,14 @@ class USERSPN_Settings
           <?php endforeach; ?>
         </select>
 
-        <select id="userspn-sl-filter-status" class="userspn-sl-filter">
+        <select id="userspn-sl-filter-status" class="userspn-sl-filter" aria-label="<?php esc_attr_e( 'Filter by status', 'userspn' ); ?>">
           <option value=""><?php esc_html_e('All statuses', 'userspn'); ?></option>
           <option value="open"><?php esc_html_e('Open', 'userspn'); ?></option>
           <option value="resolved"><?php esc_html_e('Resolved', 'userspn'); ?></option>
         </select>
 
-        <input type="text" id="userspn-sl-filter-user" class="userspn-sl-filter" placeholder="<?php esc_attr_e('Filter by user ID...', 'userspn'); ?>" style="width:130px;">
-        <input type="text" id="userspn-sl-filter-ip" class="userspn-sl-filter" placeholder="<?php esc_attr_e('Filter by IP...', 'userspn'); ?>" style="width:130px;">
+        <input type="text" id="userspn-sl-filter-user" class="userspn-sl-filter" aria-label="<?php esc_attr_e( 'Filter by user ID', 'userspn' ); ?>" placeholder="<?php esc_attr_e('Filter by user ID...', 'userspn'); ?>" style="width:130px;">
+        <input type="text" id="userspn-sl-filter-ip" class="userspn-sl-filter" aria-label="<?php esc_attr_e( 'Filter by IP', 'userspn' ); ?>" placeholder="<?php esc_attr_e('Filter by IP...', 'userspn'); ?>" style="width:130px;">
         <input type="date" id="userspn-sl-filter-date" class="userspn-sl-filter" title="<?php esc_attr_e('Filter by date', 'userspn'); ?>">
 
         <div style="flex:1;"></div>

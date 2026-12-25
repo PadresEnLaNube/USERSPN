@@ -169,11 +169,16 @@ class USERSPN_REST_API {
             }
         }
 
-        // Update userspn meta
+        // Update userspn meta. Internal keys (membership, 2FA, payment,
+        // approval and the other state the shared guard names) are
+        // never writable through the API, exactly as in the AJAX
+        // dispatchers: USERSPN_Security::is_internal_meta_key() is the
+        // single canonical guard for every write path (since 1.1.148).
         if (!empty($params['meta']) && is_array($params['meta'])) {
             foreach ($params['meta'] as $key => $value) {
-                if (strpos($key, 'userspn_') === 0) {
-                    update_user_meta($user->ID, sanitize_key($key), sanitize_text_field($value));
+                $key = sanitize_key($key);
+                if (strpos($key, 'userspn_') === 0 && !USERSPN_Security::is_internal_meta_key($key)) {
+                    update_user_meta($user->ID, $key, sanitize_text_field($value));
                 }
             }
         }

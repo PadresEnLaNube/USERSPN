@@ -17,8 +17,8 @@
 <div class="userspn-popup-overlay userspn-display-none-soft"></div>
 
 <?php if (get_option('userspn_newsletter_exit_popup') == 'on' && $post && !has_shortcode($post->post_content, 'userspn-newsletter')) : ?>
-  <div id="userspn-newsletter-exit-popup" class="userspn-popup userspn-newsletter-exit-popup userspn-popup-size-medium userspn-display-none-soft">
-    <button class="userspn-popup-close-wrapper">
+  <div id="userspn-newsletter-exit-popup" class="userspn-popup userspn-newsletter-exit-popup userspn-popup-size-medium userspn-display-none-soft" role="dialog" aria-modal="true">
+    <button class="userspn-popup-close-wrapper" aria-label="<?php esc_attr_e( 'Close', 'userspn' ); ?>">
       <i class="material-icons-outlined">close</i>
     </button>
 

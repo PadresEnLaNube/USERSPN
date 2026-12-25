@@ -22,40 +22,14 @@ class USERSPN_Ajax {
    * reCAPTCHA state, the core capability keys and the session token
    * store. Profile extra fields (userspn_user_*) and standard
    * profile keys (first_name, last_name, ...) are NOT internal.
-   * Duplicated from USERSPN_Ajax_Nopriv::is_internal_meta_key() —
-   * keep both copies in sync.
+   * Delegates to the canonical USERSPN_Security::is_internal_meta_key()
+   * since 1.1.148, so this dispatcher, the public dispatcher and the
+   * REST API always apply the same guard.
    *
    * @since    1.1.139
    */
   private static function is_internal_meta_key($key) {
-    $key = (string) $key;
-    $prefixes = [
-      'userspn_membership_',
-      'userspn_stripe_',
-      'userspn_approval_',
-      'userspn_invitation_',
-      'userspn_2fa_',
-      'userspn_totp_',
-      'userspn_passkey_',
-      'userspn_social_',
-      'userspn_recaptcha_',
-      'userspn_pending_link_',
-      'session_tokens',
-    ];
-    foreach ($prefixes as $prefix) {
-      if (strpos($key, $prefix) === 0) {
-        return true;
-      }
-    }
-    $exact = [
-      'wp_capabilities',
-      'wp_user_level',
-      'userspn_approval_status',
-      'userspn_role',
-      'rich_editing',
-      'admin_color',
-    ];
-    return in_array($key, $exact, true);
+    return USERSPN_Security::is_internal_meta_key($key);
   }
 
   /**
@@ -291,6 +265,35 @@ class USERSPN_Ajax {
             exit;
           }
           break;
+        case 'userspn_recaptcha_test':
+          // userspn-recaptcha-settings-test-20261224: end-to-end check
+          // behind the "Test reCAPTCHA" button in the Security
+          // settings. The browser generated a fresh token with the
+          // configured Site Key (action "settings_test"); here it is
+          // verified against Google with the SAVED Secret Key so the
+          // admin can prove the pair works before relying on it.
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'userspn_permission_error']);
+            exit;
+          }
+          $recaptcha_test_token = isset($_POST['userspn_recaptcha_token']) ? sanitize_text_field(wp_unslash($_POST['userspn_recaptcha_token'])) : '';
+          $recaptcha_test_result = USERSPN_Security::test_recaptcha($recaptcha_test_token);
+          USERSPN_Security::log_audit_event('recaptcha_settings_test', $recaptcha_test_result['success'] ? 'reCAPTCHA settings test passed' : 'reCAPTCHA settings test failed', [
+            'success' => $recaptcha_test_result['success'],
+            'score' => $recaptcha_test_result['score'],
+            'google_error_codes' => $recaptcha_test_result['error_codes'],
+          ], get_current_user_id());
+          echo wp_json_encode([
+            'error_key' => '',
+            'configured' => $recaptcha_test_result['configured'],
+            'success' => $recaptcha_test_result['success'],
+            'score' => $recaptcha_test_result['score'],
+            'threshold' => $recaptcha_test_result['threshold'],
+            'error_codes' => $recaptcha_test_result['error_codes'],
+            'messages' => $recaptcha_test_result['messages'],
+          ]);
+          exit;
+          break;
         case 'userspn_popup_manager_edit':
           if (!current_user_can('edit_users')) {
             echo 'userspn_popup_manager_edit_error';
@@ -308,7 +311,7 @@ class USERSPN_Ajax {
                 <div class="userspn-input-wrapper">
                   <div class="userspn-display-inline-table userspn-width-100-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-vertical-align-top">
                     <div class="userspn-p-10">
-                      <label class="userspn-font-size-16 userspn-vertical-align-middle userspn-display-block"><?php esc_html_e('Roles', 'userspn'); ?></label>
+                      <label class="userspn-font-size-16 userspn-vertical-align-middle userspn-display-block" for="userspn_roles"><?php esc_html_e('Roles', 'userspn'); ?></label>
                     </div>
                   </div>
                   <div class="userspn-display-inline-table userspn-width-100-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-vertical-align-top">
@@ -537,6 +540,7 @@ class USERSPN_Ajax {
           $userspn_viewer_form_type = !empty($_POST['userspn_form_type']) ? sanitize_key(wp_unslash($_POST['userspn_form_type'])) : 'option';
           $userspn_viewer_meta = !empty($_POST['userspn_meta']) ? sanitize_key(wp_unslash($_POST['userspn_meta'])) : 'userspn_forum_form_fields';
           $userspn_viewer_post_id = !empty($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+          // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The viewer helper returns internally built HTML; every dynamic value is escaped while it is built.
           echo USERSPN_Functions_User::userspn_user_register_fields_viewer_html($userspn_viewer_form_type, $userspn_viewer_meta, $userspn_viewer_post_id);
           exit;
           break;

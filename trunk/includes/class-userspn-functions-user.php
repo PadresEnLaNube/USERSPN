@@ -318,7 +318,9 @@ class USERSPN_Functions_User
     // Signed, expiring link. A WordPress nonce cannot be used here: it is
     // bound to the administrator session that generated the link, so it
     // never verifies in the private/logged-out window where auto-login
-    // links are meant to be opened.
+    // links are meant to be opened. Links are also single-use: redeeming
+    // one rotates the user's secret and invalidates every other
+    // outstanding link for that user (see userspn_auto_login()).
     $ttl = (int) apply_filters('userspn_auto_login_link_ttl', 7 * DAY_IN_SECONDS, $user_id);
     $expires = time() + max(HOUR_IN_SECONDS, $ttl);
     $token = hash_hmac('sha256', $user_id . '|' . $expires, $secret_token);
@@ -364,6 +366,13 @@ class USERSPN_Functions_User
     if (!$valid) {
       return;
     }
+
+    // Single use (1.1.158): every successful use of an auto-login
+    // link rotates the user's secret, which invalidates the link
+    // just used and every other outstanding link for that user,
+    // including "Login as" links previously generated from the
+    // admin. New links are minted against the fresh secret.
+    update_user_meta($user_id, 'userspn_secret_token', bin2hex(openssl_random_pseudo_bytes(16)));
 
     wp_set_current_user($user_id, $user->user_login);
     wp_set_auth_cookie($user_id);
@@ -496,7 +505,7 @@ class USERSPN_Functions_User
 
     $current_filter = isset($_GET['userspn_registration_page_filter']) ? sanitize_text_field(wp_unslash($_GET['userspn_registration_page_filter'])) : '';
 
-    echo '<select name="userspn_registration_page_filter" style="float: none; margin: 0 5px 0 0;">';
+    echo '<select name="userspn_registration_page_filter" aria-label="' . esc_attr__('Filter by registration page', 'userspn') . '" style="float: none; margin: 0 5px 0 0;">';
     echo '<option value="">' . esc_html__('All registration pages', 'userspn') . '</option>';
 
     foreach ($registration_pages as $page) {
@@ -695,20 +704,20 @@ class USERSPN_Functions_User
         <div
           class="userspn-display-inline-table userspn-width-50-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-vertical-align-top">
           <label class="userspn-display-block"><?php esc_html_e('Section name', 'userspn'); ?></label>
-          <input type="text" class="userspn-input userspn-profile-section-name userspn-width-100-percent"
+          <input type="text" class="userspn-input userspn-profile-section-name userspn-width-100-percent" aria-label="<?php esc_attr_e( 'Section name', 'userspn' ); ?>"
             value="<?php echo esc_attr($userspn_section_label); ?>"
             placeholder="<?php esc_attr_e('Section name', 'userspn'); ?>">
         </div>
         <div
           class="userspn-display-inline-table userspn-width-20-percent userspn-tablet-display-block userspn-tablet-width-100-percent userspn-vertical-align-top">
           <label class="userspn-display-block"><?php esc_html_e('Order', 'userspn'); ?></label>
-          <input type="number" class="userspn-input userspn-profile-section-order userspn-width-100-percent"
+          <input type="number" class="userspn-input userspn-profile-section-order userspn-width-100-percent" aria-label="<?php esc_attr_e( 'Order', 'userspn' ); ?>"
             value="<?php echo esc_attr($userspn_section_order); ?>" placeholder="10">
         </div>
       </div>
       <div class="userspn-mt-10">
         <label class="userspn-display-block"><?php esc_html_e('Description', 'userspn'); ?></label>
-        <textarea class="userspn-input userspn-profile-section-description userspn-width-100-percent" rows="2"
+        <textarea class="userspn-input userspn-profile-section-description userspn-width-100-percent" rows="2" aria-label="<?php esc_attr_e( 'Description', 'userspn' ); ?>"
           placeholder="<?php esc_attr_e('Description', 'userspn'); ?>"><?php echo esc_textarea($userspn_section_description); ?></textarea>
       </div>
       <div class="userspn-mt-10 userspn-text-align-right">
@@ -852,10 +861,11 @@ class USERSPN_Functions_User
         </div>
       </div>
 
-      <div id="userspn-user-register-fields-viewer" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
+      <div id="userspn-user-register-fields-viewer" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft" role="dialog" aria-modal="true">
         <div class="userspn-popup-content userspn-user-register-fields">
           <?php // userspn-viewer-save-first-20261222: rendered through the shared helper the AJAX viewer action uses; the eager copy only remains as the no-JS/first-paint fallback, the button always re-renders it fresh after saving. ?>
-          <?php echo self::userspn_user_register_fields_viewer_html($userspn_form_type, $userspn_meta, $post_id); ?>
+          <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The viewer helper returns internally built HTML; every dynamic value is escaped while it is built.
+          echo self::userspn_user_register_fields_viewer_html($userspn_form_type, $userspn_meta, $post_id); ?>
         </div>
       </div>
     </div>
@@ -1337,7 +1347,7 @@ class USERSPN_Functions_User
             <a href="#"
               class="userspn-text-align-right userspn-profile-popup-btn<?php echo (get_option('userspn_disabled') == 'on') ? ' userspn-display-none-soft' : ''; ?>"><?php echo do_shortcode('[userspn-get-avatar user_id="' . $user_id . '" size="50"]'); ?></a>
 
-            <div id="userspn-profile-popup" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
+            <div id="userspn-profile-popup" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft" role="dialog" aria-modal="true">
               <div class="userspn-popup-content">
                 <div class="userspn-profile-wrapper" data-user-id="<?php echo esc_attr($user_id); ?>">
                   <div class="userspn-tabs-wrapper">
@@ -1515,7 +1525,7 @@ class USERSPN_Functions_User
               </div>
             </div>
           <?php elseif (!$userspn_redirect_active): ?>
-            <div id="userspn-profile-popup" class="userspn-popup userspn-display-none-soft">
+            <div id="userspn-profile-popup" class="userspn-popup userspn-display-none-soft" role="dialog" aria-modal="true">
               <div class="userspn-popup-content">
                 <div class="userspn-profile-wrapper">
                   <div class="userspn-tabs-wrapper">
@@ -1763,7 +1773,7 @@ class USERSPN_Functions_User
           <?php echo do_shortcode('[userspn-get-avatar user_id="' . get_current_user_id() . '" size="50"]'); ?>
         </div>
 
-        <input type="file" id="userspn-user-file" class="width-100-percent border-radius-20">
+        <input type="file" id="userspn-user-file" class="width-100-percent border-radius-20" aria-label="<?php esc_attr_e( 'Select a file to upload', 'userspn' ); ?>">
 
         <div class="userspn-width-100-percent userspn-text-align-right userspn-mt-30 userspn-mb-30">
           <?php if (!empty(get_user_meta(get_current_user_id(), 'userspn_user_image', true))): ?>
@@ -1971,14 +1981,14 @@ class USERSPN_Functions_User
           data-userspn-popup-id="userspn-user-remove-popup"><?php esc_html_e('Remove user', 'userspn'); ?></a>
       </div>
 
-      <div id="userspn-user-remove-popup" class="userspn-popup userspn-display-none-soft">
+      <div id="userspn-user-remove-popup" class="userspn-popup userspn-display-none-soft" role="dialog" aria-modal="true" aria-labelledby="userspn-user-remove-popup-title">
         <div class="userspn-popup-content">
           <div class="userspn-p-30">
             <div class="userspn-width-100-percent userspn-text-align-center">
               <i class="material-icons-outlined userspn-color-main-0 userspn-font-size-75">report_problem</i>
             </div>
 
-            <h2 class="userspn-mt-10 userspn-mb-10 userspn-text-align-center">
+            <h2 id="userspn-user-remove-popup-title" class="userspn-mt-10 userspn-mb-10 userspn-text-align-center">
               <?php esc_html_e('Account deletion!', 'userspn'); ?>
             </h2>
             <p class="userspn-alert userspn-mb-30">
@@ -2231,12 +2241,12 @@ class USERSPN_Functions_User
                 <?php esc_html_e('Enter the 6-digit code sent to your email', 'userspn'); ?>
               </label>
               <div class="userspn-code-inputs-wrapper">
-                <input type="text" maxlength="1" class="userspn-code-digit" data-index="0" autocomplete="off" />
-                <input type="text" maxlength="1" class="userspn-code-digit" data-index="1" autocomplete="off" />
-                <input type="text" maxlength="1" class="userspn-code-digit" data-index="2" autocomplete="off" />
-                <input type="text" maxlength="1" class="userspn-code-digit" data-index="3" autocomplete="off" />
-                <input type="text" maxlength="1" class="userspn-code-digit" data-index="4" autocomplete="off" />
-                <input type="text" maxlength="1" class="userspn-code-digit" data-index="5" autocomplete="off" />
+                <input type="text" maxlength="1" class="userspn-code-digit" data-index="0" autocomplete="one-time-code" inputmode="numeric" aria-label="<?php esc_attr_e( 'Code digit 1', 'userspn' ); ?>" />
+                <input type="text" maxlength="1" class="userspn-code-digit" data-index="1" autocomplete="one-time-code" inputmode="numeric" aria-label="<?php esc_attr_e( 'Code digit 2', 'userspn' ); ?>" />
+                <input type="text" maxlength="1" class="userspn-code-digit" data-index="2" autocomplete="one-time-code" inputmode="numeric" aria-label="<?php esc_attr_e( 'Code digit 3', 'userspn' ); ?>" />
+                <input type="text" maxlength="1" class="userspn-code-digit" data-index="3" autocomplete="one-time-code" inputmode="numeric" aria-label="<?php esc_attr_e( 'Code digit 4', 'userspn' ); ?>" />
+                <input type="text" maxlength="1" class="userspn-code-digit" data-index="4" autocomplete="one-time-code" inputmode="numeric" aria-label="<?php esc_attr_e( 'Code digit 5', 'userspn' ); ?>" />
+                <input type="text" maxlength="1" class="userspn-code-digit" data-index="5" autocomplete="one-time-code" inputmode="numeric" aria-label="<?php esc_attr_e( 'Code digit 6', 'userspn' ); ?>" />
               </div>
             </div>
             <div class="userspn-text-align-center">
@@ -2935,6 +2945,7 @@ class USERSPN_Functions_User
         <h4><?php esc_html_e('02 - Upload the CSV with the new contacts information.', 'userspn'); ?></h4>
         <input type="file" id="userspn-csv-template-file-upload"
           class="userspn-display-block userspn-csv-template-upload-form"
+          aria-label="<?php esc_attr_e('Upload CSV file', 'userspn'); ?>"
           value="<?php esc_html_e('Upload', 'userspn'); ?>" />
 
         <div class="userspn-text-align-center userspn-mt-30">

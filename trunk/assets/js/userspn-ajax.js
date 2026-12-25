@@ -142,6 +142,11 @@
         }
 
         userspn_btn.removeClass('userspn-link-disabled').siblings('.userspn-waiting').fadeOut('fast');
+      }).fail(function() {
+        // Transport-level failure: recover the button and its loader
+        // exactly as on success, and tell the admin it did not save.
+        userspn_btn.removeClass('userspn-link-disabled').siblings('.userspn-waiting').fadeOut('fast');
+        userspn_get_main_message(userspn_i18n.an_error_has_occurred);
       });
 
       delete window['userspn_window_vars'];

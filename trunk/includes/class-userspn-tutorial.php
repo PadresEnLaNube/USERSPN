@@ -95,12 +95,9 @@ class USERSPN_Tutorial
         <p><?php esc_html_e('Let us guide you through the main features of this powerful user management plugin.', 'userspn'); ?></p>
         <ul class="userspn-tutorial-features">
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Custom profile popup with tabs', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Social login with Google, Meta, X, GitHub and Apple', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Sequential login form', 'userspn'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Social login with Google, Facebook, GitHub, and Apple', 'userspn'); ?></li>
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Two-factor authentication (2FA)', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Passkeys (WebAuthn) for passwordless login', 'userspn'); ?></li>
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Extended registration with custom fields', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Suite notification preferences (email, Telegram, WhatsApp, SMS)', 'userspn'); ?></li>
         </ul>
       </div>
       <div class="userspn-tutorial-footer">
@@ -197,9 +194,6 @@ class USERSPN_Tutorial
         <ul class="userspn-tutorial-features">
           <li><i class="material-icons-outlined">lock</i> <?php esc_html_e('Two-factor authentication (2FA)', 'userspn'); ?></li>
           <li><i class="material-icons-outlined">vpn_key</i> <?php esc_html_e('Backup codes and recovery', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">fingerprint</i> <?php esc_html_e('Passkeys for passwordless login', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">devices</i> <?php esc_html_e('Session management with device tracking', 'userspn'); ?></li>
-          <li><i class="material-icons-outlined">how_to_reg</i> <?php esc_html_e('Registration approval and invitation links', 'userspn'); ?></li>
         </ul>
         <p class="userspn-tutorial-tip">
           <i class="material-icons-outlined">security</i>

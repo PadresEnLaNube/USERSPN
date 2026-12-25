@@ -429,7 +429,7 @@
   function userspn_select_options_row(userspn_label) {
     var userspn_row = $('<div class="userspn-select-option-row">' +
       '<i class="material-icons-outlined userspn-cursor-move userspn-select-option-sorting userspn-tooltip" title="' + userspn_i18n.order_option + '">drag_handle</i>' +
-      '<input type="text" class="userspn-input userspn-select-option-label" value="" placeholder="' + userspn_i18n.option_placeholder + '">' +
+      '<input type="text" class="userspn-input userspn-select-option-label" value="" aria-label="Option" placeholder="' + userspn_i18n.option_placeholder + '">' +
       '<a href="#" class="userspn-select-option-move-up userspn-tooltip" title="' + userspn_i18n.move_up + '" aria-label="' + userspn_i18n.move_up + '"><i class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">arrow_upward</i></a>' +
       '<a href="#" class="userspn-select-option-move-down userspn-tooltip" title="' + userspn_i18n.move_down + '" aria-label="' + userspn_i18n.move_down + '"><i class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">arrow_downward</i></a>' +
       '<a href="#" class="userspn-select-option-remove userspn-tooltip" title="' + userspn_i18n.remove_option + '" aria-label="' + userspn_i18n.remove_option + '"><i class="material-icons-outlined userspn-cursor-pointer" aria-hidden="true">remove</i></a>' +

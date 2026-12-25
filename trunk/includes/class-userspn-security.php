@@ -23,15 +23,17 @@ class USERSPN_Security {
      * @param string $action The action name
      * @return array|WP_Error Array with success status and score, or WP_Error if invalid
      */
-    public static function verify_recaptcha($token, $action = 'register') {
-        $secret_key = self::get_secret_option('userspn_recaptcha_secret_key');
-        $threshold = floatval(get_option('userspn_recaptcha_threshold', 0.5));
-        
-        if (empty($secret_key) || empty($token)) {
-            return new WP_Error('recaptcha_missing', __('reCAPTCHA verification failed: Missing credentials or token.', 'userspn'));
-        }
-
+    /**
+     * Raw call to Google's siteverify endpoint.
+     *
+     * @param string $secret_key The reCAPTCHA secret key.
+     * @param string $token The token to verify.
+     * @return array|WP_Error Decoded Google response, or WP_Error when the
+     *                        request itself could not be completed.
+     */
+    private static function recaptcha_siteverify($secret_key, $token) {
         $response = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', [
+            'timeout' => 15,
             'body' => [
                 'secret' => $secret_key,
                 'response' => $token,
@@ -43,14 +45,203 @@ class USERSPN_Security {
             return new WP_Error('recaptcha_request_failed', __('reCAPTCHA verification failed: Unable to connect to Google.', 'userspn'));
         }
 
-        $body = wp_remote_retrieve_body($response);
-        $result = json_decode($body, true);
-
-        if (!$result['success']) {
-            return new WP_Error('recaptcha_verification_failed', __('reCAPTCHA verification failed: Invalid token.', 'userspn'));
+        $result = json_decode(wp_remote_retrieve_body($response), true);
+        if (!is_array($result) || !isset($result['success'])) {
+            return new WP_Error('recaptcha_request_failed', __('reCAPTCHA verification failed: Unexpected response from Google.', 'userspn'));
         }
 
-        if ($result['action'] !== $action) {
+        return $result;
+    }
+
+    /**
+     * Plain-language explanation of each error code Google's siteverify
+     * endpoint can return, so admins can tell a misconfigured key apart
+     * from a blocked bot.
+     *
+     * @return array Map of error code => translated explanation.
+     */
+    public static function recaptcha_error_code_messages() {
+        return [
+            'missing-input-secret'   => __('The Secret Key is missing: no secret was sent to Google.', 'userspn'),
+            'invalid-input-secret'   => __('The Secret Key is invalid: Google does not recognize it. This usually means the saved value is not the real key from the Google reCAPTCHA console (for example, the masked value shown in the settings was saved by mistake).', 'userspn'),
+            'missing-input-response' => __('The verification token is missing: the reCAPTCHA script did not provide one.', 'userspn'),
+            'invalid-input-response' => __('The verification token is invalid or has already been used.', 'userspn'),
+            'bad-request'            => __('The verification request was malformed.', 'userspn'),
+            'timeout-or-duplicate'   => __('The verification token timed out or was already used. Run the test again to get a fresh token.', 'userspn'),
+            'internal-error'         => __('Google reported an internal error. Try again in a few minutes.', 'userspn'),
+        ];
+    }
+
+    /**
+     * Translate a list of Google error codes into plain-language strings.
+     * Unknown codes are returned verbatim so nothing is hidden.
+     *
+     * @param array $codes Error codes returned by Google.
+     * @return array Plain-language explanations, one per code.
+     */
+    public static function describe_recaptcha_error_codes($codes) {
+        $messages = self::recaptcha_error_code_messages();
+        $described = [];
+        foreach ((array) $codes as $code) {
+            $code = (string) $code;
+            $described[] = isset($messages[$code]) ? $messages[$code] : $code;
+        }
+        return $described;
+    }
+
+    /**
+     * Sanity check of the stored reCAPTCHA Secret Key. A real Google
+     * secret is 40 characters long and never looks like the masked value
+     * the settings screen displays; if what is stored IS its own mask,
+     * an old save wrote the mask as if it were the key and Google will
+     * reject every verification (the PN incident of 2026-12-24).
+     *
+     * @return array ['state' => 'missing'|'suspicious'|'ok', 'reason' => string]
+     */
+    public static function recaptcha_secret_status() {
+        $secret = self::get_secret_option('userspn_recaptcha_secret_key');
+        if ($secret === '') {
+            return ['state' => 'missing', 'reason' => __('No Secret Key is saved.', 'userspn')];
+        }
+        if (hash_equals(self::mask_secret($secret), $secret)) {
+            return ['state' => 'suspicious', 'reason' => __('The saved Secret Key is the masked value itself, not a real key.', 'userspn')];
+        }
+        if (strlen($secret) < 20) {
+            return ['state' => 'suspicious', 'reason' => __('The saved Secret Key is too short to be a real Google key (real keys are 40 characters long).', 'userspn')];
+        }
+        return ['state' => 'ok', 'reason' => ''];
+    }
+
+    /**
+     * End-to-end reCAPTCHA check for the settings screen test button:
+     * verifies a fresh token (action "settings_test") against Google
+     * with the SAVED secret key and reports the verdict in plain
+     * language, including Google's own error codes when it fails.
+     *
+     * @param string $token Fresh token generated in the admin's browser.
+     * @return array Structured result for the settings UI.
+     */
+    public static function test_recaptcha($token) {
+        $site_key = get_option('userspn_recaptcha_site_key', '');
+        $secret_key = self::get_secret_option('userspn_recaptcha_secret_key');
+        $secret_status = self::recaptcha_secret_status();
+
+        $result = [
+            'configured' => !empty($site_key) && !empty($secret_key),
+            'success' => false,
+            'score' => null,
+            'threshold' => floatval(get_option('userspn_recaptcha_threshold', 0.5)),
+            'error_codes' => [],
+            'messages' => [],
+            'secret_status' => $secret_status['state'],
+        ];
+
+        if (empty($site_key) || empty($secret_key)) {
+            $result['messages'][] = __('reCAPTCHA keys are not configured yet: save a Site Key and a Secret Key first, then run the test.', 'userspn');
+            return $result;
+        }
+
+        if ($secret_status['state'] === 'suspicious') {
+            $result['messages'][] = $secret_status['reason'];
+        }
+
+        if (empty($token)) {
+            $result['messages'][] = __('No token was generated in the browser: the reCAPTCHA script could not run with the configured Site Key. Check that the Site Key belongs to this domain.', 'userspn');
+            return $result;
+        }
+
+        $verify = self::recaptcha_siteverify($secret_key, $token);
+        if (is_wp_error($verify)) {
+            $result['messages'][] = $verify->get_error_message();
+            return $result;
+        }
+
+        if (empty($verify['success'])) {
+            $result['error_codes'] = isset($verify['error-codes']) && is_array($verify['error-codes']) ? array_map('strval', $verify['error-codes']) : [];
+            $result['messages'] = array_merge($result['messages'], self::describe_recaptcha_error_codes($result['error_codes']));
+            if (empty($result['messages'])) {
+                $result['messages'][] = __('Google rejected the verification but returned no error code.', 'userspn');
+            }
+            return $result;
+        }
+
+        if (!isset($verify['action']) || $verify['action'] !== 'settings_test') {
+            $result['messages'][] = __('Google answered for a different action than the test sent, so the check is not valid. Run the test again.', 'userspn');
+            return $result;
+        }
+
+        $result['success'] = true;
+        $result['score'] = isset($verify['score']) ? floatval($verify['score']) : null;
+        // translators: %s is the reCAPTCHA v3 score between 0.0 and 1.0.
+        $result['messages'][] = $result['score'] !== null
+            // translators: %s is the reCAPTCHA v3 score between 0.0 and 1.0.
+            ? sprintf(__('reCAPTCHA is working: Google verified the test token and returned a score of %s.', 'userspn'), number_format($result['score'], 2))
+            : __('reCAPTCHA is working: Google verified the test token.', 'userspn');
+        return $result;
+    }
+
+    /**
+     * How many registrations reCAPTCHA has blocked recently, from the
+     * plugin's own security log, with the most recent block on top so
+     * the settings screen can show whether a bad key is silently
+     * rejecting real users.
+     *
+     * @param int $days Window in days (default 7).
+     * @return array ['count' => int, 'last' => array|null]
+     */
+    public static function get_recaptcha_block_stats($days = 7) {
+        global $wpdb;
+        $stats = ['count' => 0, 'last' => null];
+        $table_name = $wpdb->prefix . 'userspn_security_logs';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Existence check for the plugin's own log table.
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table_name)) !== $table_name) {
+            return $stats;
+        }
+        // created_at is stored with current_time('mysql') (site time), so
+        // the window is computed in site time too.
+        $since = gmdate('Y-m-d H:i:s', current_time('timestamp') - (max(1, intval($days)) * DAY_IN_SECONDS));
+        $where = "event = 'registration_blocked' AND (message LIKE %s OR data LIKE %s) AND created_at >= %s";
+        $like = '%reCAPTCHA%';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Aggregate over the plugin's own log table.
+        $stats['count'] = intval($wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$table_name} WHERE {$where}", $like, '%recaptcha%', $since)));
+        if ($stats['count'] > 0) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Latest row of the plugin's own log table.
+            $row = $wpdb->get_row($wpdb->prepare("SELECT created_at, message, data FROM {$table_name} WHERE {$where} ORDER BY id DESC LIMIT 1", $like, '%recaptcha%', $since), ARRAY_A);
+            if ($row) {
+                $data = json_decode((string) $row['data'], true);
+                $stats['last'] = [
+                    'created_at' => $row['created_at'],
+                    'message' => $row['message'],
+                    'error_code' => is_array($data) && isset($data['error_code']) ? (string) $data['error_code'] : '',
+                    'google_error_codes' => is_array($data) && isset($data['google_error_codes']) && is_array($data['google_error_codes']) ? array_map('strval', $data['google_error_codes']) : [],
+                ];
+            }
+        }
+        return $stats;
+    }
+
+    public static function verify_recaptcha($token, $action = 'register') {
+        $secret_key = self::get_secret_option('userspn_recaptcha_secret_key');
+        $threshold = floatval(get_option('userspn_recaptcha_threshold', 0.5));
+
+        if (empty($secret_key) || empty($token)) {
+            return new WP_Error('recaptcha_missing', __('reCAPTCHA verification failed: Missing credentials or token.', 'userspn'));
+        }
+
+        $result = self::recaptcha_siteverify($secret_key, $token);
+
+        if (is_wp_error($result)) {
+            return $result;
+        }
+
+        if (!$result['success']) {
+            // Keep Google's error codes on the error so the security log
+            // can show WHY the registration was blocked (bad key vs bot).
+            $error_codes = isset($result['error-codes']) && is_array($result['error-codes']) ? array_map('strval', $result['error-codes']) : [];
+            return new WP_Error('recaptcha_verification_failed', __('reCAPTCHA verification failed: Invalid token.', 'userspn'), ['google_error_codes' => $error_codes]);
+        }
+
+        if (!isset($result['action']) || $result['action'] !== $action) {
             return new WP_Error('recaptcha_action_mismatch', __('reCAPTCHA verification failed: Action mismatch.', 'userspn'));
         }
 
@@ -846,6 +1037,57 @@ class USERSPN_Security {
         }
     }
 
+    // ===================== Internal user meta guard =====================
+
+    /**
+     * Whether a user meta key names plugin-internal or WordPress-core
+     * state that a request must never write directly: membership
+     * status/role (trusted by the memberships cron to grant roles),
+     * payment, approval, invitation, 2FA/passkey, social-link and
+     * reCAPTCHA state, the core capability keys (derived from the
+     * real table prefix, never a hardcoded one) and the session
+     * token store. Profile extra fields (userspn_user_*) and
+     * standard profile keys (first_name, last_name, ...) are NOT
+     * internal and keep saving exactly as before.
+     *
+     * Single canonical implementation: the AJAX dispatchers keep
+     * thin private wrappers delegating here, and the REST API calls
+     * this directly, so the three write paths can never drift apart.
+     *
+     * @since    1.1.148 (promoted from the AJAX dispatchers, 1.1.139)
+     */
+    public static function is_internal_meta_key($key) {
+        $key = (string) $key;
+        $prefixes = [
+            'userspn_membership_',
+            'userspn_stripe_',
+            'userspn_approval_',
+            'userspn_invitation_',
+            'userspn_2fa_',
+            'userspn_totp_',
+            'userspn_passkey_',
+            'userspn_social_',
+            'userspn_recaptcha_',
+            'userspn_pending_link_',
+            'session_tokens',
+        ];
+        foreach ($prefixes as $prefix) {
+            if (strpos($key, $prefix) === 0) {
+                return true;
+            }
+        }
+        global $wpdb;
+        $exact = [
+            $wpdb->prefix . 'capabilities',
+            $wpdb->prefix . 'user_level',
+            'userspn_approval_status',
+            'userspn_role',
+            'rich_editing',
+            'admin_color',
+        ];
+        return in_array($key, $exact, true);
+    }
+
     // ===================== P0: encrypted secrets =====================
 
     /**
@@ -970,6 +1212,16 @@ class USERSPN_Security {
      */
     public static function prepare_secret_for_storage($key, $value) {
         if (!is_string($value)) {
+            return null;
+        }
+        // userspn-secret-mask-guard-20261224: a submitted value that is
+        // only asterisks, or that IS its own mask, can never be a real
+        // secret (a mask is what the settings screen displays instead of
+        // the value). Never store it: keep the existing secret. This
+        // closes the root cause of the PN incident in which the mask
+        // itself ended up saved as the reCAPTCHA secret and Google then
+        // rejected every registration.
+        if ($value !== '' && (preg_match('/^\*+$/', $value) === 1 || hash_equals(self::mask_secret($value), $value))) {
             return null;
         }
         $current_plain = self::get_secret_option($key);

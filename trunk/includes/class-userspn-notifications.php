@@ -93,7 +93,7 @@ class USERSPN_Notifications {
     ?>
 
       <?php if (!empty($userspn_notice)): ?>
-        <div id="userspn-popup-notice" class="userspn-popup userspn-popup-size-small userspn-display-none-soft">
+        <div id="userspn-popup-notice" class="userspn-popup userspn-popup-size-small userspn-display-none-soft" role="dialog" aria-modal="true">
           <?php
             switch ($userspn_notice) {
               case 'userspn_newsletter_activation_success':

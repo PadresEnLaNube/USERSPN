@@ -600,6 +600,16 @@ class USERSPN_Common {
 				// v4.4.7, MIT) instead of loaded from the jsDelivr CDN.
 				wp_enqueue_script('chart-js', USERSPN_URL . 'assets/js/vendor/chart-4.min.js', [], '4.4.7', true);
 				wp_enqueue_script($this->plugin_name . '-bot-analysis', USERSPN_URL . 'assets/js/userspn-bot-analysis.js', ['jquery', 'chart-js', $this->plugin_name . '-popups'], $this->version, true);
+				// userspn-recaptcha-settings-test-20261224: "Test
+				// reCAPTCHA" button handler for the Security settings.
+				wp_enqueue_script($this->plugin_name . '-recaptcha-test', USERSPN_URL . 'assets/js/userspn-recaptcha-test.js', ['jquery'], $this->version, true);
+				wp_localize_script($this->plugin_name . '-recaptcha-test', 'userspn_recaptcha_test_i18n', [
+					'not_configured' => __('reCAPTCHA keys are not configured yet: save a Site Key and a Secret Key first, then run the test.', 'userspn'),
+					'success_headline' => __('reCAPTCHA test passed.', 'userspn'),
+					'failure_headline' => __('reCAPTCHA test failed.', 'userspn'),
+					'load_failed' => __('Google reCAPTCHA could not run with the configured Site Key. Check that the Site Key belongs to this domain.', 'userspn'),
+					'request_failed' => __('The test request could not be completed. Please try again.', 'userspn'),
+				]);
 			}
 		}
 
@@ -759,6 +769,7 @@ class USERSPN_Common {
 			'edit_files' => esc_html(__('Edit files', 'userspn')),
 			'select_file' => esc_html(__('Select file', 'userspn')),
 			'select_files' => esc_html(__('Select files', 'userspn')),
+			'upload_remove' => esc_html(__('Remove', 'userspn')),
 			'ordered_element' => esc_html(__('Ordered element', 'userspn')),
 			'password_not_correct' => esc_html(__('The password is not correct. Please try again', 'userspn')),
 			'include_password' => esc_html(__('Please, include your account password to complete the operation', 'userspn')),
@@ -819,6 +830,11 @@ class USERSPN_Common {
 
 		// Initialize selectors
 		USERSPN_Selector::instance();
+		// Seasonal is instantiated while the enqueue hook is already
+		// running, so the callback it registers for that hook would
+		// never fire in this request; enqueue its stylesheet
+		// directly, the same way Common attaches the selector assets.
+		USERSPN_Seasonal::instance()->enqueue_scripts($hook_suffix);
 	}
 
 	/**

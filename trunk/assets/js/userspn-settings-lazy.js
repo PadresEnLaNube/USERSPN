@@ -4,11 +4,13 @@
  * The settings page renders only the header of each top-level Forms
  * section plus the official Data loader (the deferred mode of
  * USERSPN_Forms). The first time a section is opened, its fields are
- * fetched by AJAX and injected; before any save, every section that
- * has not been loaded yet is loaded first (in order), so the settings
- * request always carries the complete form: UsersPN saves settings
- * through the delegated submit handler in userspn-ajax.js, which
- * collects the values from the inputs present in the DOM.
+ * fetched by AJAX and injected. Saving does NOT load unopened
+ * sections first: they hold no edits, and the server only writes the
+ * option keys the request carries, so their stored values survive a
+ * save untouched (loading them all in series before every save was
+ * what made saving take so long). UsersPN saves settings through
+ * the delegated submit handler in userspn-ajax.js, which collects
+ * the values from the inputs present in the DOM.
  *
  * It coexists with the deferred extra-fields editor (1.1.134): that
  * placeholder lives inside the "Profile popup" section as plain html
@@ -233,9 +235,12 @@
     }
   }, true);
 
-  // 2) Save protection (native submits): never let the save run while
-  //    any section of the form is still unloaded. Capture phase, so
-  //    it runs before the delegated jQuery handler in userspn-ajax.js
+  // 2) Save (native submits): the save runs immediately with the
+  //    sections present in the DOM. It is only held while a section
+  //    load the admin already triggered is still in flight, so no
+  //    half-injected section is ever part of the request; once the
+  //    queue drains, the submit is re-fired. Capture phase, so it
+  //    runs before the delegated jQuery handler in userspn-ajax.js
   //    collects the field values from the DOM.
   document.addEventListener('submit', function (e) {
     var form = e.target;
@@ -245,75 +250,93 @@
     if (form.getAttribute('data-' + P + '-lazy-ready') === '1') {
       return;
     }
-    if (!pendingIn(form).length) {
+    var inflight = pendingIn(form).some(function (w) {
+      return !!w._pnLazyPromise || !!w._pnLazyQueued;
+    });
+    if (!inflight) {
       return;
     }
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
-    loadAllIn(form).then(function () {
+    loadQueue.then(function () {
       form.setAttribute('data-' + P + '-lazy-ready', '1');
       refireSubmit(form);
-    }).catch(function () {
-      showError();
     });
   }, true);
 
-  // 3) Save protection (jQuery-triggered submits): a few settings
-  //    flows fire the save with jQuery's .trigger('submit'), which
-  //    never dispatches a native event for the capture listener
-  //    above. This delegated handler is registered at script run —
-  //    before the one userspn-ajax.js registers on document ready —
-  //    so it runs first in jQuery's chain for the settings form and
-  //    can hold the save until every section is loaded; it then
-  //    re-fires a native submit, which flows through path 2 (already
-  //    marked ready) into the real save handler.
+  // 3) jQuery-triggered submits and the footer Save button need no
+  //    interception of their own any more: jQuery submits end in the
+  //    same native submit event guarded above, and the footer button
+  //    simply dispatches that submit. Neither waits for unopened
+  //    sections to load.
+
+  // 4) Official Data loader next to the footer Save button: visible
+  //    from the moment the settings save starts until the save
+  //    request settles — on success and on error alike — and the
+  //    button is disabled meanwhile and always recovers.
+  var saveLoaderTimer = null;
+  function showSaveLoader() {
+    var footer = document.getElementById(cfg.slug + '-settings-footer');
+    if (footer) {
+      var waiting = footer.querySelector('.' + P + '-waiting');
+      if (waiting) {
+        waiting.classList.remove(P + '-display-none');
+      }
+    }
+    var btn = document.getElementById(cfg.slug + '-settings-save');
+    if (btn) {
+      btn.disabled = true;
+    }
+    if (saveLoaderTimer) {
+      clearTimeout(saveLoaderTimer);
+    }
+    saveLoaderTimer = setTimeout(hideSaveLoader, 60000);
+  }
+  function hideSaveLoader() {
+    var footer = document.getElementById(cfg.slug + '-settings-footer');
+    if (footer) {
+      var waiting = footer.querySelector('.' + P + '-waiting');
+      if (waiting) {
+        waiting.classList.add(P + '-display-none');
+      }
+    }
+    var btn = document.getElementById(cfg.slug + '-settings-save');
+    if (btn) {
+      btn.disabled = false;
+    }
+    if (saveLoaderTimer) {
+      clearTimeout(saveLoaderTimer);
+      saveLoaderTimer = null;
+    }
+  }
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (form && (form.id === P + '_form' || form.id === cfg.slug + '-form-setting')) {
+      showSaveLoader();
+    }
+  }, true);
   if (window.jQuery) {
-    window.jQuery(document).on('submit', '#' + P + '_form', function (e) {
-      var form = this;
-      if (form.getAttribute('data-' + P + '-lazy-ready') === '1') {
+    window.jQuery(document).ajaxComplete(function (event, xhr, opts) {
+      if (!opts || typeof opts.data === 'undefined') {
         return;
       }
-      if (!pendingIn(form).length) {
-        return;
+      var isSave = false;
+      if (typeof opts.data === 'string') {
+        isSave = opts.data.indexOf('form_save') !== -1;
+      } else if (opts.data && typeof opts.data === 'object') {
+        for (var key in opts.data) {
+          if (/_ajax_(nopriv_)?type$/.test(key) && String(opts.data[key]).indexOf('form_save') !== -1) {
+            isSave = true;
+            break;
+          }
+        }
       }
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      loadAllIn(form).then(function () {
-        form.setAttribute('data-' + P + '-lazy-ready', '1');
-        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-      }).catch(function () {
-        showError();
-      });
+      if (isSave) {
+        hideSaveLoader();
+      }
     });
   }
-
-  // 4) Save protection (footer Save button): the fixed footer button
-  //    dispatches the submit event itself, so intercept its click in
-  //    capture phase, load everything first, then re-fire the click.
-  document.addEventListener('click', function (e) {
-    var saveSelector = cfg.saveSelector || ('#' + P + '-save-settings, #' + cfg.slug + '-save-settings');
-    var btn = e.target && e.target.closest ? e.target.closest(saveSelector) : null;
-    if (!btn || btn.getAttribute('data-' + P + '-lazy-ready') === '1') {
-      return;
-    }
-    var scope = document.querySelector('form.' + P + '-form');
-    if (!scope) {
-      return;
-    }
-    if (!pendingIn(scope).length) {
-      return;
-    }
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-    loadAllIn(scope).then(function () {
-      btn.setAttribute('data-' + P + '-lazy-ready', '1');
-      btn.click();
-    }).catch(function () {
-      showError();
-    });
-  }, true);
 
   // 5) The first section (the one that heads the page) loads
   //    automatically on page load, through the same mechanism.

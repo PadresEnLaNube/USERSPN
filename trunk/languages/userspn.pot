@@ -5349,3 +5349,1861 @@ msgstr ""
 #: includes/class-userspn-functions-user.php
 msgid "Profile fields section %s"
 msgstr ""
+
+#: includes/class-userspn-ajax.php:217
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr ""
+
+#: includes/class-userspn-ajax.php:220
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:138
+msgid "%s decoration"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:1397
+msgid "%s notifications"
+msgstr ""
+
+#: includes/class-userspn-ai.php:655
+msgid "%s — PN Suite API"
+msgstr ""
+
+#: includes/class-userspn-settings.php:305
+#: includes/class-userspn-ajax.php:1929
+msgid "(no title) #%d"
+msgstr ""
+
+#: includes/class-userspn-features.php:490
+msgid "<a href=\"%1$s\">Log in</a> or <a href=\"%2$s\">create an account</a>."
+msgstr ""
+
+#: includes/class-userspn-features.php:278
+msgid ""
+"A new user has registered and is awaiting approval.\n"
+"\n"
+"Username: %1$s\n"
+"Email: %2$s\n"
+"\n"
+"Review pending registrations: %3$s\n"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1272
+msgid ""
+"A plan grants its role while the membership is active, which is what the "
+"\"UsersPN content access\" restriction and the [userspn_restrict] shortcode "
+"check. Editing a plan does not change existing subscriptions or the role "
+"already granted; new checkouts use the new values."
+msgstr ""
+
+#: includes/class-userspn-security.php:951
+msgid ""
+"A possible fraudulent registration was detected on %s:\n"
+"\n"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1185
+msgid ""
+"A secret key is saved but the webhook signing secret is missing, so payments"
+" cannot activate memberships yet. Create the webhook endpoint in Stripe (URL"
+" below) and paste its signing secret."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1492
+msgid "AI integrations"
+msgstr ""
+
+#: includes/class-userspn-ai.php:273
+msgid ""
+"Abilities provided by the PN Suite plugins (UsersPN, MailPN, PN Customers "
+"Manager, PN Tasks Manager, PN Cookies Manager, PN Learning Manager)."
+msgstr ""
+
+#: includes/class-userspn-features.php:944
+msgid "Access & approvals"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1279
+msgid "Access days"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1354
+msgid "Access duration (days)"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1051
+msgid "Access ended on %s."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1599
+msgid "Access expires"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1598
+msgid "Access starts"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1421
+msgid "Access until"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1049
+msgid "Access until %s."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1029
+msgid "Active, cancels at the end of the paid period"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1308
+#: includes/class-userspn-memberships.php:1372
+msgid "Add plan"
+msgstr ""
+
+#: includes/class-userspn-ai.php:349 includes/class-userspn-ai.php:424
+msgid "Administrator access is required."
+msgstr ""
+
+#: includes/class-userspn-ai.php:118
+msgid ""
+"Administrator only. Look up a single WordPress user by user_id, email or "
+"login (provide exactly one) and return minimal account data: id, login, "
+"email, display name, roles, registration date, last login, registration "
+"method, whether two-factor authentication is enabled (and its method) and "
+"how many passkeys are registered. Use it to verify that an account exists "
+"and how it is secured before acting on it. Read-only, no side effects. "
+"Password hashes, 2FA secrets or backup codes, passkey credentials, session "
+"tokens and IP addresses are never returned."
+msgstr ""
+
+#: includes/class-userspn-ai.php:175
+msgid ""
+"Administrator only. Return the most recent UsersPN security/audit events "
+"(logins, failed logins, registrations, 2FA and passkey changes, role and "
+"settings changes, session revocations), newest first. Optionally filter by "
+"event name, user_id or a \"since\" date-time, and cap the result with limit "
+"(default 20, max 100). Use it to check for suspicious sign-in activity or to"
+" confirm that an expected account event happened. Read-only, no side "
+"effects. Email addresses, IP addresses, user agents and the raw event "
+"payload are deliberately omitted."
+msgstr ""
+
+#: includes/class-userspn-settings.php:2061
+msgid "All time"
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Allow decimals"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1133
+msgid ""
+"Already a member, or want to join? <a href=\"%s\">See membership plans</a>."
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:143
+msgid "Always on"
+msgstr ""
+
+#: includes/class-userspn-features.php:630
+#: assets/js/blocks/userspn-restrict-block.js:312
+msgid "Any logged-in user"
+msgstr ""
+
+#: includes/class-userspn-features.php:1115
+msgid "Approve"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1326
+msgid "Billing interval"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:238
+msgid "Booking created"
+msgstr ""
+
+#: includes/class-userspn-shortcodes.php:42
+msgid "Button text"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1374
+msgid "Cancel editing"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1032
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1245
+msgid "Checkout cancel URL"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1005
+msgid "Checkout cancelled. No charge was made."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1238
+msgid "Checkout success URL"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:104
+msgid ""
+"Choose the page to redirect users to after successful login. If an already "
+"logged-in user visits this form, they will be automatically redirected to "
+"this page."
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:80
+msgid "Christmas"
+msgstr ""
+
+#: includes/class-userspn-forms.php:561 includes/class-userspn-forms.php:600
+msgid "Click to choose or drag and drop the file here"
+msgstr ""
+
+#: includes/class-userspn-forms.php:561
+msgid "Click to choose or drag and drop the files here"
+msgstr ""
+
+#: templates/userspn-bot-analysis-popup.php:15 templates/userspn-popups.php:21
+#: includes/class-userspn-popups.php:49
+msgid "Close"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2244
+msgid "Code digit 1"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2245
+msgid "Code digit 2"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2246
+msgid "Code digit 3"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2247
+msgid "Code digit 4"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2248
+msgid "Code digit 5"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2249
+msgid "Code digit 6"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1717
+msgid ""
+"Conditional CRM automations, agency reports and white-label branding across "
+"the suite"
+msgstr ""
+
+#: includes/class-userspn-tutorial.php:231
+msgid "Configure registration"
+msgstr ""
+
+#: includes/class-userspn-settings.php:2951
+msgid "Configure the newsletter form"
+msgstr ""
+
+#: includes/class-userspn-security.php:1363
+msgid "Confirm account linking"
+msgstr ""
+
+#: includes/class-userspn-security.php:1357
+msgid "Confirm and sign in"
+msgstr ""
+
+#: includes/class-userspn-security.php:1356
+msgid "Confirm linking this sign-in method to your account?"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:249
+msgid "Consent recorded"
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:310
+msgid "Content access"
+msgstr ""
+
+#: includes/class-userspn-features.php:1074
+msgid ""
+"Content restriction itself is configured per post in the \"UsersPN content "
+"access\" meta box, or inline with the [userspn_restrict] shortcode and the "
+"\"Restricted content\" block."
+msgstr ""
+
+#: includes/class-userspn-notifications.php:250
+msgid "Cookie scan alert"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:246
+msgid "Cookies Manager"
+msgstr ""
+
+#: includes/class-userspn-security.php:1285
+msgid "Could not verify your identity with the provider."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1334
+msgid ""
+"Counted from this plugin's security log. If real users are being blocked by "
+"a misconfigured key, the most recent block and Google's reason appear here."
+msgstr ""
+
+#: includes/class-userspn-notifications.php:258
+msgid "Course completed"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:257
+msgid "Course enrollment"
+msgstr ""
+
+#: includes/class-userspn-features.php:1175
+msgid "Create invitation"
+msgstr ""
+
+#: includes/class-userspn-features.php:1143
+msgid "Create invitation link"
+msgstr ""
+
+#: includes/class-userspn-features.php:1184
+msgid "Create your first invitation"
+msgstr ""
+
+#: includes/class-userspn-features.php:1193
+msgid "Created"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1224
+msgid "Currency"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:107
+msgid "Custom Redirect URL (optional fallback)"
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:323
+msgid "Custom message (optional)"
+msgstr ""
+
+msgid "Customers Manager"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1331
+msgid "Daily"
+msgstr ""
+
+#: includes/class-userspn-security.php:963
+msgid ""
+"Date: %s\n"
+"\n"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1357
+msgid ""
+"Days of access each payment buys. 0 = until the subscription period ends "
+"(recurring plans) or lifetime (one-time plans). Set it when access should "
+"differ from the billing period, e.g. pay monthly, access 45 days."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1364
+msgid ""
+"Days to wait after the first payment before the role (and therefore "
+"restricted content) is granted. 0 = immediate. Renewals are never delayed."
+msgstr ""
+
+#: includes/class-userspn-validation.php
+msgid "Decimals are not allowed in this field."
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:120
+msgid "Decoration scope"
+msgstr ""
+
+#: includes/class-userspn-shortcodes.php:42
+msgid "Default content"
+msgstr ""
+
+#: includes/class-userspn-shortcodes.php:42
+msgid "Default title"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1295
+msgid "Delete this plan? Existing members keep access until it expires."
+msgstr ""
+
+#: includes/class-userspn-functions-user.php
+msgid "Description"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:100
+msgid "Destination Page (after login)"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:212
+msgid "Destination Page:"
+msgstr ""
+
+#: includes/class-userspn-ai.php:594
+msgid ""
+"Discovery index of registered PN Suite abilities (definitions and schemas "
+"only)."
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:12
+msgid "Display user profile or login/registration forms."
+msgstr ""
+
+#: includes/class-userspn-tutorial.php:239
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1280
+msgid "Drip days"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1361
+msgid "Drip delay (days)"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:1375
+msgid ""
+"Each plugin starts collapsed: open it to see its events, or use its switch "
+"to turn all of its notifications on or off at once."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1294
+msgid "Edit"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1308
+msgid "Edit plan"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1501
+msgid "Enable AI integrations"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1219
+msgid ""
+"Enable these events: checkout.session.completed, invoice.paid, "
+"customer.subscription.updated, customer.subscription.deleted. Then paste the"
+" endpoint signing secret here. Memberships activate only through this signed"
+" webhook, never from the browser return."
+msgstr ""
+
+#: includes/class-userspn-security.php:1036
+msgid "Error deleting the user."
+msgstr ""
+
+#: includes/class-userspn-ai.php:136
+msgid "Exact account email address."
+msgstr ""
+
+#: includes/class-userspn-ai.php:140
+msgid "Exact account username (user_login)."
+msgstr ""
+
+#: includes/class-userspn-features.php:1202
+#: includes/class-userspn-memberships.php:1031
+msgid "Expired"
+msgstr ""
+
+#: includes/class-userspn-features.php:1191
+msgid "Expires"
+msgstr ""
+
+#: includes/class-userspn-features.php:1168
+msgid "Expires after (days)"
+msgstr ""
+
+#: includes/class-userspn-settings.php:2573
+msgid "Filter by IP"
+msgstr ""
+
+#: includes/class-userspn-settings.php:2552
+msgid "Filter by event"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:508
+msgid "Filter by registration page"
+msgstr ""
+
+#: includes/class-userspn-settings.php:2566
+msgid "Filter by status"
+msgstr ""
+
+#: includes/class-userspn-settings.php:2572
+msgid "Filter by user ID"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:207
+msgid "Flow proceeds to password entry and authentication on submission."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1209
+msgid ""
+"From Stripe > Developers > API keys. Stored encrypted (enc:v1:) and never "
+"shown again; leave the masked value untouched to keep the current key, clear"
+" the field and save to switch memberships off. Use a test key (sk_test_…) "
+"while setting up."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1716
+msgid ""
+"Generic OpenID Connect single sign-on (authorization code + PKCE) for "
+"Microsoft Entra ID, Google Workspace, Okta, Keycloak, Auth0 and similar"
+msgstr ""
+
+#: includes/class-userspn-features.php:1300
+msgid ""
+"Good news: your account on %1$s has been approved. You can now sign in here:"
+" %2$s\n"
+msgstr ""
+
+#: includes/class-userspn-security.php:169
+msgid ""
+"Google answered for a different action than the test sent, so the check is "
+"not valid. Run the test again."
+msgstr ""
+
+#: includes/class-userspn-common.php:610
+msgid ""
+"Google reCAPTCHA could not run with the configured Site Key. Check that the "
+"Site Key belongs to this domain."
+msgstr ""
+
+#: includes/class-userspn-security.php:163
+msgid "Google rejected the verification but returned no error code."
+msgstr ""
+
+#: includes/class-userspn-security.php:71
+msgid "Google reported an internal error. Try again in a few minutes."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1280
+msgid ""
+"Google will reject registrations until the real Secret Key from the Google "
+"reCAPTCHA console is pasted into the field above and saved."
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:86
+msgid "Halloween"
+msgstr ""
+
+#: includes/class-userspn-security.php:1414
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to register on %1$s with your email address, but you already have an account. You can sign in here:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you forgot your password, reset it here:\n"
+"\n"
+"%3$s\n"
+"\n"
+"If this was not you, ignore this email.\n"
+"\n"
+"%1$s"
+msgstr ""
+
+#: includes/class-userspn-security.php:1324
+msgid ""
+"Hello,\n"
+"\n"
+"Someone tried to sign in with %1$s using your email address. If this was you, confirm linking that identity to your account:\n"
+"\n"
+"%2$s\n"
+"\n"
+"The link expires in 30 minutes. If this was not you, ignore this email; no changes were made.\n"
+"\n"
+"%3$s"
+msgstr ""
+
+#: includes/class-userspn-settings.php:105
+msgid "Hide WooCommerce account icon"
+msgstr ""
+
+#: includes/class-userspn-security.php:967
+msgid "If you do nothing, the user will be able to access the site normally."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1842
+msgid "Import settings file"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1217
+msgid "In Stripe > Developers > Webhooks add an endpoint with this URL:"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1339
+msgid ""
+"Interval count multiplies the interval (e.g. monthly every 3 = quarterly). "
+"Stripe caps it per interval; values above the cap are reduced when saving."
+msgstr ""
+
+#: includes/class-userspn-apple-oauth.php:187
+msgid "Invalid ID token."
+msgstr ""
+
+#: includes/class-userspn-security.php:999
+msgid "Invalid parameters."
+msgstr ""
+
+#: includes/class-userspn-privacy.php:80
+msgid "Invitation ID"
+msgstr ""
+
+#: includes/class-userspn-features.php:975
+msgid ""
+"Invitation created. Copy the link below now: for security it cannot be shown"
+" again."
+msgstr ""
+
+#: includes/class-userspn-features.php:1065
+msgid "Invitation landing URL"
+msgstr ""
+
+#: includes/class-userspn-features.php:1140
+msgid "Invitation link"
+msgstr ""
+
+#: includes/class-userspn-features.php:1139
+msgid "Invitation link (shown once):"
+msgstr ""
+
+#: includes/class-userspn-features.php:976
+msgid "Invitation revoked."
+msgstr ""
+
+#: includes/class-userspn-features.php:1004
+#: includes/class-userspn-features.php:1182
+msgid "Invitations"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:220
+msgid "Invoice created"
+msgstr ""
+
+#: includes/class-userspn-features.php:1150
+#: includes/class-userspn-features.php:1188
+msgid "Label"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:255
+msgid "Learning Manager"
+msgstr ""
+
+#: includes/class-userspn-features.php:627
+msgid ""
+"Leave everything unchecked to keep this content public. Administrators "
+"always have access."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1493
+msgid ""
+"Let AI agents and automation tools discover and safely use UsersPN. "
+"Abilities and REST routes that touch user or security data always require an"
+" authenticated administrator (WordPress Application Passwords); only the "
+"ability index, the OpenAPI document and /llms.txt are public, and they "
+"contain definitions only, never user data. UsersPN sends no outgoing "
+"webhooks: identity and security events are never pushed to third parties."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1435
+#: includes/class-userspn-memberships.php:1599
+msgid "Lifetime"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1058
+#: includes/class-userspn-memberships.php:1092
+msgid "Lifetime access."
+msgstr ""
+
+#: includes/class-userspn-ai.php:593
+msgid "List PN Suite abilities"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:978
+msgid "Log in"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:976
+msgid "Log in to manage your membership."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1115
+msgid "Log in to subscribe"
+msgstr ""
+
+#: includes/class-userspn-features.php:1051
+msgid "Login URL"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1774
+msgid "Login, registration, social login, 2FA and passkeys."
+msgstr ""
+
+#: includes/class-userspn-ai.php:117
+msgid "Look up a user"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1065
+msgid "Manage billing"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Maximum"
+msgstr ""
+
+#: includes/class-userspn-ai.php:190
+msgid "Maximum number of events to return."
+msgstr ""
+
+#: includes/class-userspn-features.php:1164
+msgid "Maximum uses"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1231
+msgid "Member portal URL"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1412
+msgid "Members"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1261
+msgid ""
+"Members manage payment methods, invoices and cancellation in the Stripe-"
+"hosted billing portal; enable it once in Stripe under Settings > Billing > "
+"Customer portal. Card data never reaches this site."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1648
+msgid ""
+"Membership data erased locally. Any Stripe subscription must be cancelled in"
+" Stripe separately."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1271
+msgid "Membership plans"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1158
+msgid ""
+"Membership revoked. The role was removed; cancel the subscription in Stripe "
+"too if it is still billing."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1155
+msgid "Membership settings saved."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1146
+msgid "Memberships"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1012
+msgid "Memberships are currently unavailable."
+msgstr ""
+
+#: includes/class-userspn-ajax-nopriv.php:1162
+msgid "Meta login is not available."
+msgstr ""
+
+#: includes/class-userspn-ajax-nopriv.php:1173
+msgid "Meta login is not properly configured."
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "Minimum"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1333
+msgid "Monthly"
+msgstr ""
+
+#: includes/class-userspn-features.php:1212
+msgid "Never"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:216
+msgid "New client created"
+msgstr ""
+
+#: includes/class-userspn-security.php:104
+msgid "No Secret Key is saved."
+msgstr ""
+
+#: includes/class-userspn-features.php:1184
+msgid "No invitations yet."
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "No maximum"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1414
+msgid "No memberships yet."
+msgstr ""
+
+#: includes/class-userspn-forms.php
+msgid "No minimum"
+msgstr ""
+
+#: includes/class-userspn-security.php:149
+msgid ""
+"No token was generated in the browser: the reCAPTCHA script could not run "
+"with the configured Site Key. Check that the Site Key belongs to this "
+"domain."
+msgstr ""
+
+#: includes/class-userspn-facebook-oauth.php:158
+msgid "No user information received from Facebook."
+msgstr ""
+
+#: includes/class-userspn-features.php:1098
+msgid "None."
+msgstr ""
+
+#: includes/class-userspn-notifications.php:1393
+msgid "Notification settings for %s"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:144
+msgid "Off"
+msgstr ""
+
+#: includes/class-userspn-features.php:1040
+msgid ""
+"Off by default. When on, new accounts (UsersPN form, WordPress registration "
+"and social sign-up) stay pending and cannot sign in until approved under "
+"Registration approvals. Accounts created by an administrator and "
+"registrations with a valid invitation skip approval. The administrator and "
+"the new user are emailed."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1369
+msgid "Offer this plan in the member portal"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1718
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1330
+msgid "One-time payment"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1809
+msgid "Online courses, lessons, quizzes and certificates."
+msgstr ""
+
+#: includes/class-userspn-ai.php:205
+msgid "Only return events at or after this ISO 8601 date-time (site time)."
+msgstr ""
+
+#: includes/class-userspn-ai.php:200
+msgid "Only return events for this user ID (0 = events with no user)."
+msgstr ""
+
+#: includes/class-userspn-ai.php:195
+msgid ""
+"Only return this event type, e.g. login_failed, login_success, "
+"user_registered, 2fa_enabled, passkey_registered, role_changed."
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:285
+msgid ""
+"Only show the inner blocks to logged-in users or to selected roles. Everyone"
+" else sees the members-only message."
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:111
+msgid "Optional custom URL if not selecting a page above."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1241
+#: includes/class-userspn-memberships.php:1248
+msgid "Optional. Defaults to the member portal URL."
+msgstr ""
+
+#: includes/class-userspn-features.php:1054
+msgid ""
+"Optional. Point this to the page holding your UsersPN login form. Defaults "
+"to the WordPress login page, returning to the restricted content after sign-"
+"in."
+msgstr ""
+
+#: includes/class-userspn-features.php:1061
+msgid ""
+"Optional. Point this to the page holding your UsersPN registration form."
+msgstr ""
+
+#: includes/class-userspn-ai.php:272
+msgid "PN Suite"
+msgstr ""
+
+#: includes/class-userspn-ai.php:601
+msgid "PN Suite OpenAPI document"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1714
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For UsersPN it adds:"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1712
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+
+#: includes/class-userspn-ai.php:658
+msgid ""
+"PN Suite abilities exposed over REST. Authenticate with a WordPress "
+"Application Password (Users → Profile → Application Passwords) belonging to "
+"a user with the capability each operation requires."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1234
+msgid ""
+"Page holding the [userspn_membership] shortcode. Used as the return address "
+"after checkout and the billing portal, and linked from restricted-content "
+"messages."
+msgstr ""
+
+#: includes/class-userspn-features.php:1068
+msgid ""
+"Page invitation links point to, ideally the page with your registration "
+"form. The invite token is moved into a secure cookie and removed from the "
+"URL on arrival."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1181
+msgid ""
+"Paid memberships are off. Add your Stripe secret key below to switch them "
+"on; until then the member portal shortcode renders nothing and checkout is "
+"disabled."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1030
+msgid "Payment past due — please update your payment method"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1004
+msgid ""
+"Payment received. Your membership activates as soon as Stripe confirms it, "
+"usually within a few seconds — refresh this page if it does not show yet."
+msgstr ""
+
+#: includes/class-userspn-features.php:1084
+msgid "Pending registrations"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1419
+#: includes/class-userspn-memberships.php:1596
+msgid "Plan"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1157
+msgid "Plan deleted. Existing members keep their access until it expires."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1156
+msgid "Plan saved."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1277
+#: includes/class-userspn-memberships.php:1319
+msgid "Price"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1722
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1719
+msgid "Priority support"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1711
+msgid "Pro active"
+msgstr ""
+
+#: includes/class-userspn-ai.php:364
+msgid "Provide exactly one of user_id, email or login."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1333
+msgid "Recent blocks"
+msgstr ""
+
+#: includes/class-userspn-ai.php:174
+msgid "Recent security events"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1502
+msgid ""
+"Register the pn/user-lookup and pn/security-events abilities (WordPress "
+"Abilities API), the /wp-json/pn/v1/ REST routes and discovery index, and "
+"contribute to the shared PN Suite /llms.txt. Turning this off removes all of"
+" them. Administrator access is always required for user and security data."
+msgstr ""
+
+#: includes/class-userspn-privacy.php:79
+msgid "Registration Approval Status"
+msgstr ""
+
+#: includes/class-userspn-features.php:1058
+msgid "Registration URL"
+msgstr ""
+
+#: includes/class-userspn-features.php:1034
+msgid "Registration approval"
+msgstr ""
+
+#: includes/class-userspn-features.php:1081
+msgid ""
+"Registration approval is currently off, so new accounts can sign in "
+"immediately. Enable it under Settings if you want to review registrations "
+"first. Accounts already pending or rejected stay blocked until approved "
+"here."
+msgstr ""
+
+#: includes/class-userspn-features.php:1002
+msgid "Registration approvals"
+msgstr ""
+
+#: includes/class-userspn-features.php:974
+msgid ""
+"Registration rejected. The account stays blocked and can still be approved "
+"later."
+msgstr ""
+
+#: includes/class-userspn-features.php:1118
+msgid "Reject"
+msgstr ""
+
+#: includes/class-userspn-features.php:1085
+msgid "Rejected registrations"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1833
+#: includes/class-userspn-settings.php:1833
+msgid "Repeat tutorial"
+msgstr ""
+
+#: includes/class-userspn-forms.php:597
+msgid "Replace file"
+msgstr ""
+
+#: includes/class-userspn-features.php:1038
+msgid "Require administrator approval for new registrations"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1482
+msgid ""
+"Require biometric or PIN verification (UV flag) for passkey sign-in. "
+"Recommended when passkeys are used as the only sign-in factor."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1481
+msgid "Require user verification for passkeys"
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:284
+msgid "Restricted content"
+msgstr ""
+
+#: includes/class-userspn-features.php:636
+msgid ""
+"Restricted content is replaced by the members-only message (UsersPN > Access"
+" & approvals) in the page, excerpts, feeds and the REST API. Titles remain "
+"visible in listings."
+msgstr ""
+
+#: includes/class-userspn-features.php:1044
+msgid "Restricted content message"
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:345
+msgid "Restricted content — "
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1414
+msgid "Review membership plans"
+msgstr ""
+
+#: includes/class-userspn-settings.php:2693
+msgid "Review security settings"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1439
+msgid ""
+"Revoke this membership now? The role is removed immediately. This does not "
+"cancel billing in Stripe."
+msgstr ""
+
+#: includes/class-userspn-features.php:1200
+msgid "Revoked"
+msgstr ""
+
+#: includes/class-userspn-features.php:1154
+#: includes/class-userspn-memberships.php:1278
+#: includes/class-userspn-memberships.php:1343
+msgid "Role granted"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1350
+msgid ""
+"Roles with administrator capabilities cannot be sold. Create a dedicated "
+"role (e.g. \"Member\") and restrict content to it."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1346
+msgid ""
+"Runs a real end-to-end check with the saved keys: your browser asks Google "
+"for a fresh token and this site verifies it with the saved Secret Key. If "
+"you just changed the keys, save the settings first. No user account is "
+"created."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1760
+#: includes/class-userspn-settings.php:1851
+msgid "Save"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1372
+msgid "Save plan"
+msgstr ""
+
+#: includes/class-userspn-features.php:1072
+#: includes/class-userspn-memberships.php:1252
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1281
+msgid "Secret Key warning"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1721
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:1776
+msgid "Select a file to upload"
+msgstr ""
+
+#: includes/class-userspn-2fa-login.php:441
+msgid "Sending..."
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:37
+msgid "Sequential Login"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:163
+msgid "Sequential Login (Preview)"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:98
+msgid "Sequential Login Settings"
+msgstr ""
+
+#: includes/class-userspn-2fa-login.php:614
+msgid "Session expired. Please log in again."
+msgstr ""
+
+#: includes/class-userspn-settings.php:2878
+msgid "Set up registration"
+msgstr ""
+
+#: includes/class-userspn-features.php:972
+msgid "Settings saved."
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:131
+msgid "Show Forgot Password link"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:126
+msgid "Show Remember Me checkbox"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1451
+msgid ""
+"Showing the 100 most recently registered members. Revoking removes access "
+"here; cancel the subscription in Stripe as well if it should stop billing "
+"(refunds in Stripe do not revoke access automatically)."
+msgstr ""
+
+#: includes/class-userspn-features.php:1047
+msgid ""
+"Shown instead of role-restricted content. HTML is allowed. Use {login_url} "
+"and {register_url} as link placeholders; if you use neither, login/register "
+"links are appended. Leave empty for the default message."
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:326
+msgid ""
+"Shown instead of the content. Leave empty to use the site-wide message from "
+"UsersPN > Access & approvals."
+msgstr ""
+
+#: includes/class-userspn-features.php:978
+#: includes/class-userspn-memberships.php:1163
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-userspn-features.php:1334
+msgid ""
+"Sorry, your registration on %s was not approved. Please contact the site "
+"administrator if you think this is a mistake.\n"
+msgstr ""
+
+#: includes/class-userspn-tutorial.php:274
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:114
+msgid "Step 1 Button Text"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:164
+msgid "Step 1: Email Address -> Step 2: Password"
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:120
+msgid "Step 2 Button Text"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1159
+msgid "Stripe connection works."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1600
+msgid "Stripe customer ID"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:261
+msgid "Stripe is not configured."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:300
+msgid "Stripe rejected the request (%s)."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1160
+msgid ""
+"Stripe rejected the secret key. Check the key and, for restricted keys, its "
+"permissions."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1206
+msgid "Stripe secret key"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1200
+msgid "Stripe settings"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1422
+msgid "Stripe subscription"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1601
+msgid "Stripe subscription ID"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1111
+msgid "Subscribe"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1290
+msgid "Subscription period / lifetime"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:123
+msgid "Suite pages only"
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+
+#: includes/class-userspn-tutorial.php:240
+msgid "Support"
+msgstr ""
+
+#: includes/class-userspn-notifications.php:234
+msgid "Tasks Manager"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1258
+msgid "Test Stripe connection"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1343
+#: includes/class-userspn-settings.php:1344
+msgid "Test reCAPTCHA"
+msgstr ""
+
+#: includes/class-userspn-settings.php:3031
+#: includes/class-userspn-tutorial.php:228
+msgid "Test your login"
+msgstr ""
+
+#: includes/class-userspn-features.php:296
+msgid ""
+"Thanks for registering on %s. Your account is awaiting administrator "
+"approval and you will receive another email once it has been approved. Until"
+" then you cannot sign in.\n"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1161
+msgid ""
+"That does not look like a Stripe secret key (sk_… or rk_…) or webhook "
+"signing secret (whsec_…). Nothing was changed for that field."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1007
+msgid "That plan is not available right now."
+msgstr ""
+
+#: includes/class-userspn-features.php:977
+msgid "That role cannot be assigned by invitation."
+msgstr ""
+
+#: includes/class-userspn-ai.php:445
+msgid "The \"since\" value must be a valid date-time."
+msgstr ""
+
+#: includes/class-userspn-security.php:66
+msgid ""
+"The Secret Key is invalid: Google does not recognize it. This usually means "
+"the saved value is not the real key from the Google reCAPTCHA console (for "
+"example, the masked value shown in the settings was saved by mistake)."
+msgstr ""
+
+#: includes/class-userspn-security.php:65
+msgid "The Secret Key is missing: no secret was sent to Google."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1162
+msgid ""
+"The plan needs a name, a price above zero and a role that can be granted."
+msgstr ""
+
+#: includes/class-userspn-ajax.php:504
+msgid "The requested settings section could not be found."
+msgstr ""
+
+#: includes/class-userspn-settings.php:1280
+msgid "The saved Secret Key does not look like a real Google key."
+msgstr ""
+
+#: includes/class-userspn-security.php:107
+msgid "The saved Secret Key is the masked value itself, not a real key."
+msgstr ""
+
+#: includes/class-userspn-security.php:110
+msgid ""
+"The saved Secret Key is too short to be a real Google key (real keys are 40 "
+"characters long)."
+msgstr ""
+
+#: includes/class-userspn-common.php:611
+msgid "The test request could not be completed. Please try again."
+msgstr ""
+
+#: includes/class-userspn-security.php:964
+msgid ""
+"The user has been registered but flagged as suspicious.\n"
+"\n"
+msgstr ""
+
+#: includes/class-userspn-security.php:69
+msgid "The verification request was malformed."
+msgstr ""
+
+#: includes/class-userspn-security.php:68
+msgid "The verification token is invalid or has already been used."
+msgstr ""
+
+#: includes/class-userspn-security.php:67
+msgid ""
+"The verification token is missing: the reCAPTCHA script did not provide one."
+msgstr ""
+
+#: includes/class-userspn-security.php:70
+msgid ""
+"The verification token timed out or was already used. Run the test again to "
+"get a fresh token."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1010
+msgid "There is no billing account for your user yet."
+msgstr ""
+
+#: includes/class-userspn-security.php:1292
+msgid "This account is linked to a different identity."
+msgstr ""
+
+#: includes/class-userspn-features.php:476
+msgid ""
+"This content is available to members only. <a href=\"%1$s\">Log in</a> or <a"
+" href=\"%2$s\">create an account</a> to continue reading."
+msgstr ""
+
+#: includes/class-userspn-security.php:1017
+msgid "This user is not flagged as suspicious."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1227
+msgid ""
+"Three-letter ISO code for all plans, e.g. EUR or USD. Changing it does not "
+"convert existing plan prices."
+msgstr ""
+
+#: includes/class-userspn-security.php:965
+msgid "To delete this user directly, click the following link:\n"
+msgstr ""
+
+#: includes/class-userspn-ajax-nopriv.php:1772
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#: includes/class-userspn-2fa-login.php:539
+msgid "Too many failed attempts. Please log in again."
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:38
+msgid "Two-step sequential login form with stacked email and password fields."
+msgstr ""
+
+#: includes/class-userspn-security.php:973
+#: includes/class-userspn-security.php:974
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1067
+msgid ""
+"Update your payment method, download invoices or cancel in the secure Stripe"
+" portal."
+msgstr ""
+
+#: includes/class-userspn-functions-user.php:2948
+msgid "Upload CSV file"
+msgstr ""
+
+#: includes/class-userspn-forms.php:543 includes/class-userspn-forms.php:582
+msgid "Upload a file"
+msgstr ""
+
+#: includes/class-userspn-forms.php:541 includes/class-userspn-forms.php:585
+msgid "Upload a video"
+msgstr ""
+
+#: includes/class-userspn-forms.php:542 includes/class-userspn-forms.php:588
+msgid "Upload an audio file"
+msgstr ""
+
+#: includes/class-userspn-forms.php:540 includes/class-userspn-forms.php:591
+msgid "Upload an image"
+msgstr ""
+
+#: includes/class-userspn-forms.php:542
+msgid "Upload audio files"
+msgstr ""
+
+#: includes/class-userspn-forms.php:543
+msgid "Upload files"
+msgstr ""
+
+#: includes/class-userspn-forms.php:540
+msgid "Upload images"
+msgstr ""
+
+#: includes/class-userspn-forms.php:541
+msgid "Upload videos"
+msgstr ""
+
+#: includes/class-userspn-features.php:1171
+msgid "Use 0 for no expiry."
+msgstr ""
+
+#: includes/class-userspn-features.php:1204
+msgid "Used up"
+msgstr ""
+
+#: includes/class-userspn-security.php:1031
+msgid "User %s deleted successfully."
+msgstr ""
+
+#: assets/js/blocks/userspn-blocks.js:11
+msgid "User Profile"
+msgstr ""
+
+#: includes/class-userspn-features.php:973
+msgid "User approved. They have been emailed and can now sign in."
+msgstr ""
+
+#: includes/class-userspn-security.php:1032
+msgid "User deleted"
+msgstr ""
+
+#: includes/class-userspn-passkeys.php:354
+msgid "User verification required."
+msgstr ""
+
+#: includes/class-userspn-security.php:953
+msgid "User: %s\n"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1642
+#: includes/class-userspn-settings.php:1642
+#: includes/class-userspn-notifications.php:266
+msgid "Users Manager"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1746
+msgid "Users Manager Settings"
+msgstr ""
+
+#: includes/class-userspn-features.php:951
+#: includes/class-userspn-features.php:999
+msgid "UsersPN Access & approvals"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1145
+#: includes/class-userspn-memberships.php:1177
+msgid "UsersPN Memberships"
+msgstr ""
+
+#: includes/class-userspn-features.php:615
+msgid "UsersPN content access"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1724
+msgid ""
+"UsersPN free stays complete: every current feature keeps working without "
+"Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1583
+#: includes/class-userspn-memberships.php:1609
+#: includes/class-userspn-memberships.php:1620
+msgid "UsersPN membership"
+msgstr ""
+
+#: includes/class-userspn-security.php:1243
+msgid ""
+"UsersPN: the PHP sodium extension is not available, so OAuth client secrets "
+"cannot be encrypted at rest. Please enable sodium on your server."
+msgstr ""
+
+#: includes/class-userspn-features.php:1190
+msgid "Uses"
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:299
+msgid "Visible to any logged-in user (administrators always)."
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:300
+msgid "Visible to the selected roles (administrators always)."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1009
+msgid ""
+"We could not open the billing portal. Please contact the site administrator."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1008
+msgid "We could not start the checkout. Please try again in a moment."
+msgstr ""
+
+#: includes/class-userspn-security.php:1302
+#: includes/class-userspn-security.php:1330
+msgid ""
+"We sent a confirmation link to your email address. Please use it to link "
+"this account."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1213
+msgid "Webhook signing secret"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1332
+msgid "Weekly"
+msgstr ""
+
+#: assets/js/blocks/userspn-restrict-block.js:315
+msgid ""
+"When no role is selected, the content is also limited to logged-in users."
+msgstr ""
+
+#: includes/class-userspn-settings.php:106
+msgid ""
+"When the profile icon is shown in the navigation menu, hide the WooCommerce "
+"My Account icon/link in the header so only the Users Manager profile icon is"
+" visible."
+msgstr ""
+
+#: includes/class-userspn-features.php:1144
+msgid ""
+"Whoever registers through the link receives the selected role and skips "
+"registration approval. The token is stored hashed, so the link is shown only"
+" once."
+msgstr ""
+
+#: includes/class-userspn-seasonal.php:124
+msgid "Whole platform"
+msgstr ""
+
+#: includes/class-userspn-ai.php:670
+msgid "WordPress Application Password for an administrator account."
+msgstr ""
+
+#: includes/class-userspn-ai.php:131
+msgid "WordPress user ID."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1334
+msgid "Yearly"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1006
+msgid ""
+"You already have an active subscription. Use \"Manage billing\" to change or"
+" cancel it."
+msgstr ""
+
+#: includes/class-userspn-tutorial.php:243
+msgid ""
+"You can replay this tutorial any time with the “Repeat tutorial” button in "
+"the settings footer."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1022
+msgid "You do not have a membership yet."
+msgstr ""
+
+#: includes/class-userspn-features.php:988
+#: includes/class-userspn-memberships.php:1174
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/class-userspn-features.php:1274
+msgid "You do not have permission to approve users."
+msgstr ""
+
+#: includes/class-userspn-features.php:1254
+#: includes/class-userspn-memberships.php:1465
+msgid "You do not have permission to change these settings."
+msgstr ""
+
+#: includes/class-userspn-features.php:1344
+msgid "You do not have permission to create invitations."
+msgstr ""
+
+#: includes/class-userspn-ajax.php:1442
+msgid "You do not have permission to duplicate this item."
+msgstr ""
+
+#: includes/class-userspn-ajax.php:1381
+msgid "You do not have permission to edit this item."
+msgstr ""
+
+#: includes/class-userspn-features.php:1312
+msgid "You do not have permission to reject users."
+msgstr ""
+
+#: includes/class-userspn-ajax.php:1467
+msgid "You do not have permission to remove this item."
+msgstr ""
+
+#: includes/class-userspn-features.php:1397
+msgid "You do not have permission to revoke invitations."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1042
+msgid "Your access starts on %s."
+msgstr ""
+
+#: includes/class-userspn-common.php:780
+msgid ""
+"Your account has been created and is awaiting administrator approval. You "
+"will receive an email once it has been approved."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1011
+msgid ""
+"Your account is awaiting administrator approval, so memberships are not "
+"available yet."
+msgstr ""
+
+#: includes/class-userspn-features.php:933
+msgid ""
+"Your account is awaiting administrator approval, so you cannot sign in yet. "
+"You will receive an email once it has been approved."
+msgstr ""
+
+#: includes/class-userspn-features.php:193
+msgid ""
+"Your account is awaiting administrator approval. You will receive an email "
+"once it has been approved."
+msgstr ""
+
+#: includes/class-userspn-features.php:191
+msgid ""
+"Your account registration was not approved. Please contact the site "
+"administrator if you think this is a mistake."
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1105
+msgid "Your current plan"
+msgstr ""
+
+#: includes/class-userspn-ajax-nopriv.php:1443
+#: includes/class-userspn-google-oauth.php:191
+#: includes/class-userspn-apple-oauth.php:311
+msgid "Your email is not verified with the provider."
+msgstr ""
+
+#: includes/class-userspn-facebook-oauth.php:197
+msgid ""
+"Your email is not verified with the provider. Please sign in with your "
+"password or another method."
+msgstr ""
+
+#: includes/class-userspn-features.php:932
+msgid ""
+"Your invitation has been applied. Create your account and it will be "
+"approved automatically with the invited role."
+msgstr ""
+
+#: includes/class-userspn-security.php:1319
+msgid "[%s] Confirm linking your account"
+msgstr ""
+
+#: includes/class-userspn-features.php:273
+msgid "[%s] New user registration awaiting approval"
+msgstr ""
+
+#: includes/class-userspn-security.php:939
+msgid "[%s] Possible fraudulent registration detected"
+msgstr ""
+
+#: includes/class-userspn-security.php:1409
+msgid "[%s] You already have an account"
+msgstr ""
+
+#: includes/class-userspn-features.php:1295
+msgid "[%s] Your account has been approved"
+msgstr ""
+
+#: includes/class-userspn-features.php:291
+msgid "[%s] Your account is awaiting approval"
+msgstr ""
+
+#: includes/class-userspn-features.php:1329
+msgid "[%s] Your registration was not approved"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:981
+msgid "create an account"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1316
+msgid "e.g. Premium"
+msgstr ""
+
+#: includes/class-userspn-features.php:1151
+msgid "e.g. Spring cohort"
+msgstr ""
+
+#: includes/class-userspn-memberships.php:1336
+msgid "every"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1319
+msgid ""
+"reCAPTCHA has blocked %1$d registration(s) in the last 7 days. Most recent: "
+"%2$s — %3$s"
+msgstr ""
+
+#: includes/class-userspn-settings.php:1325
+msgid "reCAPTCHA has not blocked any registration in the last 7 days."
+msgstr ""
+
+#: includes/class-userspn-security.php:178
+msgid ""
+"reCAPTCHA is working: Google verified the test token and returned a score of"
+" %s."
+msgstr ""
+
+#: includes/class-userspn-security.php:179
+msgid "reCAPTCHA is working: Google verified the test token."
+msgstr ""
+
+#: includes/class-userspn-security.php:140
+#: includes/class-userspn-common.php:607
+msgid ""
+"reCAPTCHA keys are not configured yet: save a Site Key and a Secret Key "
+"first, then run the test."
+msgstr ""
+
+msgid "reCAPTCHA score: %1$.2f (Threshold: %2$.2f)\n"
+msgstr ""
+
+#: includes/class-userspn-common.php:609
+msgid "reCAPTCHA test failed."
+msgstr ""
+
+#: includes/class-userspn-common.php:608
+msgid "reCAPTCHA test passed."
+msgstr ""
+
+#: includes/class-userspn-security.php:50
+msgid "reCAPTCHA verification failed: Unexpected response from Google."
+msgstr ""
+
+#: assets/js/userspn.js:379
+msgid "register"
+msgstr ""

@@ -115,7 +115,7 @@
 }
 
 /* PN responsive layer 2026-12-20 (360/768/1024) */
-@media (max-width: 782px) {
+@media (max-width: 768px) {
   .userspn-profile-completion { padding: 12px; margin-bottom: 20px; box-sizing: border-box; }
   .userspn-profile-completion-stats { font-size: 13px; color: #50575e; }
   .userspn-profile-completion-field-item a { display: inline-flex; align-items: center;

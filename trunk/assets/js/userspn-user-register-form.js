@@ -94,7 +94,28 @@
     $(document).on('submit', '#userspn-user-register-fields', function(e) {
       var userspn_form = $(this);
       var userspn_btn = userspn_form.find('input[type="submit"]');
-      userspn_btn.addClass('userspn-link-disabled').siblings('.userspn-waiting').removeClass('userspn-display-none-soft');
+      var userspn_waiting = userspn_btn.siblings('.userspn-waiting');
+
+      // Ignore repeat submits while a registration is already in flight.
+      if (userspn_form.data('userspn-register-submitting')) {
+        return false;
+      }
+      userspn_form.data('userspn-register-submitting', true);
+
+      // Disable the button for real and show the Data class loader printed
+      // next to it (USERSPN_Data::userspn_loader(), which is hidden with
+      // the userspn-display-none class). The loader covers the whole wait,
+      // including the reCAPTCHA token request.
+      userspn_btn.prop('disabled', true).addClass('userspn-link-disabled');
+      userspn_waiting.removeClass('userspn-display-none userspn-display-none-soft').show();
+
+      // Restore the button and hide the loader on every outcome, so a
+      // failed or timed out request never leaves the form looking frozen.
+      function userspn_register_restore() {
+        userspn_form.data('userspn-register-submitting', false);
+        userspn_btn.prop('disabled', false).removeClass('userspn-link-disabled');
+        userspn_waiting.addClass('userspn-display-none');
+      }
 
       var ajax_url = userspn_ajax.ajax_url;
       var data = {
@@ -178,7 +199,12 @@
       }
 
       function submitForm() {
-        $.post(ajax_url, data, function(response) {
+        $.ajax({
+          url: ajax_url,
+          method: 'POST',
+          data: data,
+          timeout: 60000
+        }).done(function(response) {
           console.log('data', data, 'response', response);
 
           // Try to parse JSON response (security errors now return JSON)
@@ -247,7 +273,10 @@
             }, 1000);
           }
 
-          userspn_btn.removeClass('userspn-link-disabled').siblings('.userspn-waiting').fadeOut('fast');
+        }).fail(function() {
+          userspn_get_main_message(userspn_i18n.an_error_has_occurred);
+        }).always(function() {
+          userspn_register_restore();
         });
       }
 

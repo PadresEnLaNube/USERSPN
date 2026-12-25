@@ -29,6 +29,7 @@ class USERSPN_Popups {
         $defaults = array(
             'id' => uniqid('userspn-popup-'),
             'class' => '',
+            'title' => '',
             'closeButton' => true,
             'overlayClose' => true,
             'escClose' => true
@@ -38,11 +39,14 @@ class USERSPN_Popups {
 
         ob_start();
         ?>
-        <div id="<?php echo esc_attr($options['id']); ?>" class="userspn-popup <?php echo esc_attr($options['class']); ?>" style="display: none;">
+        <div id="<?php echo esc_attr($options['id']); ?>" class="userspn-popup <?php echo esc_attr($options['class']); ?>" style="display: none;" role="dialog" aria-modal="true"<?php echo !empty($options['title']) ? ' aria-labelledby="' . esc_attr($options['id'] . '-title') . '"' : ''; ?>>
             <div class="userspn-popup-overlay"></div>
             <div class="userspn-popup-content">
+                <?php if (!empty($options['title'])) : ?>
+                    <div class="userspn-popup-title" id="<?php echo esc_attr($options['id'] . '-title'); ?>" role="heading" aria-level="2"><?php echo esc_html($options['title']); ?></div>
+                <?php endif; ?>
                 <?php if ($options['closeButton']) : ?>
-                    <button type="button" class="userspn-popup-close"><i class="material-icons-outlined">close</i></button>
+                    <button type="button" class="userspn-popup-close" aria-label="<?php esc_attr_e( 'Close', 'userspn' ); ?>"><i class="material-icons-outlined">close</i></button>
                 <?php endif; ?>
                 <?php echo wp_kses_post($content); ?>
             </div>

@@ -27,34 +27,9 @@ class USERSPN_Ajax_Nopriv {
    * @since    1.1.139
    */
   private static function is_internal_meta_key($key) {
-    $key = (string) $key;
-    $prefixes = [
-      'userspn_membership_',
-      'userspn_stripe_',
-      'userspn_approval_',
-      'userspn_invitation_',
-      'userspn_2fa_',
-      'userspn_totp_',
-      'userspn_passkey_',
-      'userspn_social_',
-      'userspn_recaptcha_',
-      'userspn_pending_link_',
-      'session_tokens',
-    ];
-    foreach ($prefixes as $prefix) {
-      if (strpos($key, $prefix) === 0) {
-        return true;
-      }
-    }
-    $exact = [
-      'wp_capabilities',
-      'wp_user_level',
-      'userspn_approval_status',
-      'userspn_role',
-      'rich_editing',
-      'admin_color',
-    ];
-    return in_array($key, $exact, true);
+    // Canonical implementation: USERSPN_Security::is_internal_meta_key()
+    // (shared with the private dispatcher and the REST API since 1.1.148).
+    return USERSPN_Security::is_internal_meta_key($key);
   }
 
   /**
@@ -508,9 +483,16 @@ class USERSPN_Ajax_Nopriv {
                 'g-recaptcha-response' => isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '',
               ], $user_data);
             if (is_wp_error($security_result)) {
+              $security_error_data = $security_result->get_error_data();
               USERSPN_Security::log_security_event('registration_blocked', $security_result->get_error_message(), [
                 'email' => $userspn_email,
-                'ip' => USERSPN_Security::get_user_ip()
+                'ip' => USERSPN_Security::get_user_ip(),
+                // userspn-recaptcha-error-codes-20261224: keep the WP
+                // error code and Google's own error codes (when the
+                // block came from reCAPTCHA) so a misconfigured key can
+                // be told apart from a blocked bot in the log.
+                'error_code' => $security_result->get_error_code(),
+                'google_error_codes' => (is_array($security_error_data) && isset($security_error_data['google_error_codes'])) ? $security_error_data['google_error_codes'] : [],
               ]);
               echo wp_json_encode([
                 'error_key' => 'userspn_profile_create_security_error',
@@ -606,9 +588,14 @@ class USERSPN_Ajax_Nopriv {
                 'g-recaptcha-response' => isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '',
               ], $user_data);
               if (is_wp_error($security_result)) {
+                $security_error_data = $security_result->get_error_data();
                 USERSPN_Security::log_security_event('registration_blocked', $security_result->get_error_message(), [
                   'email' => $userspn_email,
-                  'ip' => USERSPN_Security::get_user_ip()
+                  'ip' => USERSPN_Security::get_user_ip(),
+                  // userspn-recaptcha-error-codes-20261224: same error
+                  // code capture as the simple registration flow above.
+                  'error_code' => $security_result->get_error_code(),
+                  'google_error_codes' => (is_array($security_error_data) && isset($security_error_data['google_error_codes'])) ? $security_error_data['google_error_codes'] : [],
                 ]);
                 echo wp_json_encode([
                   'error_key' => 'userspn_profile_create_security_error',
@@ -1036,12 +1023,8 @@ class USERSPN_Ajax_Nopriv {
             exit;
           }
 
-          // Código correcto - hacer login
-          wp_set_current_user($user_id);
-          wp_set_auth_cookie($user_id, true);
-          do_action('wp_login', $user->user_login, $user);
-
-          // Limpiar todas las user meta relacionadas con el código
+          // Código correcto. Limpiar todas las user meta relacionadas
+          // con el código antes de completar el login.
           delete_user_meta($user_id, 'userspn_login_code');
           delete_user_meta($user_id, 'userspn_login_code_expiry');
           delete_user_meta($user_id, 'userspn_login_code_attempts');
@@ -1050,10 +1033,52 @@ class USERSPN_Ajax_Nopriv {
           // Resetear flag de advertencia de inactividad si existe
           update_user_meta($user_id, 'userspn_inactive_warning_sent', 'off');
 
+          // The email code is a first factor only: when the account
+          // has two-factor authentication, the login is parked as
+          // pending (transient + HttpOnly cookie, exactly like the
+          // sequential password login) and NO auth cookie is issued
+          // until the second factor verifies on the login form.
+          if (class_exists('USERSPN_2FA') && USERSPN_2FA::is_2fa_enabled()) {
+            if (USERSPN_2FA::user_has_2fa_enabled($user_id)) {
+              if (class_exists('USERSPN_2FA_Login')) {
+                USERSPN_2FA_Login::start_pending_login($user_id, $user->user_login);
+              }
+              if (get_user_meta($user_id, 'userspn_2fa_method', true) === 'email') {
+                USERSPN_2FA::send_email_2fa_code($user_id);
+              }
+
+              echo wp_json_encode([
+                'success' => true,
+                'requires_2fa' => true,
+                'message' => esc_html(__('Two-factor authentication required.', 'userspn')),
+                'redirect_url' => wp_login_url(),
+              ]);
+              exit;
+            }
+
+            // 2FA is mandatory for this account but not set up, and
+            // the grace period is over: same refusal as the password
+            // login intercept (USERSPN_2FA_Login::intercept_login()).
+            if (USERSPN_2FA::is_2fa_required_for_user($user_id) && !USERSPN_2FA::is_in_grace_period($user_id)) {
+              echo wp_json_encode([
+                'error_key' => 'userspn_2fa_required',
+                'error_content' => esc_html(__('Two-factor authentication is required for your account. Please contact an administrator or set up 2FA in your profile.', 'userspn')),
+              ]);
+              exit;
+            }
+          }
+
+          // Sin 2FA pendiente: hacer login
+          wp_set_current_user($user_id);
+          wp_set_auth_cookie($user_id, true);
+          do_action('wp_login', $user->user_login, $user);
+
           // Determinar URL de redirección
           $redirect_url = home_url();
           if (isset($_POST['redirect_to']) && !empty($_POST['redirect_to'])) {
             $redirect_url = esc_url_raw(wp_unslash($_POST['redirect_to']));
+            // Only allow redirects to this site (open redirect protection).
+            $redirect_url = wp_validate_redirect($redirect_url, home_url());
 
             // Limpiar parámetros de popup de la URL
             $parsed_url = wp_parse_url($redirect_url);
@@ -1326,6 +1351,20 @@ class USERSPN_Ajax_Nopriv {
           // Obtener código de autorización
           $code = isset($_POST['code']) ? sanitize_text_field(wp_unslash($_POST['code'])) : '';
 
+          // Verify the OAuth state parameter to prevent Login CSRF. The
+          // state is generated by the userspn_google_auth_url flow above and
+          // stored as the same single-use transient that the dedicated
+          // handler in class-userspn-google-oauth.php verifies and deletes.
+          $state = isset($_POST['state']) ? sanitize_text_field(wp_unslash($_POST['state'])) : '';
+          if (empty($state) || !get_transient('userspn_google_oauth_state_' . $state)) {
+            echo wp_json_encode([
+              'error_key' => 'userspn_google_invalid_state',
+              'error_content' => esc_html(__('Security check failed. Please try again.', 'userspn')),
+            ]);
+            exit;
+          }
+          delete_transient('userspn_google_oauth_state_' . $state);
+
           if (empty($code)) {
             echo wp_json_encode([
               'error_key' => 'userspn_google_no_code',
@@ -1592,6 +1631,8 @@ class USERSPN_Ajax_Nopriv {
           $redirect_url = home_url();
           if (isset($_POST['redirect_to']) && !empty($_POST['redirect_to'])) {
             $redirect_url = esc_url_raw(wp_unslash($_POST['redirect_to']));
+            // Only allow redirects to this site (open redirect protection).
+            $redirect_url = wp_validate_redirect($redirect_url, home_url());
 
             // Limpiar parámetros de popup de la URL
             $parsed_url = wp_parse_url($redirect_url);
@@ -1835,6 +1876,9 @@ class USERSPN_Ajax_Nopriv {
 
           if (empty($redirect_to)) {
             $redirect_to = home_url();
+          } else {
+            // Only allow redirects to this site (open redirect protection).
+            $redirect_to = wp_validate_redirect($redirect_to, home_url());
           }
 
           echo wp_json_encode([

@@ -351,7 +351,7 @@
 .userspn-settings-footer{position:fixed;bottom:0;left:160px;right:0;height:50px;background:#fff;z-index:99999;box-shadow:0 -2px 8px rgba(0,0,0,.08);border-top:1px solid #dcdcde;display:flex;align-items:center}
 body.folded .userspn-settings-footer{left:36px}
 @media screen and (max-width:960px){body.auto-fold .userspn-settings-footer{left:36px}}
-@media screen and (max-width:782px){.userspn-settings-footer{left:0;z-index:9989}.userspn-settings-footer-plugin-name{display:none}}
+@media screen and (max-width: 768px){.userspn-settings-footer{left:0;z-index:9989}.userspn-settings-footer-plugin-name{display:none}}
 .userspn-settings-footer-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1000px;margin:0 auto;padding:0 20px}
 .userspn-settings-footer-left{display:flex;align-items:center;gap:10px}
 .userspn-settings-footer-plugin-name{color:#1d2327;font-size:12px;font-weight:600}
@@ -381,7 +381,7 @@ body.folded .userspn-settings-footer{left:36px}
 .userspn-banner-wrapper{position:relative}
 .userspn-banner-img{display:block;max-height:180px;object-fit:cover;object-position:center}
 .userspn-settings-footer-labelled-btn{width:auto;padding:0 10px;gap:6px;font-size:12px;font-weight:600}
-@media screen and (max-width:782px){.userspn-settings-footer-btn-label{display:none}.userspn-settings-footer-labelled-btn{width:34px;padding:0}}
+@media screen and (max-width: 768px){.userspn-settings-footer-btn-label{display:none}.userspn-settings-footer-labelled-btn{width:34px;padding:0}}
 .userspn-banner-hide-btn{position:absolute;top:12px;right:12px;background:none;border:none;color:#333;cursor:pointer;padding:0;line-height:1;opacity:.7;transition:opacity .2s}
 .userspn-banner-hide-btn:hover{opacity:1}
 .userspn-banner-hide-btn i{font-size:22px}
@@ -410,7 +410,7 @@ body.folded .userspn-settings-footer{left:36px}
   .pn-cm-rp-card { flex-wrap: wrap; }
 
 }
-@media screen and (max-width: 782px) {
+@media screen and (max-width: 768px) {
   .wrap :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]) { font-size: 16px; }
   .userspn-settings-footer { height: auto; min-height: 56px;
     padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -436,7 +436,7 @@ body.folded .userspn-settings-footer{left:36px}
 [class*="-selector__menu"]{left:0;right:auto;width:100%;overflow-x:hidden}
 [class*="-selector__option"]{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [class*="-selector__search"] input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-@media (max-width:782px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
+@media (max-width: 768px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
 
 /* pn-suite-compact-settings-footer: icon-only footer actions + compact Save, one line */
 .userspn-settings-footer{height:auto!important;min-height:52px;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -450,7 +450,7 @@ body.folded .userspn-settings-footer{left:36px}
 .userspn-settings-footer [class*="rp-badge"]{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:10px;line-height:16px;text-align:center}
 .userspn-settings-footer [id$="-save"],.userspn-settings-footer [id$="-save-settings"]{height:38px;padding:0 14px!important;white-space:nowrap;flex:0 0 auto;margin:0}
 .userspn-tooltip-box,.hostpn-tooltip-box{z-index:2147483643!important}
-@media (max-width:782px){
+@media (max-width: 768px){
 .userspn-settings-footer-inner,.userspn-settings-footer-content{padding:6px 8px;gap:6px}
 .userspn-settings-footer-plugin-name{display:none!important}
 .userspn-settings-footer-version{font-size:11px}
@@ -465,7 +465,7 @@ body.wp-admin .userspn-section-wrapper>.userspn-toggle label{color:var(--userspn
 body.wp-admin .userspn-section-wrapper>.userspn-toggle i.material-icons-outlined,body.wp-admin .userspn-section-wrapper>.userspn-toggle i.material-symbols-outlined{color:var(--userspn-color-main);font-size:24px!important;width:24px;height:24px;line-height:24px;vertical-align:middle}
 body.wp-admin .userspn-section-wrapper>.userspn-toggle-content{border-left:2px solid var(--userspn-color-main);padding-left:18px}
 body.wp-admin .userspn-input-wrapper .userspn-p-10{padding:10px}
-@media (max-width:782px){
+@media (max-width: 768px){
  body.wp-admin .userspn-options-fields{padding-left:10px;padding-right:10px}
  body.wp-admin .userspn-section-wrapper{margin:0 0 4px;padding-left:0;padding-right:0}
  body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:16px 0}
@@ -484,7 +484,7 @@ body.wp-admin .userspn-options-fields{padding-left:10px!important;padding-right:
 body.wp-admin .userspn-section-wrapper{margin:0 0 3px!important}
 body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:7px 2px!important}
 body.wp-admin .userspn-section-wrapper>.userspn-toggle-content{padding-left:12px}
-@media (max-width:782px){
+@media (max-width: 768px){
 .userspn-settings-footer-inner,.userspn-settings-footer-content{padding:3px 6px!important;gap:4px}
 body.wp-admin .userspn-options-fields{padding-left:4px!important;padding-right:4px!important}
 body.wp-admin .userspn-section-wrapper{margin:0 0 2px!important}
@@ -502,7 +502,7 @@ body.wp-admin .userspn-section-wrapper{margin:0!important}
 body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:4px 2px!important}
 body.wp-admin .userspn-section-wrapper>.userspn-toggle label{line-height:1.2!important}
 body.wp-admin .userspn-input-wrapper .userspn-p-10{padding:4px!important}
-@media (max-width:782px){
+@media (max-width: 768px){
 body.wp-admin .userspn-options-fields .userspn-btn,body.wp-admin .userspn-options-fields .userspn-btn-mini,body.wp-admin .userspn-options-fields .userspn-btn-small{min-height:36px!important;padding:5px 14px!important}
 body.wp-admin .userspn-section-wrapper{margin:0!important}
 body.wp-admin .userspn-section-wrapper>.userspn-toggle{padding:3px 0!important}

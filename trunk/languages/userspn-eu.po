@@ -7129,28 +7129,23 @@ msgstr "Kendu %s"
 msgid "Options"
 msgstr "Aukerak"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Option"
 msgstr "Aukera"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Order option"
 msgstr "Ordenatu aukera"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Move up"
 msgstr "Igo"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Move down"
 msgstr "Jaitsi"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Remove option"
 msgstr "Ezabatu aukera"
 
@@ -7167,8 +7162,12 @@ msgid "Paste options"
 msgstr "Itsatsi aukerak"
 
 #: includes/class-userspn-forms.php
-msgid "Write or paste one option per line. If they come separated by commas in a single line, they will also be split."
-msgstr "Idatzi edo itsatsi aukera bat lerro bakoitzeko. Lerro bakarrean komaz bereizita badatoz, banandu egingo dira ere bai."
+msgid ""
+"Write or paste one option per line. If they come separated by commas in a "
+"single line, they will also be split."
+msgstr ""
+"Idatzi edo itsatsi aukera bat lerro bakoitzeko. Lerro bakarrean komaz "
+"bereizita badatoz, banandu egingo dira ere bai."
 
 #: includes/class-userspn-forms.php
 msgid "Add to the current options"
@@ -7179,9 +7178,484 @@ msgid "Replace the current options"
 msgstr "Ordeztu uneko aukerak"
 
 #: includes/class-userspn-common.php
-msgid "Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options."
-msgstr "Aukerek etiketa bakarrak izan behar dituzte: etiketa bera duten bi aukerek balio bera gordeko lukete. Aldatu izena edo ezabatu markatutako aukerak."
+msgid ""
+"Options must have unique labels: two options with the same label would save "
+"the same value. Please rename or remove the highlighted options."
+msgstr ""
+"Aukerek etiketa bakarrak izan behar dituzte: etiketa bera duten bi aukerek "
+"balio bera gordeko lukete. Aldatu izena edo ezabatu markatutako aukerak."
 
 #: includes/class-userspn-common.php
 msgid "Please write or paste at least one option first."
 msgstr "Idatzi edo itsatsi gutxienez aukera bat lehenik."
+
+#: includes/class-userspn-seasonal.php:138
+msgid "%s decoration"
+msgstr "%s dekorazioa"
+
+#: includes/class-userspn-notifications.php:1397
+msgid "%s notifications"
+msgstr "%s jakinarazpen"
+
+#: includes/class-userspn-forms.php
+msgid "Allow decimals"
+msgstr "Baimendu hamartarrak"
+
+#: includes/class-userspn-seasonal.php:143
+msgid "Always on"
+msgstr "Beti aktibatuta"
+
+#: includes/class-userspn-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automatikoa (denboraldian)"
+
+#: includes/class-userspn-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"Automatikoak %1$s-tik %2$s-ra erakusten du. Beti aktibatuta aukerak urte "
+"osoan erakusten du. Desaktibatuta aukerak ez du inoiz erakusten."
+
+#: includes/class-userspn-seasonal.php:80
+msgid "Christmas"
+msgstr "Gabonak"
+
+#: includes/class-userspn-forms.php:561 includes/class-userspn-forms.php:600
+msgid "Click to choose or drag and drop the file here"
+msgstr "Egin klik aukeratzeko edo arrastatu eta jaregin fitxategia hemen"
+
+#: includes/class-userspn-forms.php:561
+msgid "Click to choose or drag and drop the files here"
+msgstr "Egin klik aukeratzeko edo arrastatu eta jaregin fitxategiak hemen"
+
+#: templates/userspn-bot-analysis-popup.php:15 templates/userspn-popups.php:21
+#: includes/class-userspn-popups.php:49
+msgid "Close"
+msgstr "Itxi"
+
+#: includes/class-userspn-functions-user.php:2244
+msgid "Code digit 1"
+msgstr "Kodearen 1. zifra"
+
+#: includes/class-userspn-functions-user.php:2245
+msgid "Code digit 2"
+msgstr "Kodearen 2. zifra"
+
+#: includes/class-userspn-functions-user.php:2246
+msgid "Code digit 3"
+msgstr "Kodearen 3. zifra"
+
+#: includes/class-userspn-functions-user.php:2247
+msgid "Code digit 4"
+msgstr "Kodearen 4. zifra"
+
+#: includes/class-userspn-functions-user.php:2248
+msgid "Code digit 5"
+msgstr "Kodearen 5. zifra"
+
+#: includes/class-userspn-functions-user.php:2249
+msgid "Code digit 6"
+msgstr "Kodearen 6. zifra"
+
+#: includes/class-userspn-settings.php:1334
+msgid ""
+"Counted from this plugin's security log. If real users are being blocked by "
+"a misconfigured key, the most recent block and Google's reason appear here."
+msgstr ""
+"Plugin honen segurtasun-erregistrotik zenbatuta. Benetako erabiltzaileak "
+"gaizki konfiguratutako gako batek blokeatzen baditu, azken blokeoa eta "
+"Googleren arrazoia hemen agertzen dira."
+
+#: includes/class-userspn-validation.php
+msgid "Decimals are not allowed in this field."
+msgstr "Eremu honetan ez dira hamartarrak onartzen."
+
+#: includes/class-userspn-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Dekorazioaren esparrua"
+
+#: includes/class-userspn-functions-user.php
+msgid "Description"
+msgstr "Deskribapena"
+
+#: includes/class-userspn-notifications.php:1375
+msgid ""
+"Each plugin starts collapsed: open it to see its events, or use its switch "
+"to turn all of its notifications on or off at once."
+msgstr ""
+"Plugin bakoitza tolestuta hasten da: ireki ezazu bere gertaerak ikusteko, "
+"edo erabili bere etengailua bere jakinarazpen guztiak batera aktibatzeko edo"
+" desaktibatzeko."
+
+#: includes/class-userspn-settings.php:2573
+msgid "Filter by IP"
+msgstr "Iragazi IP bidez"
+
+#: includes/class-userspn-settings.php:2552
+msgid "Filter by event"
+msgstr "Iragazi gertaeraren arabera"
+
+#: includes/class-userspn-functions-user.php:508
+msgid "Filter by registration page"
+msgstr "Iragazi erregistro-orriaren arabera"
+
+#: includes/class-userspn-settings.php:2566
+msgid "Filter by status"
+msgstr "Iragazi egoeraren arabera"
+
+#: includes/class-userspn-settings.php:2572
+msgid "Filter by user ID"
+msgstr "Iragazi erabiltzailearen IDaren arabera"
+
+#: includes/class-userspn-functions-user.php:815
+#: includes/class-userspn-forms.php:210
+msgid "General"
+msgstr "Orokorra"
+
+#: includes/class-userspn-security.php:169
+msgid ""
+"Google answered for a different action than the test sent, so the check is "
+"not valid. Run the test again."
+msgstr ""
+"Googlek probak bidalitakoa ez den beste ekintza baterako erantzun du, beraz "
+"egiaztapena ez da baliozkoa. Exekutatu proba berriro."
+
+#: includes/class-userspn-common.php:610
+msgid ""
+"Google reCAPTCHA could not run with the configured Site Key. Check that the "
+"Site Key belongs to this domain."
+msgstr ""
+"Google reCAPTCHA ezin izan da exekutatu konfiguratutako Gunearen Gakoarekin."
+" Egiaztatu Gunearen Gakoa domeinu honetakoa dela."
+
+#: includes/class-userspn-security.php:163
+msgid "Google rejected the verification but returned no error code."
+msgstr "Googlek egiaztapena baztertu du baina ez du errore-koderik itzuli."
+
+#: includes/class-userspn-security.php:71
+msgid "Google reported an internal error. Try again in a few minutes."
+msgstr ""
+"Googlek barne-errore bat jakinarazi du. Saiatu berriro minutu batzuk barru."
+
+#: includes/class-userspn-settings.php:1280
+msgid ""
+"Google will reject registrations until the real Secret Key from the Google "
+"reCAPTCHA console is pasted into the field above and saved."
+msgstr ""
+"Googlek erregistroak baztertuko ditu Google reCAPTCHA kontsolako benetako "
+"Gako Sekretua goiko eremuan itsatsi eta gorde arte."
+
+#: includes/class-userspn-functions-user.php:728
+msgid ""
+"Group the extra profile fields into sections. Create a section here, then "
+"choose it in the \"Section\" selector of each field. Fields without a "
+"section are shown in the default \"General\" section."
+msgstr ""
+"Taldeka itzazu profileko eremu gehigarriak ataletan. Sortu atal bat hemen, "
+"eta aukeratu ezazu gero eremu bakoitzaren \"Atala\" hautatzailean. Atalik "
+"gabeko eremuak \"Orokorra\" atal lehenetsian erakusten dira."
+
+#: includes/class-userspn-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-userspn-settings.php:1842
+msgid "Import settings file"
+msgstr "Inportatu ezarpenen fitxategia"
+
+#: includes/class-userspn-features.php:1140
+msgid "Invitation link"
+msgstr "Gonbidapen-esteka"
+
+#: includes/class-userspn-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Plugin honen sasoiko dekorazioetarako etengailu nagusia. Aktibatuta "
+"dagoenean, uneko aldiaren dekorazioa automatikoki aplikatzen da bere "
+"datetan. Behean dekorazio bat urte osoan behartu edo aldi bat itzali ere "
+"egin dezakezu."
+
+#: includes/class-userspn-forms.php
+msgid "Maximum"
+msgstr "Gehienezkoa"
+
+#: includes/class-userspn-forms.php
+msgid "Minimum"
+msgstr "Gutxienekoa"
+
+msgid "New customer created"
+msgstr "Bezero berria sortuta"
+
+#: includes/class-userspn-security.php:104
+msgid "No Secret Key is saved."
+msgstr "Ez dago Gako Sekreturik gordeta."
+
+#: includes/class-userspn-forms.php
+msgid "No maximum"
+msgstr "Gehienezkorik ez"
+
+#: includes/class-userspn-forms.php
+msgid "No minimum"
+msgstr "Gutxienekorik ez"
+
+#: includes/class-userspn-security.php:149
+msgid ""
+"No token was generated in the browser: the reCAPTCHA script could not run "
+"with the configured Site Key. Check that the Site Key belongs to this "
+"domain."
+msgstr ""
+"Ez da tokenik sortu nabigatzailean: reCAPTCHA scripta ezin izan da exekutatu"
+" konfiguratutako Gunearen Gakoarekin. Egiaztatu Gunearen Gakoa domeinu "
+"honetakoa dela."
+
+#: includes/class-userspn-notifications.php:1393
+msgid "Notification settings for %s"
+msgstr "%s erabiltzailearen jakinarazpen-ezarpenak"
+
+#: includes/class-userspn-seasonal.php:144
+msgid "Off"
+msgstr "Desaktibatuta"
+
+#: includes/class-userspn-functions-user.php:688
+msgid "Order"
+msgstr "Eskaera"
+
+#: includes/class-userspn-common.php:770
+msgid "Please provide a section name."
+msgstr "Eman atal baten izena, mesedez."
+
+#: includes/class-userspn-functions-user.php:727
+msgid "Profile field sections"
+msgstr "Profileko eremuen atalak"
+
+#: includes/class-userspn-functions-user.php
+msgid "Profile fields section %s"
+msgstr "Profileko eremuen %s atala"
+
+#: includes/class-userspn-settings.php:1333
+msgid "Recent blocks"
+msgstr "Azken blokeoak"
+
+#: includes/class-userspn-functions-user.php:697
+#: includes/class-userspn-common.php:769
+msgid "Remove section"
+msgstr "Ezabatu atala"
+
+#: includes/class-userspn-forms.php:597
+msgid "Replace file"
+msgstr "Ordeztu fitxategia"
+
+#: includes/class-userspn-settings.php:1346
+msgid ""
+"Runs a real end-to-end check with the saved keys: your browser asks Google "
+"for a fresh token and this site verifies it with the saved Secret Key. If "
+"you just changed the keys, save the settings first. No user account is "
+"created."
+msgstr ""
+"Benetako egiaztapen oso bat exekutatzen du gordetako gakoekin: zure "
+"nabigatzaileak token berri bat eskatzen dio Googleri eta gune honek "
+"gordetako Gako Sekretuarekin egiaztatzen du. Gakoak aldatu berri badituzu, "
+"gorde ezarpenak lehenik. Ez da erabiltzaile-konturik sortzen."
+
+#: includes/class-userspn-functions-user.php:694
+msgid "Save section"
+msgstr "Gorde atala"
+
+#: includes/class-userspn-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Sasoiko dekorazioak"
+
+#: includes/class-userspn-settings.php:1281
+msgid "Secret Key warning"
+msgstr "Gako Sekretuaren abisua"
+
+#: includes/class-userspn-forms.php:208
+msgid "Section"
+msgstr "atala"
+
+#: includes/class-userspn-functions-user.php:681
+msgid "Section name"
+msgstr "Atalaren izena"
+
+#: includes/class-userspn-functions-user.php:1776
+msgid "Select a file to upload"
+msgstr "Hautatu kargatzeko fitxategi bat"
+
+#: includes/class-userspn-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Suiteko orriak soilik"
+
+#: includes/class-userspn-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"Suiteko orriak soilik aukerak dekorazioak aplikatzen ditu suite honek bere "
+"interfazea erakusten duen lekuetan. Plataforma osoa aukerak guneko front-end"
+" eta administrazio-orri guztietan aplikatzen ditu, gaiaren botoiak barne. "
+"Suiteko edozein pluginetan aktibatzeak plataforma osorako aktibatzen du."
+
+#: includes/class-userspn-settings.php:1343
+#: includes/class-userspn-settings.php:1344
+msgid "Test reCAPTCHA"
+msgstr "Probatu reCAPTCHA"
+
+#: includes/class-userspn-security.php:66
+msgid ""
+"The Secret Key is invalid: Google does not recognize it. This usually means "
+"the saved value is not the real key from the Google reCAPTCHA console (for "
+"example, the masked value shown in the settings was saved by mistake)."
+msgstr ""
+"Gako Sekretua baliogabea da: Googlek ez du ezagutzen. Horrek esan nahi du "
+"normalean gordetako balioa ez dela Google reCAPTCHA kontsolako benetako "
+"gakoa (adibidez, ezarpenetan erakutsitako maskaratutako balioa gorde zen "
+"akatsez)."
+
+#: includes/class-userspn-security.php:65
+msgid "The Secret Key is missing: no secret was sent to Google."
+msgstr "Gako Sekretua falta da: ez da sekreturik bidali Googleri."
+
+#: includes/class-userspn-ajax.php:504
+msgid "The requested settings section could not be found."
+msgstr "Eskatutako ezarpen-atala ezin izan da aurkitu."
+
+#: includes/class-userspn-settings.php:1280
+msgid "The saved Secret Key does not look like a real Google key."
+msgstr "Gordetako Gako Sekretua ez dirudi benetako Google gako bat."
+
+#: includes/class-userspn-security.php:107
+msgid "The saved Secret Key is the masked value itself, not a real key."
+msgstr ""
+"Gordetako Gako Sekretua maskaratutako balioa bera da, ez benetako gako bat."
+
+#: includes/class-userspn-security.php:110
+msgid ""
+"The saved Secret Key is too short to be a real Google key (real keys are 40 "
+"characters long)."
+msgstr ""
+"Gordetako Gako Sekretua laburregia da benetako Google gako bat izateko "
+"(benetako gakoek 40 karaktere dituzte)."
+
+#: includes/class-userspn-common.php:768
+msgid "The section has been removed."
+msgstr "Atala kendu da."
+
+#: includes/class-userspn-common.php:767
+msgid "The section has been saved successfully."
+msgstr "Atala behar bezala gorde da."
+
+#: includes/class-userspn-common.php:611
+msgid "The test request could not be completed. Please try again."
+msgstr "Proba-eskaera ezin izan da osatu. Saiatu berriro, mesedez."
+
+#: includes/class-userspn-security.php:69
+msgid "The verification request was malformed."
+msgstr "Egiaztapen-eskaera gaizki eratuta zegoen."
+
+#: includes/class-userspn-security.php:68
+msgid "The verification token is invalid or has already been used."
+msgstr "Egiaztapen-tokena baliogabea da edo jada erabili da."
+
+#: includes/class-userspn-security.php:67
+msgid ""
+"The verification token is missing: the reCAPTCHA script did not provide one."
+msgstr "Egiaztapen-tokena falta da: reCAPTCHA scriptak ez du bat eman."
+
+#: includes/class-userspn-security.php:70
+msgid ""
+"The verification token timed out or was already used. Run the test again to "
+"get a fresh token."
+msgstr ""
+"Egiaztapen-tokena iraungi da edo jada erabili da. Exekutatu proba berriro "
+"token berri bat lortzeko."
+
+#: includes/class-userspn-functions-user.php:2948
+msgid "Upload CSV file"
+msgstr "Kargatu CSV fitxategia"
+
+#: includes/class-userspn-forms.php:543 includes/class-userspn-forms.php:582
+msgid "Upload a file"
+msgstr "Kargatu fitxategi bat"
+
+#: includes/class-userspn-forms.php:541 includes/class-userspn-forms.php:585
+msgid "Upload a video"
+msgstr "Kargatu bideo bat"
+
+#: includes/class-userspn-forms.php:542 includes/class-userspn-forms.php:588
+msgid "Upload an audio file"
+msgstr "Kargatu audio-fitxategi bat"
+
+#: includes/class-userspn-forms.php:540 includes/class-userspn-forms.php:591
+msgid "Upload an image"
+msgstr "Kargatu irudi bat"
+
+#: includes/class-userspn-forms.php:542
+msgid "Upload audio files"
+msgstr "Kargatu audio-fitxategiak"
+
+#: includes/class-userspn-forms.php:543
+msgid "Upload files"
+msgstr "Kargatu fitxategiak"
+
+#: includes/class-userspn-forms.php:540
+msgid "Upload images"
+msgstr "Kargatu irudiak"
+
+#: includes/class-userspn-forms.php:541
+msgid "Upload videos"
+msgstr "Kargatu bideoak"
+
+#: includes/class-userspn-seasonal.php:124
+msgid "Whole platform"
+msgstr "Plataforma osoa"
+
+#: includes/class-userspn-settings.php:1319
+msgid ""
+"reCAPTCHA has blocked %1$d registration(s) in the last 7 days. Most recent: "
+"%2$s — %3$s"
+msgstr ""
+"reCAPTCHAk %1$d erregistro blokeatu ditu azken 7 egunetan. Azkena: %2$s — "
+"%3$s"
+
+#: includes/class-userspn-settings.php:1325
+msgid "reCAPTCHA has not blocked any registration in the last 7 days."
+msgstr "reCAPTCHAk ez du erregistrorik blokeatu azken 7 egunetan."
+
+#: includes/class-userspn-security.php:178
+msgid ""
+"reCAPTCHA is working: Google verified the test token and returned a score of"
+" %s."
+msgstr ""
+"reCAPTCHA funtzionatzen ari da: Googlek proba-tokena egiaztatu du eta %s "
+"puntuazioa itzuli du."
+
+#: includes/class-userspn-security.php:179
+msgid "reCAPTCHA is working: Google verified the test token."
+msgstr "reCAPTCHA funtzionatzen ari da: Googlek proba-tokena egiaztatu du."
+
+#: includes/class-userspn-security.php:140
+#: includes/class-userspn-common.php:607
+msgid ""
+"reCAPTCHA keys are not configured yet: save a Site Key and a Secret Key "
+"first, then run the test."
+msgstr ""
+"reCAPTCHA gakoak ez daude oraindik konfiguratuta: gorde lehenik gune-gako "
+"bat eta gako sekretu bat, eta egin proba gero."
+
+#: includes/class-userspn-common.php:609
+msgid "reCAPTCHA test failed."
+msgstr "reCAPTCHA probak huts egin du."
+
+#: includes/class-userspn-common.php:608
+msgid "reCAPTCHA test passed."
+msgstr "reCAPTCHA proba gainditu da."
+
+#: includes/class-userspn-security.php:50
+msgid "reCAPTCHA verification failed: Unexpected response from Google."
+msgstr "reCAPTCHA egiaztapenak huts egin du: Google-ren ustekabeko erantzuna."

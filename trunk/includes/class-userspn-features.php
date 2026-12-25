@@ -1137,7 +1137,7 @@ class USERSPN_Features {
 		if ($link) {
 			delete_transient('userspn_invite_link_' . get_current_user_id());
 			echo '<div class="notice notice-success"><p><strong>' . esc_html__('Invitation link (shown once):', 'userspn') . '</strong></p>'
-				. '<p><input type="text" readonly class="large-text" value="' . esc_attr($link) . '" onclick="this.select();" /></p></div>';
+				. '<p><input type="text" readonly class="large-text" aria-label="' . esc_attr__('Invitation link', 'userspn') . '" value="' . esc_attr($link) . '" onclick="this.select();" /></p></div>';
 		}
 		?>
 		<h2 id="userspn-create-invitation"><?php esc_html_e('Create invitation link', 'userspn'); ?></h2>

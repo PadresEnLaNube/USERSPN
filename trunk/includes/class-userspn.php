@@ -251,6 +251,7 @@ class USERSPN
 		 * The class responsible for selector functionality.
 		 */
 		require_once USERSPN_DIR . 'includes/class-userspn-selector.php';
+		require_once USERSPN_DIR . 'includes/class-userspn-seasonal.php';
 
 		/**
 		 * The class responsible for validation functions.

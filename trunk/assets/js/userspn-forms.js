@@ -136,7 +136,7 @@
 
     $(document).on('mouseout', '.userspn-input-stars', function(e){
       if (!$(this).hasClass('clicked')) {
-        $(this).find('.userspn-input-star').text('star_outlined');
+        $(this).find('.userspn-input-star').text('star_border');
       }
     });
 
@@ -146,14 +146,14 @@
       e.stopImmediatePropagation();
 
       $(this).closest('.userspn-input-stars').addClass('clicked');
-      $(this).closest('.userspn-input-stars').find('.userspn-input-star').text('star_outlined');
+      $(this).closest('.userspn-input-stars').find('.userspn-input-star').text('star_border');
       $(this).text('star');
       $(this).prevAll('.userspn-input-star').text('star');
       $(this).closest('.userspn-input-stars').siblings('.userspn-input-hidden-stars').val($(this).prevAll('.userspn-input-star').length + 1);
     });
 
     $(document).on('change', '.userspn-input-hidden-stars', function(e){
-      $(this).siblings('.userspn-input-stars').find('.userspn-input-star').text('star_outlined');
+      $(this).siblings('.userspn-input-stars').find('.userspn-input-star').text('star_border');
       $(this).siblings('.userspn-input-stars').find('.userspn-input-star').slice(0, $(this).val()).text('star');
     });
 
@@ -212,250 +212,322 @@
       });
     }
 
+    // Upload fields (Forms media fields and raw file inputs): intuitive drop
+    // zone, drag and drop, and per-file rows with minimalist icon actions.
     {
-      var image_frame;
+      var userspn_upload_types = {
+        image: {btn: 'userspn-image-btn', library: 'image', select: 'select_image', select_multiple: 'select_images'},
+        video: {btn: 'userspn-video-btn', library: 'video', select: 'select_video', select_multiple: 'select_videos'},
+        audio: {btn: 'userspn-audio-btn', library: 'audio', select: 'select_audio', select_multiple: 'select_audios'},
+        file: {btn: 'userspn-file-btn', library: null, select: 'select_file', select_multiple: 'select_files'}
+      };
 
-      $(document).on('click', '.userspn-image-btn', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
+      function userspn_upload_escape_html(text) {
+        return $('<div>').text(text == null ? '' : String(text)).html();
+      }
 
-        if (image_frame){
-          image_frame.open();
+      function userspn_upload_escape_attr(text) {
+        return userspn_upload_escape_html(text).replace(/"/g, '&quot;');
+      }
+
+      function userspn_upload_format_size(bytes) {
+        if (bytes === null || bytes === undefined || bytes === '' || isNaN(bytes)) {
+          return '';
+        }
+        var units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        var i = 0;
+        bytes = parseFloat(bytes);
+        while (bytes >= 1024 && i < units.length - 1) {
+          bytes = bytes / 1024;
+          i++;
+        }
+        return (i === 0 ? bytes : bytes.toFixed(1)) + ' ' + units[i];
+      }
+
+      function userspn_upload_icon(mime, type) {
+        if (mime) {
+          if (mime.indexOf('video/') === 0) { return 'movie'; }
+          if (mime.indexOf('audio/') === 0) { return 'audiotrack'; }
+          if (mime.indexOf('image/') === 0) { return 'image'; }
+          if (mime === 'application/pdf') { return 'picture_as_pdf'; }
+        }
+        if (type === 'video') { return 'movie'; }
+        if (type === 'audio') { return 'audiotrack'; }
+        if (type === 'image') { return 'image'; }
+        return 'insert_drive_file';
+      }
+
+      function userspn_upload_row(block, attachment) {
+        var type = block.attr('data-userspn-upload-type');
+        var icon_html;
+        if (type === 'image' && attachment.thumb) {
+          icon_html = '<img class="userspn-upload-item-thumb" src="' + userspn_upload_escape_attr(attachment.thumb) + '" alt="">';
+        } else {
+          icon_html = '<i class="material-icons-outlined" aria-hidden="true">' + userspn_upload_icon(attachment.mime, type) + '</i>';
+        }
+        var remove_label = (userspn_i18n.upload_remove || 'Remove') + (attachment.name ? ': ' + attachment.name : '');
+        return '<div class="userspn-upload-item" data-userspn-upload-id="' + userspn_upload_escape_attr(attachment.id) + '">' +
+          '<span class="userspn-upload-item-icon">' + icon_html + '</span>' +
+          '<span class="userspn-upload-item-meta">' +
+            '<span class="userspn-upload-item-name">' + userspn_upload_escape_html(attachment.name) + '</span>' +
+            (attachment.size ? '<span class="userspn-upload-item-size">' + userspn_upload_escape_html(attachment.size) + '</span>' : '') +
+          '</span>' +
+          '<button type="button" class="userspn-upload-remove userspn-tooltip" data-userspn-upload-remove title="' + userspn_upload_escape_attr(remove_label) + '" aria-label="' + userspn_upload_escape_attr(remove_label) + '"><i class="material-icons-outlined" aria-hidden="true">close</i></button>' +
+        '</div>';
+      }
+
+      function userspn_upload_tooltips(block) {
+        if ($.fn.tooltipster) {
+          block.find('.userspn-tooltip').tooltipster({maxWidth: 300, delayTouch: [0, 4000], customClass: 'userspn-tooltip'});
+        }
+      }
+
+      function userspn_upload_zone_label(block, has_files) {
+        var zone = block.find('.userspn-upload-zone');
+        var label = has_files ? zone.attr('data-userspn-upload-edit') : zone.attr('data-userspn-upload-add');
+        zone.find('.userspn-upload-zone-label').text(label);
+        zone.attr('aria-label', label);
+      }
+
+      function userspn_upload_sync(block) {
+        var ids = [];
+        block.find('.userspn-upload-item').each(function() {
+          var id = $(this).attr('data-userspn-upload-id');
+          if (id) {
+            ids.push(id);
+          }
+        });
+        block.find('.userspn-upload-value').val(ids.join(',')).trigger('change');
+        userspn_upload_zone_label(block, ids.length > 0);
+      }
+
+      function userspn_upload_open_frame(block) {
+        var type = block.attr('data-userspn-upload-type');
+        var config = userspn_upload_types[type];
+        if (!config || typeof wp === 'undefined' || !wp.media) {
           return;
         }
-
-        var userspn_input_btn = $(this);
-        var userspn_images_block = userspn_input_btn.closest('.userspn-images-block').find('.userspn-images');
-        var userspn_images_input = userspn_input_btn.closest('.userspn-images-block').find('.userspn-image-input');
-
-        var image_frame = wp.media({
-          title: (userspn_images_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_images : userspn_i18n.select_image,
-          library: {
-            type: 'image'
-          },
-          multiple: (userspn_images_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        image_frame.states.add([
+        var multiple = block.attr('data-userspn-upload-multiple') === 'true';
+        var frame_config = {
+          title: multiple ? userspn_i18n[config.select_multiple] : userspn_i18n[config.select],
+          multiple: multiple
+        };
+        if (config.library) {
+          frame_config.library = {type: config.library};
+        }
+        var upload_frame = wp.media(frame_config);
+        upload_frame.states.add([
           new wp.media.controller.Library({
             id: 'post-gallery',
-            title: (userspn_images_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.edit_images : userspn_i18n.edit_image,
+            title: multiple ? userspn_i18n[config.select_multiple] : userspn_i18n[config.select],
             priority: 20,
             toolbar: 'main-gallery',
             filterable: 'uploaded',
-            library: wp.media.query(image_frame.options.library),
-            multiple: (userspn_images_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
+            library: wp.media.query(frame_config.library),
+            multiple: multiple ? 'reset' : 'false',
             editable: true,
             allowLocalEdits: true,
             displaySettings: true,
             displayUserSettings: true
           })
         ]);
-
-        image_frame.open();
-
-        image_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = image_frame.state().get('selection').toJSON();
-          userspn_images_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            userspn_images_block.append('<img src="' + $(this)[0].url + '" class="">');
+        upload_frame.on('select', function() {
+          var attachments = upload_frame.state().get('selection').toJSON();
+          var list = block.find('.userspn-upload-list');
+          list.html('');
+          $.each(attachments, function(index, attachment) {
+            var thumb = '';
+            if (attachment.sizes && attachment.sizes.thumbnail) {
+              thumb = attachment.sizes.thumbnail.url;
+            } else if (attachment.sizes && attachment.sizes.medium) {
+              thumb = attachment.sizes.medium.url;
+            }
+            list.append(userspn_upload_row(block, {
+              id: attachment.id,
+              name: attachment.title || attachment.filename || '',
+              mime: attachment.mime || '',
+              size: attachment.filesizeHumanReadable || userspn_upload_format_size(attachment.filesize),
+              thumb: thumb
+            }));
           });
-
-          userspn_input_btn.text((userspn_images_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_images : userspn_i18n.select_image);
-          userspn_images_input.val(ids);
+          userspn_upload_sync(block);
+          userspn_upload_tooltips(block);
         });
-      });
-    }
+        upload_frame.open();
+      }
 
-    {
-      var audio_frame;
+      function userspn_upload_set_waiting(block, waiting) {
+        var loader = block.find('.userspn-waiting');
+        if (waiting) {
+          loader.removeClass('userspn-display-none').addClass('userspn-display-block');
+          block.addClass('userspn-upload-uploading');
+        } else {
+          loader.addClass('userspn-display-none').removeClass('userspn-display-block');
+          block.removeClass('userspn-upload-uploading');
+        }
+      }
 
-      $(document).on('click', '.userspn-audio-btn', function(e){
+      function userspn_upload_send(block, files) {
+        if (typeof wpApiSettings === 'undefined' || !wpApiSettings.nonce || !wpApiSettings.root) {
+          // No REST credentials on this screen: fall back to the media frame,
+          // which has its own drag and drop uploader.
+          userspn_upload_open_frame(block);
+          return;
+        }
+        var multiple = block.attr('data-userspn-upload-multiple') === 'true';
+        var list = block.find('.userspn-upload-list');
+        var queue = Array.prototype.slice.call(files);
+        if (!multiple) {
+          queue = queue.slice(0, 1);
+          list.html('');
+        }
+        userspn_upload_set_waiting(block, true);
+        var upload_next = function() {
+          if (!queue.length) {
+            userspn_upload_set_waiting(block, false);
+            userspn_upload_sync(block);
+            userspn_upload_tooltips(block);
+            return;
+          }
+          var file = queue.shift();
+          var form_data = new FormData();
+          form_data.append('file', file, file.name);
+          $.ajax({
+            url: wpApiSettings.root + 'wp/v2/media',
+            method: 'POST',
+            data: form_data,
+            processData: false,
+            contentType: false,
+            beforeSend: function(xhr) {
+              xhr.setRequestHeader('X-WP-Nonce', wpApiSettings.nonce);
+            }
+          }).done(function(response) {
+            var thumb = '';
+            if (response.media_details && response.media_details.sizes && response.media_details.sizes.thumbnail) {
+              thumb = response.media_details.sizes.thumbnail.source_url;
+            }
+            list.append(userspn_upload_row(block, {
+              id: response.id,
+              name: (response.title && response.title.rendered) || response.slug || file.name,
+              mime: response.mime_type || file.type || '',
+              size: userspn_upload_format_size(response.media_details ? response.media_details.filesize : file.size),
+              thumb: thumb
+            }));
+            upload_next();
+          }).fail(function() {
+            userspn_upload_set_waiting(block, false);
+            userspn_upload_sync(block);
+            if (typeof userspn_get_main_message === 'function') {
+              userspn_get_main_message(userspn_i18n.an_error_has_occurred);
+            }
+          });
+        };
+        upload_next();
+      }
+
+      function userspn_upload_raw_render(block) {
+        var input = block.find('.userspn-upload-native').get(0);
+        var list = block.find('.userspn-upload-list');
+        list.html('');
+        if (input && input.files && input.files.length) {
+          var file = input.files[0];
+          list.append(userspn_upload_row(block, {
+            id: '',
+            name: file.name,
+            mime: file.type || '',
+            size: userspn_upload_format_size(file.size),
+            thumb: ''
+          }));
+          userspn_upload_tooltips(block);
+        }
+        userspn_upload_zone_label(block, list.find('.userspn-upload-item').length > 0);
+      }
+
+      $(document).on('click', '.userspn-image-btn, .userspn-video-btn, .userspn-audio-btn, .userspn-file-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
-
-        if (audio_frame){
-          audio_frame.open();
+        var block = $(this).closest('.userspn-upload');
+        if (!block.length || block.hasClass('userspn-upload-disabled')) {
           return;
         }
-
-        var userspn_input_btn = $(this);
-        var userspn_audios_block = userspn_input_btn.closest('.userspn-audios-block').find('.userspn-audios');
-        var userspn_audios_input = userspn_input_btn.closest('.userspn-audios-block').find('.userspn-audio-input');
-
-        var audio_frame = wp.media({
-          title: (userspn_audios_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_audios : userspn_i18n.select_audio,
-          library : {
-            type : 'audio'
-          },
-          multiple: (userspn_audios_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        audio_frame.states.add([
-          new wp.media.controller.Library({
-            id: 'post-gallery',
-            title: (userspn_audios_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_audios : userspn_i18n.select_audio,
-            priority: 20,
-            toolbar: 'main-gallery',
-            filterable: 'uploaded',
-            library: wp.media.query(audio_frame.options.library),
-            multiple: (userspn_audios_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-            editable: true,
-            allowLocalEdits: true,
-            displaySettings: true,
-            displayUserSettings: true
-          })
-        ]);
-
-        audio_frame.open();
-
-        audio_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = audio_frame.state().get('selection').toJSON();
-          userspn_audios_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            userspn_audios_block.append('<div class="userspn-audio userspn-tooltip" title="' + $(this)[0].title + '"><i class="dashicons dashicons-media-audio"></i></div>');
-          });
-
-          userspn_input_btn.text((userspn_audios_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_audios : userspn_i18n.select_audio);
-          userspn_audios_input.val(ids);
-        });
+        userspn_upload_open_frame(block);
       });
-    }
 
-    {
-      var video_frame;
+      $(document).on('click', '.userspn-upload-raw-zone', function() {
+        var block = $(this).closest('.userspn-upload');
+        if (block.hasClass('userspn-upload-disabled')) {
+          return;
+        }
+        block.find('.userspn-upload-native').trigger('click');
+      });
 
-      $(document).on('click', '.userspn-video-btn', function(e){
+      $(document).on('change', '.userspn-upload-native', function() {
+        userspn_upload_raw_render($(this).closest('.userspn-upload'));
+      });
+
+      $(document).on('click', '[data-userspn-upload-remove]', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        e.stopImmediatePropagation();
-
-        if (video_frame){
-          video_frame.open();
-          return;
+        var block = $(this).closest('.userspn-upload');
+        var item = $(this).closest('.userspn-upload-item');
+        if (block.hasClass('userspn-upload-raw')) {
+          block.find('.userspn-upload-native').val('');
+          item.remove();
+          userspn_upload_zone_label(block, false);
+        } else {
+          item.remove();
+          userspn_upload_sync(block);
         }
-
-        var userspn_input_btn = $(this);
-        var userspn_videos_block = userspn_input_btn.closest('.userspn-videos-block').find('.userspn-videos');
-        var userspn_videos_input = userspn_input_btn.closest('.userspn-videos-block').find('.userspn-video-input');
-
-        var video_frame = wp.media({
-          title: (userspn_videos_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_videos : userspn_i18n.select_video,
-          library : {
-            type : 'video'
-          },
-          multiple: (userspn_videos_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        video_frame.states.add([
-          new wp.media.controller.Library({
-            id: 'post-gallery',
-            title: (userspn_videos_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_videos : userspn_i18n.select_video,
-            priority: 20,
-            toolbar: 'main-gallery',
-            filterable: 'uploaded',
-            library: wp.media.query(video_frame.options.library),
-            multiple: (userspn_videos_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-            editable: true,
-            allowLocalEdits: true,
-            displaySettings: true,
-            displayUserSettings: true
-          })
-        ]);
-
-        video_frame.open();
-
-        video_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = video_frame.state().get('selection').toJSON();
-          userspn_videos_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            userspn_videos_block.append('<div class="userspn-video userspn-tooltip" title="' + $(this)[0].title + '"><i class="dashicons dashicons-media-video"></i></div>');
-          });
-
-          userspn_input_btn.text((userspn_videos_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_videos : userspn_i18n.select_video);
-          userspn_videos_input.val(ids);
-        });
       });
-    }
 
-    {
-      var file_frame;
+      $(document).on('keydown', '.userspn-upload-zone', function(e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          $(this).trigger('click');
+        }
+      });
 
-      $(document).on('click', '.userspn-file-btn', function(e){
+      $(document).on('dragenter dragover', '.userspn-upload-zone', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        e.stopImmediatePropagation();
+        $(this).addClass('userspn-upload-dragover');
+      });
 
-        if (file_frame){
-          file_frame.open();
+      $(document).on('dragleave', '.userspn-upload-zone', function(e) {
+        if (e.relatedTarget && $.contains(this, e.relatedTarget)) {
           return;
         }
+        $(this).removeClass('userspn-upload-dragover');
+      });
 
-        var userspn_input_btn = $(this);
-        var userspn_files_block = userspn_input_btn.closest('.userspn-files-block').find('.userspn-files');
-        var userspn_files_input = userspn_input_btn.closest('.userspn-files-block').find('.userspn-file-input');
-
-        var file_frame = wp.media({
-          title: (userspn_files_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_files : userspn_i18n.select_file,
-          multiple: (userspn_files_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        file_frame.states.add([
-          new wp.media.controller.Library({
-            id: 'post-gallery',
-            title: (userspn_files_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.select_files : userspn_i18n.select_file,
-            priority: 20,
-            toolbar: 'main-gallery',
-            filterable: 'uploaded',
-            library: wp.media.query(file_frame.options.library),
-            multiple: (userspn_files_block.attr('data-userspn-multiple') == 'true') ? 'true' : 'false',
-            editable: true,
-            allowLocalEdits: true,
-            displaySettings: true,
-            displayUserSettings: true
-          })
-        ]);
-
-        file_frame.open();
-
-        file_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = file_frame.state().get('selection').toJSON();
-          userspn_files_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            userspn_files_block.append('<embed src="' + $(this)[0].url + '" type="application/pdf" class="userspn-embed-file"/>');
-          });
-
-          userspn_input_btn.text((userspn_files_block.attr('data-userspn-multiple') == 'true') ? userspn_i18n.edit_files : userspn_i18n.edit_file);
-          userspn_files_input.val(ids);
-        });
+      $(document).on('drop', '.userspn-upload-zone', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var zone = $(this);
+        zone.removeClass('userspn-upload-dragover');
+        var block = zone.closest('.userspn-upload');
+        if (block.hasClass('userspn-upload-disabled')) {
+          return;
+        }
+        var transfer = e.originalEvent ? e.originalEvent.dataTransfer : null;
+        if (!transfer || !transfer.files || !transfer.files.length) {
+          return;
+        }
+        if (block.hasClass('userspn-upload-raw')) {
+          var input = block.find('.userspn-upload-native').get(0);
+          try {
+            input.files = transfer.files;
+          } catch (err) {}
+          userspn_upload_raw_render(block);
+        } else {
+          userspn_upload_send(block, transfer.files);
+        }
       });
     }
+
+
+
 
     // Audio recorder functionality (añadido desde userspn-forms.js)
     if ($('.userspn-audio-recorder-wrapper').length) {

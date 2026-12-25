@@ -38,7 +38,7 @@
         $functions_attachment = null;
       }
       ?>
-      <div id="userspn-profile-popup" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft">
+      <div id="userspn-profile-popup" class="userspn-popup userspn-popup-size-medium userspn-display-none-soft" role="dialog" aria-modal="true">
         <div class="userspn-popup-content">
           <div class="userspn-profile-wrapper" data-user-id="<?php echo esc_attr($user_id); ?>">
             <div class="userspn-tabs-wrapper">
@@ -236,7 +236,7 @@
     } else {
       // Render only the popup structure for non-logged in users (without the button)
       ?>
-      <div id="userspn-profile-popup" class="userspn-popup userspn-display-none-soft">
+      <div id="userspn-profile-popup" class="userspn-popup userspn-display-none-soft" role="dialog" aria-modal="true">
         <div class="userspn-popup-content">
           <div class="userspn-profile-wrapper">
             <div class="userspn-tabs-wrapper">

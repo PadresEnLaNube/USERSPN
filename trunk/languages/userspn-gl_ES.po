@@ -5943,7 +5943,7 @@ msgid ""
 "until you add your destination and tick the consent box."
 msgstr ""
 "%sestá activado para algúns eventos, pero non recibirás nada alí ata que "
-"engadas o teu destino e marque a caixa de consentimento."
+"engadas o teu destino e marques a caixa de consentimento."
 
 msgid "Pending registrations"
 msgstr "Inscricións pendentes"
@@ -7155,28 +7155,23 @@ msgstr "Quitar %s"
 msgid "Options"
 msgstr "Opcións"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Option"
 msgstr "Opción"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Order option"
 msgstr "Ordenar opción"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Move up"
 msgstr "Subir"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Move down"
 msgstr "Baixar"
 
-#: includes/class-userspn-forms.php
-#: includes/class-userspn-common.php
+#: includes/class-userspn-forms.php includes/class-userspn-common.php
 msgid "Remove option"
 msgstr "Eliminar opción"
 
@@ -7193,8 +7188,12 @@ msgid "Paste options"
 msgstr "Pegar opcións"
 
 #: includes/class-userspn-forms.php
-msgid "Write or paste one option per line. If they come separated by commas in a single line, they will also be split."
-msgstr "Escribe ou pega unha opción por liña. Se veñen separadas por comas nunha soa liña, tamén se separarán."
+msgid ""
+"Write or paste one option per line. If they come separated by commas in a "
+"single line, they will also be split."
+msgstr ""
+"Escribe ou pega unha opción por liña. Se veñen separadas por comas nunha soa"
+" liña, tamén se separarán."
 
 #: includes/class-userspn-forms.php
 msgid "Add to the current options"
@@ -7205,9 +7204,485 @@ msgid "Replace the current options"
 msgstr "Substituír as opcións actuais"
 
 #: includes/class-userspn-common.php
-msgid "Options must have unique labels: two options with the same label would save the same value. Please rename or remove the highlighted options."
-msgstr "As opcións deben ter etiquetas únicas: dúas opcións coa mesma etiqueta gardarían o mesmo valor. Cambia o nome ou elimina as opcións marcadas."
+msgid ""
+"Options must have unique labels: two options with the same label would save "
+"the same value. Please rename or remove the highlighted options."
+msgstr ""
+"As opcións deben ter etiquetas únicas: dúas opcións coa mesma etiqueta "
+"gardarían o mesmo valor. Cambia o nome ou elimina as opcións marcadas."
 
 #: includes/class-userspn-common.php
 msgid "Please write or paste at least one option first."
 msgstr "Escribe ou pega polo menos unha opción primeiro."
+
+#: includes/class-userspn-seasonal.php:138
+msgid "%s decoration"
+msgstr "Decoración de %s"
+
+#: includes/class-userspn-notifications.php:1397
+msgid "%s notifications"
+msgstr "Notificacións de %s"
+
+#: includes/class-userspn-forms.php
+msgid "Allow decimals"
+msgstr "Permitir decimais"
+
+#: includes/class-userspn-seasonal.php:143
+msgid "Always on"
+msgstr "Sempre activado"
+
+#: includes/class-userspn-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automático (na tempada)"
+
+#: includes/class-userspn-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"Automático móstrao do %1$s ao %2$s. Sempre activado móstrao todo o ano. "
+"Desactivado nunca o mostra."
+
+#: includes/class-userspn-seasonal.php:80
+msgid "Christmas"
+msgstr "Nadal"
+
+#: includes/class-userspn-forms.php:561 includes/class-userspn-forms.php:600
+msgid "Click to choose or drag and drop the file here"
+msgstr "Fai clic para escoller ou arrastra e solta o ficheiro aquí"
+
+#: includes/class-userspn-forms.php:561
+msgid "Click to choose or drag and drop the files here"
+msgstr "Fai clic para escoller ou arrastra e solta os ficheiros aquí"
+
+#: templates/userspn-bot-analysis-popup.php:15 templates/userspn-popups.php:21
+#: includes/class-userspn-popups.php:49
+msgid "Close"
+msgstr "Pechar"
+
+#: includes/class-userspn-functions-user.php:2244
+msgid "Code digit 1"
+msgstr "Díxito 1 do código"
+
+#: includes/class-userspn-functions-user.php:2245
+msgid "Code digit 2"
+msgstr "Díxito 2 do código"
+
+#: includes/class-userspn-functions-user.php:2246
+msgid "Code digit 3"
+msgstr "Díxito 3 do código"
+
+#: includes/class-userspn-functions-user.php:2247
+msgid "Code digit 4"
+msgstr "Díxito 4 do código"
+
+#: includes/class-userspn-functions-user.php:2248
+msgid "Code digit 5"
+msgstr "Díxito 5 do código"
+
+#: includes/class-userspn-functions-user.php:2249
+msgid "Code digit 6"
+msgstr "Díxito 6 do código"
+
+#: includes/class-userspn-settings.php:1334
+msgid ""
+"Counted from this plugin's security log. If real users are being blocked by "
+"a misconfigured key, the most recent block and Google's reason appear here."
+msgstr ""
+"Contado desde o rexistro de seguranza deste complemento. Se unha chave mal "
+"configurada está a bloquear usuarios reais, aquí aparecen o bloqueo máis "
+"recente e o motivo de Google."
+
+#: includes/class-userspn-validation.php
+msgid "Decimals are not allowed in this field."
+msgstr "Non se permiten decimais neste campo."
+
+#: includes/class-userspn-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Alcance da decoración"
+
+#: includes/class-userspn-functions-user.php
+msgid "Description"
+msgstr "Descrición"
+
+#: includes/class-userspn-notifications.php:1375
+msgid ""
+"Each plugin starts collapsed: open it to see its events, or use its switch "
+"to turn all of its notifications on or off at once."
+msgstr ""
+"Cada complemento comeza pregado: ábreo para ver os seus eventos ou usa o seu"
+" interruptor para activar ou desactivar todas as súas notificacións á vez."
+
+#: includes/class-userspn-settings.php:2573
+msgid "Filter by IP"
+msgstr "Filtrar por IP"
+
+#: includes/class-userspn-settings.php:2552
+msgid "Filter by event"
+msgstr "Filtrar por evento"
+
+#: includes/class-userspn-functions-user.php:508
+msgid "Filter by registration page"
+msgstr "Filtrar por páxina de rexistro"
+
+#: includes/class-userspn-settings.php:2566
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+#: includes/class-userspn-settings.php:2572
+msgid "Filter by user ID"
+msgstr "Filtrar por ID de usuario"
+
+#: includes/class-userspn-functions-user.php:815
+#: includes/class-userspn-forms.php:210
+msgid "General"
+msgstr "Xeral"
+
+#: includes/class-userspn-security.php:169
+msgid ""
+"Google answered for a different action than the test sent, so the check is "
+"not valid. Run the test again."
+msgstr ""
+"Google respondeu para unha acción distinta da que enviou a proba, polo que a"
+" comprobación non é válida. Executa a proba de novo."
+
+#: includes/class-userspn-common.php:610
+msgid ""
+"Google reCAPTCHA could not run with the configured Site Key. Check that the "
+"Site Key belongs to this domain."
+msgstr ""
+"Google reCAPTCHA non puido executarse coa chave do sitio configurada. "
+"Comproba que a chave do sitio pertence a este dominio."
+
+#: includes/class-userspn-security.php:163
+msgid "Google rejected the verification but returned no error code."
+msgstr ""
+"Google rexeitou a verificación pero non devolveu ningún código de erro."
+
+#: includes/class-userspn-security.php:71
+msgid "Google reported an internal error. Try again in a few minutes."
+msgstr "Google informou dun erro interno. Téntao de novo dentro duns minutos."
+
+#: includes/class-userspn-settings.php:1280
+msgid ""
+"Google will reject registrations until the real Secret Key from the Google "
+"reCAPTCHA console is pasted into the field above and saved."
+msgstr ""
+"Google rexeitará os rexistros ata que a chave secreta real da consola de "
+"Google reCAPTCHA se pegue no campo de arriba e se garde."
+
+#: includes/class-userspn-functions-user.php:728
+msgid ""
+"Group the extra profile fields into sections. Create a section here, then "
+"choose it in the \"Section\" selector of each field. Fields without a "
+"section are shown in the default \"General\" section."
+msgstr ""
+"Agrupa os campos extra do perfil en seccións. Crea aquí unha sección e "
+"despois escóllea no selector «Sección» de cada campo. Os campos sen sección "
+"móstranse na sección predeterminada «Xeral»."
+
+#: includes/class-userspn-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-userspn-settings.php:1842
+msgid "Import settings file"
+msgstr "Importar o ficheiro de configuración"
+
+#: includes/class-userspn-features.php:1140
+msgid "Invitation link"
+msgstr "Ligazón de invitación"
+
+#: includes/class-userspn-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Interruptor principal das decoracións estacionais deste complemento. Cando "
+"está activado, a decoración do período actual aplícase automaticamente nas "
+"súas datas. Abaixo tamén podes forzar unha decoración todo o ano ou "
+"desactivar un período."
+
+#: includes/class-userspn-forms.php
+msgid "Maximum"
+msgstr "Máximo"
+
+#: includes/class-userspn-forms.php
+msgid "Minimum"
+msgstr "Mínimo"
+
+msgid "New customer created"
+msgstr "Novo cliente creado"
+
+#: includes/class-userspn-security.php:104
+msgid "No Secret Key is saved."
+msgstr "Non hai ningunha chave secreta gardada."
+
+#: includes/class-userspn-forms.php
+msgid "No maximum"
+msgstr "Sen máximo"
+
+#: includes/class-userspn-forms.php
+msgid "No minimum"
+msgstr "Sen mínimo"
+
+#: includes/class-userspn-security.php:149
+msgid ""
+"No token was generated in the browser: the reCAPTCHA script could not run "
+"with the configured Site Key. Check that the Site Key belongs to this "
+"domain."
+msgstr ""
+"Non se xerou ningún token no navegador: o script de reCAPTCHA non puido "
+"executarse coa chave do sitio configurada. Comproba que a chave do sitio "
+"pertence a este dominio."
+
+#: includes/class-userspn-notifications.php:1393
+msgid "Notification settings for %s"
+msgstr "Configuración de notificacións de %s"
+
+#: includes/class-userspn-seasonal.php:144
+msgid "Off"
+msgstr "Desactivado"
+
+#: includes/class-userspn-functions-user.php:688
+msgid "Order"
+msgstr "Pedido"
+
+#: includes/class-userspn-common.php:770
+msgid "Please provide a section name."
+msgstr "Indica un nome de sección."
+
+#: includes/class-userspn-functions-user.php:727
+msgid "Profile field sections"
+msgstr "Seccións dos campos do perfil"
+
+#: includes/class-userspn-functions-user.php
+msgid "Profile fields section %s"
+msgstr "Sección %s dos campos do perfil"
+
+#: includes/class-userspn-settings.php:1333
+msgid "Recent blocks"
+msgstr "Bloqueos recentes"
+
+#: includes/class-userspn-functions-user.php:697
+#: includes/class-userspn-common.php:769
+msgid "Remove section"
+msgstr "Eliminar sección"
+
+#: includes/class-userspn-forms.php:597
+msgid "Replace file"
+msgstr "Substituír o ficheiro"
+
+#: includes/class-userspn-settings.php:1346
+msgid ""
+"Runs a real end-to-end check with the saved keys: your browser asks Google "
+"for a fresh token and this site verifies it with the saved Secret Key. If "
+"you just changed the keys, save the settings first. No user account is "
+"created."
+msgstr ""
+"Executa unha comprobación real de extremo a extremo coas chaves gardadas: o "
+"teu navegador pídelle a Google un token novo e este sitio verifícao coa "
+"chave secreta gardada. Se acabas de cambiar as chaves, garda primeiro a "
+"configuración. Non se crea ningunha conta de usuario."
+
+#: includes/class-userspn-functions-user.php:694
+msgid "Save section"
+msgstr "Gardar a sección"
+
+#: includes/class-userspn-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Decoracións estacionais"
+
+#: includes/class-userspn-settings.php:1281
+msgid "Secret Key warning"
+msgstr "Aviso sobre a chave secreta"
+
+#: includes/class-userspn-forms.php:208
+msgid "Section"
+msgstr "Sección"
+
+#: includes/class-userspn-functions-user.php:681
+msgid "Section name"
+msgstr "Nome da sección"
+
+#: includes/class-userspn-functions-user.php:1776
+msgid "Select a file to upload"
+msgstr "Selecciona un ficheiro para subir"
+
+#: includes/class-userspn-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Só páxinas da suite"
+
+#: includes/class-userspn-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"Só páxinas da suite aplica as decoracións onde esta suite mostra a súa "
+"propia interface. Toda a plataforma aplícaas en cada páxina pública e de "
+"administración do sitio, incluídos os botóns do tema. Activalo en calquera "
+"complemento da suite actívao para toda a plataforma."
+
+#: includes/class-userspn-settings.php:1343
+#: includes/class-userspn-settings.php:1344
+msgid "Test reCAPTCHA"
+msgstr "Probar reCAPTCHA"
+
+#: includes/class-userspn-security.php:66
+msgid ""
+"The Secret Key is invalid: Google does not recognize it. This usually means "
+"the saved value is not the real key from the Google reCAPTCHA console (for "
+"example, the masked value shown in the settings was saved by mistake)."
+msgstr ""
+"A chave secreta non é válida: Google non a recoñece. Isto adoita significar "
+"que o valor gardado non é a chave real da consola de Google reCAPTCHA (por "
+"exemplo, gardouse por erro o valor enmascarado que se mostra na "
+"configuración)."
+
+#: includes/class-userspn-security.php:65
+msgid "The Secret Key is missing: no secret was sent to Google."
+msgstr "Falta a chave secreta: non se enviou ningún segredo a Google."
+
+#: includes/class-userspn-ajax.php:504
+msgid "The requested settings section could not be found."
+msgstr "Non se puido atopar a sección de configuración solicitada."
+
+#: includes/class-userspn-settings.php:1280
+msgid "The saved Secret Key does not look like a real Google key."
+msgstr "A chave secreta gardada non parece unha chave real de Google."
+
+#: includes/class-userspn-security.php:107
+msgid "The saved Secret Key is the masked value itself, not a real key."
+msgstr ""
+"A chave secreta gardada é o propio valor enmascarado, non unha chave real."
+
+#: includes/class-userspn-security.php:110
+msgid ""
+"The saved Secret Key is too short to be a real Google key (real keys are 40 "
+"characters long)."
+msgstr ""
+"A chave secreta gardada é demasiado curta para ser unha chave real de Google"
+" (as chaves reais teñen 40 caracteres)."
+
+#: includes/class-userspn-common.php:768
+msgid "The section has been removed."
+msgstr "A sección eliminouse."
+
+#: includes/class-userspn-common.php:767
+msgid "The section has been saved successfully."
+msgstr "A sección gardouse correctamente."
+
+#: includes/class-userspn-common.php:611
+msgid "The test request could not be completed. Please try again."
+msgstr "Non se puido completar a solicitude de proba. Téntao de novo."
+
+#: includes/class-userspn-security.php:69
+msgid "The verification request was malformed."
+msgstr "A solicitude de verificación tiña un formato incorrecto."
+
+#: includes/class-userspn-security.php:68
+msgid "The verification token is invalid or has already been used."
+msgstr "O token de verificación non é válido ou xa se usou."
+
+#: includes/class-userspn-security.php:67
+msgid ""
+"The verification token is missing: the reCAPTCHA script did not provide one."
+msgstr ""
+"Falta o token de verificación: o script de reCAPTCHA non proporcionou "
+"ningún."
+
+#: includes/class-userspn-security.php:70
+msgid ""
+"The verification token timed out or was already used. Run the test again to "
+"get a fresh token."
+msgstr ""
+"O token de verificación caducou ou xa se usou. Executa a proba de novo para "
+"obter un token novo."
+
+#: includes/class-userspn-functions-user.php:2948
+msgid "Upload CSV file"
+msgstr "Subir un ficheiro CSV"
+
+#: includes/class-userspn-forms.php:543 includes/class-userspn-forms.php:582
+msgid "Upload a file"
+msgstr "Subir un ficheiro"
+
+#: includes/class-userspn-forms.php:541 includes/class-userspn-forms.php:585
+msgid "Upload a video"
+msgstr "Subir un vídeo"
+
+#: includes/class-userspn-forms.php:542 includes/class-userspn-forms.php:588
+msgid "Upload an audio file"
+msgstr "Subir un ficheiro de audio"
+
+#: includes/class-userspn-forms.php:540 includes/class-userspn-forms.php:591
+msgid "Upload an image"
+msgstr "Subir unha imaxe"
+
+#: includes/class-userspn-forms.php:542
+msgid "Upload audio files"
+msgstr "Subir ficheiros de audio"
+
+#: includes/class-userspn-forms.php:543
+msgid "Upload files"
+msgstr "Cargar ficheiros"
+
+#: includes/class-userspn-forms.php:540
+msgid "Upload images"
+msgstr "Subir imaxes"
+
+#: includes/class-userspn-forms.php:541
+msgid "Upload videos"
+msgstr "Subir vídeos"
+
+#: includes/class-userspn-seasonal.php:124
+msgid "Whole platform"
+msgstr "Toda a plataforma"
+
+#: includes/class-userspn-settings.php:1319
+msgid ""
+"reCAPTCHA has blocked %1$d registration(s) in the last 7 days. Most recent: "
+"%2$s — %3$s"
+msgstr ""
+"reCAPTCHA bloqueou %1$d rexistro(s) nos últimos 7 días. Máis recente: %2$s —"
+" %3$s"
+
+#: includes/class-userspn-settings.php:1325
+msgid "reCAPTCHA has not blocked any registration in the last 7 days."
+msgstr "reCAPTCHA non bloqueou ningún rexistro nos últimos 7 días."
+
+#: includes/class-userspn-security.php:178
+msgid ""
+"reCAPTCHA is working: Google verified the test token and returned a score of"
+" %s."
+msgstr ""
+"reCAPTCHA funciona: Google verificou o token de proba e devolveu unha "
+"puntuación de %s."
+
+#: includes/class-userspn-security.php:179
+msgid "reCAPTCHA is working: Google verified the test token."
+msgstr "reCAPTCHA funciona: Google verificou o token de proba."
+
+#: includes/class-userspn-security.php:140
+#: includes/class-userspn-common.php:607
+msgid ""
+"reCAPTCHA keys are not configured yet: save a Site Key and a Secret Key "
+"first, then run the test."
+msgstr ""
+"As claves de reCAPTCHA aínda non están configuradas: garda primeiro unha "
+"clave do sitio e unha clave secreta e despois executa a proba."
+
+#: includes/class-userspn-common.php:609
+msgid "reCAPTCHA test failed."
+msgstr "A proba de reCAPTCHA fallou."
+
+#: includes/class-userspn-common.php:608
+msgid "reCAPTCHA test passed."
+msgstr "A proba de reCAPTCHA realizouse correctamente."
+
+#: includes/class-userspn-security.php:50
+msgid "reCAPTCHA verification failed: Unexpected response from Google."
+msgstr "A verificación de reCAPTCHA fallou: resposta inesperada de Google."
